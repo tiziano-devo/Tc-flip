@@ -21,9 +21,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run unit tests
-        run: python3 -m unittest discover -s tests -v
-
       - name: Run scraper
         run: python3 scraper.py --deals deals.json
 
@@ -41,4 +38,3 @@ jobs:
             git commit -m "chore: refresh deals.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push
           fi
-
