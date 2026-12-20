@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install dependencies
+        run: python3 -m pip install --upgrade pip && pip install requests
+
       - name: Run scraper
         run: python3 scraper.py --deals deals.json
 
