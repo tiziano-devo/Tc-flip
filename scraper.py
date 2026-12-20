@@ -1,629 +1,333 @@
-#!/usr/bin/env python3
-"""TC Flip Scout v2 — Multi-platform surplus scraper & feed merger.
+"""Twin Cities Flip Scout v3.1 - automated 12-hour feed + trend-aware query builder.
 
-Stdlib-only Python 3.11+ script designed for GitHub Actions (twice daily) and
-reusable inside a future Cloudflare Worker / Python API.
-
-Targets:
-  - GovDeals (Minnesota local + USPS shippable)
-  - MNBid (0% buyer's premium)
-  - Public Surplus (Twin Cities schools/municipalities)
-  - K-BID (Minnesota business liquidations / hand tools)
+Fetches public surplus listings for Minnesota (GovDeals, MNBid, Public Surplus),
+discovers trending/seasonal small-item flip queries (core evergreens + seasonal
+Twin Cities rotation + live market signals + Google Trends RSS filtered for
+resellable gear), scans Craigslist Minneapolis RSS feeds with those live queries,
+and writes deals.json (including trending_queries) for the static web app.
 """
-
-from __future__ import annotations
-
-import argparse
-import html
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+import hashlib
+import html as html_lib
 import json
-import logging
 import re
-import sys
-import urllib.error
-import urllib.parse
-import urllib.request
-from datetime import datetime, timezone
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Callable
+from typing import Dict, List, Tuple
+from urllib.parse import quote_plus
 
-LOG = logging.getLogger("tc_flip_scout.scraper")
+import requests
+from bs4 import BeautifulSoup
 
-SCHEMA_VERSION = "2.0"
-BUDGET_CAP = 5000.0
-USER_AGENT = "TCFlipScout/2.0 (+https://github.com/your-org/tc-flip-scout)"
-HTTP_TIMEOUT = 15
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; FlipScoutBot/1.0; personal tracker)"
+}
 
-# Strict Saint Paul / Twin Cities logistics exclusion rules
-EXCLUDED_KEYWORDS = (
-    "vehicle",
-    "truck",
-    "pickup",
-    "sedan",
-    "suv",
-    "van ",
-    "bus ",
-    "forklift",
-    "trailer",
-    "tractor",
-    "snowmobile",
-    "atv ",
-    "utv ",
-    "boat",
-    "pallet of",
-    "full pallet",
-    "ltl freight",
-    "freight only",
-    "heavy machinery",
-    "excavator",
-    "skid steer",
-    "backhoe",
-    "mower deck",
-    "zero turn",
-    "desk ",
-    "cubicle",
-    "conference table",
-    "filing cabinet",
-    "sofa",
-    "couch",
-    "office chair lot",
-    "bleacher",
-    "flooring pallet",
+BULKY_KEYWORDS = re.compile(
+    r"\b(truck|pickup|forklift|trailer|tractor|mower|plow|loader|skid|"
+    r"backhoe|excavator|bucket|dump|sedan|suv|van|car|boat|atv|utv|"
+    r"snowmobile|pallet|pallets|flooring|i-beam|beam|container|chiller|"
+    r"generator|welder|compressor|scissor lift|boom lift|crane|desk|"
+    r"cabinet|chair|chairs|table|tables|mattress|sofa|land|parcel|"
+    r"real estate|building|groomer|bus|ambulance|fire truck|couch|dresser|"
+    r"refrigerator|fridge|washer|dryer|freezer|piano|treadmill|elliptical)\b",
+    re.I,
 )
 
-# Keywords indicating strong trunk-friendly / shippable fit
-PREFERRED_KEYWORDS = (
-    "toner",
-    "cartridge",
-    "imaging drum",
+SOURCES = [
+    ("GovDeals", 12.5, "https://govauctions.app/platforms/govdeals/minnesota"),
+    ("MNBid", 0.0, "https://govauctions.app/platforms/mnbid/minnesota"),
+    ("Public Surplus", 7.0, "https://govauctions.app/platforms/publicsurplus/minnesota"),
+]
+
+# Proven, year-round, trunk-friendly high-value-density flips
+CORE_QUERIES: List[str] = [
+    "hp toner",
+    "fluke",
+    "cyberpower ups",
+    "sonos amp",
     "iridium",
-    "satellite",
-    "drone",
-    "matrice",
-    "autel",
-    "phantom",
-    "thermostat",
-    "whelen",
-    "cantrol",
-    "switch",
-    "router",
-    "server",
-    "dock",
-    "camera",
-    "lens",
-    "snap-on",
-    "mac tools",
-    "oscilloscope",
-    "analyzer",
-    "medical",
-    "lab ",
-)
+]
 
-REQUIRED_LOT_FIELDS = (
-    "id",
-    "lotNumber",
-    "platform",
-    "title",
-    "currentBid",
-    "prev_bid",
-    "bid_delta",
-    "sourceUrl",
-    "url_verified",
-    "closed",
-)
+# Month-aware Twin Cities seasonal rotation (trunk-friendly only)
+SEASONAL_BY_MONTH: Dict[int, List[str]] = {
+    1:  ["thermal camera", "garmin watch", "makita battery", "cisco switch"],
+    2:  ["thermal camera", "oscilloscope", "milwaukee m18", "ubiquiti"],
+    3:  ["camera lens", "garmin gps", "laser level", "cisco switch"],
+    4:  ["camera lens", "dewalt 20v", "laser level", "dji drone"],
+    5:  ["dji drone", "gopro", "garmin gps", "sony lens"],
+    6:  ["dji drone", "gopro", "bose speaker", "nikon lens"],
+    7:  ["garmin watch", "gopro", "camera lens", "makita"],
+    8:  ["canon lens", "cisco switch", "ipad pro", "flir camera"],
+    9:  ["thermal camera", "cisco switch", "zebra printer", "milwaukee m18"],
+    10: ["thermal camera", "apc ups", "canon toner", "sonos"],
+    11: ["sony lens", "sonos", "apc ups", "zebra scanner"],
+    12: ["thermal camera", "garmin watch", "dji drone", "oscilloscope"],
+}
 
+# Resellable small/pro brand & gear patterns mined from live titles & Google Trends
+RESALE_SIGNAL_PATTERNS: List[Tuple[str, str]] = [
+    (r"\bubiquiti|unifi\b", "ubiquiti"),
+    (r"\bmikrotik\b", "mikrotik"),
+    (r"\bcisco\b", "cisco switch"),
+    (r"\bflir\b", "flir camera"),
+    (r"\btrimble\b", "trimble gps"),
+    (r"\bzebra\b", "zebra printer"),
+    (r"\ballen[\s-]?bradley\b", "allen bradley"),
+    (r"\bkeyence\b", "keyence"),
+    (r"\boscilloscope|tektronix|rigol\b", "oscilloscope"),
+    (r"\bmotorola\b", "motorola radio"),
+    (r"\bmakita\b", "makita"),
+    (r"\bmilwaukee\b", "milwaukee m18"),
+    (r"\bdewalt\b", "dewalt 20v"),
+    (r"\bcanon\s+toner\b", "canon toner"),
+    (r"\bcanon\s+(?:eos|rf|ef|lens|camera)\b", "canon lens"),
+    (r"\bnikon\b", "nikon lens"),
+    (r"\bsony\s+(?:a7|alpha|lens|fx|g\s?master)\b", "sony lens"),
+    (r"\bdji|autel\b", "dji drone"),
+    (r"\bgarmin\b", "garmin gps"),
+    (r"\bapc\s+(?:ups|smart[\s-]?ups)?\b", "apc ups"),
+    (r"\bcyberpower\b", "cyberpower ups"),
+    (r"\bstarlink\b", "starlink"),
+    (r"\bplaystation|ps5|nintendo switch|xbox\b", "nintendo switch"),
+    (r"\bipad|macbook\b", "ipad pro"),
+    (r"\bsteam deck\b", "steam deck"),
+    (r"\bsonos\b", "sonos"),
+    (r"\bshure|sennheiser\b", "shure mic"),
+    (r"\bpanasonic\s+toughbook|toughbook\b", "toughbook"),
+]
 
-def is_allowed_lot(
-    title: str,
-    notes: str = "",
-    current_bid: float | int | None = 0,
-    budget_cap: float = BUDGET_CAP,
-) -> tuple[bool, str]:
-    """Apply strict Saint Paul/Twin Cities logistics & budget filters.
-
-    Returns (allowed, reason).
-    """
-    price = float(current_bid or 0)
-    if price >= budget_cap:
-        return False, f"exceeds ${budget_cap:,.0f} budget cap"
-
-    hay = f" {title} {notes} ".lower()
-
-    # Check explicit carve-out: e.g. tool auctions that mention "skip snowmobiles/ATV"
-    if "small tools only" in hay or "skip snowmobiles" in hay:
-        return True, "car-trunk tool carve-out"
-
-    for kw in EXCLUDED_KEYWORDS:
-        if kw in hay:
-            return False, f"excluded bulky/freight keyword: {kw.strip()}"
-
-    return True, "ok"
+MAX_BID_USD = 5000.0
+MAX_CL_PRICE_USD = 450.0
 
 
-def build_govdeals_asset_url(lot_id: str) -> tuple[str, bool]:
-    """Build a direct GovDeals asset URL from '<seller>-<lot>'.
-
-    Returns (url, is_direct). Never fabricates an asset URL for bulk/malformed IDs.
-    """
-    raw = (lot_id or "").strip()
-    m = re.fullmatch(r"(\d+)-(\d+)", raw)
-    if m:
-        seller_id, asset_id = m.group(1), m.group(2)
-        return f"https://www.govdeals.com/en/asset/{asset_id}/{seller_id}", True
-
-    if raw.lower().endswith("-bulk") and re.match(r"^\d+-", raw):
-        seller_id = raw.split("-", 1)[0]
-        return f"https://www.govdeals.com/en/search?seller={seller_id}", False
-
-    return "https://www.govdeals.com/en/minnesota", False
+def parse_price(text: str) -> float:
+    m = re.search(r"\$([0-9,]+(?:\.[0-9]{1,2})?)", text or "")
+    return float(m.group(1).replace(",", "")) if m else 0.0
 
 
-def build_ebay_sold_url(query: str) -> str:
-    """Build an eBay Sold & Completed comp URL sorted by Price + Shipping: lowest first (_sop=15)."""
-    q = urllib.parse.quote_plus((query or "").strip())
-    return f"https://www.ebay.com/sch/i.html?_nkw={q}&LH_Sold=1&LH_Complete=1&_sop=15"
+def stable_id(prefix: str, url: str) -> str:
+    digest = hashlib.sha256((url or "").encode("utf-8")).hexdigest()[:8].upper()
+    return f"{prefix}-{digest}"
 
 
-
-def detect_lock_risk(title: str, notes: str = "") -> bool:
-    """Flag Apple/cloud-locked or laptop lots needing iCloud/MDM/BIOS lock verification."""
-    hay = f" {title} {notes} ".lower()
-    return any(
-        kw in hay
-        for kw in (
-            "macbook",
-            "iphone",
-            "ipad",
-            "imac",
-            "apple ",
-            "icloud",
-            "mdm",
-            "activation lock",
-            "bios lock",
-            "elitebook",
-            "latitude",
-            "precision",
-            "thinkpad",
-            "surface",
-        )
-    )
-
-
-def detect_risk_warning(title: str, notes: str = "") -> str | None:
-    """Return a concise risk warning string for high-risk categories (cloud-lock, perfumes, watches)."""
-    hay = f" {title} {notes} ".lower()
-    if any(kw in hay for kw in ("perfume", "fragrance", "cologne", "eau de")):
-        return "Perfume/fragrance risk: verify seal, authenticity & hazmat shipping."
-    if any(kw in hay for kw in ("rolex", "omega", "tag heuer", "designer watch", "cartier", "breitling")):
-        return "Designer watch risk: counterfeit exposure — verify provenance & serial."
-    if detect_lock_risk(title, notes):
-        return "Verify iCloud/MDM/BIOS lock status before bidding."
-    return None
-
-
-def detect_weekday_pickup(location: str = "", shipping_method: str = "", notes: str = "") -> bool:
-    """Flag local pickup / weekday business-day pickup auctions that filter out casual bidders."""
-    hay = f" {location} {shipping_method} {notes} ".lower()
-    is_local = (
-        "local pickup" in hay
-        or "pickup only" in hay
-        or "bus. days" in hay
-        or "business days" in hay
-        or "mn (" in hay
-        or "minnesota" in hay
-    )
-    is_ship_only = (
-        "free shipping" in hay
-        or "shipping available" in hay
-        or "seller will ship" in hay
-        or "small parcel" in hay
-    ) and "local pickup" not in hay
-    return is_local and not is_ship_only
-
-
-def estimate_time_flag(title: str, notes: str = "", shipping_method: str = "") -> str:
-    """Classify lot speed/effort: 'Fast Ship' vs '20m+ Check'."""
-    hay = f" {title} {notes} {shipping_method} ".lower()
-    if any(
-        kw in hay
-        for kw in (
-            "bulk",
-            "assorted",
-            "various",
-            "34 lots",
-            "16 electronics",
-            "17 new",
-            "pdf",
-            "damaged",
-            "as-is",
-            "untested",
-            "verify exact",
-            "confirm ",
-            "unindexed",
-        )
-    ):
-        return "20m+ Check"
-    return "Fast Ship"
-
-def _http_get(url: str, timeout: int = HTTP_TIMEOUT) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
-
-
-def _extract_govdeals_cards(page_html: str, default_stream: str, default_bp: float) -> list[dict[str, Any]]:
-    """Best-effort HTML extractor for GovDeals listing snippets.
-
-    Extracts Lot#: <seller>-<asset>, nearby USD price, and title text.
-    """
-    lots: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    cleaned = html.unescape(re.sub(r"<[^>]+>", " ", page_html))
-    cleaned = re.sub(r"\s+", " ", cleaned)
-
-    for m in re.finditer(r"Lot#?:?\s*(\d{4,6}-\d{1,6})", cleaned):
-        lot_id = m.group(1)
-        if lot_id in seen:
-            continue
-        seen.add(lot_id)
-
-        start = max(0, m.start() - 180)
-        end = min(len(cleaned), m.end() + 180)
-        window = cleaned[start:end]
-
-        price_m = re.search(r"(?:USD|\$)\s*([0-9][0-9,]*(?:\.\d{2})?)", window)
-        current_bid = float(price_m.group(1).replace(",", "")) if price_m else 0.0
-
-        # Heuristic title from preceding snippet
-        pre = cleaned[max(0, m.start() - 140) : m.start()].strip(" .|-:")
-        title = pre[-90:].strip() if pre else f"GovDeals Lot {lot_id}"
-
-        allowed, _ = is_allowed_lot(title, "", current_bid)
-        if not allowed:
-            continue
-
-        url, is_direct = build_govdeals_asset_url(lot_id)
-        lots.append(
-            {
-                "id": lot_id,
-                "lotNumber": lot_id,
-                "stream": default_stream,
-                "platform": "GovDeals (USPS)" if default_bp == 10.0 else "GovDeals",
-                "title": title,
-                "location": "Minnesota" if default_stream == "Local Pickup" else "Out-of-State (USPS)",
-                "shippingMethod": "Local Pickup" if default_stream == "Local Pickup" else "Small Parcel",
-                "currentBid": current_bid,
-                "bpPct": default_bp,
-                "taxPct": 8.0,
-                "inboundShip": 0.0 if default_stream == "Local Pickup" else 35.0,
-                "sourceUrl": url,
-                "url_verified": "direct" if is_direct else "unindexed",
-                "urlBadge": "Direct GovDeals" if is_direct else "Seller Page (Unindexed)",
-                "closed": False,
-            }
-        )
-    return lots
-
-
-def fetch_govdeals_mn(fetcher: Callable[[str], str] = _http_get) -> list[dict[str, Any]]:
-    body = fetcher("https://www.govdeals.com/en/minnesota")
-    return _extract_govdeals_cards(body, default_stream="Local Pickup", default_bp=12.5)
-
-
-def fetch_govdeals_usps(fetcher: Callable[[str], str] = _http_get) -> list[dict[str, Any]]:
-    body = fetcher("https://www.govdeals.com/en/unitedstatespostalservice")
-    return _extract_govdeals_cards(body, default_stream="Shippable", default_bp=10.0)
-
-
-def fetch_mnbid(fetcher: Callable[[str], str] = _http_get) -> list[dict[str, Any]]:
-    body = fetcher("https://mnbid.mn.gov/")
-    cleaned = html.unescape(re.sub(r"<[^>]+>", " ", body))
-    lots: list[dict[str, Any]] = []
-    for m in re.finditer(r"(?:Auction|Item)\s*#?\s*(\d{4,8})", cleaned):
-        aid = m.group(1)
-        window = cleaned[max(0, m.start() - 100) : min(len(cleaned), m.end() + 140)]
-        title = re.sub(r"\s+", " ", window)[:90].strip()
-        if not any(kw in title.lower() for kw in PREFERRED_KEYWORDS):
-            continue
-        allowed, _ = is_allowed_lot(title, "", 0.0)
-        if not allowed:
-            continue
-        lots.append(
-            {
-                "id": f"MNBID-{aid}",
-                "lotNumber": f"MNBID-{aid}",
-                "stream": "MN Multi-Platform",
-                "platform": "MNBid",
-                "title": title,
-                "location": "Minnesota",
-                "shippingMethod": "Local Pickup",
-                "currentBid": 0.0,
-                "bpPct": 0.0,
-                "taxPct": 8.0,
-                "inboundShip": 0.0,
-                "sourceUrl": f"https://mnbid.mn.gov/auction/{aid}",
-                "url_verified": "direct",
-                "urlBadge": "Direct MNBid",
-                "closed": False,
-            }
-        )
-    return lots
-
-
-def fetch_public_surplus(fetcher: Callable[[str], str] = _http_get) -> list[dict[str, Any]]:
-    url = "https://www.publicsurplus.com/sms/mn,mn/browse/home"
-    body = fetcher(url)
-    cleaned = html.unescape(re.sub(r"<[^>]+>", " ", body))
-    lots: list[dict[str, Any]] = []
-    for m in re.finditer(r"auc=(\d{5,9})", body):
-        aid = m.group(1)
-        idx = min(m.start(), len(cleaned) - 1)
-        window = cleaned[max(0, idx - 80) : min(len(cleaned), idx + 120)]
-        title = re.sub(r"\s+", " ", window)[:90].strip()
-        if not any(kw in title.lower() for kw in PREFERRED_KEYWORDS):
-            continue
-        allowed, _ = is_allowed_lot(title, "", 0.0)
-        if not allowed:
-            continue
-        lots.append(
-            {
-                "id": f"PS-{aid}",
-                "lotNumber": f"PS-{aid}",
-                "stream": "MN Multi-Platform",
-                "platform": "Public Surplus",
-                "title": title,
-                "location": "Twin Cities, MN",
-                "shippingMethod": "Local Pickup",
-                "currentBid": 0.0,
-                "bpPct": 7.0,
-                "taxPct": 8.0,
-                "inboundShip": 0.0,
-                "sourceUrl": f"https://www.publicsurplus.com/sms/auction/view?auc={aid}",
-                "url_verified": "direct",
-                "urlBadge": "Direct Public Surplus",
-                "closed": False,
-            }
-        )
-    return lots
-
-
-def fetch_kbid(fetcher: Callable[[str], str] = _http_get) -> list[dict[str, Any]]:
-    body = fetcher("https://www.k-bid.com/auction/list")
-    lots: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for m in re.finditer(r"/auction/(\d{4,7})", body):
-        aid = m.group(1)
-        if aid in seen:
-            continue
-        seen.add(aid)
-        snippet = html.unescape(re.sub(r"<[^>]+>", " ", body[max(0, m.start() - 120) : m.end() + 220]))
-        snippet = re.sub(r"\s+", " ", snippet).strip()
-        if not any(kw in snippet.lower() for kw in PREFERRED_KEYWORDS):
-            continue
-        allowed, _ = is_allowed_lot(snippet, "", 0.0)
-        if not allowed:
-            continue
-        lots.append(
-            {
-                "id": f"KBID-{aid}",
-                "lotNumber": f"KBID-{aid}",
-                "stream": "MN Multi-Platform",
-                "platform": "K-BID",
-                "title": snippet[:95],
-                "location": "Minnesota",
-                "shippingMethod": "Local Pickup",
-                "currentBid": 0.0,
-                "bpPct": 12.0,
-                "taxPct": 8.0,
-                "inboundShip": 0.0,
-                "sourceUrl": f"https://www.k-bid.com/index.php/auction/{aid}",
-                "url_verified": "direct",
-                "urlBadge": "Direct K-BID",
-                "closed": False,
-            }
-        )
-    return lots
-
-
-def _parse_iso(ts: str | None) -> datetime | None:
-    if not ts:
-        return None
+def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
+    items: List[Dict] = []
     try:
-        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt
-    except ValueError:
-        return None
+        resp = requests.get(url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+    except Exception as exc:
+        print(f"[warn] {platform} fetch failed: {exc}")
+        return items
 
+    soup = BeautifulSoup(resp.text, "html.parser")
+    seen = set()
 
-def merge_lots(
-    prev_lots: list[dict[str, Any]],
-    fresh_lots: list[dict[str, Any]],
-    now: datetime | None = None,
-    mark_missing_closed: bool = False,
-) -> list[dict[str, Any]]:
-    """Merge freshly scraped lots into prior lots without losing history.
-
-    - Tracks ``prev_bid`` and ``bid_delta`` when ``currentBid`` changes.
-    - Preserves curated fields (maxBid, estResale, estFees, notes, comps) from prev.
-    - Marks lots past their ``deadlineISO`` (or missing when requested) as ``closed=True``.
-    """
-    ref_now = now or datetime.now(timezone.utc)
-    if ref_now.tzinfo is None:
-        ref_now = ref_now.replace(tzinfo=timezone.utc)
-
-    by_id: dict[str, dict[str, Any]] = {}
-    for prev in prev_lots:
-        lot_copy = dict(prev)
-        lot_copy.setdefault("prev_bid", lot_copy.get("currentBid", 0))
-        lot_copy.setdefault("bid_delta", 0)
-        lot_copy.setdefault("closed", False)
-        by_id[str(lot_copy["id"])] = lot_copy
-
-    fresh_ids: set[str] = set()
-    for fresh in fresh_lots:
-        fid = str(fresh["id"])
-        fresh_ids.add(fid)
-
-        if fid in by_id:
-            existing = by_id[fid]
-            old_bid = float(existing.get("currentBid") or 0)
-            new_bid = float(fresh.get("currentBid") if fresh.get("currentBid") is not None else old_bid)
-            if new_bid != old_bid:
-                existing["prev_bid"] = old_bid
-                existing["bid_delta"] = round(new_bid - old_bid, 2)
-                existing["currentBid"] = new_bid
-            else:
-                existing.setdefault("prev_bid", old_bid)
-                existing.setdefault("bid_delta", 0)
-
-            # Upgrade unindexed/generic URL only if fresh provides a verified direct URL
-            if fresh.get("url_verified") == "direct" and existing.get("url_verified") != "direct":
-                existing["sourceUrl"] = fresh["sourceUrl"]
-                existing["url_verified"] = "direct"
-                existing["urlBadge"] = fresh.get("urlBadge", "Direct Link")
-
-            if fresh.get("closed"):
-                existing["closed"] = True
-                existing["sheetStatus"] = "CLOSED"
-        else:
-            new_entry = dict(fresh)
-            cur = float(new_entry.get("currentBid") or 0)
-            new_entry.setdefault("prev_bid", cur)
-            new_entry.setdefault("bid_delta", 0)
-            new_entry.setdefault("maxBid", round(cur * 1.25, 2) if cur > 0 else 100.0)
-            new_entry.setdefault("estResale", round(cur * 2.0, 2) if cur > 0 else 250.0)
-            new_entry.setdefault("estFees", 40.0)
-            new_entry.setdefault("comp_low", None)
-            new_entry.setdefault("comp_median", new_entry.get("estResale"))
-            new_entry.setdefault("comp_high", None)
-            new_entry.setdefault("comp_source", "Auto-scraped")
-            new_entry.setdefault("notes", "")
-            new_entry.setdefault("closed", False)
-            new_entry.setdefault("sheetStatus", "Active")
-            by_id[fid] = new_entry
-
-    # Mark expired or missing lots as closed rather than deleting them
-    for fid, lot in by_id.items():
-        dl = _parse_iso(lot.get("deadlineISO"))
-        if dl and dl <= ref_now:
-            lot["closed"] = True
-            lot["sheetStatus"] = "CLOSED"
-        elif mark_missing_closed and fid not in fresh_ids:
-            lot["closed"] = True
-            lot["sheetStatus"] = "CLOSED"
-
-    # Ensure risk/speed classification fields exist on every lot
-    for lot in by_id.values():
-        t = lot.get("title", "")
-        n = lot.get("notes", "")
-        loc = lot.get("location", "")
-        ship = lot.get("shippingMethod", "")
-        lot["lockRisk"] = detect_lock_risk(t, n)
-        warn = detect_risk_warning(t, n)
-        if warn:
-            lot["riskWarning"] = warn
-        lot["weekdayPickup"] = detect_weekday_pickup(loc, ship, n)
-        lot["timeCheck"] = estimate_time_flag(t, n, ship)
-
-    # Sort: open lots first by deadline ascending, closed lots after
-    def sort_key(item: dict[str, Any]) -> tuple[int, str]:
-        closed_rank = 1 if item.get("closed") else 0
-        dl_str = item.get("deadlineISO") or "9999-12-31T23:59:59+00:00"
-        return (closed_rank, dl_str)
-
-    return sorted(by_id.values(), key=sort_key)
-
-
-def validate_feed(feed: dict[str, Any]) -> list[str]:
-    """Validate feed schema and return a list of error strings (empty = valid)."""
-    errors: list[str] = []
-    for top in ("schema_version", "updated_at", "sources", "lots"):
-        if top not in feed:
-            errors.append(f"missing top-level key: {top}")
-    if not isinstance(feed.get("lots"), list):
-        errors.append("lots must be a list")
-        return errors
-
-    for idx, lot in enumerate(feed["lots"]):
-        if not isinstance(lot, dict):
-            errors.append(f"lot[{idx}] is not a dict")
+    for link in soup.find_all("a", href=True):
+        href = link["href"]
+        if "/auction/" not in href:
             continue
-        for req in REQUIRED_LOT_FIELDS:
-            if req not in lot:
-                errors.append(f"lot[{idx}] ({lot.get('id', '?')}) missing field: {req}")
-    return errors
+        title = " ".join(link.get_text(" ", strip=True).split())
+        if not title or len(title) < 5 or title in seen:
+            continue
+        if BULKY_KEYWORDS.search(title):
+            continue
+
+        parent_text = " ".join(link.parent.get_text(" ", strip=True).split())
+        bid = parse_price(parent_text)
+        if bid <= 0 or bid > MAX_BID_USD:
+            continue
+
+        seen.add(title)
+        full_url = href if href.startswith("http") else f"https://govauctions.app{href}"
+        est_resale = round(bid * 2.0, 2)
+
+        items.append({
+            "id": stable_id(platform[:3].upper(), full_url),
+            "mode": "Auction",
+            "status": "Watching",
+            "name": title[:95],
+            "platform": platform,
+            "location": "Minnesota (verify pickup)",
+            "deadline": (datetime.now(timezone.utc) + timedelta(days=7)).strftime("%Y-%m-%d 23:59"),
+            "deadlineLabel": "Verify close on listing",
+            "closingToday": False,
+            "bid": bid,
+            "maxBid": round(bid * 1.25, 2),
+            "bp": default_bp,
+            "taxExempt": False,
+            "inbound": 0,
+            "resale": est_resale,
+            "sellFeePct": 13.25,
+            "outbound": 20,
+            "size": "Verify trunk fit",
+            "note": f"Auto-fetched from {platform} — check _sop=15 eBay comps before bidding",
+            "url": full_url,
+        })
+    return items[:12]
 
 
-def load_previous_feed(deals_path: Path) -> dict[str, Any]:
-    if not deals_path.exists():
-        return {"schema_version": SCHEMA_VERSION, "updated_at": None, "sources": {}, "lots": []}
-    return json.loads(deals_path.read_text(encoding="utf-8"))
+def fetch_google_trends_signals() -> List[str]:
+    """Pull Google Trends US daily RSS and keep only resellable gear signals."""
+    found: List[str] = []
+    rss_url = "https://trends.google.com/trending/rss?geo=US"
+    try:
+        resp = requests.get(rss_url, headers=HEADERS, timeout=12)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+    except Exception as exc:
+        print(f"[warn] Google Trends RSS failed: {exc}")
+        return found
+
+    for node in root.iter():
+        if not node.tag.endswith("item"):
+            continue
+        title_el = next((c for c in node if c.tag.endswith("title")), None)
+        text = (title_el.text or "").strip() if title_el is not None else ""
+        if not text:
+            continue
+        for pattern, canonical in RESALE_SIGNAL_PATTERNS:
+            if re.search(pattern, text, re.I) and canonical not in found:
+                found.append(canonical)
+    return found
 
 
-def run_scrape(
-    deals_path: Path,
-    now: datetime | None = None,
-    platform_fetchers: dict[str, Callable[[], list[dict[str, Any]]]] | None = None,
-) -> dict[str, Any]:
-    """Run all platform fetchers with isolated error handling and merge into deals.json."""
-    ref_now = now or datetime.now(timezone.utc)
-    if ref_now.tzinfo is None:
-        ref_now = ref_now.replace(tzinfo=timezone.utc)
+def mine_market_signals(titles: List[str]) -> List[str]:
+    """Count resellable high-margin gear keywords appearing in live auction titles."""
+    counts: Counter = Counter()
+    for title in titles:
+        for pattern, canonical in RESALE_SIGNAL_PATTERNS:
+            if re.search(pattern, title, re.I):
+                counts[canonical] += 1
+    return [kw for kw, _ in counts.most_common(6)]
 
-    prev_feed = load_previous_feed(deals_path)
-    prev_lots = prev_feed.get("lots", [])
 
-    fetchers = platform_fetchers or {
-        "govdeals_mn": fetch_govdeals_mn,
-        "govdeals_usps": fetch_govdeals_usps,
-        "mnbid": fetch_mnbid,
-        "public_surplus": fetch_public_surplus,
-        "kbid": fetch_kbid,
-    }
+def build_trending_queries(live_titles: List[str], now_utc: datetime) -> List[Dict]:
+    """Build deduplicated, tagged search query list (up to 12 items)."""
+    seen = set()
+    queries: List[Dict] = []
 
-    sources_status: dict[str, dict[str, Any]] = {}
-    fresh_lots: list[dict[str, Any]] = []
+    def add_q(q: str, tag: str, reason: str) -> None:
+        key = q.strip().lower()
+        if not key or key in seen or len(queries) >= 12:
+            return
+        seen.add(key)
+        queries.append({"q": q.strip(), "tag": tag, "reason": reason})
 
-    for name, fn in fetchers.items():
+    # 1. Core proven flips
+    for q in CORE_QUERIES:
+        add_q(q, "core", "Evergreen high-margin flip")
+
+    # 2. Live signals from Google Trends RSS (gear-filtered)
+    for q in fetch_google_trends_signals():
+        add_q(q, "live", "Google Trends US tech/gear spike")
+
+    # 3. Live signals mined from today's MN surplus titles
+    for q in mine_market_signals(live_titles):
+        add_q(q, "live", "Active in today's MN surplus feed")
+
+    # 4. Month-aware Twin Cities seasonal rotation
+    seasonal = SEASONAL_BY_MONTH.get(now_utc.month, SEASONAL_BY_MONTH[12])
+    month_name = now_utc.strftime("%b")
+    for q in seasonal:
+        add_q(q, "seasonal", f"{month_name} Twin Cities seasonal pick")
+
+    return queries
+
+
+def fetch_craigslist_rss(queries: List[str]) -> List[Dict]:
+    items: List[Dict] = []
+    seen_urls = set()
+
+    for query in queries[:10]:
+        rss_url = (
+            f"https://minneapolis.craigslist.org/search/sss"
+            f"?query={quote_plus(query)}&max_price={int(MAX_CL_PRICE_USD)}&sort=date&format=rss"
+        )
         try:
-            items = fn()
-            fresh_lots.extend(items)
-            sources_status[name] = {"status": "ok", "count": len(items), "error": None}
-        except Exception as exc:  # noqa: BLE001 — isolate per-platform failures
-            LOG.warning("Source %s failed: %s", name, exc)
-            sources_status[name] = {"status": "error", "count": 0, "error": str(exc)[:200]}
+            resp = requests.get(rss_url, headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+        except Exception as exc:
+            print(f"[warn] Craigslist RSS '{query}' failed: {exc}")
+            continue
 
-    merged = merge_lots(prev_lots, fresh_lots, now=ref_now, mark_missing_closed=False)
-    feed = {
-        "schema_version": SCHEMA_VERSION,
-        "updated_at": ref_now.isoformat(),
-        "sources": sources_status,
-        "lots": merged,
+        # Support RSS 1.0 (RDF) and RSS 2.0 item elements
+        added_for_query = 0
+        default_cl_deadline = (datetime.now(timezone.utc) + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
+        for node in root.iter():
+            if not node.tag.endswith("item"):
+                continue
+            title_el = next((c for c in node if c.tag.endswith("title")), None)
+            link_el = next((c for c in node if c.tag.endswith("link")), None)
+            raw_title = html_lib.unescape((title_el.text or "").strip()) if title_el is not None else ""
+            href = (link_el.text or "").strip() if link_el is not None else ""
+            if not raw_title or not href or href in seen_urls:
+                continue
+            if BULKY_KEYWORDS.search(raw_title):
+                continue
+
+            price = parse_price(raw_title)
+            if price <= 0 or price > MAX_CL_PRICE_USD:
+                continue
+
+            seen_urls.add(href)
+            clean_title = re.sub(r"\s*\([^)]*\)\s*$", "", raw_title).strip()
+            clean_title = re.sub(r"\s*\$[0-9,]+(?:\.[0-9]{1,2})?\s*$", "", clean_title).strip()
+            loc_match = re.search(r"\(([^)]+)\)\s*\$", raw_title) or re.search(r"\(([^)]+)\)\s*$", raw_title)
+            loc = loc_match.group(1).strip() if loc_match else "Twin Cities, MN"
+
+            items.append({
+                "id": stable_id("CL", href),
+                "mode": "Local",
+                "status": "Watching",
+                "name": clean_title[:95] or raw_title[:95],
+                "platform": "Craigslist",
+                "location": loc,
+                "deadline": default_cl_deadline,
+                "deadlineLabel": "Cash / local pickup",
+                "closingToday": False,
+                "bid": price,
+                "maxBid": price,
+                "bp": 0.0,
+                "taxExempt": True,
+                "inbound": 0,
+                "resale": round(price * 2.0, 2),
+                "sellFeePct": 13.25,
+                "outbound": 15,
+                "size": "Car trunk friendly",
+                "note": f"CL RSS match: '{query}' — verify _sop=15 eBay comps before messaging",
+                "url": href,
+            })
+
+            added_for_query += 1
+            if added_for_query >= 3:
+                break
+
+    return items[:20]
+
+
+def main() -> None:
+    now_utc = datetime.now(timezone.utc)
+    auction_deals: List[Dict] = []
+    for platform, bp, url in SOURCES:
+        auction_deals.extend(fetch_source(platform, bp, url))
+
+    trending_queries = build_trending_queries([d["name"] for d in auction_deals], now_utc)
+    cl_deals = fetch_craigslist_rss([t["q"] for t in trending_queries])
+    all_deals = auction_deals + cl_deals
+
+    payload = {
+        "updated_at": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(all_deals),
+        "trending_queries": trending_queries,
+        "deals": all_deals,
     }
-    return feed
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Refresh TC Flip Scout v2 deals.json")
-    parser.add_argument("--deals", type=Path, default=Path("deals.json"), help="Path to deals.json")
-    parser.add_argument("--dry-run", action="store_true", help="Do not write deals.json")
-    args = parser.parse_args(argv)
-
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    feed = run_scrape(args.deals)
-    errors = validate_feed(feed)
-    if errors:
-        LOG.error("Feed validation failed: %s", errors)
-        return 1
-
-    if not args.dry_run:
-        args.deals.write_text(json.dumps(feed, indent=2) + "\n", encoding="utf-8")
-        LOG.info("Wrote %d lots to %s", len(feed["lots"]), args.deals)
-    else:
-        LOG.info("Dry run complete: %d lots validated", len(feed["lots"]))
-    return 0
+    out = Path(__file__).parent / "deals.json"
+    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"Wrote {len(all_deals)} deals & {len(trending_queries)} trending queries to {out}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
