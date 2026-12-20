@@ -1,0 +1,28 @@
+name: Refresh Flip Scout Feed
+
+on:
+  schedule:
+    # Twice daily: 06:00 UTC (midnight CST) and 18:00 UTC (noon CST)
+    - cron: "0 6,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4
+      - run: python scraper.py
+      - name: Commit updated deals.json
+        run: |
+          git config user.name "FlipScoutBot"
+          git config user.email "bot@users.noreply.github.com"
+          git add deals.json
+          git diff --cached --quiet || git commit -m "Refresh deals.json [skip ci]"
+          git push
