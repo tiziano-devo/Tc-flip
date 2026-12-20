@@ -22,7 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: python3 -m pip install --upgrade pip && pip install requests
+        run: python3 -m pip install --upgrade pip && pip install requests beautifulsoup4
 
       - name: Run scraper
         run: python3 scraper.py --deals deals.json
