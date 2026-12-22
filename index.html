@@ -117,7 +117,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.3</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.4</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -139,7 +139,7 @@
           <span class="inline-flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap">Watchlist <span id="listCountBadge" class="inline-flex items-center justify-center px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] leading-none rounded-full bg-amber-400 text-amber-950 font-extrabold">0</span></span>
         </button>
         <button id="tabLocal" type="button" role="tab" aria-selected="false" class="tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-200 hover:text-white hover:bg-white/10">
-          Local / FB
+          Resell
         </button>
         <button id="tabAuction" type="button" role="tab" aria-selected="false" class="tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-200 hover:text-white hover:bg-white/10">
           Auction
@@ -232,8 +232,11 @@
       <div class="glass-panel rounded-2xl p-3.5 space-y-3">
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, or city..." class="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <div class="flex gap-2">
-            <select id="listSortSelect" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+            <select id="listPlatformSelect" class="flex-1 sm:flex-none px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="All">All Sources</option>
+            </select>
+            <select id="listSortSelect" class="flex-1 sm:flex-none px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="deadline">Sort: Deadline</option>
               <option value="roi">Sort: Highest ROI</option>
               <option value="profit">Sort: Highest Profit</option>
@@ -486,7 +489,7 @@
       </div>
 
       <!-- Local Hours Card -->
-      <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
+      <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-3 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
         <div class="bg-white/5 rounded-xl p-3">
           <p class="font-semibold text-amber-300">UMN ReUse Program</p>
           <p class="text-slate-200">883 29th Ave SE, Minneapolis</p>
@@ -497,16 +500,104 @@
           <p class="text-slate-200">553 Fairview Ave N, Saint Paul</p>
           <p class="mt-0.5 text-slate-400">Mon–Fri 8a–6p · Sat–Sun 10a–6p</p>
         </div>
+        <div class="bg-white/5 rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1">
+            <p class="font-semibold text-amber-300">ShopGoodwill MN Pickup</p>
+            <a href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline">Store ↗</a>
+          </div>
+          <p class="text-slate-200">10501 Winnetka Ave N, Brooklyn Park</p>
+          <p class="mt-0.5 text-slate-400">Mon–Thu 9a–7p · Fri–Sat 9a–3p (Appt req.)</p>
+        </div>
       </div>
     </section>
-    <!-- LOCAL / CRAIGSLIST / FB MARKETPLACE & RESALE PROMPTER PANEL -->
+
+    <!-- RESELL WORKBENCH & LOCAL SCANNERS PANEL -->
     <section id="panelLocal" class="hidden space-y-4">
+      <!-- Realized Flip Ledger & Backup -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Resell Ledger &amp; Inventory</h2>
+            <p class="text-[11px] text-slate-500">Live totals from your <strong>Bought</strong>, <strong>Listed</strong>, and <strong>Sold</strong> lots in Watchlist.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="exportCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Export CSV</button>
+            <button id="exportJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Backup JSON</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 tabular-nums">
+          <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Inventory</p>
+            <p id="ledgerInvCount" class="font-display text-lg font-bold text-slate-900">0 lots</p>
+            <p id="ledgerInvCost" class="text-[10px] text-slate-600">$0 invested</p>
+          </div>
+          <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-amber-800">Pipeline Net</p>
+            <p id="ledgerPipelineProfit" class="font-display text-lg font-bold text-amber-700">$0</p>
+            <p class="text-[10px] text-slate-600">Bought + Listed</p>
+          </div>
+          <div class="rounded-xl p-2.5 bg-lime-50/80 border border-lime-200">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Realized</p>
+            <p id="ledgerSoldProfit" class="font-display text-lg font-bold text-lime-700">$0</p>
+            <p id="ledgerSoldCount" class="text-[10px] text-slate-600">0 sold flips</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reselling Listing & Offer Studio -->
+      <div class="rounded-2xl p-4 sm:p-5 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-amber-300">Reselling Studio</h2>
+            <p class="text-[11px] text-slate-400">eBay SEO listings, FB cash listings &amp; buyer offers with instant channel net compare.</p>
+          </div>
+          <div class="inline-flex bg-white/10 p-0.5 rounded-lg text-[11px] font-semibold">
+            <button id="promptModeBuy" type="button" class="px-2 py-1 rounded-md bg-amber-400 text-amber-950 font-bold">Buyer</button>
+            <button id="promptModeSell" type="button" class="px-2 py-1 rounded-md text-slate-200">FB Sell</button>
+            <button id="promptModeEbay" type="button" class="px-2 py-1 rounded-md text-slate-200">eBay</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <select id="promptStyle" class="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
+          <input id="promptItem" type="text" placeholder="Item (e.g., Sonos Amp G1)" value="Sonos Amp" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="promptWindow" type="text" placeholder="Pickup area / condition note" value="today after 5 PM near Saint Paul" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="promptAsk" type="number" min="0" step="5" value="250" placeholder="List / Asking Price ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="promptOffer" type="number" min="0" step="5" value="120" placeholder="Your Cost / Offer ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+
+        <!-- Live Channel Net Comparison Strip -->
+        <div id="resellCompareStrip" class="grid grid-cols-3 gap-2 rounded-xl bg-stone-950/60 border border-amber-400/20 p-2.5 text-center tabular-nums">
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-slate-400">eBay Net (13.25%+$15)</p>
+            <p id="resellEbayNet" class="text-xs sm:text-sm font-bold text-amber-300">+$82</p>
+          </div>
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-slate-400">FB Cash Net (0%)</p>
+            <p id="resellFbNet" class="text-xs sm:text-sm font-bold text-lime-400">+$130</p>
+          </div>
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-slate-400">eBay Break-Even</p>
+            <p id="resellBreakEven" class="text-xs sm:text-sm font-bold text-amber-100">$156</p>
+          </div>
+        </div>
+
+        <textarea id="promptOutput" rows="5" readonly class="w-full px-3 py-2.5 text-xs leading-relaxed rounded-xl bg-stone-950/80 border border-amber-500/30 text-amber-50 focus:outline-none"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="promptMetaText" class="text-[10px] text-slate-400">Edits update live — tap copy and paste into eBay or FB Marketplace.</p>
+          <button id="copyPromptBtn" type="button" class="px-4 py-2 rounded-lg btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-bold transition whitespace-nowrap">
+            Copy Copy/Message
+          </button>
+        </div>
+      </div>
+
       <!-- Max Price Control + Search Launchers -->
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Twin Cities Local Scanners (0% BP · 0% Tax)</h2>
-            <p class="text-[11px] text-slate-500">One-tap searches near Saint Paul, MN. Craigslist RSS also auto-syncs via <code>scraper.py</code>.</p>
+            <h2 class="text-sm font-bold text-slate-900">Twin Cities Local Scanners</h2>
+            <p class="text-[11px] text-slate-500">One-tap searches for Goodwill MN (Brooklyn Park), Craigslist, and FB Marketplace.</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <label for="localMaxPrice" class="text-[11px] font-semibold text-slate-600">Max $</label>
@@ -526,28 +617,35 @@
         </div>
 
         <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Craigslist Minneapolis (Save for Email Alerts)</p>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Auto-RSS Ready</span>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">ShopGoodwill MN (Brooklyn Park Pickup · Seller #106)</p>
+            <a href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
           </div>
-          <div id="clChipsContainer" class="flex flex-wrap gap-1.5"></div>
-          <p class="text-[10px] text-slate-500">Tip: Open a search on Craigslist and tap <strong>save search</strong> → enable email alerts to get instant Gmail pings with exact prices &amp; links.</p>
+          <div id="sgwChipsContainer" class="flex flex-wrap gap-1.5"></div>
+          <p class="text-[10px] text-slate-500">0% BP · $2.99 handling · select <strong>Local Pick Up</strong> in Brooklyn Park to skip shipping.</p>
         </div>
 
         <div class="pt-3 border-t border-slate-100 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Craigslist Minneapolis (0% BP · 0% Tax)</p>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Email Alerts</span>
+          </div>
+          <div id="clChipsContainer" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Facebook Marketplace (Twin Cities)</p>
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Use Native Push</span>
           </div>
           <div id="fbChipsContainer" class="flex flex-wrap gap-1.5"></div>
-          <p class="text-[10px] text-slate-500">In the FB app, tap <strong>Notify me</strong> on your favorite keywords for instant phone alerts — then paste great finds below.</p>
         </div>
       </div>
 
-      <!-- Quick Add FB / Craigslist Find -->
+      <!-- Quick Add Local / Goodwill Find -->
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-900">+ Add FB / Craigslist Find</h2>
+          <h2 class="text-sm font-bold text-slate-900">+ Quick Add Local / Goodwill Find</h2>
           <span id="localQuickVerdict" class="text-[11px] font-bold text-lime-700 tabular-nums">Net: —</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -555,6 +653,7 @@
           <select id="localFindPlatform" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option value="FB Marketplace" selected>FB Marketplace</option>
             <option value="Craigslist">Craigslist</option>
+            <option value="ShopGoodwill MN">ShopGoodwill MN</option>
           </select>
           <input id="localFindLoc" type="text" placeholder="City / area (e.g., Roseville, MN)" class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           <div>
@@ -574,37 +673,6 @@
           </a>
           <button id="saveLocalFindBtn" type="button" class="flex-1 px-4 py-2 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-semibold transition shadow-sm">
             Save to Watchlist
-          </button>
-        </div>
-      </div>
-
-      <!-- FB Resale Prompter -->
-      <div class="rounded-2xl p-4 sm:p-5 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-amber-300">FB Resale Prompter</h2>
-            <p class="text-[11px] text-slate-400">Instant human-sounding offer messages &amp; fast-selling listing copy.</p>
-          </div>
-          <div class="inline-flex bg-white/10 p-0.5 rounded-lg text-[11px] font-semibold">
-            <button id="promptModeBuy" type="button" class="px-2.5 py-1 rounded-md bg-amber-400 text-amber-950 font-bold">Buyer Offer</button>
-            <button id="promptModeSell" type="button" class="px-2.5 py-1 rounded-md text-slate-200">Seller Listing</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <select id="promptStyle" class="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
-          <input id="promptItem" type="text" placeholder="Item (e.g., Sonos Amp G1)" value="Sonos Amp" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <input id="promptWindow" type="text" placeholder="Pickup area / window (e.g., Saint Paul, today after 5)" value="today after 5 PM near Saint Paul" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <input id="promptAsk" type="number" min="0" step="5" value="250" placeholder="Asking / List Price ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <input id="promptOffer" type="number" min="0" step="5" value="175" placeholder="Your Offer / Target ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
-        </div>
-
-        <textarea id="promptOutput" rows="4" readonly class="w-full px-3 py-2.5 text-xs leading-relaxed rounded-xl bg-stone-950/80 border border-amber-500/30 text-amber-50 focus:outline-none"></textarea>
-
-        <div class="flex items-center justify-between gap-2">
-          <p class="text-[10px] text-slate-400">Edits update live — tap copy and paste straight into Messenger or FB Marketplace.</p>
-          <button id="copyPromptBtn" type="button" class="px-4 py-2 rounded-lg btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-bold transition whitespace-nowrap">
-            Copy Message
           </button>
         </div>
       </div>
@@ -937,13 +1005,43 @@
       return `Ended ${days}d ago`;
     }
 
+    function isCatalogDeal(d) {
+      return Boolean(d && (d.isCatalog || (Number(d.bid) === 0 && Number(d.resale) === 0)));
+    }
+
+    function syncPlatformFilterOptions() {
+      const sel = el('listPlatformSelect');
+      if (!sel) return;
+      const cur = sel.value || 'All';
+      const plats = Array.from(new Set(deals.map((d) => d.platform).filter(Boolean))).sort();
+      sel.innerHTML = '<option value="All">All Sources</option>' + plats.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      if (plats.includes(cur)) sel.value = cur;
+    }
+
+    function updateResellLedger() {
+      const inv = deals.filter((d) => d.status === 'Bought' || d.status === 'Listed').map((d) => ({ ...d, m: dealMetrics(d) }));
+      const sold = deals.filter((d) => d.status === 'Sold').map((d) => ({ ...d, m: dealMetrics(d) }));
+      const invCost = inv.reduce((s, d) => s + d.m.landed, 0);
+      const pipeProfit = inv.reduce((s, d) => s + d.m.net, 0);
+      const soldProfit = sold.reduce((s, d) => s + d.m.net, 0);
+
+      if (el('ledgerInvCount')) el('ledgerInvCount').textContent = `${inv.length} lot${inv.length === 1 ? '' : 's'}`;
+      if (el('ledgerInvCost')) el('ledgerInvCost').textContent = `$${Math.round(invCost).toLocaleString()} invested`;
+      if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : ''}$${Math.round(pipeProfit).toLocaleString()}`;
+      if (el('ledgerSoldProfit')) el('ledgerSoldProfit').textContent = `${soldProfit >= 0 ? '+' : ''}$${Math.round(soldProfit).toLocaleString()}`;
+      if (el('ledgerSoldCount')) el('ledgerSoldCount').textContent = `${sold.length} sold flip${sold.length === 1 ? '' : 's'}`;
+    }
+
     function renderDealList() {
       const now = new Date();
+      syncPlatformFilterOptions();
       const q = (el('listSearchInput').value || '').trim().toLowerCase();
+      const platFilter = el('listPlatformSelect') ? el('listPlatformSelect').value : 'All';
       const sortBy = el('listSortSelect').value;
 
       const expiredLots = deals.filter((d) => isLotExpired(d, now));
-      const active = deals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d) }));
+      const active = deals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d), _catalog: isCatalogDeal(d) }));
+      const pricedActive = active.filter((d) => !d._catalog);
 
       let filtered = deals.filter((d) => {
         const exp = isLotExpired(d, now);
@@ -954,22 +1052,23 @@
         } else {
           if (exp || d.status !== activeFilter) return false;
         }
+        if (platFilter !== 'All' && d.platform !== platFilter) return false;
         if (!q) return true;
         return [d.name, d.id, d.location, d.platform, d.note].join(' ').toLowerCase().includes(q);
       });
 
-      filtered = filtered.map((d) => ({ ...d, m: dealMetrics(d), _expired: isLotExpired(d, now), _closingToday: isClosingToday(d, now) }));
-      if (sortBy === 'roi') filtered.sort((a, b) => b.m.roi - a.m.roi);
-      else if (sortBy === 'profit') filtered.sort((a, b) => b.m.net - a.m.net);
+      filtered = filtered.map((d) => ({ ...d, m: dealMetrics(d), _expired: isLotExpired(d, now), _closingToday: isClosingToday(d, now), _catalog: isCatalogDeal(d) }));
+      if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
+      else if (sortBy === 'profit') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.net) - (a._catalog ? -1e9 : a.m.net));
       else if (activeFilter === 'Expired') {
         filtered.sort((a, b) => String(b.deadline || '').localeCompare(String(a.deadline || '')));
       } else {
         filtered.sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
       }
 
-      // Summary stats (active non-expired, non-passed lots only)
-      const totalProfit = active.reduce((s, d) => s + d.m.net, 0);
-      const avgRoi = active.length ? active.reduce((s, d) => s + Math.min(d.m.roi, 500), 0) / active.length : 0;
+      // Summary stats (active non-expired, non-passed; exclude unpriced multi-lot catalogs from $ totals)
+      const totalProfit = pricedActive.reduce((s, d) => s + d.m.net, 0);
+      const avgRoi = pricedActive.length ? pricedActive.reduce((s, d) => s + Math.min(d.m.roi, 500), 0) / pricedActive.length : 0;
       const closingToday = active.filter((d) => isClosingToday(d, now)).length;
 
       el('listCountBadge').textContent = String(active.length);
@@ -978,6 +1077,7 @@
       el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '') + '$' + Math.round(totalProfit).toLocaleString();
       el('statAvgRoi').textContent = `${avgRoi.toFixed(0)}%`;
       el('statClosingToday').textContent = String(closingToday);
+      updateResellLedger();
 
       const container = el('dealListContainer');
       if (!filtered.length) {
@@ -1012,6 +1112,21 @@
         const linkHtml = (d.url
           ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-700 hover:text-slate-900 underline">Listing ↗</a> `
           : '') + soldLink;
+        const rightMetric = d._catalog
+          ? `<div class="text-right shrink-0">
+               <span class="inline-flex px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wide">Catalog</span>
+               <p class="text-[10px] font-medium text-slate-500 mt-0.5">Multi-lot</p>
+             </div>`
+          : `<div class="text-right shrink-0 tabular-nums">
+               <p class="text-base font-extrabold ${profitColor}">${d.m.net >= 0 ? '+' : ''}${fmt(d.m.net)}</p>
+               <p class="text-[10px] font-semibold text-slate-500">${d.m.roi >= 999 ? '999+' : d.m.roi.toFixed(0)}% ROI</p>
+             </div>`;
+        const priceRow = d._catalog
+          ? `<span class="text-amber-800 font-semibold">Scout individual lots</span>`
+          : `<span>Bid/Cost: <strong>${fmt(d.bid)}</strong></span><span>Resale: <strong>${fmt(d.resale)}</strong></span>`;
+        const sellBtn = !d._catalog
+          ? `<button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`
+          : '';
         return `
           <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}">
             <div class="flex items-start justify-between gap-3">
@@ -1024,16 +1139,12 @@
                 <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(d.name)}</h3>
                 <p class="text-[11px] text-slate-500">${escapeHtml(d.location || d.size)} · ${escapeHtml(d.note || '')}</p>
               </div>
-              <div class="text-right shrink-0 tabular-nums">
-                <p class="text-base font-extrabold ${profitColor}">${d.m.net >= 0 ? '+' : ''}${fmt(d.m.net)}</p>
-                <p class="text-[10px] font-semibold text-slate-500">${d.m.roi >= 999 ? '999+' : d.m.roi.toFixed(0)}% ROI</p>
-              </div>
+              ${rightMetric}
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-              <div class="flex items-center gap-2 text-[11px] text-slate-600 tabular-nums">
-                <span>Bid/Cost: <strong>${fmt(d.bid)}</strong></span>
-                <span>Resale: <strong>${fmt(d.resale)}</strong></span>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 tabular-nums">
+                ${priceRow}
                 ${linkHtml}
               </div>
               <div class="flex items-center gap-1.5">
@@ -1043,6 +1154,7 @@
                 <button type="button" data-load-id="${escapeHtml(d.id)}" class="load-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
                   Calc
                 </button>
+                ${sellBtn}
                 <button type="button" data-del-id="${escapeHtml(d.id)}" class="del-btn p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete deal">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1076,6 +1188,21 @@
             renderDealList();
             showToast(`Status → ${sel.value}`);
           }
+        });
+      });
+
+      container.querySelectorAll('.sell-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = deals.find((x) => String(x.id) === btn.dataset.sellId);
+          if (!item) return;
+          const m = dealMetrics(item);
+          el('promptItem').value = cleanSearchTerm(item.name) || item.name;
+          el('promptAsk').value = Math.round(Number(item.resale) || 0);
+          el('promptOffer').value = Math.round(m.landed || Number(item.bid) || 0);
+          promptMode = 'ebay';
+          populatePromptStyles();
+          switchTab('local');
+          showToast('Loaded into Reselling Studio');
         });
       });
 
@@ -1360,6 +1487,7 @@
       .forEach((id) => el(id).addEventListener('input', calcThrift));
 
     el('listSearchInput').addEventListener('input', renderDealList);
+    el('listPlatformSelect').addEventListener('change', renderDealList);
     el('listSortSelect').addEventListener('change', renderDealList);
     document.querySelectorAll('.filter-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -1584,6 +1712,14 @@
         }
       }
 
+      if (el('sgwChipsContainer')) {
+        el('sgwChipsContainer').innerHTML = queries.map((item) => {
+          const q = encodeURIComponent(item.q);
+          const url = `https://shopgoodwill.com/categories/listing?st=${q}&s=106&lp=1&hp=${maxP}&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
+        }).join('');
+      }
+
       el('clChipsContainer').innerHTML = queries.map((item) => {
         const q = encodeURIComponent(item.q);
         const url = `https://minneapolis.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
@@ -1647,32 +1783,33 @@
         return;
       }
       const platform = el('localFindPlatform').value;
+      const isSgw = platform === 'ShopGoodwill MN';
       const ask = Math.max(0, parseFloat(el('localFindAsk').value) || 0);
       const resale = Math.max(0, parseFloat(el('localFindResale').value) || Math.round(ask * 2));
-      const loc = (el('localFindLoc').value || '').trim() || 'Twin Cities, MN';
+      const loc = (el('localFindLoc').value || '').trim() || (isSgw ? 'Brooklyn Park, MN (Local Pickup)' : 'Twin Cities, MN');
       const url = safeHttpUrl(el('localFindUrl').value);
       const note = (el('localFindNote').value || '').trim();
 
       deals.unshift({
-        id: (platform === 'Craigslist' ? 'CL-' : 'FB-') + Date.now(),
-        mode: 'Local',
+        id: (platform === 'Craigslist' ? 'CL-' : (isSgw ? 'SGW-' : 'FB-')) + Date.now(),
+        mode: isSgw ? 'Auction' : 'Local',
         status: 'Watching',
         name: title,
         platform,
         location: loc,
         deadline: futureDateStr(7),
-        deadlineLabel: 'Cash / local pickup',
+        deadlineLabel: isSgw ? 'Brooklyn Park pickup' : 'Cash / local pickup',
         closingToday: false,
         bid: ask,
         maxBid: ask,
         bp: 0,
-        taxExempt: true,
-        inbound: 0,
+        taxExempt: !isSgw,
+        inbound: isSgw ? 2.99 : 0,
         resale,
         sellFeePct: 13.25,
         outbound: 15,
         size: 'Car trunk friendly',
-        note: note || `Private-party ${platform} (0% BP, 0% tax)`,
+        note: note || (isSgw ? 'ShopGoodwill MN (0% BP, $2.99 handling)' : `Private-party ${platform} (0% BP, 0% tax)`),
         url
       });
       persistDeals();
@@ -1684,7 +1821,38 @@
       showToast(`Saved ${platform} find to Watchlist`);
     });
 
-    // FB Resale Prompter
+    // Export Backup (JSON & CSV)
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    el('exportJsonBtn').addEventListener('click', () => {
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadTextFile(`tc-flip-scout-backup-${stamp}.json`, JSON.stringify({ exported_at: new Date().toISOString(), deals, pinned_keywords: loadPinnedKeywords() }, null, 2), 'application/json');
+      showToast('Backup JSON downloaded');
+    });
+
+    el('exportCsvBtn').addEventListener('click', () => {
+      const stamp = new Date().toISOString().slice(0, 10);
+      const cols = ['id', 'status', 'platform', 'name', 'location', 'deadline', 'bid', 'resale', 'net', 'roi', 'url'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = [cols.join(',')].concat(deals.map((d) => {
+        const m = dealMetrics(d);
+        return [d.id, d.status, d.platform, d.name, d.location, d.deadline, d.bid, d.resale, m.net.toFixed(2), m.roi.toFixed(0), d.url || ''].map(esc).join(',');
+      }));
+      downloadTextFile(`tc-flip-scout-ledger-${stamp}.csv`, rows.join('\n'), 'text/csv');
+      showToast('Ledger CSV downloaded');
+    });
+
+    // Reselling Studio (Buyer Offer / FB Listing / eBay SEO Listing + Channel Net Compare)
     let promptMode = 'buy';
     const BUY_STYLES = [
       { id: 'cash', label: 'Fast Cash Pickup (same-day close)' },
@@ -1697,14 +1865,22 @@
       { id: 'tech', label: 'Tech / Pro Gear Listing (Tested/Specs)' },
       { id: 'firm', label: 'No-Flake Pickup Line (Price Firm)' }
     ];
+    const EBAY_STYLES = [
+      { id: 'tested', label: 'eBay Tested & Working (Standard Policy)' },
+      { id: 'sealed', label: 'eBay New / Sealed OEM (Fast Ship)' },
+      { id: 'parts', label: 'eBay Untested / For Parts (Clear Disclosure)' }
+    ];
 
     function populatePromptStyles() {
-      const list = promptMode === 'buy' ? BUY_STYLES : SELL_STYLES;
+      const list = promptMode === 'buy' ? BUY_STYLES : (promptMode === 'ebay' ? EBAY_STYLES : SELL_STYLES);
       el('promptStyle').innerHTML = list.map((s) => `<option value="${s.id}">${s.label}</option>`).join('');
-      el('promptModeBuy').className = promptMode === 'buy' ? 'px-2.5 py-1 rounded-md bg-amber-400 text-amber-950 font-bold' : 'px-2.5 py-1 rounded-md text-slate-200';
-      el('promptModeSell').className = promptMode === 'sell' ? 'px-2.5 py-1 rounded-md bg-amber-400 text-amber-950 font-bold' : 'px-2.5 py-1 rounded-md text-slate-200';
+      const actCls = 'px-2 py-1 rounded-md bg-amber-400 text-amber-950 font-bold';
+      const inactCls = 'px-2 py-1 rounded-md text-slate-200 hover:text-white';
+      el('promptModeBuy').className = promptMode === 'buy' ? actCls : inactCls;
+      el('promptModeSell').className = promptMode === 'sell' ? actCls : inactCls;
+      el('promptModeEbay').className = promptMode === 'ebay' ? actCls : inactCls;
       el('promptAsk').placeholder = promptMode === 'buy' ? 'Asking Price ($)' : 'List Price ($)';
-      el('promptOffer').placeholder = promptMode === 'buy' ? 'Your Offer ($)' : 'Min Accept ($)';
+      el('promptOffer').placeholder = promptMode === 'buy' ? 'Your Offer ($)' : 'Your Landed Cost ($)';
       generateResalePrompt();
     }
 
@@ -1717,6 +1893,24 @@
       const askStr = ask > 0 ? `$${ask}` : 'your asking price';
       const offStr = offer > 0 ? `$${offer}` : 'a fair cash offer';
 
+      // Live channel comparison (List Price vs Cost)
+      const listPrice = ask;
+      const costBasis = offer;
+      const ebayNet = listPrice - costBasis - (listPrice * 0.1325 + 15);
+      const fbNet = listPrice - costBasis;
+      const breakEven = costBasis > 0 ? Math.ceil((costBasis + 15) / (1 - 0.1325)) : 0;
+      if (el('resellEbayNet')) {
+        el('resellEbayNet').textContent = listPrice > 0 ? `${ebayNet >= 0 ? '+' : ''}$${Math.round(ebayNet)}` : '—';
+        el('resellEbayNet').className = `text-xs sm:text-sm font-bold ${ebayNet >= 0 ? 'text-amber-300' : 'text-rose-400'}`;
+      }
+      if (el('resellFbNet')) {
+        el('resellFbNet').textContent = listPrice > 0 ? `${fbNet >= 0 ? '+' : ''}$${Math.round(fbNet)}` : '—';
+        el('resellFbNet').className = `text-xs sm:text-sm font-bold ${fbNet >= 0 ? 'text-lime-400' : 'text-rose-400'}`;
+      }
+      if (el('resellBreakEven')) {
+        el('resellBreakEven').textContent = breakEven > 0 ? `$${breakEven}` : '—';
+      }
+
       let text = '';
       if (promptMode === 'buy') {
         if (style === 'cash') {
@@ -1728,7 +1922,8 @@
         } else {
           text = `Hi! Is the ${item} still available and working properly? Any missing cords/accessories or cosmetic issues? I'm local and could come check it out ${win}.`;
         }
-      } else {
+        el('promptMetaText').textContent = 'Edits update live — tap copy and paste into FB Messenger or Craigslist.';
+      } else if (promptMode === 'sell') {
         if (style === 'fast') {
           text = `${item} — ${askStr}
 
@@ -1746,12 +1941,32 @@ Happy to let you test at pickup. Cash/Venmo, pickup ${win}.`;
 
 Price is firm — already well below sold comps. Serious buyers only; message with when you can pick up ${win}. Cash or Venmo.`;
         }
+        el('promptMetaText').textContent = '0% platform fee on local cash — compare against eBay net above.';
+      } else {
+        const suffix = style === 'sealed' ? 'NEW Sealed OEM Fast Ship' : (style === 'parts' ? 'For Parts / Repair Untested' : 'Tested Working Clean');
+        const seoTitle = `${item} ${suffix}`.replace(/\s+/g, ' ').trim().slice(0, 80);
+        const condLine = style === 'sealed'
+          ? '• Condition: Brand new, factory sealed box.'
+          : (style === 'parts'
+            ? '• Condition: Sold AS-IS for parts or repair. Untested beyond what is shown in photos.'
+            : '• Condition: Pre-owned, tested and verified working. Clean cosmetic shape — see photos for exact item.');
+        text = `TITLE (${seoTitle.length}/80):
+${seoTitle}
+
+DESCRIPTION:
+${condLine}
+• Notes: ${win}
+• Includes: Only what is pictured — no extra accessories unless shown.
+• Shipping: Packed securely and shipped within 1 business day via USPS/UPS from Minnesota.
+• Returns: Returns accepted for full refund upon return; no partial refunds.`;
+        el('promptMetaText').textContent = `eBay SEO title: ${seoTitle.length}/80 chars · includes no-partial-refund policy.`;
       }
       el('promptOutput').value = text;
     }
 
     el('promptModeBuy').addEventListener('click', () => { promptMode = 'buy'; populatePromptStyles(); });
     el('promptModeSell').addEventListener('click', () => { promptMode = 'sell'; populatePromptStyles(); });
+    el('promptModeEbay').addEventListener('click', () => { promptMode = 'ebay'; populatePromptStyles(); });
     ['promptStyle', 'promptItem', 'promptWindow', 'promptAsk', 'promptOffer'].forEach((id) => el(id).addEventListener('input', generateResalePrompt));
     el('copyPromptBtn').addEventListener('click', async () => {
       const txt = el('promptOutput').value;

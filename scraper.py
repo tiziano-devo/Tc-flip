@@ -328,6 +328,9 @@ def fetch_craigslist_rss(queries: List[str]) -> List[Dict]:
         )
         try:
             resp = requests.get(rss_url, headers=HEADERS, timeout=15)
+            if resp.status_code == 403:
+                print("[info] Craigslist RSS returned 403 from this IP; skipping remaining CL RSS queries.")
+                break
             resp.raise_for_status()
             root = ET.fromstring(resp.content)
         except Exception as exc:
@@ -507,6 +510,7 @@ def fetch_kbid_auctions(
             "id": f"KBID-{aid}",
             "mode": "Auction",
             "status": "Watching",
+            "isCatalog": True,
             "name": title[:95],
             "platform": platform,
             "location": loc[:70],
@@ -514,15 +518,15 @@ def fetch_kbid_auctions(
             "deadlineLabel": deadline_label,
             "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
             "bid": 0.0,
-            "maxBid": 350.0,
+            "maxBid": 0.0,
             "bp": default_bp,
             "taxExempt": False,
             "inbound": 0,
-            "resale": 700.0,
+            "resale": 0.0,
             "sellFeePct": 13.25,
             "outbound": 20,
             "size": "Verify trunk fit",
-            "note": f"{auctioneer} — multi-lot local auction; open catalog to scout trunk-friendly lots",
+            "note": f"{auctioneer} — multi-lot local catalog; open listing to scout individual lots",
             "url": full_url,
         })
         if len(items) >= limit:
@@ -614,6 +618,7 @@ def fetch_bidwrangler_auctions(
             "id": f"{platform[:3].upper()}-{aid.upper()}",
             "mode": "Auction",
             "status": "Watching",
+            "isCatalog": True,
             "name": title[:95],
             "platform": platform,
             "location": re.sub(r",\s*US$", "", loc).strip()[:70],
@@ -621,19 +626,149 @@ def fetch_bidwrangler_auctions(
             "deadlineLabel": deadline_label,
             "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
             "bid": 0.0,
-            "maxBid": 350.0,
+            "maxBid": 0.0,
             "bp": default_bp,
             "taxExempt": False,
             "inbound": 0,
-            "resale": 700.0,
+            "resale": 0.0,
             "sellFeePct": 13.25,
             "outbound": 20,
             "size": "Verify trunk fit",
-            "note": f"{platform} MN local catalog — check individual lots & _sop=15 eBay comps before bidding",
+            "note": f"{platform} MN local catalog — open listing to scout individual lots",
             "url": full_url,
         })
         if len(items) >= limit:
             break
+
+    return items
+
+
+SGW_MN_KEYWORDS: List[str] = [
+    "fluke",
+    "sonos",
+    "garmin",
+    "canon lens",
+    "nikon",
+    "sony",
+    "bose",
+    "shure",
+    "seiko",
+    "milwaukee",
+    "makita",
+    "cisco",
+]
+
+
+def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
+    """Fetch high-margin local auctions from Goodwill-Easter Seals MN (sellerId=106, Brooklyn Park)."""
+    items: List[Dict] = []
+    seen_ids = set()
+    now_cst_naive = (now_utc - timedelta(hours=6)).replace(tzinfo=None)
+    sgw_headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Content-Type": "application/json",
+        "Origin": "https://shopgoodwill.com",
+        "Referer": "https://shopgoodwill.com/",
+    }
+    endpoint = "https://buyerapi.shopgoodwill.com/api/Search/ItemListing"
+
+    for kw in SGW_MN_KEYWORDS:
+        if len(items) >= limit:
+            break
+        body = {
+            "isSize": False,
+            "isWeddingCatagory": "false",
+            "isMultipleCategoryIds": False,
+            "isFromHeaderMenuTab": False,
+            "layout": "",
+            "isFromHomePage": False,
+            "searchText": kw,
+            "selectedGroup": "",
+            "selectedCategoryIds": "",
+            "selectedSellerIds": "106",
+            "lowPrice": "1",
+            "highPrice": "500",
+            "searchBuyNowOnly": "",
+            "searchPickupOnly": "false",
+            "searchNoPickupOnly": "false",
+            "searchOneCentShippingOnly": "false",
+            "searchDescriptions": "false",
+            "searchClosedAuctions": "false",
+            "closedAuctionEndingDate": now_utc.strftime("%m/%d/%Y"),
+            "closedAuctionDaysBack": "7",
+            "searchCanadaShipping": "false",
+            "searchInternationalShippingOnly": "false",
+            "sortColumn": "1",
+            "page": "1",
+            "pageSize": "10",
+            "sortDescending": "false",
+            "savedSearchId": 0,
+            "useBuyerPrefs": "true",
+            "searchUSOnlyShipping": "false",
+            "categoryLevelNo": "1",
+            "partNumber": "",
+            "catIds": "",
+            "categoryLevel": 1,
+        }
+        try:
+            resp = requests.post(endpoint, json=body, headers=sgw_headers, timeout=15)
+            resp.raise_for_status()
+            rows = resp.json().get("searchResults", {}).get("items", []) or []
+        except Exception as exc:
+            print(f"[warn] ShopGoodwill MN '{kw}' failed: {exc}")
+            break
+
+        added_kw = 0
+        for row in rows:
+            item_id = row.get("itemId")
+            title = " ".join(html_lib.unescape(str(row.get("title") or "")).split())
+            price = float(row.get("currentPrice") or 0.0)
+            if not item_id or item_id in seen_ids or not title or price <= 0 or price >= 500:
+                continue
+            if BULKY_KEYWORDS.search(title):
+                continue
+
+            # ShopGoodwill endTime is Pacific Time ('YYYY-MM-DDTHH:MM:SS') -> convert +2h to CST
+            raw_end = str(row.get("endTime") or "").split(".")[0]
+            try:
+                end_pt = datetime.strptime(raw_end, "%Y-%m-%dT%H:%M:%S")
+                end_cst = end_pt + timedelta(hours=2)
+                if end_cst < now_cst_naive:
+                    continue
+                deadline_str = end_cst.strftime("%Y-%m-%d %H:%M")
+                deadline_label = end_cst.strftime("%b %-d · %-I:%M %p CST")
+            except ValueError:
+                deadline_str = (now_utc + timedelta(days=5)).strftime("%Y-%m-%d 23:59")
+                deadline_label = "Verify close on ShopGoodwill"
+
+            seen_ids.add(item_id)
+            num_bids = int(row.get("numBids") or 0)
+            bid_note = f"{num_bids} bid{'s' if num_bids != 1 else ''}"
+            items.append({
+                "id": f"SGW-{item_id}",
+                "mode": "Auction",
+                "status": "Watching",
+                "name": title[:95],
+                "platform": "ShopGoodwill MN",
+                "location": "Brooklyn Park, MN (Local Pickup)",
+                "deadline": deadline_str,
+                "deadlineLabel": deadline_label,
+                "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+                "bid": round(price, 2),
+                "maxBid": round(price * 1.25, 2),
+                "bp": 0.0,
+                "taxExempt": False,
+                "inbound": 2.99,
+                "resale": round(price * 2.2, 2),
+                "sellFeePct": 13.25,
+                "outbound": 15,
+                "size": "Car trunk friendly",
+                "note": f"GESMN match '{kw}' ({bid_note}, $2.99 handling, appt pickup) — check _sop=15 comps",
+                "url": f"https://shopgoodwill.com/item/{item_id}",
+            })
+            added_kw += 1
+            if added_kw >= 2 or len(items) >= limit:
+                break
 
     return items
 
@@ -646,7 +781,10 @@ def main() -> None:
     for platform, bp, url in SOURCES:
         auction_deals.extend(fetch_source(platform, bp, url))
 
-    # 2. UMN ReUse Program (Minneapolis, via K-BID)
+    # 2. Goodwill-Easter Seals Minnesota (ShopGoodwill sellerId=106, Brooklyn Park pickup)
+    auction_deals.extend(fetch_shopgoodwill_mn(now_utc, limit=10))
+
+    # 3. UMN ReUse Program (Minneapolis, via K-BID)
     auction_deals.extend(
         fetch_kbid_auctions(
             "https://www.k-bid.com/auction/list?auctioneer=480286",
@@ -658,7 +796,7 @@ def main() -> None:
         )
     )
 
-    # 3. K-BID Minnesota (Twin Cities metro auctions)
+    # 4. K-BID Minnesota (Twin Cities metro auctions)
     auction_deals.extend(
         fetch_kbid_auctions(
             "https://www.k-bid.com/auction/list/minnesota",
@@ -670,7 +808,7 @@ def main() -> None:
         )
     )
 
-    # 4. Twin Cities commercial & estate auctioneers (BidWrangler)
+    # 5. Twin Cities commercial & estate auctioneers (BidWrangler)
     auction_deals.extend(
         fetch_bidwrangler_auctions(
             "https://www.auctionmasters.com",
