@@ -117,7 +117,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.5</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.6</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -282,6 +282,7 @@
           <button type="button" data-filter="Listed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Listed</button>
           <button type="button" data-filter="Sold" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sold</button>
           <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Passed</button>
+          <button type="button" data-filter="Action" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100">Reprice / List <span id="actionCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold">0</span></button>
           <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
         </div>
       </div>
@@ -540,33 +541,57 @@
 
     <!-- RESELL WORKBENCH & LOCAL SCANNERS PANEL -->
     <section id="panelLocal" class="hidden space-y-4">
-      <!-- Realized Flip Ledger & Backup -->
+      <!-- Realized Flip Ledger, 9–5 Exit Goal & Backup -->
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Resell Ledger &amp; Inventory</h2>
-            <p class="text-[11px] text-slate-500">Live totals from your <strong>Bought</strong>, <strong>Listed</strong>, and <strong>Sold</strong> lots in Watchlist.</p>
+            <h2 class="text-sm font-bold text-stone-900">Resell Ledger &amp; 9–5 Exit Goal</h2>
+            <p class="text-[11px] text-stone-600">Realized profit from closed flips, inventory velocity, and monthly income progress.</p>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            <button id="importJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Import JSON</button>
             <button id="exportCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Export CSV</button>
             <button id="exportJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Backup JSON</button>
           </div>
         </div>
+
+        <!-- 9–5 Monthly Net Goal Progress Bar -->
+        <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-amber-950">Monthly Net Goal</span>
+              <div class="inline-flex items-center rounded-lg border border-amber-300 bg-white px-2 py-0.5">
+                <span class="text-xs font-bold text-amber-900">$</span>
+                <input id="monthlyGoalInput" type="number" min="100" step="250" value="5000" aria-label="Monthly Net Income Goal" class="w-16 text-xs font-bold text-stone-900 tabular-nums focus:outline-none bg-transparent pl-0.5" />
+              </div>
+            </div>
+            <p id="goalProgressLabel" class="text-xs font-bold text-amber-950 tabular-nums">$0 / $5,000 (0%)</p>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-amber-200/70 overflow-hidden">
+            <div id="goalProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #F59E0B 0%, #65A30D 100%);"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-stone-700 tabular-nums">
+            <span id="goalVelocityMeta">Avg $65/flip est · ~77 flips to goal</span>
+            <span id="goalActionSummary" class="font-semibold text-amber-900">0 unlisted · 0 stale</span>
+          </div>
+        </div>
+
         <div class="grid grid-cols-3 gap-2 tabular-nums">
           <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
             <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Inventory</p>
-            <p id="ledgerInvCount" class="font-display text-lg font-bold text-slate-900">0 lots</p>
-            <p id="ledgerInvCost" class="text-[10px] text-slate-600">$0 invested</p>
+            <p id="ledgerInvCount" class="font-display text-lg font-bold text-stone-900">0 lots</p>
+            <p id="ledgerInvCost" class="text-[10px] text-stone-600">$0 invested</p>
           </div>
           <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
             <p class="text-[10px] font-bold uppercase tracking-wide text-amber-800">Pipeline Net</p>
             <p id="ledgerPipelineProfit" class="font-display text-lg font-bold text-amber-700">$0</p>
-            <p class="text-[10px] text-slate-600">Bought + Listed</p>
+            <p class="text-[10px] text-stone-600">Bought + Listed</p>
           </div>
           <div class="rounded-xl p-2.5 bg-lime-50/80 border border-lime-200">
-            <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Realized</p>
+            <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Realized (All)</p>
             <p id="ledgerSoldProfit" class="font-display text-lg font-bold text-lime-700">$0</p>
-            <p id="ledgerSoldCount" class="text-[10px] text-slate-600">0 sold flips</p>
+            <p id="ledgerSoldCount" class="text-[10px] text-stone-600">0 sold flips</p>
           </div>
         </div>
       </div>
@@ -726,6 +751,65 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- Close Flip / Actual Sale Modal -->
+  <div id="soldModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="soldModalTitle">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 space-y-3.5 shadow-2xl border border-amber-300">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-lime-100 text-lime-800 border border-lime-300">Close Flip · Realized Net</span>
+          <h3 id="soldModalTitle" class="font-display text-base font-bold text-stone-900 mt-1 truncate">Record Actual Sale</h3>
+          <p id="soldModalCostText" class="text-[11px] text-stone-600 tabular-nums">Landed cost: $0.00</p>
+        </div>
+        <button id="soldModalCloseX" type="button" class="p-1 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-amber-100 transition" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="soldPriceInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Actual Sold Price ($)</label>
+          <input id="soldPriceInput" type="number" min="0" step="1" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="soldChannelSelect" class="block text-[11px] font-semibold text-stone-700 mb-1">Sold Channel</label>
+          <select id="soldChannelSelect" class="w-full px-2.5 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="eBay">eBay (13.25%)</option>
+            <option value="FB Cash">FB Cash (0%)</option>
+            <option value="Craigslist Cash">Craigslist Cash (0%)</option>
+            <option value="Mercari">Mercari (10%)</option>
+            <option value="Local / Other">Local / Other (0%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="soldFeesInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Platform Fees ($)</label>
+          <input id="soldFeesInput" type="number" min="0" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="soldShipInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Actual Shipping ($)</label>
+          <input id="soldShipInput" type="number" min="0" step="0.5" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="soldDateInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Sold Date</label>
+          <input id="soldDateInput" type="date" class="w-full px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="soldSkuInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Bin / SKU (opt.)</label>
+          <input id="soldSkuInput" type="text" placeholder="e.g. BIN-A2" class="w-full px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+      </div>
+
+      <div class="rounded-xl p-3 bg-lime-50 border border-lime-200 flex items-center justify-between tabular-nums">
+        <span class="text-xs font-bold text-stone-700">Realized Net Profit</span>
+        <span id="soldModalNetPreview" class="font-display text-lg font-extrabold text-lime-700">+$0.00 (0% ROI)</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="soldModalCancelBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">Cancel</button>
+        <button id="soldModalSaveBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm">Save Realized Flip</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast -->
@@ -977,15 +1061,70 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(deals)); } catch (e) {}
     }
 
+    const GOAL_KEY = 'tc_flip_scout_goal_v1';
+    function loadMonthlyGoal() {
+      try {
+        const v = parseFloat(localStorage.getItem(GOAL_KEY) || '5000');
+        return Number.isFinite(v) && v >= 100 ? Math.round(v) : 5000;
+      } catch (e) {
+        return 5000;
+      }
+    }
+    function saveMonthlyGoal(v) {
+      try { localStorage.setItem(GOAL_KEY, String(Math.max(100, Math.round(Number(v) || 5000)))); } catch (e) {}
+    }
+
+    function todayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function daysSince(isoStr, now = new Date()) {
+      const dt = parseDeadlineDate(isoStr);
+      if (!dt) return null;
+      const startOfNow = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const startOfDt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+      return Math.max(0, Math.floor((startOfNow - startOfDt) / 86400000));
+    }
+
+    function getVelocityAction(d, now = new Date()) {
+      if (!d) return null;
+      if (d.status === 'Bought') {
+        const days = daysSince(d.boughtAt, now);
+        if (days !== null && days >= 2) {
+          return { level: 'warn', label: `UNLISTED ${days}d · LIST NOW`, days };
+        }
+      }
+      if (d.status === 'Listed') {
+        const days = daysSince(d.listedAt, now);
+        if (days !== null) {
+          if (days >= 30) return { level: 'urgent', label: `${days}d · SELL SIMILAR`, days };
+          if (days >= 14) return { level: 'warn', label: `${days}d · DROP 10%`, days };
+          if (days >= 7) return { level: 'info', label: `${days}d · SEND OFFERS`, days };
+        }
+      }
+      return null;
+    }
+
     function dealMetrics(d) {
       const privateParty = d.taxExempt || d.platform === 'FB Marketplace' || d.platform === 'Craigslist';
       const tRate = privateParty ? 0 : taxRate();
       const mult = (1 + (Number(d.bp) || 0) / 100) * (1 + tRate);
       const landed = (Number(d.bid) || 0) * mult + (Number(d.inbound) || 0);
+      if (d.status === 'Sold' && Number.isFinite(Number(d.soldPrice)) && Number(d.soldPrice) > 0) {
+        const soldPrice = Number(d.soldPrice);
+        const fees = (Number(d.soldFees) || 0) + (Number(d.soldShipping) || 0);
+        const net = soldPrice - landed - fees;
+        const roi = landed > 0 ? (net / landed) * 100 : (net > 0 ? 999 : 0);
+        return { landed, fees, net, roi, realized: true, soldPrice };
+      }
       const fees = (Number(d.resale) || 0) * ((Number(d.sellFeePct) || 0) / 100) + (Number(d.outbound) || 0);
       const net = (Number(d.resale) || 0) - landed - fees;
       const roi = landed > 0 ? (net / landed) * 100 : (net > 0 ? 999 : 0);
-      return { landed, fees, net, roi };
+      return { landed, fees, net, roi, realized: false, soldPrice: 0 };
     }
 
     function cleanSearchTerm(raw) {
@@ -1120,17 +1259,48 @@
     }
 
     function updateResellLedger() {
+      const now = new Date();
       const inv = deals.filter((d) => d.status === 'Bought' || d.status === 'Listed').map((d) => ({ ...d, m: dealMetrics(d) }));
       const sold = deals.filter((d) => d.status === 'Sold').map((d) => ({ ...d, m: dealMetrics(d) }));
       const invCost = inv.reduce((s, d) => s + d.m.landed, 0);
       const pipeProfit = inv.reduce((s, d) => s + d.m.net, 0);
       const soldProfit = sold.reduce((s, d) => s + d.m.net, 0);
 
+      const ym = todayIsoDate().slice(0, 7);
+      const mtdSold = sold.filter((d) => !d.soldAt || String(d.soldAt).slice(0, 7) === ym);
+      const mtdProfit = mtdSold.reduce((s, d) => s + d.m.net, 0);
+      const goal = loadMonthlyGoal();
+      const pct = goal > 0 ? Math.max(0, Math.min(100, (mtdProfit / goal) * 100)) : 0;
+      const avgFlip = sold.length > 0 ? Math.max(15, soldProfit / sold.length) : 65;
+      const remaining = Math.max(0, goal - mtdProfit);
+      const flipsLeft = remaining > 0 ? Math.ceil(remaining / avgFlip) : 0;
+      const unlistedCount = deals.filter((d) => d.status === 'Bought').length;
+      const staleCount = deals.filter((d) => getVelocityAction(d, now) !== null).length;
+
+      if (el('monthlyGoalInput') && document.activeElement !== el('monthlyGoalInput')) {
+        el('monthlyGoalInput').value = String(goal);
+      }
+      if (el('goalProgressLabel')) {
+        el('goalProgressLabel').textContent = `${mtdProfit >= 0 ? '' : '-'}$${Math.round(Math.abs(mtdProfit)).toLocaleString()} / $${goal.toLocaleString()} (${pct.toFixed(0)}%)`;
+      }
+      if (el('goalProgressBar')) {
+        el('goalProgressBar').style.width = `${pct.toFixed(1)}%`;
+      }
+      if (el('goalVelocityMeta')) {
+        const avgLabel = sold.length > 0 ? `Avg $${Math.round(avgFlip)}/flip` : 'Avg $65/flip est';
+        el('goalVelocityMeta').textContent = remaining > 0
+          ? `${avgLabel} · ~${flipsLeft} flip${flipsLeft === 1 ? '' : 's'} to goal`
+          : `${avgLabel} · Monthly goal hit!`;
+      }
+      if (el('goalActionSummary')) {
+        el('goalActionSummary').textContent = `${unlistedCount} unlisted · ${staleCount} need action`;
+      }
+
       if (el('ledgerInvCount')) el('ledgerInvCount').textContent = `${inv.length} lot${inv.length === 1 ? '' : 's'}`;
       if (el('ledgerInvCost')) el('ledgerInvCost').textContent = `$${Math.round(invCost).toLocaleString()} invested`;
       if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : ''}$${Math.round(pipeProfit).toLocaleString()}`;
       if (el('ledgerSoldProfit')) el('ledgerSoldProfit').textContent = `${soldProfit >= 0 ? '+' : ''}$${Math.round(soldProfit).toLocaleString()}`;
-      if (el('ledgerSoldCount')) el('ledgerSoldCount').textContent = `${sold.length} sold flip${sold.length === 1 ? '' : 's'}`;
+      if (el('ledgerSoldCount')) el('ledgerSoldCount').textContent = `${sold.length} sold · ${mtdSold.length} MTD`;
     }
 
     function renderDealList() {
@@ -1141,6 +1311,7 @@
       const sortBy = el('listSortSelect').value;
 
       const expiredLots = deals.filter((d) => isLotExpired(d, now));
+      const actionLots = deals.filter((d) => getVelocityAction(d, now) !== null);
       const active = deals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d), _catalog: isCatalogDeal(d) }));
       const pricedActive = active.filter((d) => !d._catalog);
 
@@ -1148,6 +1319,8 @@
         const exp = isLotExpired(d, now);
         if (activeFilter === 'Expired') {
           if (!exp) return false;
+        } else if (activeFilter === 'Action') {
+          if (getVelocityAction(d, now) === null) return false;
         } else if (activeFilter === 'All') {
           if (exp) return false;
         } else {
@@ -1155,14 +1328,23 @@
         }
         if (platFilter !== 'All' && d.platform !== platFilter) return false;
         if (!q) return true;
-        return [d.name, d.id, d.location, d.platform, d.note].join(' ').toLowerCase().includes(q);
+        return [d.name, d.id, d.location, d.platform, d.note, d.sku].join(' ').toLowerCase().includes(q);
       });
 
-      filtered = filtered.map((d) => ({ ...d, m: dealMetrics(d), _expired: isLotExpired(d, now), _closingToday: isClosingToday(d, now), _catalog: isCatalogDeal(d) }));
+      filtered = filtered.map((d) => ({
+        ...d,
+        m: dealMetrics(d),
+        _expired: isLotExpired(d, now),
+        _closingToday: isClosingToday(d, now),
+        _catalog: isCatalogDeal(d),
+        _velocity: getVelocityAction(d, now)
+      }));
       if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
       else if (sortBy === 'profit') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.net) - (a._catalog ? -1e9 : a.m.net));
       else if (activeFilter === 'Expired') {
         filtered.sort((a, b) => String(b.deadline || '').localeCompare(String(a.deadline || '')));
+      } else if (activeFilter === 'Action') {
+        filtered.sort((a, b) => ((b._velocity && b._velocity.days) || 0) - ((a._velocity && a._velocity.days) || 0));
       } else {
         filtered.sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
       }
@@ -1174,6 +1356,7 @@
 
       el('listCountBadge').textContent = String(active.length);
       el('expiredCountBadge').textContent = String(expiredLots.length);
+      if (el('actionCountBadge')) el('actionCountBadge').textContent = String(actionLots.length);
       el('statTotalLots').textContent = String(active.length);
       el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '') + '$' + Math.round(totalProfit).toLocaleString();
       el('statAvgRoi').textContent = `${avgRoi.toFixed(0)}%`;
@@ -1184,7 +1367,9 @@
       if (!filtered.length) {
         const emptyMsg = activeFilter === 'Expired'
           ? 'No recently expired lots. Active auctions that pass their close time will automatically move here.'
-          : 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.';
+          : (activeFilter === 'Action'
+            ? 'All caught up! Items marked <strong>Bought</strong> (2d+ unlisted) or <strong>Listed</strong> (7d/14d/30d+ velocity loop) will surface here.'
+            : 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.');
         container.innerHTML = `<div class="glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}</div>`;
         return;
       }
@@ -1194,7 +1379,11 @@
             <span><strong>${filtered.length}</strong> recently ended lot${filtered.length === 1 ? '' : 's'} (hidden from active KPIs). Mark any you won as <strong>Bought</strong>, or clear old ones.</span>
             <button id="clearExpiredBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Clear Expired</button>
           </div>`
-        : '';
+        : (activeFilter === 'Action'
+          ? `<div class="rounded-2xl px-3.5 py-2.5 bg-rose-50/90 border border-rose-200 text-xs text-rose-950">
+              <strong>Velocity Loop:</strong> Day 7 send 10% offers / renew FB · Day 14 cut 10% &amp; check title · Day 30+ End &amp; Sell Similar or liquidate locally.
+            </div>`
+          : '');
 
       const statusOptions = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed'];
       container.innerHTML = expiredBanner + filtered.map((d) => {
@@ -1204,9 +1393,23 @@
           : (d._closingToday && d.status === 'Watching'
             ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">TODAY</span>`
             : '');
-        const deadlineText = d._expired
-          ? `${expiredAgoLabel(d, now)} · ${d.deadlineLabel || d.deadline || ''}`
-          : (d.deadlineLabel || d.deadline || d.mode);
+        const velocityPill = d._velocity
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+              d._velocity.level === 'urgent'
+                ? 'bg-rose-600 text-white'
+                : (d._velocity.level === 'warn' ? 'bg-amber-400 text-amber-950' : 'bg-amber-100 text-amber-900 border border-amber-300')
+            }">${escapeHtml(d._velocity.label)}</span>`
+          : '';
+        const skuPill = d.sku ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-[10px] font-semibold">${escapeHtml(d.sku)}</span>` : '';
+        const deadlineText = d.status === 'Sold' && d.soldAt
+          ? `Sold ${d.soldAt}${d.soldChannel ? ' · ' + d.soldChannel : ''}`
+          : (d.status === 'Listed' && d.listedAt
+            ? `Listed ${d.listedAt} (${daysSince(d.listedAt, now) ?? 0}d)`
+            : (d.status === 'Bought' && d.boughtAt
+              ? `Bought ${d.boughtAt}`
+              : (d._expired
+                ? `${expiredAgoLabel(d, now)} · ${d.deadlineLabel || d.deadline || ''}`
+                : (d.deadlineLabel || d.deadline || d.mode))));
         const cardExtra = d._expired ? ' opacity-90 border-amber-300/60' : '';
         const ebayQ = encodeURIComponent(cleanSearchTerm(d.name));
         const soldLink = `<a href="https://www.ebay.com/sch/i.html?_nkw=${ebayQ}&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-lime-700 hover:text-lime-900 underline">Sold ↗</a>`;
@@ -1220,14 +1423,18 @@
              </div>`
           : `<div class="text-right shrink-0 tabular-nums">
                <p class="text-base font-extrabold ${profitColor}">${d.m.net >= 0 ? '+' : ''}${fmt(d.m.net)}</p>
-               <p class="text-[10px] font-semibold text-slate-500">${d.m.roi >= 999 ? '999+' : d.m.roi.toFixed(0)}% ROI</p>
+               <p class="text-[10px] font-semibold text-slate-500">${d.m.realized ? 'Realized · ' : ''}${d.m.roi >= 999 ? '999+' : d.m.roi.toFixed(0)}% ROI</p>
              </div>`;
         const priceRow = d._catalog
           ? `<span class="text-amber-800 font-semibold">Scout individual lots</span>`
-          : `<span>Bid/Cost: <strong>${fmt(d.bid)}</strong></span><span>Resale: <strong>${fmt(d.resale)}</strong></span>`;
+          : (d.m.realized
+            ? `<span>Cost: <strong>${fmt(d.m.landed)}</strong></span><span class="text-lime-800">Sold: <strong>${fmt(d.m.soldPrice)}</strong></span>`
+            : `<span>Bid/Cost: <strong>${fmt(d.bid)}</strong></span><span>Resale: <strong>${fmt(d.resale)}</strong></span>`);
         const sellBtn = !d._catalog
-          ? `<button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
-             <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`
+          ? (d.status === 'Sold'
+            ? `<button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition" title="Edit actual sold price & fees">Edit Sale</button>`
+            : `<button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
+               <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
           : '';
         return `
           <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}">
@@ -1236,6 +1443,8 @@
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
                   ${urgentPill}
+                  ${velocityPill}
+                  ${skuPill}
                   <span class="text-[11px] text-slate-500 font-medium">${escapeHtml(deadlineText)}</span>
                 </div>
                 <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(d.name)}</h3>
@@ -1284,12 +1493,26 @@
       container.querySelectorAll('.status-select').forEach((sel) => {
         sel.addEventListener('change', () => {
           const item = deals.find((x) => String(x.id) === sel.dataset.statusId);
-          if (item) {
-            item.status = sel.value;
-            persistDeals();
-            renderDealList();
-            showToast(`Status → ${sel.value}`);
+          if (!item) return;
+          const prevStatus = item.status;
+          const nextStatus = sel.value;
+          if (nextStatus === 'Sold') {
+            openSoldModal(item, prevStatus);
+            return;
           }
+          item.status = nextStatus;
+          if (nextStatus === 'Bought' && !item.boughtAt) item.boughtAt = todayIsoDate();
+          if (nextStatus === 'Listed' && !item.listedAt) item.listedAt = todayIsoDate();
+          persistDeals();
+          renderDealList();
+          showToast(`Status → ${nextStatus}`);
+        });
+      });
+
+      container.querySelectorAll('.close-sale-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = deals.find((x) => String(x.id) === btn.dataset.closeId);
+          if (item) openSoldModal(item, item.status);
         });
       });
 
@@ -1657,6 +1880,16 @@
               badge.className = isAct
                 ? 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold'
                 : 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold';
+            }
+          } else if (c.dataset.filter === 'Action') {
+            c.className = isAct
+              ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-700 text-white'
+              : 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100';
+            const badge = el('actionCountBadge');
+            if (badge) {
+              badge.className = isAct
+                ? 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-white text-rose-800 font-bold'
+                : 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold';
             }
           } else {
             c.className = isAct
@@ -2036,7 +2269,120 @@
       showToast(`Saved ${platform} find to Watchlist`);
     });
 
-    // Export Backup (JSON & CSV)
+    // Close Flip / Actual Sale Modal
+    let soldModalTarget = null;
+    let soldModalPrevStatus = null;
+
+    function channelFeeRate(ch) {
+      if (ch === 'eBay') return 0.1325;
+      if (ch === 'Mercari') return 0.10;
+      return 0;
+    }
+
+    function updateSoldModalPreview() {
+      if (!soldModalTarget) return;
+      const mBase = dealMetrics({ ...soldModalTarget, status: 'Listed' });
+      const price = Math.max(0, parseFloat(el('soldPriceInput').value) || 0);
+      const fees = Math.max(0, parseFloat(el('soldFeesInput').value) || 0);
+      const ship = Math.max(0, parseFloat(el('soldShipInput').value) || 0);
+      const net = price - mBase.landed - fees - ship;
+      const roi = mBase.landed > 0 ? (net / mBase.landed) * 100 : (net > 0 ? 999 : 0);
+      const out = el('soldModalNetPreview');
+      out.textContent = `${net >= 0 ? '+' : ''}${fmt(net)} (${roi >= 999 ? '999+' : roi.toFixed(0)}% ROI)`;
+      out.className = `font-display text-lg font-extrabold ${net >= 0 ? 'text-lime-700' : 'text-rose-700'}`;
+    }
+
+    function openSoldModal(item, prevStatus) {
+      soldModalTarget = item;
+      soldModalPrevStatus = prevStatus || item.status || 'Listed';
+      const mBase = dealMetrics({ ...item, status: 'Listed' });
+      el('soldModalTitle').textContent = item.name || 'Record Actual Sale';
+      el('soldModalCostText').textContent = `Landed cost: ${fmt(mBase.landed)} (${item.platform})`;
+
+      const initPrice = Number(item.soldPrice) > 0 ? Number(item.soldPrice) : Math.round(Number(item.resale) || 0);
+      const initChannel = item.soldChannel || 'eBay';
+      const initFees = Number.isFinite(Number(item.soldFees))
+        ? Number(item.soldFees)
+        : Number((initPrice * channelFeeRate(initChannel)).toFixed(2));
+      const initShip = Number.isFinite(Number(item.soldShipping))
+        ? Number(item.soldShipping)
+        : (channelFeeRate(initChannel) > 0 ? (Number(item.outbound) || 15) : 0);
+
+      el('soldPriceInput').value = initPrice || '';
+      el('soldChannelSelect').value = initChannel;
+      el('soldFeesInput').value = initFees;
+      el('soldShipInput').value = initShip;
+      el('soldDateInput').value = item.soldAt || todayIsoDate();
+      el('soldSkuInput').value = item.sku || '';
+      updateSoldModalPreview();
+      el('soldModal').classList.remove('hidden');
+      el('soldPriceInput').focus();
+    }
+
+    function closeSoldModal(revert) {
+      el('soldModal').classList.add('hidden');
+      if (revert && soldModalTarget && soldModalPrevStatus) {
+        soldModalTarget.status = soldModalPrevStatus;
+        renderDealList();
+      }
+      soldModalTarget = null;
+      soldModalPrevStatus = null;
+    }
+
+    el('soldChannelSelect').addEventListener('change', () => {
+      const price = Math.max(0, parseFloat(el('soldPriceInput').value) || 0);
+      const ch = el('soldChannelSelect').value;
+      const rate = channelFeeRate(ch);
+      el('soldFeesInput').value = Number((price * rate).toFixed(2));
+      el('soldShipInput').value = rate > 0 ? (soldModalTarget ? (Number(soldModalTarget.outbound) || 15) : 15) : 0;
+      updateSoldModalPreview();
+    });
+    el('soldPriceInput').addEventListener('input', () => {
+      const price = Math.max(0, parseFloat(el('soldPriceInput').value) || 0);
+      const rate = channelFeeRate(el('soldChannelSelect').value);
+      el('soldFeesInput').value = Number((price * rate).toFixed(2));
+      updateSoldModalPreview();
+    });
+    ['soldFeesInput', 'soldShipInput'].forEach((id) => el(id).addEventListener('input', updateSoldModalPreview));
+    el('soldModalCancelBtn').addEventListener('click', () => closeSoldModal(true));
+    el('soldModalCloseX').addEventListener('click', () => closeSoldModal(true));
+    el('soldModal').addEventListener('click', (e) => { if (e.target === el('soldModal')) closeSoldModal(true); });
+    el('soldModalSaveBtn').addEventListener('click', () => {
+      if (!soldModalTarget) return;
+      const price = Math.max(0, parseFloat(el('soldPriceInput').value) || 0);
+      if (price <= 0) {
+        showToast('Enter the actual sold price first');
+        el('soldPriceInput').focus();
+        return;
+      }
+      soldModalTarget.status = 'Sold';
+      soldModalTarget.soldPrice = price;
+      soldModalTarget.soldChannel = el('soldChannelSelect').value;
+      soldModalTarget.soldFees = Math.max(0, parseFloat(el('soldFeesInput').value) || 0);
+      soldModalTarget.soldShipping = Math.max(0, parseFloat(el('soldShipInput').value) || 0);
+      soldModalTarget.soldAt = el('soldDateInput').value || todayIsoDate();
+      const sku = (el('soldSkuInput').value || '').trim();
+      if (sku) soldModalTarget.sku = sku;
+      else delete soldModalTarget.sku;
+      persistDeals();
+      closeSoldModal(false);
+      renderDealList();
+      showToast('Realized flip saved to ledger!');
+    });
+
+    // Monthly 9–5 Exit Goal Input
+    if (el('monthlyGoalInput')) {
+      el('monthlyGoalInput').value = String(loadMonthlyGoal());
+      el('monthlyGoalInput').addEventListener('input', () => {
+        const val = parseFloat(el('monthlyGoalInput').value);
+        if (Number.isFinite(val) && val >= 100) {
+          saveMonthlyGoal(val);
+          updateResellLedger();
+        }
+      });
+    }
+
+    // Export & Import Backup (JSON & CSV)
     function downloadTextFile(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -2051,17 +2397,78 @@
 
     el('exportJsonBtn').addEventListener('click', () => {
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadTextFile(`tc-flip-scout-backup-${stamp}.json`, JSON.stringify({ exported_at: new Date().toISOString(), deals, pinned_keywords: loadPinnedKeywords() }, null, 2), 'application/json');
+      downloadTextFile(
+        `tc-flip-scout-backup-${stamp}.json`,
+        JSON.stringify({
+          exported_at: new Date().toISOString(),
+          monthly_goal: loadMonthlyGoal(),
+          deals,
+          pinned_keywords: loadPinnedKeywords()
+        }, null, 2),
+        'application/json'
+      );
       showToast('Backup JSON downloaded');
     });
 
+    if (el('importJsonBtn') && el('importJsonInput')) {
+      el('importJsonBtn').addEventListener('click', () => el('importJsonInput').click());
+      el('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const incomingDeals = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.deals) ? parsed.deals : null);
+            if (!incomingDeals) throw new Error('Invalid backup format');
+            const byId = new Map(deals.map((d) => [String(d.id), d]));
+            let merged = 0;
+            incomingDeals.forEach((inc) => {
+              if (!inc || !inc.id || !inc.name) return;
+              inc.url = safeHttpUrl(inc.url);
+              const existing = byId.get(String(inc.id));
+              if (existing) {
+                Object.assign(existing, inc);
+              } else {
+                deals.unshift(inc);
+                byId.set(String(inc.id), inc);
+              }
+              merged++;
+            });
+            if (Array.isArray(parsed.pinned_keywords)) {
+              const curPins = loadPinnedKeywords();
+              const combined = Array.from(new Set([...parsed.pinned_keywords, ...curPins])).slice(0, 8);
+              savePinnedKeywords(combined);
+            }
+            if (Number.isFinite(Number(parsed.monthly_goal)) && Number(parsed.monthly_goal) >= 100) {
+              saveMonthlyGoal(Number(parsed.monthly_goal));
+            }
+            persistDeals();
+            renderDealList();
+            renderLocalLaunchers();
+            showToast(`Imported ${merged} lot${merged === 1 ? '' : 's'} from backup`);
+          } catch (err) {
+            showToast('Could not read backup JSON file');
+          } finally {
+            el('importJsonInput').value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
     el('exportCsvBtn').addEventListener('click', () => {
       const stamp = new Date().toISOString().slice(0, 10);
-      const cols = ['id', 'status', 'platform', 'name', 'location', 'deadline', 'bid', 'resale', 'net', 'roi', 'url'];
+      const cols = ['id', 'status', 'sku', 'platform', 'name', 'location', 'boughtAt', 'listedAt', 'soldAt', 'soldChannel', 'bid', 'landed', 'resale', 'soldPrice', 'fees', 'net', 'roi', 'url'];
       const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const rows = [cols.join(',')].concat(deals.map((d) => {
         const m = dealMetrics(d);
-        return [d.id, d.status, d.platform, d.name, d.location, d.deadline, d.bid, d.resale, m.net.toFixed(2), m.roi.toFixed(0), d.url || ''].map(esc).join(',');
+        return [
+          d.id, d.status, d.sku || '', d.platform, d.name, d.location,
+          d.boughtAt || '', d.listedAt || '', d.soldAt || '', d.soldChannel || '',
+          d.bid, m.landed.toFixed(2), d.resale, d.soldPrice || '', m.fees.toFixed(2),
+          m.net.toFixed(2), m.roi.toFixed(0), d.url || ''
+        ].map(esc).join(',');
       }));
       downloadTextFile(`tc-flip-scout-ledger-${stamp}.csv`, rows.join('\n'), 'text/csv');
       showToast('Ledger CSV downloaded');
