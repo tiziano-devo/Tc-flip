@@ -1,4 +1,29 @@
-# Changelog — TC Flip Scout v2
+# Changelog — Twin Cities Flip Scout
+
+## 2026-12-22 — v3.8 (Instant Phone Alerts, Offline CI Tests & Docs Refresh)
+- **Instant Phone Alerts (`scraper.py` + `refresh.yml`):** Added `find_alertable_deals()` and `send_alerts()` supporting optional `NTFY_TOPIC` and `DISCORD_WEBHOOK_URL` GitHub Actions secrets for brand-new high-signal MN drops and auctions closing within 6 hours.
+- **Offline Unit Test Suite (`tests/test_scraper.py`):** Added unit tests covering `BULKY_KEYWORDS`, `resolve_bp()`, `parse_auction_card()` price isolation, K-BID/BidWrangler year-rollover date parsing, market signal mining, and alert deduplication; wired into `.github/workflows/refresh.yml`.
+- **Docs Refresh:** Updated `README.md` and `CHANGELOG.md` through v3.8.
+
+## 2026-12-22 — v3.7 (Offline PWA, Inline Bin/SKU & Reprice Reset, Schedule C Log)
+- **Installable Offline PWA:** Added `manifest.json`, `icon.svg`, `sw.js` (cache-first app shell + stale-while-revalidate `deals.json`), and mobile home-screen meta tags.
+- **Inline Bin/SKU & Reprice ↻ Timer Reset:** Added clickable `+ Bin` / `BIN ✎` pills and a `Reprice ↻` inline drawer on `Bought`/`Listed` cards to drop list price and reset the 7/14/30-day velocity clock.
+- **Mileage & Supplies Tax Log (Schedule C):** Added 1-tap Twin Cities pickup mileage presets ($0.70/mi IRS rate), manual supplies/overhead logging, Tax CSV export, JSON sync, and automatic deduction from the 9–5 Monthly Net Goal bar.
+
+## 2026-12-22 — v3.6 (9–5 Exit Goal Tracker, Actual Sold Modal & 7/14/30d Velocity Loop)
+- **9–5 Exit Scoreboard:** Added editable Monthly Net Goal bar, MTD realized net, flips-to-goal estimator, and unlisted/stale counters on the Resell tab.
+- **Close Flip · Realized Net Modal:** Captures actual sold price, channel (eBay/Mercari/FB Cash/CL Cash), actual fees, shipping, sold date, and Bin/SKU.
+- **Velocity Loop & JSON Restore:** Added `Reprice / List` filter chip with `UNLISTED 2d+`, `7d · SEND OFFERS`, `14d · DROP 10%`, and `30d+ · SELL SIMILAR` badges, plus **Import JSON** backup restore and expanded CSV export.
+
+## 2026-12-22 — v3.5 (Global Price Check, STR Calculator & Live MN Trends)
+- Added header **Price Check** toggle, Watchlist **Comp** button targeting individual lots, eBay Active / PriceCharting / Google Shop links, and a 90-day Sell-Through Rate (STR) calculator.
+- Expanded `RESALE_SIGNAL_PATTERNS` so live MN market signals prioritize trending chips, added multi-site quick search and trend filter pills, and self-healed legacy `$700` catalog defaults.
+
+## 2026-12-22 — v3.4 (ShopGoodwill MN & Reselling Studio)
+- Added **ShopGoodwill MN** (`sellerId=106`, Brooklyn Park local pickup) via BuyerAPI, multi-lot `Catalog` badges, Watchlist source filter, and rebuilt **Resell** tab with Resell Ledger + 3-mode Reselling Studio (Buyer / FB Sell / eBay 80-char SEO).
+
+## 2026-12-22 — v3.2–v3.3 (Sunflower UI, Recently Expired Tab & 11 MN Sources)
+- Launched Sunflower design system, fixed scraper card price isolation & bulky filters, added automatic **Recently Expired** tab, and expanded to GovDeals, MNBid, Public Surplus, GSA, Municibid, Purple Wave, K-BID MN, UMN ReUse, AuctionMasters, and Bid-2-Buy.
 
 ## 2026-12-18 — v2.3 (r/Flipping 2026 Playbook Upgrades + K-BID Sync)
 - **Synced 3 new K-BID Twin Cities lots (`NEW`):** `K-BID-FFMN` (Maple Grove, direct `#67895`), `K-BID-LAFT` (Apple Valley, auctioneer `#518731`), and `K-BID-MVP` (Farmington, affiliate `#523770`). Total feed is now 23 lots (17 open, 6 closed).

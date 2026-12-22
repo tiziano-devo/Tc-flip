@@ -1,0 +1,141 @@
+"""Offline unit tests for Twin Cities Flip Scout scraper.py parsers, filters & alerts."""
+from datetime import datetime, timezone
+import unittest
+
+from bs4 import BeautifulSoup
+
+import scraper
+
+
+class TestScraperDomainRules(unittest.TestCase):
+    def test_bulky_keywords_filter(self):
+        # Must reject vehicles, furniture, pallets, and real estate
+        for bad in [
+            "2018 Ford F-150 Pickup Truck 145,000 mi",
+            "Lot of 4 Pallets of Office Desks and Chairs",
+            "Tax Forfeiture Real Estate Parcel - Ramsey County",
+            "Commercial Refrigerator and Industrial Mixer",
+        ]:
+            self.assertIsNotNone(scraper.BULKY_KEYWORDS.search(bad), f"Should reject: {bad}")
+
+        # Must allow trunk-friendly high-value electronics & tools
+        for good in [
+            "DJI Mavic 3T Thermal Drone",
+            "Fluke 87V Industrial Multimeter",
+            "Sonos Amp Wireless Audio Amplifier",
+            "Bose SoundLink Color Bluetooth Speaker",
+            "Getac F110 Rugged Tablet",
+        ]:
+            self.assertIsNone(scraper.BULKY_KEYWORDS.search(good), f"Should keep: {good}")
+
+    def test_resolve_bp_rates(self):
+        self.assertEqual(scraper.resolve_bp("GovDeals", "Getac F110 Rugged Tablet", 12.5), 13.5)
+        self.assertEqual(scraper.resolve_bp("GovDeals", "USPS Lot of 5 Iridium Phones", 12.5), 10.0)
+        self.assertEqual(scraper.resolve_bp("GovDeals", "DJI Mavic 3T Thermal Drone", 12.5), 12.5)
+        self.assertEqual(scraper.resolve_bp("MNBid", "Cisco Catalyst Switch", 0.0), 0.0)
+        self.assertEqual(scraper.resolve_bp("Public Surplus", "Nikon Camera", 7.0), 7.0)
+
+    def test_parse_auction_card_price_isolation(self):
+        html = """
+        <div class="grid">
+          <a href="/auction/lot-1">
+            <h3>Fluke 87V Multimeter</h3>
+            <span>$145.00</span>
+            <span>Electronics</span>
+            <span>Plymouth, MN</span>
+            <span>12 bids</span>
+          </a>
+          <a href="/auction/lot-2">
+            <h3>Cisco Switch 2960</h3>
+            <span>$60.00</span>
+            <span>IT Equipment</span>
+            <span>Saint Paul, MN</span>
+            <span>3 bids</span>
+          </a>
+        </div>
+        """
+        soup = BeautifulSoup(html, "html.parser")
+        links = soup.find_all("a", href=True)
+        t1, b1, cat1, loc1, bids1 = scraper.parse_auction_card(links[0])
+        t2, b2, cat2, loc2, bids2 = scraper.parse_auction_card(links[1])
+
+        self.assertEqual(t1, "Fluke 87V Multimeter")
+        self.assertEqual(b1, 145.0)
+        self.assertEqual(loc1, "Plymouth, MN")
+        self.assertEqual(bids1, "12 bids")
+
+        self.assertEqual(t2, "Cisco Switch 2960")
+        self.assertEqual(b2, 60.0)
+        self.assertEqual(loc2, "Saint Paul, MN")
+        self.assertEqual(bids2, "3 bids")
+
+    def test_kbid_and_bidwrangler_close_rollover(self):
+        kbid_dl, kbid_lbl = scraper.parse_kbid_close("Closes 01/04/2027 07:00 pm")
+        self.assertEqual(kbid_dl, "2027-01-04 19:00")
+        self.assertIn("Jan 4", kbid_lbl)
+
+        now_dec = datetime(2026, 12, 28, 18, 0, tzinfo=timezone.utc)
+        bw_dl, bw_lbl = scraper.parse_bidwrangler_close("Jan 3 @ 6:30pm CST (End)", now_dec)
+        self.assertEqual(bw_dl, "2027-01-03 18:30")
+        self.assertIn("Jan 3", bw_lbl)
+
+    def test_mine_market_signals_and_alerts(self):
+        titles = [
+            "DJI Mavic 3T Thermal Drone",
+            "Bose Wave Music System III",
+            "Sonos Play:1 Wireless Speaker",
+            "Random Unbranded Cable Box",
+        ]
+        signals = scraper.mine_market_signals(titles)
+        labels = [lbl for lbl, _ in signals]
+        self.assertIn("dji drone", labels)
+        self.assertIn("bose speaker", labels)
+        self.assertIn("sonos", labels)
+
+        now_utc = datetime(2026, 12, 22, 18, 0, tzinfo=timezone.utc)  # 12:00 PM CST
+        deals = [
+            {
+                "id": "SGW-1001",
+                "name": "Bose Wave Radio Tested",
+                "platform": "ShopGoodwill MN",
+                "bid": 45.0,
+                "deadline": "2026-12-25 18:00",
+                "deadlineLabel": "Dec 25 · 6:00 PM CST",
+                "url": "https://shopgoodwill.com/item/1001",
+            },
+            {
+                "id": "SGW-1002",
+                "name": "Garmin Fenix Watch",
+                "platform": "ShopGoodwill MN",
+                "bid": 55.0,
+                "deadline": "2026-12-22 15:00",  # 3 hours from 12:00 PM CST
+                "deadlineLabel": "Dec 22 · 3:00 PM CST",
+                "url": "https://shopgoodwill.com/item/1002",
+            },
+            {
+                "id": "KBID-9999",
+                "name": "Sonos Catalog Sale",
+                "platform": "K-BID",
+                "isCatalog": True,
+                "bid": 0.0,
+                "deadline": "2026-12-22 14:00",
+                "deadlineLabel": "Dec 22 · 2:00 PM CST",
+                "url": "https://www.k-bid.com/auction/9999",
+            },
+        ]
+        # SGW-1002 is already in prev_ids, but closing in <6h -> still alerted as CLOSING <6h
+        # SGW-1001 is brand new high-signal -> alerted as NEW BOSE SPEAKER
+        # KBID-9999 is catalog -> skipped
+        alerts = scraper.find_alertable_deals(deals, prev_ids={"SGW-1002"}, now_utc=now_utc)
+        reasons = {d["id"]: r for r, d in alerts}
+        self.assertEqual(reasons.get("SGW-1001"), "NEW BOSE SPEAKER")
+        self.assertEqual(reasons.get("SGW-1002"), "CLOSING <6h")
+        self.assertNotIn("KBID-9999", reasons)
+
+        msg = scraper.format_alert_message(alerts)
+        self.assertIn("https://tiziano-devo.github.io/Tc-flip/", msg)
+        self.assertIn("Bose Wave Radio Tested", msg)
+
+
+if __name__ == "__main__":
+    unittest.main()
