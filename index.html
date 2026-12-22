@@ -252,6 +252,7 @@
           <button type="button" data-filter="Listed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Listed</button>
           <button type="button" data-filter="Sold" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sold</button>
           <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Passed</button>
+          <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
         </div>
       </div>
 
@@ -884,28 +885,95 @@
       return median;
     }
 
+    function parseDeadlineDate(str) {
+      const s = String(str || '').trim();
+      if (!s) return null;
+      const dateTime = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (dateTime) {
+        const y = Number(dateTime[1]);
+        const mo = Number(dateTime[2]) - 1;
+        const da = Number(dateTime[3]);
+        const hh = dateTime[4] !== undefined ? Number(dateTime[4]) : 23;
+        const mm = dateTime[5] !== undefined ? Number(dateTime[5]) : 59;
+        const ss = dateTime[6] !== undefined ? Number(dateTime[6]) : 59;
+        const d = new Date(y, mo, da, hh, mm, ss);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+      const parsed = new Date(s);
+      return Number.isNaN(parsed.getTime()) ? null : parsed;
+    }
+
+    function isLotExpired(d, now = new Date()) {
+      if (!d) return false;
+      if (d.status === 'Bought' || d.status === 'Listed' || d.status === 'Sold' || d.status === 'Passed') {
+        return false;
+      }
+      if (d.closed === true) return true;
+      const dt = parseDeadlineDate(d.deadline);
+      return dt ? dt.getTime() < now.getTime() : false;
+    }
+
+    function isClosingToday(d, now = new Date()) {
+      if (!d || isLotExpired(d, now)) return false;
+      if (d.status === 'Bought' || d.status === 'Listed' || d.status === 'Sold' || d.status === 'Passed') {
+        return false;
+      }
+      const dt = parseDeadlineDate(d.deadline);
+      if (!dt) return Boolean(d.closingToday);
+      return dt.getFullYear() === now.getFullYear()
+        && dt.getMonth() === now.getMonth()
+        && dt.getDate() === now.getDate();
+    }
+
+    function expiredAgoLabel(d, now = new Date()) {
+      const dt = parseDeadlineDate(d.deadline);
+      if (!dt) return 'Ended';
+      const diffMs = Math.max(0, now.getTime() - dt.getTime());
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 60) return 'Ended <1h ago';
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `Ended ${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `Ended ${days}d ago`;
+    }
+
     function renderDealList() {
+      const now = new Date();
       const q = (el('listSearchInput').value || '').trim().toLowerCase();
       const sortBy = el('listSortSelect').value;
 
+      const expiredLots = deals.filter((d) => isLotExpired(d, now));
+      const active = deals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d) }));
+
       let filtered = deals.filter((d) => {
-        if (activeFilter !== 'All' && d.status !== activeFilter) return false;
+        const exp = isLotExpired(d, now);
+        if (activeFilter === 'Expired') {
+          if (!exp) return false;
+        } else if (activeFilter === 'All') {
+          if (exp) return false;
+        } else {
+          if (exp || d.status !== activeFilter) return false;
+        }
         if (!q) return true;
         return [d.name, d.id, d.location, d.platform, d.note].join(' ').toLowerCase().includes(q);
       });
 
-      filtered = filtered.map((d) => ({ ...d, m: dealMetrics(d) }));
+      filtered = filtered.map((d) => ({ ...d, m: dealMetrics(d), _expired: isLotExpired(d, now), _closingToday: isClosingToday(d, now) }));
       if (sortBy === 'roi') filtered.sort((a, b) => b.m.roi - a.m.roi);
       else if (sortBy === 'profit') filtered.sort((a, b) => b.m.net - a.m.net);
-      else filtered.sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
+      else if (activeFilter === 'Expired') {
+        filtered.sort((a, b) => String(b.deadline || '').localeCompare(String(a.deadline || '')));
+      } else {
+        filtered.sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
+      }
 
-      // Summary stats (exclude Passed)
-      const active = deals.filter((d) => d.status !== 'Passed').map((d) => ({ ...d, m: dealMetrics(d) }));
+      // Summary stats (active non-expired, non-passed lots only)
       const totalProfit = active.reduce((s, d) => s + d.m.net, 0);
       const avgRoi = active.length ? active.reduce((s, d) => s + Math.min(d.m.roi, 500), 0) / active.length : 0;
-      const closingToday = active.filter((d) => d.closingToday).length;
+      const closingToday = active.filter((d) => isClosingToday(d, now)).length;
 
-      el('listCountBadge').textContent = String(deals.length);
+      el('listCountBadge').textContent = String(active.length);
+      el('expiredCountBadge').textContent = String(expiredLots.length);
       el('statTotalLots').textContent = String(active.length);
       el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '') + '$' + Math.round(totalProfit).toLocaleString();
       el('statAvgRoi').textContent = `${avgRoi.toFixed(0)}%`;
@@ -913,29 +981,45 @@
 
       const container = el('dealListContainer');
       if (!filtered.length) {
-        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">No matching deals. Clear your filter or add a find from <strong>Auction Calc</strong> or <strong>Thrift Scout</strong>.</div>`;
+        const emptyMsg = activeFilter === 'Expired'
+          ? 'No recently expired lots. Active auctions that pass their close time will automatically move here.'
+          : 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.';
+        container.innerHTML = `<div class="glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}</div>`;
         return;
       }
 
+      const expiredBanner = activeFilter === 'Expired'
+        ? `<div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
+            <span><strong>${filtered.length}</strong> recently ended lot${filtered.length === 1 ? '' : 's'} (hidden from active KPIs). Mark any you won as <strong>Bought</strong>, or clear old ones.</span>
+            <button id="clearExpiredBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Clear Expired</button>
+          </div>`
+        : '';
+
       const statusOptions = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed'];
-      container.innerHTML = filtered.map((d) => {
-        const profitColor = d.m.net >= 0 ? 'text-lime-700' : 'text-rose-700';
-        const urgentPill = d.closingToday && d.status === 'Watching'
-          ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">TODAY</span>`
-          : '';
+      container.innerHTML = expiredBanner + filtered.map((d) => {
+        const profitColor = d._expired ? 'text-stone-500' : (d.m.net >= 0 ? 'text-lime-700' : 'text-rose-700');
+        const urgentPill = d._expired
+          ? `<span class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-bold">ENDED</span>`
+          : (d._closingToday && d.status === 'Watching'
+            ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">TODAY</span>`
+            : '');
+        const deadlineText = d._expired
+          ? `${expiredAgoLabel(d, now)} · ${d.deadlineLabel || d.deadline || ''}`
+          : (d.deadlineLabel || d.deadline || d.mode);
+        const cardExtra = d._expired ? ' opacity-90 border-amber-300/60' : '';
         const ebayQ = encodeURIComponent(cleanSearchTerm(d.name));
         const soldLink = `<a href="https://www.ebay.com/sch/i.html?_nkw=${ebayQ}&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-lime-700 hover:text-lime-900 underline">Sold ↗</a>`;
         const linkHtml = (d.url
           ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-700 hover:text-slate-900 underline">Listing ↗</a> `
           : '') + soldLink;
         return `
-          <article class="glass-panel rounded-2xl p-3.5 space-y-2.5">
+          <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
                   ${urgentPill}
-                  <span class="text-[11px] text-slate-500 font-medium">${escapeHtml(d.deadlineLabel || d.deadline || d.mode)}</span>
+                  <span class="text-[11px] text-slate-500 font-medium">${escapeHtml(deadlineText)}</span>
                 </div>
                 <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(d.name)}</h3>
                 <p class="text-[11px] text-slate-500">${escapeHtml(d.location || d.size)} · ${escapeHtml(d.note || '')}</p>
@@ -969,6 +1053,19 @@
           </article>
         `;
       }).join('');
+
+      const clearExpBtn = el('clearExpiredBtn');
+      if (clearExpBtn) {
+        clearExpBtn.addEventListener('click', () => {
+          const checkNow = new Date();
+          const before = deals.length;
+          deals = deals.filter((x) => !isLotExpired(x, checkNow));
+          const removed = before - deals.length;
+          persistDeals();
+          renderDealList();
+          showToast(`Cleared ${removed} expired lot${removed === 1 ? '' : 's'}`);
+        });
+      }
 
       container.querySelectorAll('.status-select').forEach((sel) => {
         sel.addEventListener('change', () => {
@@ -1268,9 +1365,22 @@
       chip.addEventListener('click', () => {
         activeFilter = chip.dataset.filter;
         document.querySelectorAll('.filter-chip').forEach((c) => {
-          c.className = c.dataset.filter === activeFilter
-            ? 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
-            : 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+          const isAct = c.dataset.filter === activeFilter;
+          if (c.dataset.filter === 'Expired') {
+            c.className = isAct
+              ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
+              : 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100';
+            const badge = el('expiredCountBadge');
+            if (badge) {
+              badge.className = isAct
+                ? 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold'
+                : 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold';
+            }
+          } else {
+            c.className = isAct
+              ? 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
+              : 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+          }
         });
         renderDealList();
       });
@@ -1290,6 +1400,12 @@
           if (existing) {
             existing.bid = incoming.bid;
             existing.url = safeHttpUrl(incoming.url) || existing.url;
+            if (existing.status === 'Watching') {
+              if (incoming.deadline) existing.deadline = incoming.deadline;
+              if (incoming.deadlineLabel) existing.deadlineLabel = incoming.deadlineLabel;
+              if (incoming.location) existing.location = incoming.location;
+              if (Number.isFinite(Number(incoming.bp))) existing.bp = Number(incoming.bp);
+            }
           } else {
             incoming.url = safeHttpUrl(incoming.url);
             deals.unshift(incoming);
