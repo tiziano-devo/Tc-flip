@@ -1,10 +1,12 @@
-"""Twin Cities Flip Scout v3.2 - automated 12-hour feed + trend-aware query builder.
+"""Twin Cities Flip Scout v3.3 - automated 12-hour multi-source MN feed + trend builder.
 
-Fetches public surplus listings for Minnesota (GovDeals, MNBid, Public Surplus),
-discovers trending/seasonal small-item flip queries (core evergreens + seasonal
-Twin Cities rotation + live market signals + Google Trends RSS filtered for
-resellable gear), scans Craigslist Minneapolis RSS feeds with those live queries,
-and writes deals.json (including trending_queries) for the static web app.
+Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
+- GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
+- K-BID Minnesota (Twin Cities metro priority) & UMN ReUse Program (Minneapolis)
+- AuctionMasters MN (Saint Paul / Maple Grove / Eagan / Minneapolis)
+- Bid-2-Buy MN (Twin Cities / MN estates & liquidations)
+- Craigslist Minneapolis RSS (driven by live trending + seasonal queries)
+Writes deals.json (including trending_queries and sources_summary) for the static web app.
 """
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -14,7 +16,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
 
 import requests
@@ -27,24 +29,49 @@ HEADERS = {
 BULKY_KEYWORDS = re.compile(
     r"\b(truck|pickup|forklift|trailer|tractor|mower|plow|loader|skid|"
     r"backhoe|excavator|bucket|dump|sedan|suv|van|car|boat|atv|utv|"
-    r"snowmobile|pallet|pallets|flooring|i-beam|beam|container|chiller|"
-    r"generator|welder|compressor|scissor lift|boom lift|crane|desk|"
-    r"cabinet|chair|chairs|table|tables|mattress|sofa|land|parcel|"
+    r"snowmobile|snowmobiles|pallet|pallets|flooring|i-beam|beam|container|"
+    r"chiller|generator|welder|compressor|scissor lift|boom lift|genie lift|"
+    r"crane|desk|cabinet|chair|chairs|table|tables|mattress|sofa|land|parcel|"
     r"real estate|tax[\s-]?forfeit(?:ure)?|building|groomer|bus|ambulance|"
     r"fire truck|couch|dresser|refrigerator|fridge|washer|dryer|freezer|"
-    r"piano|treadmill|elliptical|floor stripper|burnisher|scrubber|"
+    r"piano|organ|treadmill|elliptical|floor stripper|burnisher|scrubber|"
+    r"lumber|cleanroom|impound|office furniture|restaurant|restaurants|"
+    r"brewery|taproom|paving|ag equipment|construction|lockers|tent|"
+    r"industrial mixer|toilet paper|electric cart|material handling|"
     r"sierra|silverado|taurus|camry|rogue|durango|impala|charger|explorer|"
     r"escape|tahoe|suburban|expedition|equinox|traverse|f-?150|f-?250|f-?350|"
+    r"dodge\s+ram|ram\s*(?:1500|2500|3500)|auto\s+auction|vehicle|vehicles|"
     r"2500hd|1500hd|4x4|4wd|awd|outboard|super duty)\b|\b\d{1,3},\d{3}\s*mi\b",
     re.I,
 )
 
 EXCLUDED_CATEGORIES = {"vehicles", "real estate", "furniture"}
 
+TWIN_CITIES_RE = re.compile(
+    r"\b(minneapolis|saint paul|st\.?\s*paul|burnsville|eagan|bloomington|"
+    r"maple grove|plymouth|blaine|roseville|edina|minnetonka|eden prairie|"
+    r"shakopee|savage|apple valley|lakeville|woodbury|white bear lake|"
+    r"little canada|coon rapids|fridley|brooklyn park|brooklyn center|"
+    r"richfield|st\.?\s*louis park|golden valley|hopkins|chanhassen|chaska|"
+    r"farmington|stillwater|inver grove|arden hills|shoreview|new brighton|"
+    r"maplewood|oakdale|cottage grove|prior lake|hastings|anoka|ramsey|"
+    r"rogers|osseo|mendota|lexington|circle pines|forest lake|shorewood|"
+    r"wayzata|excelsior|columbia heights|crystal|new hope|robbinsdale|"
+    r"spring lake park|mounds view|vadnais heights|west st\.?\s*paul|"
+    r"south st\.?\s*paul|north st\.?\s*paul|ham lake|andover|champlain|"
+    r"champlin|elk river|otsego|albertville|dayton|corcoran|medina|"
+    r"orono|mound|waconia|victoria|carver|jordan|belle plaine|nowthen|"
+    r"550\d{2}|551\d{2}|553\d{2}|554\d{2})\b",
+    re.I,
+)
+
 SOURCES = [
     ("GovDeals", 12.5, "https://govauctions.app/platforms/govdeals/minnesota"),
     ("MNBid", 0.0, "https://govauctions.app/platforms/mnbid/minnesota"),
     ("Public Surplus", 7.0, "https://govauctions.app/platforms/publicsurplus/minnesota"),
+    ("GSA Auctions", 0.0, "https://govauctions.app/platforms/gsa-auctions/minnesota"),
+    ("Municibid", 9.0, "https://govauctions.app/platforms/municibid/minnesota"),
+    ("Purple Wave", 10.0, "https://govauctions.app/platforms/purple-wave/minnesota"),
 ]
 
 # Proven, year-round, trunk-friendly high-value-density flips
@@ -155,7 +182,10 @@ def parse_auction_card(link) -> Tuple[str, float, str, str, str]:
                 bid = parse_price(parent_text)
         meta = []
 
-    category = meta[0] if meta and not re.search(r"\bMN\b|\bbids?\b", meta[0], re.I) else ""
+    category = next(
+        (p for p in meta if p.strip().lower() in EXCLUDED_CATEGORIES),
+        meta[0] if meta and not re.search(r"\bMN\b|\bbids?\b|starting|not open", meta[0], re.I) else "",
+    )
     location = next((p for p in meta if re.search(r",\s*MN\b|^MN$", p)), "Minnesota (verify pickup)")
     bids_match = re.search(r"\b(\d+\s+bids?)\b", joined, re.I)
     bids_label = bids_match.group(1) if bids_match else ""
@@ -359,25 +389,336 @@ def fetch_craigslist_rss(queries: List[str]) -> List[Dict]:
     return items[:20]
 
 
+def parse_kbid_close(text: str) -> Tuple[Optional[str], str]:
+    """Parse K-BID close timestamp 'MM/DD/YYYY HH:MM am/pm' into ('YYYY-MM-DD HH:MM', label)."""
+    m = re.search(r"(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2}\s*[ap]m)", text, re.I)
+    if not m:
+        return None, "Verify close on K-BID"
+    try:
+        dt = datetime.strptime(f"{m.group(1)} {m.group(2).upper()}", "%m/%d/%Y %I:%M %p")
+        label = dt.strftime("%b %-d · %-I:%M %p CST")
+        return dt.strftime("%Y-%m-%d %H:%M"), label
+    except ValueError:
+        return None, "Verify close on K-BID"
+
+
+def parse_bidwrangler_close(text: str, now_utc: datetime) -> Tuple[Optional[str], str]:
+    """Parse BidWrangler end timestamp 'Mon DD @ H:MMam/pm CST/CDT (End)' with year rollover."""
+    m = re.search(
+        r"([A-Z][a-z]{2})\s+(\d{1,2})\s*@\s*(\d{1,2}:\d{2}\s*[ap]m)\s*(CST|CDT)?\s*\(End\)",
+        text,
+        re.I,
+    )
+    if not m:
+        return None, "Verify close on listing"
+    mon_str, day_str, time_str, tz_str = m.group(1), m.group(2), m.group(3), (m.group(4) or "CST").upper()
+    year = now_utc.year
+    try:
+        dt = datetime.strptime(f"{year} {mon_str} {day_str} {time_str.upper()}", "%Y %b %d %I:%M%p")
+    except ValueError:
+        return None, "Verify close on listing"
+    # Handle Dec -> Jan rollover when current month is late in year and close month is early
+    if (now_utc.replace(tzinfo=None) - dt).days > 45:
+        dt = dt.replace(year=year + 1)
+    label = dt.strftime(f"%b %-d · %-I:%M %p {tz_str}")
+    return dt.strftime("%Y-%m-%d %H:%M"), label
+
+
+def fetch_kbid_auctions(
+    url: str,
+    platform: str,
+    default_bp: float,
+    now_utc: datetime,
+    limit: int = 8,
+    twin_cities_only: bool = True,
+) -> List[Dict]:
+    """Fetch active local Minnesota auctions from K-BID (Twin Cities metro or specific auctioneer)."""
+    items: List[Dict] = []
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+    except Exception as exc:
+        print(f"[warn] {platform} fetch failed: {exc}")
+        return items
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    seen_ids = set()
+    now_cst_naive = (now_utc - timedelta(hours=6)).replace(tzinfo=None)
+
+    for link in soup.find_all("a", href=re.compile(r"^/auction/(\d+)$")):
+        aid = link["href"].rsplit("/", 1)[-1]
+        if aid in seen_ids:
+            continue
+        seen_ids.add(aid)
+
+        # Isolate single-auction container
+        card = link
+        for _ in range(6):
+            if not card.parent:
+                break
+            p = card.parent
+            ids_in_p = {
+                a["href"].rsplit("/", 1)[-1]
+                for a in p.find_all("a", href=re.compile(r"^/auction/\d+$"))
+            }
+            if len(ids_in_p) == 1:
+                card = p
+            else:
+                break
+
+        parts = [" ".join(html_lib.unescape(s).split()) for s in card.stripped_strings]
+        parts = [p for p in parts if p]
+        joined = " | ".join(parts)
+
+        # Extract title (usually the segment right after 'View Auction')
+        title = ""
+        if "View Auction" in parts:
+            va_idx = parts.index("View Auction")
+            if va_idx + 1 < len(parts):
+                title = parts[va_idx + 1]
+        if not title:
+            title = next((p for p in parts if len(p) >= 14 and not re.search(r"Begins Closing|\d{2}/\d{2}/\d{4}", p)), "")
+        if not title or len(title) < 6:
+            continue
+
+        # Extract MN street/city location
+        loc = next((p for p in parts if re.search(r",\s*MN\b", p)), "Minnesota (K-BID)")
+        if twin_cities_only and not TWIN_CITIES_RE.search(f"{loc} {title}"):
+            continue
+
+        if BULKY_KEYWORDS.search(title):
+            continue
+
+        deadline_str, deadline_label = parse_kbid_close(joined)
+        if deadline_str:
+            try:
+                close_dt = datetime.strptime(deadline_str, "%Y-%m-%d %H:%M")
+                if close_dt < now_cst_naive:
+                    continue
+            except ValueError:
+                pass
+        else:
+            deadline_str = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
+
+        auctioneer = parts[0] if parts and parts[0] != title else platform
+        full_url = f"https://www.k-bid.com/auction/{aid}"
+
+        items.append({
+            "id": f"KBID-{aid}",
+            "mode": "Auction",
+            "status": "Watching",
+            "name": title[:95],
+            "platform": platform,
+            "location": loc[:70],
+            "deadline": deadline_str,
+            "deadlineLabel": deadline_label,
+            "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+            "bid": 0.0,
+            "maxBid": 350.0,
+            "bp": default_bp,
+            "taxExempt": False,
+            "inbound": 0,
+            "resale": 700.0,
+            "sellFeePct": 13.25,
+            "outbound": 20,
+            "size": "Verify trunk fit",
+            "note": f"{auctioneer} — multi-lot local auction; open catalog to scout trunk-friendly lots",
+            "url": full_url,
+        })
+        if len(items) >= limit:
+            break
+
+    return items
+
+
+def fetch_bidwrangler_auctions(
+    base_url: str,
+    platform: str,
+    default_bp: float,
+    now_utc: datetime,
+    limit: int = 6,
+) -> List[Dict]:
+    """Fetch active MN local auctions from BidWrangler-powered sites (AuctionMasters, Bid-2-Buy)."""
+    items: List[Dict] = []
+    list_url = f"{base_url.rstrip('/')}/auctions"
+    try:
+        resp = requests.get(list_url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+    except Exception as exc:
+        print(f"[warn] {platform} fetch failed: {exc}")
+        return items
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    seen_ids = set()
+    now_cst_naive = (now_utc - timedelta(hours=6)).replace(tzinfo=None)
+
+    for link in soup.find_all("a", href=re.compile(r"^/auctions/detail/(bw\d+)$")):
+        aid = link["href"].rsplit("/", 1)[-1]
+        if aid in seen_ids:
+            continue
+        seen_ids.add(aid)
+
+        # Isolate single-auction card container
+        card = link
+        for _ in range(8):
+            if not card.parent:
+                break
+            p = card.parent
+            ids_in_p = {
+                a["href"].rsplit("/", 1)[-1]
+                for a in p.find_all("a", href=re.compile(r"^/auctions/detail/(bw\d+)$"))
+            }
+            if len(ids_in_p) == 1:
+                card = p
+            else:
+                break
+
+        parts = [" ".join(html_lib.unescape(s).split()) for s in card.stripped_strings]
+        parts = [p for p in parts if p]
+        joined = " | ".join(parts)
+
+        if re.search(r"now accepting.*consignments", joined, re.I):
+            continue
+
+        # Must be in Minnesota (skip out-of-state auctions like Rhode Island)
+        loc = next((p for p in parts if re.search(r",\s*MN\b", p)), "")
+        if not loc:
+            continue
+
+        # Extract title (first substantial descriptive line that isn't date/status/address)
+        title = next(
+            (
+                p for p in parts
+                if len(p) >= 12
+                and not re.match(r"^(BID NOW!?|Opening Soon!?|Add to Calendar|View Auction|Enter Auction Here)$", p, re.I)
+                and not re.search(r"\((Start|End)\)|,\s*MN\b|^ID:\s*\d+", p, re.I)
+            ),
+            "",
+        )
+        if not title or BULKY_KEYWORDS.search(title):
+            continue
+
+        deadline_str, deadline_label = parse_bidwrangler_close(joined, now_utc)
+        if deadline_str:
+            try:
+                close_dt = datetime.strptime(deadline_str, "%Y-%m-%d %H:%M")
+                if close_dt < now_cst_naive:
+                    continue
+            except ValueError:
+                pass
+        else:
+            deadline_str = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
+
+        full_url = f"{base_url.rstrip('/')}/auctions/detail/{aid}"
+        items.append({
+            "id": f"{platform[:3].upper()}-{aid.upper()}",
+            "mode": "Auction",
+            "status": "Watching",
+            "name": title[:95],
+            "platform": platform,
+            "location": re.sub(r",\s*US$", "", loc).strip()[:70],
+            "deadline": deadline_str,
+            "deadlineLabel": deadline_label,
+            "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+            "bid": 0.0,
+            "maxBid": 350.0,
+            "bp": default_bp,
+            "taxExempt": False,
+            "inbound": 0,
+            "resale": 700.0,
+            "sellFeePct": 13.25,
+            "outbound": 20,
+            "size": "Verify trunk fit",
+            "note": f"{platform} MN local catalog — check individual lots & _sop=15 eBay comps before bidding",
+            "url": full_url,
+        })
+        if len(items) >= limit:
+            break
+
+    return items
+
+
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
     auction_deals: List[Dict] = []
+
+    # 1. Government surplus aggregators (6 MN platforms)
     for platform, bp, url in SOURCES:
         auction_deals.extend(fetch_source(platform, bp, url))
 
-    trending_queries = build_trending_queries([d["name"] for d in auction_deals], now_utc)
+    # 2. UMN ReUse Program (Minneapolis, via K-BID)
+    auction_deals.extend(
+        fetch_kbid_auctions(
+            "https://www.k-bid.com/auction/list?auctioneer=480286",
+            platform="UMN ReUse",
+            default_bp=10.0,
+            now_utc=now_utc,
+            limit=6,
+            twin_cities_only=False,
+        )
+    )
+
+    # 3. K-BID Minnesota (Twin Cities metro auctions)
+    auction_deals.extend(
+        fetch_kbid_auctions(
+            "https://www.k-bid.com/auction/list/minnesota",
+            platform="K-BID",
+            default_bp=10.0,
+            now_utc=now_utc,
+            limit=10,
+            twin_cities_only=True,
+        )
+    )
+
+    # 4. Twin Cities commercial & estate auctioneers (BidWrangler)
+    auction_deals.extend(
+        fetch_bidwrangler_auctions(
+            "https://www.auctionmasters.com",
+            platform="AuctionMasters",
+            default_bp=15.0,
+            now_utc=now_utc,
+            limit=6,
+        )
+    )
+    auction_deals.extend(
+        fetch_bidwrangler_auctions(
+            "https://www.bid-2-buy.com",
+            platform="Bid-2-Buy",
+            default_bp=15.0,
+            now_utc=now_utc,
+            limit=6,
+        )
+    )
+
+    # Deduplicate by URL across all auction sources
+    deduped_auctions: List[Dict] = []
+    seen_urls = set()
+    for d in auction_deals:
+        u = d.get("url", "")
+        if u and u in seen_urls:
+            continue
+        if u:
+            seen_urls.add(u)
+        deduped_auctions.append(d)
+
+    trending_queries = build_trending_queries([d["name"] for d in deduped_auctions], now_utc)
     cl_deals = fetch_craigslist_rss([t["q"] for t in trending_queries])
-    all_deals = auction_deals + cl_deals
+    all_deals = deduped_auctions + cl_deals
+    sources_summary = dict(Counter(d["platform"] for d in all_deals))
 
     payload = {
         "updated_at": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(all_deals),
+        "sources_summary": sources_summary,
         "trending_queries": trending_queries,
         "deals": all_deals,
     }
     out = Path(__file__).parent / "deals.json"
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Wrote {len(all_deals)} deals & {len(trending_queries)} trending queries to {out}")
+    print(
+        f"Wrote {len(all_deals)} deals ({sources_summary}) & "
+        f"{len(trending_queries)} trending queries to {out}"
+    )
 
 
 if __name__ == "__main__":
