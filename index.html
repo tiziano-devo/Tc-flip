@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.7</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.9</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -270,10 +270,14 @@
               <option value="All">All Sources</option>
             </select>
             <select id="listSortSelect" class="flex-1 sm:flex-none px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="deadline">Sort: Deadline</option>
+              <option value="score">Sort: Flip Score</option>
+              <option value="deadline" selected>Sort: Deadline</option>
               <option value="roi">Sort: Highest ROI</option>
               <option value="profit">Sort: Highest Profit</option>
             </select>
+            <button id="buildRouteBtn" type="button" class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 whitespace-nowrap transition" title="Open multi-stop Google Maps route for Twin Cities pickups">
+              Route ↗
+            </button>
             <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition btn-glow" title="Fetch latest deals.json">
               Sync Feed
             </button>
@@ -372,6 +376,39 @@
           <div>
             <label for="aucOutbound" class="block text-xs font-medium text-slate-600 mb-1">Outbound Ship/Prep ($)</label>
             <input id="aucOutbound" type="number" min="0" step="1" value="35" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <!-- Multi-Unit Lot Splitter (Bulk Lot Risk-Adjusted Calculator) -->
+        <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-amber-950">Multi-Unit Lot Splitter</p>
+              <p class="text-[10px] text-stone-600">Auto-prices bulk surplus lots with DOA/parts safety margin &amp; break-even units.</p>
+            </div>
+            <button id="lotSplitterToggle" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">
+              Split Lot
+            </button>
+          </div>
+          <div id="lotSplitterBody" class="hidden space-y-2.5 pt-2 border-t border-amber-200/80">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="splitQtyInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Qty in Lot</label>
+                <input id="splitQtyInput" type="number" min="2" step="1" value="5" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="splitWorkPctInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Working %</label>
+                <input id="splitWorkPctInput" type="number" min="10" max="100" step="5" value="75" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="splitUnitResaleInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Resale / Unit ($)</label>
+                <input id="splitUnitResaleInput" type="number" min="1" step="5" value="350" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums">
+              <span id="splitSummaryOut" class="font-semibold text-stone-700">Risk-adjusted resale: $1,422</span>
+              <span id="splitBreakEvenOut" class="px-2 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 font-bold">Sell 1 of 5 to break even</span>
+            </div>
           </div>
         </div>
 
@@ -636,6 +673,21 @@
         </div>
 
         <div id="expenseListContainer" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Profit Analytics: What Actually Makes You Money -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-stone-900">Source &amp; Velocity Analytics</h2>
+            <p class="text-[11px] text-stone-600">Double down on your highest-net Twin Cities sources and fastest-turning flips.</p>
+          </div>
+          <div class="flex items-center gap-1.5 tabular-nums">
+            <span id="avgDaysToSellBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap">Avg Turn: —</span>
+            <span id="channelSplitBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-100 text-lime-900 border border-lime-300 whitespace-nowrap">eBay 0% · Local 0%</span>
+          </div>
+        </div>
+        <div id="sourceAnalyticsContainer" class="space-y-1.5 tabular-nums"></div>
       </div>
 
       <!-- Reselling Listing & Offer Studio -->
@@ -1404,9 +1456,96 @@
 
       if (el('ledgerInvCount')) el('ledgerInvCount').textContent = `${inv.length} lot${inv.length === 1 ? '' : 's'}`;
       if (el('ledgerInvCost')) el('ledgerInvCost').textContent = `$${Math.round(invCost).toLocaleString()} invested`;
-      if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : ''}$${Math.round(pipeProfit).toLocaleString()}`;
-      if (el('ledgerSoldProfit')) el('ledgerSoldProfit').textContent = `${soldProfit >= 0 ? '+' : ''}$${Math.round(soldProfit).toLocaleString()}`;
+      if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(pipeProfit)).toLocaleString()}`;
+      if (el('ledgerSoldProfit')) el('ledgerSoldProfit').textContent = `${soldProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(soldProfit)).toLocaleString()}`;
       if (el('ledgerSoldCount')) el('ledgerSoldCount').textContent = `${sold.length} sold · ${mtdSold.length} MTD`;
+      renderProfitAnalytics(sold, inv);
+    }
+
+    const HOT_BRAND_RE = /\b(dji|autel|fluke|sonos|bose|nikon|sony|canon|getac|toughbook|milwaukee|dewalt|makita|cisco|ubiquiti|garmin|iridium|thermal|flir|oscilloscope|tektronix|shure|sennheiser|macbook|ipad|snap-on|zebra|starlink)\b/i;
+
+    function computeFlipScore(d, m, now = new Date()) {
+      if (!d || isCatalogDeal(d) || m.net <= 0) return 0;
+      // 1. ROI points (0–35)
+      const roiPts = Math.min(35, Math.max(0, (m.roi / 140) * 35));
+      // 2. Net dollar profit points (0–35, rewards $50/$200/$600+ flips)
+      const netPts = Math.min(35, Math.max(0, (Math.log10(Math.max(10, m.net)) - 1) * 18));
+      // 3. High-demand brand signal (0–20)
+      const brandPts = HOT_BRAND_RE.test(d.name || '') ? 20 : 6;
+      // 4. Urgency / Twin Cities local bonus (0–10)
+      let bonus = 0;
+      if (isClosingToday(d, now)) bonus += 6;
+      if (/minneapolis|st\.?\s*paul|saint paul|brooklyn park|plymouth|maple grove|eagan|bloomington|burnsville|roseville|mn/i.test(d.location || '')) bonus += 4;
+      return Math.min(100, Math.round(roiPts + netPts + brandPts + bonus));
+    }
+
+    function renderProfitAnalytics(sold, inv) {
+      const box = el('sourceAnalyticsContainer');
+      if (!box) return;
+      // Avg days-to-sell across sold flips with listedAt/boughtAt + soldAt
+      const turnDays = sold
+        .map((d) => {
+          const start = parseDeadlineDate(d.listedAt || d.boughtAt);
+          const end = parseDeadlineDate(d.soldAt);
+          if (!start || !end) return null;
+          return Math.max(0, Math.round((end.getTime() - start.getTime()) / 86400000));
+        })
+        .filter((v) => v !== null);
+      if (el('avgDaysToSellBadge')) {
+        if (turnDays.length) {
+          const avg = turnDays.reduce((a, b) => a + b, 0) / turnDays.length;
+          el('avgDaysToSellBadge').textContent = `Avg Turn: ${avg.toFixed(1)}d`;
+        } else {
+          el('avgDaysToSellBadge').textContent = 'Avg Turn: —';
+        }
+      }
+
+      // eBay vs Local Cash split
+      if (el('channelSplitBadge')) {
+        if (sold.length) {
+          const localCnt = sold.filter((d) => /fb|craigslist|local/i.test(d.soldChannel || '')).length;
+          const localPct = Math.round((localCnt / sold.length) * 100);
+          el('channelSplitBadge').textContent = `eBay ${100 - localPct}% · Local ${localPct}%`;
+        } else {
+          el('channelSplitBadge').textContent = 'eBay 0% · Local 0%';
+        }
+      }
+
+      const dataset = sold.length ? sold : inv;
+      const isRealized = sold.length > 0;
+      if (!dataset.length) {
+        box.innerHTML = '<p class="text-[11px] text-stone-500">Mark lots as <strong>Bought</strong>, <strong>Listed</strong>, or <strong>Sold</strong> to see which Twin Cities sources pay you the most per flip.</p>';
+        return;
+      }
+
+      const bySource = new Map();
+      dataset.forEach((d) => {
+        const key = d.platform || 'Other';
+        if (!bySource.has(key)) bySource.set(key, { platform: key, count: 0, net: 0 });
+        const row = bySource.get(key);
+        row.count += 1;
+        row.net += d.m.net;
+      });
+      const ranked = Array.from(bySource.values()).sort((a, b) => b.net - a.net).slice(0, 5);
+      const maxNet = Math.max(1, ...ranked.map((r) => Math.abs(r.net)));
+
+      box.innerHTML = `<p class="text-[10px] font-bold uppercase tracking-wider text-stone-500">${isRealized ? 'Realized Net by Source' : 'Pipeline Net by Source (mark Sold to track realized)'}</p>` +
+        ranked.map((r) => {
+          const avg = r.net / r.count;
+          const barW = Math.max(6, Math.round((Math.abs(r.net) / maxNet) * 100));
+          const netCls = r.net >= 0 ? 'text-lime-700' : 'text-rose-700';
+          return `
+            <div class="rounded-xl p-2 bg-amber-50/70 border border-amber-200/80 space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-stone-800">${escapeHtml(r.platform)} <span class="font-normal text-stone-500">(${r.count} ${r.count === 1 ? 'flip' : 'flips'} · avg ${avg >= 0 ? '+' : '-'}$${Math.round(Math.abs(avg))})</span></span>
+                <span class="font-extrabold ${netCls}">${r.net >= 0 ? '+' : '-'}$${Math.round(Math.abs(r.net)).toLocaleString()}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-amber-200/60 overflow-hidden">
+                <div class="h-full rounded-full ${r.net >= 0 ? 'bg-lime-600' : 'bg-rose-500'}" style="width: ${barW}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
     }
 
     function renderDealList() {
@@ -1437,15 +1576,20 @@
         return [d.name, d.id, d.location, d.platform, d.note, d.sku].join(' ').toLowerCase().includes(q);
       });
 
-      filtered = filtered.map((d) => ({
-        ...d,
-        m: dealMetrics(d),
-        _expired: isLotExpired(d, now),
-        _closingToday: isClosingToday(d, now),
-        _catalog: isCatalogDeal(d),
-        _velocity: getVelocityAction(d, now)
-      }));
-      if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
+      filtered = filtered.map((d) => {
+        const m = dealMetrics(d);
+        return {
+          ...d,
+          m,
+          _expired: isLotExpired(d, now),
+          _closingToday: isClosingToday(d, now),
+          _catalog: isCatalogDeal(d),
+          _velocity: getVelocityAction(d, now),
+          _score: computeFlipScore(d, m, now)
+        };
+      });
+      if (sortBy === 'score') filtered.sort((a, b) => (b._catalog ? -1 : b._score) - (a._catalog ? -1 : a._score));
+      else if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
       else if (sortBy === 'profit') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.net) - (a._catalog ? -1e9 : a.m.net));
       else if (activeFilter === 'Expired') {
         filtered.sort((a, b) => String(b.deadline || '').localeCompare(String(a.deadline || '')));
@@ -1464,7 +1608,7 @@
       el('expiredCountBadge').textContent = String(expiredLots.length);
       if (el('actionCountBadge')) el('actionCountBadge').textContent = String(actionLots.length);
       el('statTotalLots').textContent = String(active.length);
-      el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '') + '$' + Math.round(totalProfit).toLocaleString();
+      el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '-') + '$' + Math.round(Math.abs(totalProfit)).toLocaleString();
       el('statAvgRoi').textContent = `${avgRoi.toFixed(0)}%`;
       el('statClosingToday').textContent = String(closingToday);
       updateResellLedger();
@@ -1494,6 +1638,9 @@
       const statusOptions = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed'];
       container.innerHTML = expiredBanner + filtered.map((d) => {
         const profitColor = d._expired ? 'text-stone-500' : (d.m.net >= 0 ? 'text-lime-700' : 'text-rose-700');
+        const scorePill = !d._catalog && !d._expired && d._score >= 50
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${d._score >= 75 ? 'bg-amber-400 text-amber-950' : 'bg-lime-100 text-lime-900 border border-lime-300'}" title="Flip Score (ROI + Net $ + Brand Demand)">${d._score >= 75 ? 'HOT ' : 'Score '}${d._score}</span>`
+          : '';
         const urgentPill = d._expired
           ? `<span class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-bold">ENDED</span>`
           : (d._closingToday && d.status === 'Watching'
@@ -1564,6 +1711,7 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
+                  ${scorePill}
                   ${urgentPill}
                   ${velocityPill}
                   ${skuPill}
@@ -2020,14 +2168,80 @@
       });
     });
 
+    let lotSplitterOpen = false;
+    function calcLotSplitter(syncResale) {
+      const qty = Math.max(2, Math.round(parseFloat(el('splitQtyInput').value) || 2));
+      const workPct = Math.min(100, Math.max(10, parseFloat(el('splitWorkPctInput').value) || 75)) / 100;
+      const unitResale = Math.max(1, parseFloat(el('splitUnitResaleInput').value) || 0);
+      const workingUnits = qty * workPct;
+      const partsUnits = qty - workingUnits;
+      // Working units sell at 100%, remaining DOA/parts units recover ~25%
+      const riskAdjResale = Math.round(workingUnits * unitResale + partsUnits * unitResale * 0.25);
+      if (syncResale) {
+        el('aucResale').value = riskAdjResale;
+        calcAuction();
+      }
+      const bid = Math.max(0, parseFloat(el('aucCurrentBid').value) || 0);
+      const bpPct = Math.max(0, parseFloat(el('aucBp').value) || 0) / 100;
+      const inbound = Math.max(0, parseFloat(el('aucInbound').value) || 0);
+      const feePct = Math.max(0, parseFloat(el('aucSellFeePct').value) || 0) / 100;
+      const outbound = Math.max(0, parseFloat(el('aucOutbound').value) || 0);
+      const landed = bid * (1 + bpPct) * (1 + taxRate()) + inbound;
+      const netPerUnit = Math.max(1, unitResale * (1 - feePct) - (outbound / qty));
+      const breakEvenUnits = landed > 0 ? Math.min(qty, Math.ceil(landed / netPerUnit)) : 1;
+      const pureProfitUnits = Math.max(0, Math.floor(workingUnits) - breakEvenUnits);
+      el('splitSummaryOut').textContent = `Risk-adj resale: ${fmt(riskAdjResale)} (${workingUnits.toFixed(1)} good + ${partsUnits.toFixed(1)} parts)`;
+      el('splitBreakEvenOut').textContent = `Sell ${breakEvenUnits} of ${qty} to break even${pureProfitUnits > 0 ? ' · ' + pureProfitUnits + ' pure profit' : ''}`;
+    }
+
+    if (el('lotSplitterToggle')) {
+      el('lotSplitterToggle').addEventListener('click', () => {
+        lotSplitterOpen = !lotSplitterOpen;
+        el('lotSplitterBody').classList.toggle('hidden', !lotSplitterOpen);
+        el('lotSplitterToggle').textContent = lotSplitterOpen ? 'Hide Splitter' : 'Split Lot';
+        if (lotSplitterOpen) calcLotSplitter(true);
+      });
+    }
+    ['splitQtyInput', 'splitWorkPctInput', 'splitUnitResaleInput'].forEach((id) => {
+      if (el(id)) el(id).addEventListener('input', () => calcLotSplitter(true));
+    });
+
     ['aucCurrentBid', 'aucResale', 'aucBp', 'aucInbound', 'aucSellFeePct', 'aucOutbound', 'aucTargetRoi', 'aucSizeCheck']
-      .forEach((id) => el(id).addEventListener('input', calcAuction));
+      .forEach((id) => el(id).addEventListener('input', () => {
+        calcAuction();
+        if (lotSplitterOpen && id !== 'aucResale') calcLotSplitter(false);
+      }));
     ['thriftBuyPrice', 'thriftResale', 'thriftChannel', 'thriftShip', 'thriftSpot', 'thriftSpeed', 'thriftSizeCheck']
       .forEach((id) => el(id).addEventListener('input', calcThrift));
 
     el('listSearchInput').addEventListener('input', renderDealList);
     el('listPlatformSelect').addEventListener('change', renderDealList);
     el('listSortSelect').addEventListener('change', renderDealList);
+
+    if (el('buildRouteBtn')) {
+      el('buildRouteBtn').addEventListener('click', () => {
+        const now = new Date();
+        const bought = deals.filter((d) => d.status === 'Bought');
+        const pool = bought.length ? bought : deals.filter((d) => (d.status === 'Watching' || d.status === 'Bid Placed') && !isLotExpired(d, now));
+        const cleanLoc = (d) => {
+          if (d.platform === 'ShopGoodwill MN') return '10501 Winnetka Ave N, Brooklyn Park, MN';
+          if (d.platform === 'UMN ReUse') return '883 29th Ave SE, Minneapolis, MN';
+          const raw = String(d.location || '').replace(/\([^)]*\)/g, '').trim();
+          if (!raw || /verify|ship|trunk|poly/i.test(raw)) return '';
+          return /mn\b|minnesota/i.test(raw) ? raw : `${raw}, MN`;
+        };
+        const stops = Array.from(new Set(pool.map(cleanLoc).filter(Boolean))).slice(0, 8);
+        if (!stops.length) {
+          showToast('No local MN pickup addresses found yet');
+          return;
+        }
+        const dest = encodeURIComponent(stops[stops.length - 1]);
+        const waypoints = stops.length > 1 ? '&waypoints=' + encodeURIComponent(stops.slice(0, -1).join('|')) : '';
+        const url = `https://www.google.com/maps/dir/?api=1&destination=${dest}${waypoints}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast(`Opened ${stops.length}-stop Twin Cities pickup route`);
+      });
+    }
     document.querySelectorAll('.filter-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         activeFilter = chip.dataset.filter;

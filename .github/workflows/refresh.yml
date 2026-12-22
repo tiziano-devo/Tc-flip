@@ -2,8 +2,8 @@ name: Refresh TC Flip Scout Deals
 
 on:
   schedule:
-    # Twice daily: 06:00 & 18:00 UTC (midnight & noon CST)
-    - cron: '0 6,18 * * *'
+    # Every 4 hours UTC (6x/day) for faster Twin Cities drop & closing-soon alerts
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions:
