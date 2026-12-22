@@ -1,4 +1,4 @@
-"""Twin Cities Flip Scout v3.1 - automated 12-hour feed + trend-aware query builder.
+"""Twin Cities Flip Scout v3.2 - automated 12-hour feed + trend-aware query builder.
 
 Fetches public surplus listings for Minnesota (GovDeals, MNBid, Public Surplus),
 discovers trending/seasonal small-item flip queries (core evergreens + seasonal
@@ -30,10 +30,16 @@ BULKY_KEYWORDS = re.compile(
     r"snowmobile|pallet|pallets|flooring|i-beam|beam|container|chiller|"
     r"generator|welder|compressor|scissor lift|boom lift|crane|desk|"
     r"cabinet|chair|chairs|table|tables|mattress|sofa|land|parcel|"
-    r"real estate|building|groomer|bus|ambulance|fire truck|couch|dresser|"
-    r"refrigerator|fridge|washer|dryer|freezer|piano|treadmill|elliptical)\b",
+    r"real estate|tax[\s-]?forfeit(?:ure)?|building|groomer|bus|ambulance|"
+    r"fire truck|couch|dresser|refrigerator|fridge|washer|dryer|freezer|"
+    r"piano|treadmill|elliptical|floor stripper|burnisher|scrubber|"
+    r"sierra|silverado|taurus|camry|rogue|durango|impala|charger|explorer|"
+    r"escape|tahoe|suburban|expedition|equinox|traverse|f-?150|f-?250|f-?350|"
+    r"2500hd|1500hd|4x4|4wd|awd|outboard|super duty)\b|\b\d{1,3},\d{3}\s*mi\b",
     re.I,
 )
+
+EXCLUDED_CATEGORIES = {"vehicles", "real estate", "furniture"}
 
 SOURCES = [
     ("GovDeals", 12.5, "https://govauctions.app/platforms/govdeals/minnesota"),
@@ -112,6 +118,50 @@ def stable_id(prefix: str, url: str) -> str:
     return f"{prefix}-{digest}"
 
 
+def resolve_bp(platform: str, title: str, default_bp: float) -> float:
+    if platform == "GovDeals":
+        if re.search(r"\bgetac\b", title, re.I):
+            return 13.5
+        if re.search(r"\busps\b", title, re.I):
+            return 10.0
+    return default_bp
+
+
+def parse_auction_card(link) -> Tuple[str, float, str, str, str]:
+    """Extract (title, bid, category, location, bids_label) from one auction <a> card."""
+    parts = [
+        " ".join(html_lib.unescape(s).split())
+        for s in link.stripped_strings
+    ]
+    parts = [p for p in parts if p and p != "·"]
+    joined = " ".join(parts)
+
+    price_idx = next((i for i, p in enumerate(parts) if "$" in p and parse_price(p) > 0), -1)
+    if price_idx >= 0:
+        title = " ".join(parts[:price_idx]).strip() or parts[0]
+        bid = parse_price(parts[price_idx])
+        meta = parts[price_idx + 1 :]
+    else:
+        title = joined
+        bid = parse_price(joined)
+        # Only inspect parent if it isolates this single auction card
+        if bid <= 0 and link.parent is not None:
+            sibling_links = [
+                a for a in link.parent.find_all("a", href=True)
+                if "/auction/" in a["href"] and "_honeypot" not in a["href"]
+            ]
+            if len(sibling_links) == 1:
+                parent_text = " ".join(html_lib.unescape(link.parent.get_text(" ", strip=True)).split())
+                bid = parse_price(parent_text)
+        meta = []
+
+    category = meta[0] if meta and not re.search(r"\bMN\b|\bbids?\b", meta[0], re.I) else ""
+    location = next((p for p in meta if re.search(r",\s*MN\b|^MN$", p)), "Minnesota (verify pickup)")
+    bids_match = re.search(r"\b(\d+\s+bids?)\b", joined, re.I)
+    bids_label = bids_match.group(1) if bids_match else ""
+    return title, bid, category, location, bids_label
+
+
 def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
     items: List[Dict] = []
     try:
@@ -126,22 +176,23 @@ def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
 
     for link in soup.find_all("a", href=True):
         href = link["href"]
-        if "/auction/" not in href:
-            continue
-        title = " ".join(link.get_text(" ", strip=True).split())
-        if not title or len(title) < 5 or title in seen:
-            continue
-        if BULKY_KEYWORDS.search(title):
+        if "/auction/" not in href or "_honeypot" in href:
             continue
 
-        parent_text = " ".join(link.parent.get_text(" ", strip=True).split())
-        bid = parse_price(parent_text)
-        if bid <= 0 or bid > MAX_BID_USD:
+        title, bid, category, location, bids_label = parse_auction_card(link)
+        if not title or len(title) < 5 or title in seen:
+            continue
+        if category.strip().lower() in EXCLUDED_CATEGORIES:
+            continue
+        if BULKY_KEYWORDS.search(f"{title} {category}"):
+            continue
+        if bid <= 0 or bid >= MAX_BID_USD:
             continue
 
         seen.add(title)
         full_url = href if href.startswith("http") else f"https://govauctions.app{href}"
         est_resale = round(bid * 2.0, 2)
+        bid_note = f" ({bids_label})" if bids_label else ""
 
         items.append({
             "id": stable_id(platform[:3].upper(), full_url),
@@ -149,20 +200,20 @@ def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
             "status": "Watching",
             "name": title[:95],
             "platform": platform,
-            "location": "Minnesota (verify pickup)",
+            "location": location,
             "deadline": (datetime.now(timezone.utc) + timedelta(days=7)).strftime("%Y-%m-%d 23:59"),
             "deadlineLabel": "Verify close on listing",
             "closingToday": False,
             "bid": bid,
             "maxBid": round(bid * 1.25, 2),
-            "bp": default_bp,
+            "bp": resolve_bp(platform, title, default_bp),
             "taxExempt": False,
             "inbound": 0,
             "resale": est_resale,
             "sellFeePct": 13.25,
             "outbound": 20,
             "size": "Verify trunk fit",
-            "note": f"Auto-fetched from {platform} — check _sop=15 eBay comps before bidding",
+            "note": f"Auto-fetched from {platform}{bid_note} — check _sop=15 eBay comps before bidding",
             "url": full_url,
         })
     return items[:12]
