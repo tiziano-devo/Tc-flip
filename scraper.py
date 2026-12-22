@@ -104,7 +104,7 @@ RESALE_SIGNAL_PATTERNS: List[Tuple[str, str]] = [
     (r"\bubiquiti|unifi\b", "ubiquiti"),
     (r"\bmikrotik\b", "mikrotik"),
     (r"\bcisco\b", "cisco switch"),
-    (r"\bflir\b", "flir camera"),
+    (r"\bflir|thermal\s+(?:camera|imaging|drone)|scott\s+safety\b", "thermal camera"),
     (r"\btrimble\b", "trimble gps"),
     (r"\bzebra\b", "zebra printer"),
     (r"\ballen[\s-]?bradley\b", "allen bradley"),
@@ -114,21 +114,27 @@ RESALE_SIGNAL_PATTERNS: List[Tuple[str, str]] = [
     (r"\bmakita\b", "makita"),
     (r"\bmilwaukee\b", "milwaukee m18"),
     (r"\bdewalt\b", "dewalt 20v"),
+    (r"\bsnap[\s-]?on|klein\s+tools\b", "snap-on tools"),
     (r"\bcanon\s+toner\b", "canon toner"),
-    (r"\bcanon\s+(?:eos|rf|ef|lens|camera)\b", "canon lens"),
-    (r"\bnikon\b", "nikon lens"),
-    (r"\bsony\s+(?:a7|alpha|lens|fx|g\s?master)\b", "sony lens"),
+    (r"\bcanon\s+(?:eos|rf|ef|lens|camera|35mm|slr)\b", "canon camera"),
+    (r"\bnikon\b", "nikon camera"),
+    (r"\bsony\b", "sony audio/cam"),
+    (r"\bbose\b", "bose speaker"),
     (r"\bdji|autel\b", "dji drone"),
-    (r"\bgarmin\b", "garmin gps"),
-    (r"\bapc\s+(?:ups|smart[\s-]?ups)?\b", "apc ups"),
+    (r"\bgarmin\b", "garmin watch"),
+    (r"\bapc\s+(?:ups|smart[\s-]?ups|back[\s-]?ups)?\b", "apc ups"),
     (r"\bcyberpower\b", "cyberpower ups"),
     (r"\bstarlink\b", "starlink"),
-    (r"\bplaystation|ps5|nintendo switch|xbox\b", "nintendo switch"),
+    (r"\bplaystation|ps5|nintendo|xbox\b", "nintendo switch"),
     (r"\bipad|macbook\b", "ipad pro"),
     (r"\bsteam deck\b", "steam deck"),
     (r"\bsonos\b", "sonos"),
     (r"\bshure|sennheiser\b", "shure mic"),
-    (r"\bpanasonic\s+toughbook|toughbook\b", "toughbook"),
+    (r"\bpanasonic\s+toughbook|toughbook|getac\b", "rugged tablet"),
+    (r"\belitebook|thinkpad\b", "business laptop"),
+    (r"\bseiko|citizen\s+eco|bulova\b", "seiko watch"),
+    (r"\bpyrex|le\s+creuset|kitchenaid|vitamix|dyson\b", "kitchen/home pro"),
+    (r"\blego|pokemon\b", "lego / pokemon"),
 ]
 
 MAX_BID_USD = 5000.0
@@ -274,39 +280,39 @@ def fetch_google_trends_signals() -> List[str]:
     return found
 
 
-def mine_market_signals(titles: List[str]) -> List[str]:
-    """Count resellable high-margin gear keywords appearing in live auction titles."""
+def mine_market_signals(titles: List[str]) -> List[Tuple[str, int]]:
+    """Count resellable high-margin gear keywords appearing in live MN auction & Goodwill titles."""
     counts: Counter = Counter()
     for title in titles:
         for pattern, canonical in RESALE_SIGNAL_PATTERNS:
             if re.search(pattern, title, re.I):
                 counts[canonical] += 1
-    return [kw for kw, _ in counts.most_common(6)]
+    return counts.most_common(8)
 
 
 def build_trending_queries(live_titles: List[str], now_utc: datetime) -> List[Dict]:
-    """Build deduplicated, tagged search query list (up to 12 items)."""
+    """Build deduplicated, tagged search query list (up to 16 items, live signals first)."""
     seen = set()
     queries: List[Dict] = []
 
     def add_q(q: str, tag: str, reason: str) -> None:
         key = q.strip().lower()
-        if not key or key in seen or len(queries) >= 12:
+        if not key or key in seen or len(queries) >= 16:
             return
         seen.add(key)
         queries.append({"q": q.strip(), "tag": tag, "reason": reason})
 
-    # 1. Core proven flips
-    for q in CORE_QUERIES:
-        add_q(q, "core", "Evergreen high-margin flip")
+    # 1. Live signals mined from today's MN surplus & ShopGoodwill titles
+    for q, cnt in mine_market_signals(live_titles):
+        add_q(q, "live", f"{cnt} active MN lot{'s' if cnt != 1 else ''} in today's feed")
 
     # 2. Live signals from Google Trends RSS (gear-filtered)
     for q in fetch_google_trends_signals():
         add_q(q, "live", "Google Trends US tech/gear spike")
 
-    # 3. Live signals mined from today's MN surplus titles
-    for q in mine_market_signals(live_titles):
-        add_q(q, "live", "Active in today's MN surplus feed")
+    # 3. Core proven flips
+    for q in CORE_QUERIES:
+        add_q(q, "core", "Evergreen high-margin flip")
 
     # 4. Month-aware Twin Cities seasonal rotation
     seasonal = SEASONAL_BY_MONTH.get(now_utc.month, SEASONAL_BY_MONTH[12])
