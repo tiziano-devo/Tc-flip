@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324180E'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FBBF24'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2324180E'/%3E%3C/svg%3E" />
   <title>Twin Cities Flip Scout — All-in-One Tracker</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -115,8 +116,8 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.2</span>
+              <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.2</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -134,8 +135,8 @@
 
       <!-- Primary Navigation Tabs -->
       <nav class="nav-shell grid grid-cols-4 gap-1 p-1 rounded-2xl" role="tablist" aria-label="App views">
-        <button id="tabList" type="button" role="tab" aria-selected="true" class="tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-sm">
-          Watchlist <span id="listCountBadge" class="ml-0.5 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-amber-950 font-extrabold">0</span>
+        <button id="tabList" type="button" role="tab" aria-selected="true" class="tab-btn py-2 px-1 sm:px-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-sm">
+          <span class="inline-flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap">Watchlist <span id="listCountBadge" class="inline-flex items-center justify-center px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] leading-none rounded-full bg-amber-400 text-amber-950 font-extrabold">0</span></span>
         </button>
         <button id="tabLocal" type="button" role="tab" aria-selected="false" class="tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-200 hover:text-white hover:bg-white/10">
           Local / FB
@@ -150,7 +151,7 @@
     </div>
 
     <!-- Smart Photo & Comps Lookup Card (shown on Auction & Thrift tabs) -->
-    <section id="lookupCard" class="hidden bg-white border border-slate-200 rounded-2xl p-4 mb-4 shadow-sm space-y-3">
+    <section id="lookupCard" class="hidden glass-panel rounded-2xl p-4 mb-4 space-y-3">
       <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
         <label for="photoInput" class="relative w-full sm:w-28 h-24 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 hover:border-slate-400 transition flex flex-col items-center justify-center cursor-pointer overflow-hidden shrink-0">
           <img id="photoPreview" alt="Scanned item preview" class="hidden w-full h-full object-cover" />
@@ -167,7 +168,7 @@
         <div class="flex-1 min-w-0 space-y-2">
           <div>
             <label for="itemNameInput" class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Item / Lot Name</label>
-            <input id="itemNameInput" type="text" value="Lot of 10 NEW HP 508X LaserJet Toner" placeholder="e.g., Iridium 9555 Satellite Phone" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="itemNameInput" type="text" value="Lot of 10 NEW HP 508X LaserJet Toner" placeholder="e.g., Iridium 9555 Satellite Phone" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] text-slate-500">Clean query:</span>
@@ -175,19 +176,19 @@
             <button id="clearPhotoBtn" type="button" class="hidden ml-auto text-[11px] font-medium text-rose-600 hover:underline">Remove photo</button>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
-            <a id="ebaySoldLink" href="https://www.ebay.com/sch/i.html?_nkw=HP+508X+LaserJet+Toner&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-slate-800 transition">
+            <a id="ebaySoldLink" href="https://www.ebay.com/sch/i.html?_nkw=HP+508X+LaserJet+Toner&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-1.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-950 text-amber-50 hover:bg-amber-900 transition">
               eBay Sold ↗
             </a>
-            <a id="priceChartLink" href="https://www.pricecharting.com/search-products?q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+            <a id="priceChartLink" href="https://www.pricecharting.com/search-products?q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-1.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-100/70 text-amber-950 border border-amber-200 hover:bg-amber-100 transition">
               PriceCharting ↗
             </a>
-            <button id="openLensBtn" type="button" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-emerald-100 transition">
+            <button id="openLensBtn" type="button" class="text-center px-1.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
               Send to Lens
             </button>
           </div>
           <div id="lensUrlRow" class="hidden flex gap-1.5 pt-1">
-            <input id="lensImageUrlInput" type="url" placeholder="Paste auction image URL for direct Lens lookup..." class="flex-1 px-2.5 py-1 text-[11px] rounded-lg border border-emerald-200 bg-emerald-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <button id="launchLensUrlBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 whitespace-nowrap">Open Lens ↗</button>
+            <input id="lensImageUrlInput" type="url" placeholder="Paste auction image URL for direct Lens lookup..." class="flex-1 px-2.5 py-1 text-[11px] rounded-lg border border-lime-200 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="launchLensUrlBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lime-700 text-white hover:bg-lime-800 whitespace-nowrap">Open Lens ↗</button>
           </div>
           <p id="lensHintText" class="hidden text-[10px] text-slate-500">Web apps can't auto-upload local camera files into Google Lens. Paste an <strong>image URL</strong> above, or use your phone's Share sheet to send the snapped photo straight to the Google app.</p>
         </div>
@@ -195,10 +196,10 @@
 
       <!-- Inline Sold Comps Median Helper -->
       <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-        <input id="compsInput" type="text" placeholder="Paste 2–5 sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums" />
+        <input id="compsInput" type="text" placeholder="Paste 2–5 sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
         <div class="flex items-center justify-between sm:justify-end gap-2">
           <span id="compsResult" class="text-xs font-semibold text-slate-600 tabular-nums whitespace-nowrap">Median: —</span>
-          <button id="applyCompBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition whitespace-nowrap">
+          <button id="applyCompBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap">
             Use as Resale
           </button>
         </div>
@@ -230,14 +231,14 @@
       <!-- Filter & Search Controls -->
       <div class="glass-panel rounded-2xl p-3.5 space-y-3">
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, or city..." class="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, or city..." class="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           <div class="flex gap-2">
-            <select id="listSortSelect" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="listSortSelect" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="deadline">Sort: Deadline</option>
               <option value="roi">Sort: Highest ROI</option>
               <option value="profit">Sort: Highest Profit</option>
             </select>
-            <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 whitespace-nowrap" title="Fetch latest deals.json">
+            <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition btn-glow" title="Fetch latest deals.json">
               Sync Feed
             </button>
           </div>
@@ -260,11 +261,11 @@
 
     <!-- AUCTION MAX-BID PANEL -->
     <section id="panelAuction" class="hidden space-y-4">
-      <div id="auctionVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-emerald-50 border-emerald-200">
+      <div id="auctionVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div class="flex items-center gap-2 mb-1">
-              <span id="auctionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-600 text-white">STRONG FLIP</span>
+              <span id="auctionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-lime-700 text-white">STRONG FLIP</span>
               <span id="auctionSizeFlag" class="text-xs font-medium text-slate-600">Car trunk friendly</span>
             </div>
             <p class="text-xs text-slate-600 font-medium">Stop Bidding At (Target Max Bid)</p>
@@ -273,7 +274,7 @@
           <div class="text-right tabular-nums space-y-1">
             <div>
               <p class="text-[11px] text-slate-500 font-medium">Net Profit at Current Bid</p>
-              <p id="auctionNetProfitOut" class="text-xl font-bold text-emerald-700">+$966.24</p>
+              <p id="auctionNetProfitOut" class="text-xl font-bold text-lime-700">+$966.24</p>
             </div>
             <p id="auctionRoiOut" class="text-xs font-semibold text-slate-700">451.9% ROI · 10% BP</p>
           </div>
@@ -289,40 +290,41 @@
           </div>
           <div>
             <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Bid Cushion</p>
-            <p id="auctionCushionOut" class="text-sm font-bold text-emerald-700">+$677.00</p>
+            <p id="auctionCushionOut" class="text-sm font-bold text-lime-700">+$677.00</p>
           </div>
         </div>
       </div>
 
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button type="button" data-bp="12.5" data-plat="GovDeals" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-200 bg-slate-50 text-slate-700">GovDeals<br /><span class="font-normal text-[10px]">12.5% BP</span></button>
-          <button type="button" data-bp="10" data-plat="GovDeals USPS" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-900 bg-amber-950 text-amber-50">USPS<br /><span class="font-normal text-[10px]">10% BP</span></button>
-          <button type="button" data-bp="0" data-plat="MNBid" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-200 bg-slate-50 text-slate-700">MNBid<br /><span class="font-normal text-[10px]">0% BP</span></button>
-          <button type="button" data-bp="7" data-plat="Public Surplus" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-200 bg-slate-50 text-slate-700">Pub. Surplus<br /><span class="font-normal text-[10px]">~7% BP</span></button>
-          <button type="button" data-bp="10" data-plat="K-BID" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-200 bg-slate-50 text-slate-700 col-span-2 sm:col-span-1">K-BID<br /><span class="font-normal text-[10px]">10% BP</span></button>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          <button type="button" data-bp="12.5" data-plat="GovDeals" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">GovDeals<br /><span class="font-normal text-[10px]">12.5% BP</span></button>
+          <button type="button" data-bp="10" data-plat="GovDeals USPS" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-950 bg-amber-950 text-amber-50">USPS<br /><span class="font-normal text-[10px]">10% BP</span></button>
+          <button type="button" data-bp="0" data-plat="MNBid" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">MNBid<br /><span class="font-normal text-[10px]">0% BP</span></button>
+          <button type="button" data-bp="7" data-plat="Public Surplus" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">Pub. Surplus<br /><span class="font-normal text-[10px]">~7% BP</span></button>
+          <button type="button" data-bp="10" data-plat="K-BID" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">K-BID<br /><span class="font-normal text-[10px]">10% BP</span></button>
+          <button type="button" data-bp="13.5" data-plat="Getac / Comm" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">Getac / Comm<br /><span class="font-normal text-[10px]">13.5% BP</span></button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
             <label for="aucCurrentBid" class="block text-xs font-medium text-slate-600 mb-1">Current Bid ($)</label>
-            <input id="aucCurrentBid" type="number" min="0" step="1" value="180" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="aucCurrentBid" type="number" min="0" step="1" value="180" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="aucResale" class="block text-xs font-medium text-slate-600 mb-1">Est. Sold Price ($)</label>
-            <input id="aucResale" type="number" min="0" step="5" value="1400" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="aucResale" type="number" min="0" step="5" value="1400" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="aucBp" class="block text-xs font-medium text-slate-600 mb-1">Buyer's Prem. (%)</label>
-            <input id="aucBp" type="number" min="0" max="30" step="0.5" value="10" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="aucBp" type="number" min="0" max="30" step="0.5" value="10" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="aucInbound" class="block text-xs font-medium text-slate-600 mb-1">Gas / Inbound Ship ($)</label>
-            <input id="aucInbound" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="aucInbound" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="aucSellFeePct" class="block text-xs font-medium text-slate-600 mb-1">Selling Fee (%)</label>
-            <select id="aucSellFeePct" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="aucSellFeePct" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="13.25" selected>eBay (~13.25%)</option>
               <option value="10">Mercari (~10%)</option>
               <option value="5">FB Shipped (5%)</option>
@@ -331,7 +333,7 @@
           </div>
           <div>
             <label for="aucOutbound" class="block text-xs font-medium text-slate-600 mb-1">Outbound Ship/Prep ($)</label>
-            <input id="aucOutbound" type="number" min="0" step="1" value="35" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="aucOutbound" type="number" min="0" step="1" value="35" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
         </div>
 
@@ -341,11 +343,11 @@
               <label for="aucTargetRoi">Target Min ROI</label>
               <span id="aucTargetRoiLabel" class="font-bold text-slate-900 tabular-nums">30%</span>
             </div>
-            <input id="aucTargetRoi" type="range" min="10" max="150" step="5" value="30" class="w-full accent-emerald-600" />
+            <input id="aucTargetRoi" type="range" min="10" max="150" step="5" value="30" class="w-full accent-amber-500" />
           </div>
           <div>
             <label for="aucSizeCheck" class="block text-xs font-medium text-slate-600 mb-1">Trunk / Storage Fit</label>
-            <select id="aucSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="aucSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="Small parcel (shelf/box)">Small parcel (shelf / box)</option>
               <option value="Car trunk friendly" selected>Car trunk friendly</option>
               <option value="Too bulky (skip)">Too bulky (needs truck/storage)</option>
@@ -353,7 +355,7 @@
           </div>
           <div>
             <label for="aucDeadline" class="block text-xs font-medium text-slate-600 mb-1">Deadline (optional)</label>
-            <input id="aucDeadline" type="text" placeholder="e.g., Dec 18 11:48 AM" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="aucDeadline" type="text" placeholder="e.g., Dec 18 11:48 AM" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
         </div>
 
@@ -385,15 +387,15 @@
           <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Tested power-on &amp; cords accounted</span></label>
         </div>
       </div>
-      <div id="thriftVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-emerald-50 border-emerald-200">
+      <div id="thriftVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div class="flex items-center gap-2 mb-1">
-              <span id="thriftBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-600 text-white">BUY IT</span>
+              <span id="thriftBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-lime-700 text-white">BUY IT</span>
               <span id="thriftSpotTag" class="text-xs font-medium text-slate-600">UMN ReUse Program</span>
             </div>
             <p class="text-xs text-slate-600 font-medium">Estimated Net Profit</p>
-            <p id="thriftNetOut" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-700 tabular-nums">+$56.40</p>
+            <p id="thriftNetOut" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-lime-700 tabular-nums">+$56.40</p>
           </div>
           <div class="text-right tabular-nums space-y-1">
             <div>
@@ -414,7 +416,7 @@
           </div>
           <div>
             <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Sell-Through</p>
-            <p id="thriftStrOut" class="text-sm font-bold text-emerald-700">Fast</p>
+            <p id="thriftStrOut" class="text-sm font-bold text-lime-700">Fast</p>
           </div>
         </div>
       </div>
@@ -423,15 +425,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
             <label for="thriftBuyPrice" class="block text-xs font-medium text-slate-600 mb-1">Shelf / Bin Price ($)</label>
-            <input id="thriftBuyPrice" type="number" min="0" step="0.5" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="thriftBuyPrice" type="number" min="0" step="0.5" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="thriftResale" class="block text-xs font-medium text-slate-600 mb-1">Est. Sold Price ($)</label>
-            <input id="thriftResale" type="number" min="0" step="1" value="85" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="thriftResale" type="number" min="0" step="1" value="85" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="thriftChannel" class="block text-xs font-medium text-slate-600 mb-1">Selling Channel</label>
-            <select id="thriftChannel" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="thriftChannel" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="13.25" selected>eBay (~13.25%)</option>
               <option value="10">Mercari (~10%)</option>
               <option value="0">FB Marketplace (0%)</option>
@@ -440,11 +442,11 @@
           </div>
           <div>
             <label for="thriftShip" class="block text-xs font-medium text-slate-600 mb-1">Ship / Parts / Prep ($)</label>
-            <input id="thriftShip" type="number" min="0" step="1" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="thriftShip" type="number" min="0" step="1" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="thriftSpot" class="block text-xs font-medium text-slate-600 mb-1">Sourcing Spot</label>
-            <select id="thriftSpot" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="thriftSpot" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="St. Paul Goodwill Bins">St. Paul Goodwill Bins</option>
               <option value="UMN ReUse Program" selected>UMN ReUse Program</option>
               <option value="K-BID Small Lot">K-BID Small Lot</option>
@@ -454,7 +456,7 @@
           </div>
           <div>
             <label for="thriftSpeed" class="block text-xs font-medium text-slate-600 mb-1">Sell-Through Speed</label>
-            <select id="thriftSpeed" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="thriftSpeed" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="Fast" selected>Fast (50%+ sold)</option>
               <option value="Medium">Medium (25–50%)</option>
               <option value="Slow">Slow (&lt;25%)</option>
@@ -465,7 +467,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="thriftSizeCheck" class="block text-xs font-medium text-slate-600 mb-1">Size / Trunk Check</label>
-            <select id="thriftSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="thriftSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="Poly mailer / small box" selected>Poly mailer / small box</option>
               <option value="Car trunk friendly">Car trunk friendly</option>
               <option value="Too bulky (skip)">Too bulky (skip)</option>
@@ -473,7 +475,7 @@
           </div>
           <div>
             <label for="thriftCondition" class="block text-xs font-medium text-slate-600 mb-1">Condition Note</label>
-            <input id="thriftCondition" type="text" placeholder="e.g., Untested, needs 12V brick" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="thriftCondition" type="text" placeholder="e.g., Untested, needs 12V brick" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
         </div>
 
@@ -483,14 +485,14 @@
       </div>
 
       <!-- Local Hours Card -->
-      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
         <div class="bg-white/5 rounded-xl p-3">
-          <p class="font-semibold text-emerald-400">UMN ReUse Program</p>
+          <p class="font-semibold text-amber-300">UMN ReUse Program</p>
           <p class="text-slate-200">883 29th Ave SE, Minneapolis</p>
           <p class="mt-0.5 text-slate-400">Thu 8:30a–5p · Fri 8:30a–4p · Sat 10a–4p</p>
         </div>
         <div class="bg-white/5 rounded-xl p-3">
-          <p class="font-semibold text-emerald-400">Goodwill Outlet (The Bins)</p>
+          <p class="font-semibold text-amber-300">Goodwill Outlet (The Bins)</p>
           <p class="text-slate-200">553 Fairview Ave N, Saint Paul</p>
           <p class="mt-0.5 text-slate-400">Mon–Fri 8a–6p · Sat–Sun 10a–6p</p>
         </div>
@@ -507,7 +509,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <label for="localMaxPrice" class="text-[11px] font-semibold text-slate-600">Max $</label>
-            <input id="localMaxPrice" type="number" min="10" max="5000" step="25" value="450" class="w-20 px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="localMaxPrice" type="number" min="10" max="5000" step="25" value="450" class="w-20 px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
         </div>
 
@@ -516,8 +518,8 @@
             <span id="trendStatusText">Trends: seasonal + core defaults</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <input id="customKeywordInput" type="text" placeholder="Pin keyword (e.g. garmin)" class="w-36 sm:w-44 px-2 py-1 text-[11px] rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <button id="addKeywordBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition">+ Pin</button>
+            <input id="customKeywordInput" type="text" placeholder="Pin keyword..." class="w-32 sm:w-44 px-2 py-1 text-[11px] rounded-lg border border-amber-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="addKeywordBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-950 hover:bg-amber-900 text-amber-50 text-[11px] font-semibold whitespace-nowrap transition">+ Pin</button>
             <button id="resetKeywordsBtn" type="button" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-[11px] font-semibold transition">Reset</button>
           </div>
         </div>
@@ -525,7 +527,7 @@
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Craigslist Minneapolis (Save for Email Alerts)</p>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300">Auto-RSS Ready</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Auto-RSS Ready</span>
           </div>
           <div id="clChipsContainer" class="flex flex-wrap gap-1.5"></div>
           <p class="text-[10px] text-slate-500">Tip: Open a search on Craigslist and tap <strong>save search</strong> → enable email alerts to get instant Gmail pings with exact prices &amp; links.</p>
@@ -534,7 +536,7 @@
         <div class="pt-3 border-t border-slate-100 space-y-2">
           <div class="flex items-center justify-between">
             <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Facebook Marketplace (Twin Cities)</p>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">Use Native Push</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Use Native Push</span>
           </div>
           <div id="fbChipsContainer" class="flex flex-wrap gap-1.5"></div>
           <p class="text-[10px] text-slate-500">In the FB app, tap <strong>Notify me</strong> on your favorite keywords for instant phone alerts — then paste great finds below.</p>
@@ -545,25 +547,25 @@
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-slate-900">+ Add FB / Craigslist Find</h2>
-          <span id="localQuickVerdict" class="text-[11px] font-bold text-emerald-700 tabular-nums">Net: —</span>
+          <span id="localQuickVerdict" class="text-[11px] font-bold text-lime-700 tabular-nums">Net: —</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="localFindTitle" type="text" placeholder="Item title (e.g., CyberPower CP1500PFCLCD UPS)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <select id="localFindPlatform" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input id="localFindTitle" type="text" placeholder="Item title (e.g., CyberPower CP1500PFCLCD UPS)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <select id="localFindPlatform" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option value="FB Marketplace" selected>FB Marketplace</option>
             <option value="Craigslist">Craigslist</option>
           </select>
-          <input id="localFindLoc" type="text" placeholder="City / area (e.g., Roseville, MN)" class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="localFindLoc" type="text" placeholder="City / area (e.g., Roseville, MN)" class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           <div>
             <label for="localFindAsk" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Asking / Offer Price ($)</label>
-            <input id="localFindAsk" type="number" min="0" step="1" placeholder="60" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="localFindAsk" type="number" min="0" step="1" placeholder="60" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div>
             <label for="localFindResale" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Est. Resale ($)</label>
-            <input id="localFindResale" type="number" min="0" step="1" placeholder="160" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="localFindResale" type="number" min="0" step="1" placeholder="160" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
-          <input id="localFindUrl" type="url" placeholder="Listing URL (https://...)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <input id="localFindNote" type="text" placeholder="Condition / test notes (optional)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="localFindUrl" type="url" placeholder="Listing URL (https://...)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="localFindNote" type="text" placeholder="Condition / test notes (optional)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div class="flex flex-wrap gap-2 pt-1">
           <a id="localEbayCheckBtn" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition">
@@ -589,11 +591,11 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <select id="promptStyle" class="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 focus:outline-none focus:ring-2 focus:ring-emerald-400"></select>
-          <input id="promptItem" type="text" placeholder="Item (e.g., Sonos Amp G1)" value="Sonos Amp" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-          <input id="promptWindow" type="text" placeholder="Pickup area / window (e.g., Saint Paul, today after 5)" value="today after 5 PM near Saint Paul" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-          <input id="promptAsk" type="number" min="0" step="5" value="250" placeholder="Asking / List Price ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-400" />
-          <input id="promptOffer" type="number" min="0" step="5" value="175" placeholder="Your Offer / Target ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+          <select id="promptStyle" class="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
+          <input id="promptItem" type="text" placeholder="Item (e.g., Sonos Amp G1)" value="Sonos Amp" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="promptWindow" type="text" placeholder="Pickup area / window (e.g., Saint Paul, today after 5)" value="today after 5 PM near Saint Paul" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="promptAsk" type="number" min="0" step="5" value="250" placeholder="Asking / List Price ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="promptOffer" type="number" min="0" step="5" value="175" placeholder="Your Offer / Target ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
 
         <textarea id="promptOutput" rows="4" readonly class="w-full px-3 py-2.5 text-xs leading-relaxed rounded-xl bg-stone-950/80 border border-amber-500/30 text-amber-50 focus:outline-none"></textarea>
@@ -917,12 +919,12 @@
 
       const statusOptions = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed'];
       container.innerHTML = filtered.map((d) => {
-        const profitColor = d.m.net >= 0 ? 'text-emerald-700' : 'text-rose-700';
+        const profitColor = d.m.net >= 0 ? 'text-lime-700' : 'text-rose-700';
         const urgentPill = d.closingToday && d.status === 'Watching'
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">TODAY</span>`
           : '';
         const ebayQ = encodeURIComponent(cleanSearchTerm(d.name));
-        const soldLink = `<a href="https://www.ebay.com/sch/i.html?_nkw=${ebayQ}&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline">Sold ↗</a>`;
+        const soldLink = `<a href="https://www.ebay.com/sch/i.html?_nkw=${ebayQ}&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-lime-700 hover:text-lime-900 underline">Sold ↗</a>`;
         const linkHtml = (d.url
           ? `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-slate-700 hover:text-slate-900 underline">Listing ↗</a> `
           : '') + soldLink;
@@ -954,7 +956,7 @@
                 <select data-status-id="${escapeHtml(d.id)}" class="status-select px-2 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 bg-slate-50 text-slate-700 focus:outline-none">
                   ${statusOptions.map((st) => `<option value="${st}" ${d.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
-                <button type="button" data-load-id="${escapeHtml(d.id)}" class="load-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-emerald-100 transition">
+                <button type="button" data-load-id="${escapeHtml(d.id)}" class="load-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
                   Calc
                 </button>
                 <button type="button" data-del-id="${escapeHtml(d.id)}" class="del-btn p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete deal">
@@ -1021,10 +1023,9 @@
     function syncPlatformButtons() {
       document.querySelectorAll('.plat-btn').forEach((b) => {
         const isSel = b.dataset.plat === activePlatform;
-        const extra = b.dataset.plat === 'K-BID' ? ' col-span-2 sm:col-span-1' : '';
         b.className = isSel
-          ? 'plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-900 bg-amber-950 text-amber-50' + extra
-          : 'plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-slate-200 bg-slate-50 text-slate-700' + extra;
+          ? 'plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-950 bg-amber-950 text-amber-50'
+          : 'plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800 hover:bg-amber-100';
       });
     }
 
@@ -1073,11 +1074,11 @@
         netEl.className = 'text-xl font-bold text-rose-700';
         cushEl.className = 'text-sm font-bold text-rose-700';
       } else if (bid <= maxBid && netNow > 0) {
-        card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-emerald-50 border-emerald-200';
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-600 text-white';
+        card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-lime-700 text-white';
         badge.textContent = roiNow >= 60 ? 'STRONG FLIP' : 'GOOD BUY';
-        netEl.className = 'text-xl font-bold text-emerald-700';
-        cushEl.className = 'text-sm font-bold text-emerald-700';
+        netEl.className = 'text-xl font-bold text-lime-700';
+        cushEl.className = 'text-sm font-bold text-lime-700';
       } else if (netNow > 0) {
         card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-amber-50 border-amber-200';
         badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-600 text-white';
@@ -1131,11 +1132,11 @@
         netEl.className = 'text-3xl sm:text-4xl font-extrabold tracking-tight text-rose-700 tabular-nums';
         strEl.className = 'text-sm font-bold text-rose-700';
       } else if (net >= 25 && roi >= 100 && speed !== 'Slow') {
-        card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-emerald-50 border-emerald-200';
-        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-600 text-white';
+        card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-lime-700 text-white';
         badge.textContent = 'BUY IT';
-        netEl.className = 'text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-700 tabular-nums';
-        strEl.className = 'text-sm font-bold text-emerald-700';
+        netEl.className = 'text-3xl sm:text-4xl font-extrabold tracking-tight text-lime-700 tabular-nums';
+        strEl.className = 'text-sm font-bold text-lime-700';
       } else {
         card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-amber-50 border-amber-200';
         badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-600 text-white';
@@ -1169,10 +1170,10 @@
 
     el('st3ToggleBtn').addEventListener('click', () => {
       st3Exempt = !st3Exempt;
-      el('st3Dot').className = st3Exempt ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-slate-400';
+      el('st3Dot').className = st3Exempt ? 'w-2 h-2 rounded-full bg-lime-500' : 'w-2 h-2 rounded-full bg-slate-400';
       el('st3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : 'MN Tax 8%';
       el('st3ToggleBtn').className = st3Exempt
-        ? 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-800'
+        ? 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-lime-50 border-lime-300 text-lime-800'
         : 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm';
       calcAuction();
       calcThrift();
@@ -1442,7 +1443,7 @@
     }
 
     function tagBadgeHtml(tag) {
-      if (tag === 'live') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-emerald-100 text-emerald-800">LIVE</span>';
+      if (tag === 'live') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-lime-100 text-lime-800">LIVE</span>';
       if (tag === 'seasonal') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-amber-100 text-amber-800">SEASON</span>';
       if (tag === 'pinned') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-purple-100 text-purple-800">PIN</span>';
       return '';
@@ -1514,7 +1515,7 @@
         const roi = (net / ask) * 100;
         const out = el('localQuickVerdict');
         out.textContent = `Net: ${net >= 0 ? '+' : ''}${fmt(net)} (${roi.toFixed(0)}% ROI)`;
-        out.className = net >= 25 ? 'text-[11px] font-bold text-emerald-700 tabular-nums' : 'text-[11px] font-bold text-amber-700 tabular-nums';
+        out.className = net >= 25 ? 'text-[11px] font-bold text-lime-700 tabular-nums' : 'text-[11px] font-bold text-amber-700 tabular-nums';
       } else {
         el('localQuickVerdict').textContent = 'Net: —';
       }
