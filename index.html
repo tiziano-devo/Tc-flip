@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324180E'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FBBF24'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2324180E'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#24180E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TC Flip Scout" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Twin Cities Flip Scout — All-in-One Tracker</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.6</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.7</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -594,6 +600,42 @@
             <p id="ledgerSoldCount" class="text-[10px] text-stone-600">0 sold flips</p>
           </div>
         </div>
+      </div>
+
+      <!-- Mileage & Supplies Tax Log (Schedule C) -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-stone-900">Mileage &amp; Supplies (Schedule C)</h2>
+            <p class="text-[11px] text-stone-600">Log pickup trips at <strong>$0.70/mi</strong> IRS rate &amp; packing supplies — auto-deducted from your monthly goal.</p>
+          </div>
+          <div class="flex items-center gap-1.5 tabular-nums">
+            <span id="expMtdTotal" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap">$0.00 MTD</span>
+            <button id="exportExpCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Tax CSV</button>
+          </div>
+        </div>
+
+        <!-- 1-Tap Twin Cities Pickup Route Presets -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-stone-500">1-Tap Trip:</span>
+          <button type="button" data-miles="24" data-note="Brooklyn Park ShopGoodwill RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ Brooklyn Park (24 mi)</button>
+          <button type="button" data-miles="16" data-note="St. Paul Goodwill Bins RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ St. Paul Bins (16 mi)</button>
+          <button type="button" data-miles="14" data-note="UMN ReUse Pickup RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ UMN ReUse (14 mi)</button>
+          <button type="button" data-miles="28" data-note="Plymouth / Maple Grove Pickup RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ Plymouth / MG (28 mi)</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <select id="expTypeSelect" class="sm:col-span-4 px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="Mileage">Mileage ($0.70/mi)</option>
+            <option value="Supplies">Supplies / Boxes ($)</option>
+            <option value="Overhead">Tools / Fees ($)</option>
+          </select>
+          <input id="expAmountInput" type="number" min="0" step="0.5" placeholder="Miles (e.g. 20)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="expNoteInput" type="text" placeholder="Note (e.g. Tape, K-BID pickup)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="addExpenseBtn" type="button" class="sm:col-span-2 px-3 py-2 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm whitespace-nowrap">Log</button>
+        </div>
+
+        <div id="expenseListContainer" class="space-y-1.5"></div>
       </div>
 
       <!-- Reselling Listing & Offer Studio -->
@@ -1090,6 +1132,8 @@
       return Math.max(0, Math.floor((startOfNow - startOfDt) / 86400000));
     }
 
+    let inlineEditId = null;
+
     function getVelocityAction(d, now = new Date()) {
       if (!d) return null;
       if (d.status === 'Bought') {
@@ -1099,7 +1143,7 @@
         }
       }
       if (d.status === 'Listed') {
-        const days = daysSince(d.listedAt, now);
+        const days = daysSince(d.repricedAt || d.listedAt, now);
         if (days !== null) {
           if (days >= 30) return { level: 'urgent', label: `${days}d · SELL SIMILAR`, days };
           if (days >= 14) return { level: 'warn', label: `${days}d · DROP 10%`, days };
@@ -1258,6 +1302,65 @@
       if (plats.includes(cur)) sel.value = cur;
     }
 
+    const EXPENSE_KEY = 'tc_flip_scout_expenses_v1';
+    const IRS_MILEAGE_RATE = 0.70;
+    let expenses = [];
+
+    function loadExpenses() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(EXPENSE_KEY) || '[]');
+        expenses = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        expenses = [];
+      }
+    }
+
+    function saveExpenses() {
+      try { localStorage.setItem(EXPENSE_KEY, JSON.stringify(expenses)); } catch (e) {}
+    }
+
+    function mtdExpensesTotal(ym) {
+      return expenses
+        .filter((e) => !e.date || String(e.date).slice(0, 7) === ym)
+        .reduce((s, e) => s + (Number(e.deduction) || 0), 0);
+    }
+
+    function renderExpenses() {
+      const ym = todayIsoDate().slice(0, 7);
+      const mtdTotal = mtdExpensesTotal(ym);
+      if (el('expMtdTotal')) el('expMtdTotal').textContent = `${fmt(mtdTotal)} MTD`;
+      const container = el('expenseListContainer');
+      if (!container) return;
+      if (!expenses.length) {
+        container.innerHTML = '<p class="text-[11px] text-stone-500">No trips or supplies logged yet — tap a Twin Cities pickup preset above to log mileage.</p>';
+        return;
+      }
+      container.innerHTML = expenses.slice(0, 6).map((e) => {
+        const detail = e.type === 'Mileage' ? `${Number(e.miles || 0).toFixed(0)} mi × $0.70` : e.type;
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px]">
+            <div class="min-w-0">
+              <span class="font-bold text-stone-800">${escapeHtml(e.note || e.type)}</span>
+              <span class="text-stone-500 ml-1.5">${escapeHtml(e.date || '')} · ${escapeHtml(detail)}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 tabular-nums">
+              <span class="font-bold text-amber-950">-${fmt(e.deduction)}</span>
+              <button type="button" data-del-exp="${escapeHtml(e.id)}" class="del-exp-btn text-stone-400 hover:text-rose-600 font-bold px-1" title="Remove entry">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.querySelectorAll('.del-exp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          expenses = expenses.filter((x) => String(x.id) !== btn.dataset.delExp);
+          saveExpenses();
+          renderExpenses();
+          updateResellLedger();
+          showToast('Expense removed');
+        });
+      });
+    }
+
     function updateResellLedger() {
       const now = new Date();
       const inv = deals.filter((d) => d.status === 'Bought' || d.status === 'Listed').map((d) => ({ ...d, m: dealMetrics(d) }));
@@ -1268,7 +1371,9 @@
 
       const ym = todayIsoDate().slice(0, 7);
       const mtdSold = sold.filter((d) => !d.soldAt || String(d.soldAt).slice(0, 7) === ym);
-      const mtdProfit = mtdSold.reduce((s, d) => s + d.m.net, 0);
+      const mtdGrossProfit = mtdSold.reduce((s, d) => s + d.m.net, 0);
+      const mtdExp = mtdExpensesTotal(ym);
+      const mtdProfit = mtdGrossProfit - mtdExp;
       const goal = loadMonthlyGoal();
       const pct = goal > 0 ? Math.max(0, Math.min(100, (mtdProfit / goal) * 100)) : 0;
       const avgFlip = sold.length > 0 ? Math.max(15, soldProfit / sold.length) : 65;
@@ -1293,7 +1398,8 @@
           : `${avgLabel} · Monthly goal hit!`;
       }
       if (el('goalActionSummary')) {
-        el('goalActionSummary').textContent = `${unlistedCount} unlisted · ${staleCount} need action`;
+        const expSuffix = mtdExp > 0 ? ` · -$${Math.round(mtdExp)} exp` : '';
+        el('goalActionSummary').textContent = `${unlistedCount} unlisted · ${staleCount} need action${expSuffix}`;
       }
 
       if (el('ledgerInvCount')) el('ledgerInvCount').textContent = `${inv.length} lot${inv.length === 1 ? '' : 's'}`;
@@ -1400,11 +1506,14 @@
                 : (d._velocity.level === 'warn' ? 'bg-amber-400 text-amber-950' : 'bg-amber-100 text-amber-900 border border-amber-300')
             }">${escapeHtml(d._velocity.label)}</span>`
           : '';
-        const skuPill = d.sku ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-[10px] font-semibold">${escapeHtml(d.sku)}</span>` : '';
+        const isInv = d.status === 'Bought' || d.status === 'Listed';
+        const skuPill = d.sku
+          ? `<button type="button" data-inline-id="${escapeHtml(d.id)}" class="inline-edit-btn px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 text-[10px] font-semibold transition" title="Edit Bin / SKU">${escapeHtml(d.sku)} ✎</button>`
+          : (isInv ? `<button type="button" data-inline-id="${escapeHtml(d.id)}" class="inline-edit-btn px-1.5 py-0.5 rounded bg-amber-50/70 text-amber-900 border border-dashed border-amber-300 hover:bg-amber-100 text-[10px] font-semibold transition" title="Assign Storage Bin / SKU">+ Bin</button>` : '');
         const deadlineText = d.status === 'Sold' && d.soldAt
           ? `Sold ${d.soldAt}${d.soldChannel ? ' · ' + d.soldChannel : ''}`
           : (d.status === 'Listed' && d.listedAt
-            ? `Listed ${d.listedAt} (${daysSince(d.listedAt, now) ?? 0}d)`
+            ? `Listed ${d.listedAt} (${daysSince(d.repricedAt || d.listedAt, now) ?? 0}d${d.repricedAt ? ' · repriced' : ''})`
             : (d.status === 'Bought' && d.boughtAt
               ? `Bought ${d.boughtAt}`
               : (d._expired
@@ -1430,11 +1539,24 @@
           : (d.m.realized
             ? `<span>Cost: <strong>${fmt(d.m.landed)}</strong></span><span class="text-lime-800">Sold: <strong>${fmt(d.m.soldPrice)}</strong></span>`
             : `<span>Bid/Cost: <strong>${fmt(d.bid)}</strong></span><span>Resale: <strong>${fmt(d.resale)}</strong></span>`);
+        const repriceBtn = d.status === 'Listed' && !d._catalog
+          ? `<button type="button" data-inline-id="${escapeHtml(d.id)}" class="inline-edit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap" title="Drop price or reset 7/14/30d velocity timer">Reprice ↻</button>`
+          : '';
         const sellBtn = !d._catalog
           ? (d.status === 'Sold'
             ? `<button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition" title="Edit actual sold price & fees">Edit Sale</button>`
-            : `<button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
+            : `${repriceBtn}
+               <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
                <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
+          : '';
+        const suggestedDrop = Math.max(1, Math.round((Number(d.resale) || 0) * 0.9));
+        const inlineDrawer = inlineEditId === String(d.id)
+          ? `<div class="rounded-xl p-2.5 bg-amber-50/90 border border-amber-300 flex flex-wrap items-center gap-2 text-xs">
+               <input type="text" data-sku-input="${escapeHtml(d.id)}" value="${escapeHtml(d.sku || '')}" placeholder="Bin / SKU (e.g. BIN-A2)" class="flex-1 min-w-[110px] px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+               ${d.status === 'Listed' ? `<div class="inline-flex items-center gap-1"><span class="text-[11px] font-semibold text-amber-900">List $</span><input type="number" min="1" step="1" data-reprice-input="${escapeHtml(d.id)}" value="${suggestedDrop}" class="w-20 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" /></div>` : ''}
+               <button type="button" data-inline-save="${escapeHtml(d.id)}" class="inline-save-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">${d.status === 'Listed' ? 'Save & Reset Timer' : 'Save Bin'}</button>
+               <button type="button" class="inline-cancel-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 hover:text-stone-900">Cancel</button>
+             </div>`
           : '';
         return `
           <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}">
@@ -1452,13 +1574,14 @@
               </div>
               ${rightMetric}
             </div>
+            ${inlineDrawer}
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
               <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 tabular-nums">
                 ${priceRow}
                 ${linkHtml}
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <select data-status-id="${escapeHtml(d.id)}" class="status-select px-2 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 bg-slate-50 text-slate-700 focus:outline-none">
                   ${statusOptions.map((st) => `<option value="${st}" ${d.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
@@ -1489,6 +1612,45 @@
           showToast(`Cleared ${removed} expired lot${removed === 1 ? '' : 's'}`);
         });
       }
+
+      container.querySelectorAll('.inline-edit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.inlineId;
+          inlineEditId = inlineEditId === id ? null : id;
+          renderDealList();
+        });
+      });
+
+      container.querySelectorAll('.inline-cancel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          inlineEditId = null;
+          renderDealList();
+        });
+      });
+
+      container.querySelectorAll('.inline-save-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.inlineSave;
+          const item = deals.find((x) => String(x.id) === id);
+          if (!item) return;
+          const skuInput = container.querySelector(`[data-sku-input="${CSS.escape(id)}"]`);
+          const priceInput = container.querySelector(`[data-reprice-input="${CSS.escape(id)}"]`);
+          if (skuInput) {
+            const skuVal = skuInput.value.trim();
+            if (skuVal) item.sku = skuVal;
+            else delete item.sku;
+          }
+          if (priceInput && item.status === 'Listed') {
+            const newPrice = Math.max(1, Math.round(parseFloat(priceInput.value) || item.resale || 0));
+            item.resale = newPrice;
+            item.repricedAt = todayIsoDate();
+          }
+          inlineEditId = null;
+          persistDeals();
+          renderDealList();
+          showToast(item.status === 'Listed' ? `Repriced → ${fmt(item.resale)} · timer reset` : 'Bin / SKU saved');
+        });
+      });
 
       container.querySelectorAll('.status-select').forEach((sel) => {
         sel.addEventListener('change', () => {
@@ -2403,6 +2565,7 @@
           exported_at: new Date().toISOString(),
           monthly_goal: loadMonthlyGoal(),
           deals,
+          expenses,
           pinned_keywords: loadPinnedKeywords()
         }, null, 2),
         'application/json'
@@ -2435,6 +2598,15 @@
               }
               merged++;
             });
+            if (Array.isArray(parsed.expenses)) {
+              const expById = new Map(expenses.map((x) => [String(x.id), x]));
+              parsed.expenses.forEach((inc) => {
+                if (!inc || !inc.id) return;
+                if (expById.has(String(inc.id))) Object.assign(expById.get(String(inc.id)), inc);
+                else { expenses.unshift(inc); expById.set(String(inc.id), inc); }
+              });
+              saveExpenses();
+            }
             if (Array.isArray(parsed.pinned_keywords)) {
               const curPins = loadPinnedKeywords();
               const combined = Array.from(new Set([...parsed.pinned_keywords, ...curPins])).slice(0, 8);
@@ -2444,6 +2616,7 @@
               saveMonthlyGoal(Number(parsed.monthly_goal));
             }
             persistDeals();
+            renderExpenses();
             renderDealList();
             renderLocalLaunchers();
             showToast(`Imported ${merged} lot${merged === 1 ? '' : 's'} from backup`);
@@ -2454,6 +2627,59 @@
           }
         };
         reader.readAsText(file);
+      });
+    }
+
+    // Mileage & Supplies Log Handlers
+    function addExpenseEntry(type, rawVal, note) {
+      const val = Math.max(0, parseFloat(rawVal) || 0);
+      if (val <= 0) {
+        showToast(type === 'Mileage' ? 'Enter miles driven first' : 'Enter dollar amount first');
+        return;
+      }
+      const isMiles = type === 'Mileage';
+      const deduction = isMiles ? Number((val * IRS_MILEAGE_RATE).toFixed(2)) : Number(val.toFixed(2));
+      expenses.unshift({
+        id: 'EXP-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        date: todayIsoDate(),
+        type,
+        miles: isMiles ? val : 0,
+        deduction,
+        note: (note || '').trim() || (isMiles ? `${val} mi sourcing trip` : type)
+      });
+      saveExpenses();
+      renderExpenses();
+      updateResellLedger();
+      showToast(`Logged ${isMiles ? val + ' mi (' + fmt(deduction) + ')' : fmt(deduction)}`);
+    }
+
+    if (el('expTypeSelect')) {
+      el('expTypeSelect').addEventListener('change', () => {
+        el('expAmountInput').placeholder = el('expTypeSelect').value === 'Mileage' ? 'Miles (e.g. 20)' : 'Amount ($)';
+      });
+    }
+    if (el('addExpenseBtn')) {
+      el('addExpenseBtn').addEventListener('click', () => {
+        addExpenseEntry(el('expTypeSelect').value, el('expAmountInput').value, el('expNoteInput').value);
+        el('expAmountInput').value = '';
+        el('expNoteInput').value = '';
+      });
+    }
+    document.querySelectorAll('.exp-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addExpenseEntry('Mileage', btn.dataset.miles, btn.dataset.note);
+      });
+    });
+    if (el('exportExpCsvBtn')) {
+      el('exportExpCsvBtn').addEventListener('click', () => {
+        const stamp = new Date().toISOString().slice(0, 10);
+        const cols = ['id', 'date', 'type', 'miles', 'rate', 'deduction_usd', 'note'];
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [cols.join(',')].concat(expenses.map((e) => [
+          e.id, e.date, e.type, e.miles || 0, e.type === 'Mileage' ? IRS_MILEAGE_RATE : '', Number(e.deduction || 0).toFixed(2), e.note || ''
+        ].map(esc).join(',')));
+        downloadTextFile(`tc-flip-scout-expenses-${stamp}.csv`, rows.join('\n'), 'text/csv');
+        showToast('Schedule C Expenses CSV downloaded');
       });
     }
 
@@ -2604,14 +2830,21 @@ ${condLine}
 
     // Init
     loadDeals();
+    loadExpenses();
     updateSearchLinks();
     calcAuction();
     calcThrift();
+    renderExpenses();
     renderDealList();
     renderLocalLaunchers();
     updateLocalQuickCalc();
     populatePromptStyles();
     syncLiveFeed(false);
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

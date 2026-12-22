@@ -1,0 +1,19 @@
+{
+  "name": "Twin Cities Flip Scout",
+  "short_name": "TC Flip Scout",
+  "description": "Twin Cities surplus auction, thrift, and reselling OS with offline calculators and 9-5 exit tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#24180E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
