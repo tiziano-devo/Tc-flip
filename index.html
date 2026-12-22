@@ -117,7 +117,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.2</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.3</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -1420,7 +1420,9 @@
         }
         persistDeals();
         renderDealList();
-        el('syncStatusText').textContent = `Feed synced: ${data.updated_at || 'just now'} (${data.deals.length} lots)`;
+        const srcCount = data.sources_summary ? Object.keys(data.sources_summary).length : 0;
+        const srcSuffix = srcCount > 1 ? ` · ${srcCount} sources` : '';
+        el('syncStatusText').textContent = `Feed synced: ${data.updated_at || 'just now'} (${data.deals.length} lots${srcSuffix})`;
         if (notify) showToast(`Synced · ${added} new lot${added === 1 ? '' : 's'}`);
       } catch (e) {
         el('syncStatusText').textContent = 'Local mode · host with deals.json for auto-sync';
