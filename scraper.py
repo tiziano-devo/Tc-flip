@@ -1,22 +1,24 @@
-"""Twin Cities Flip Scout v3.3 - automated 12-hour multi-source MN feed + trend builder.
+"""Twin Cities Flip Scout v3.8 - automated 12-hour multi-source MN feed, trends & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
+- ShopGoodwill MN (Goodwill-Easter Seals MN, Brooklyn Park local pickup)
 - K-BID Minnesota (Twin Cities metro priority) & UMN ReUse Program (Minneapolis)
-- AuctionMasters MN (Saint Paul / Maple Grove / Eagan / Minneapolis)
-- Bid-2-Buy MN (Twin Cities / MN estates & liquidations)
+- AuctionMasters MN & Bid-2-Buy MN (Twin Cities estates & liquidations)
 - Craigslist Minneapolis RSS (driven by live trending + seasonal queries)
-Writes deals.json (including trending_queries and sources_summary) for the static web app.
+Writes deals.json (including trending_queries and sources_summary) and sends optional
+ntfy.sh / Discord phone alerts for new high-signal MN drops or auctions closing <6h.
 """
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 import hashlib
 import html as html_lib
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import quote_plus
 
 import requests
@@ -779,8 +781,121 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
     return items
 
 
+def load_existing_deal_ids(path: Path) -> Set[str]:
+    try:
+        if not path.exists():
+            return set()
+        data = json.loads(path.read_text(encoding="utf-8"))
+        deals = data.get("deals", []) if isinstance(data, dict) else []
+        return {str(d.get("id")) for d in deals if isinstance(d, dict) and d.get("id")}
+    except Exception:
+        return set()
+
+
+def is_high_signal_deal(deal: Dict) -> Optional[str]:
+    title = str(deal.get("name") or "")
+    for pattern, label in RESALE_SIGNAL_PATTERNS:
+        if re.search(pattern, title, re.I):
+            return label
+    return None
+
+
+def is_closing_within_hours(deal: Dict, now_utc: datetime, hours: float = 6.0) -> bool:
+    if deal.get("isCatalog"):
+        return False
+    dl = str(deal.get("deadline") or "").strip()
+    if not dl or "verify" in str(deal.get("deadlineLabel") or "").lower():
+        return False
+    try:
+        dt_cst = datetime.strptime(dl[:16], "%Y-%m-%d %H:%M")
+        # Treat feed deadlines as CST (UTC-6)
+        dt_utc = (dt_cst + timedelta(hours=6)).replace(tzinfo=timezone.utc)
+        delta_h = (dt_utc - now_utc).total_seconds() / 3600.0
+        return 0 < delta_h <= hours
+    except ValueError:
+        return False
+
+
+def find_alertable_deals(
+    deals: List[Dict], prev_ids: Set[str], now_utc: datetime, max_alerts: int = 6
+) -> List[Tuple[str, Dict]]:
+    alerts: List[Tuple[str, Dict]] = []
+    seen: Set[str] = set()
+    for d in deals:
+        did = str(d.get("id") or "")
+        if not did or did in seen:
+            continue
+        closing_soon = is_closing_within_hours(d, now_utc, hours=6.0)
+        signal = is_high_signal_deal(d)
+        is_new = did not in prev_ids
+
+        if closing_soon:
+            alerts.append(("CLOSING <6h", d))
+            seen.add(did)
+        elif is_new and signal and not d.get("isCatalog"):
+            alerts.append((f"NEW {signal.upper()}", d))
+            seen.add(did)
+        if len(alerts) >= max_alerts:
+            break
+    return alerts
+
+
+def format_alert_message(alerts: List[Tuple[str, Dict]]) -> str:
+    lines = ["Twin Cities Flip Scout — Hot MN Drops:"]
+    for reason, d in alerts:
+        bid = float(d.get("bid") or 0)
+        price_str = f"${bid:,.0f}" if bid > 0 else "Catalog"
+        url = d.get("url") or "https://tiziano-devo.github.io/Tc-flip/"
+        lines.append(
+            f"• [{reason}] {d.get('name')} ({d.get('platform')}, {price_str}) — {url}"
+        )
+    lines.append("Open Scout: https://tiziano-devo.github.io/Tc-flip/")
+    return "\n".join(lines)
+
+
+def send_alerts(alerts: List[Tuple[str, Dict]]) -> None:
+    if not alerts:
+        return
+    ntfy_topic = (os.environ.get("NTFY_TOPIC") or "").strip()
+    discord_url = (os.environ.get("DISCORD_WEBHOOK_URL") or "").strip()
+    if not ntfy_topic and not discord_url:
+        return
+
+    body = format_alert_message(alerts)
+    if ntfy_topic:
+        target = ntfy_topic if ntfy_topic.startswith(("http://", "https://")) else f"https://ntfy.sh/{ntfy_topic}"
+        try:
+            requests.post(
+                target,
+                data=body.encode("utf-8"),
+                headers={
+                    "Title": f"TC Flip Scout: {len(alerts)} Hot MN Drop{'s' if len(alerts) != 1 else ''}",
+                    "Priority": "default",
+                    "Tags": "moneybag,bell",
+                    "Click": "https://tiziano-devo.github.io/Tc-flip/",
+                },
+                timeout=10,
+            )
+            print(f"[alert] Sent {len(alerts)} alert(s) to ntfy")
+        except Exception as exc:
+            print(f"[warn] ntfy alert failed: {exc}")
+
+    if discord_url:
+        try:
+            requests.post(
+                discord_url,
+                json={"content": body[:1950]},
+                timeout=10,
+            )
+            print(f"[alert] Sent {len(alerts)} alert(s) to Discord")
+        except Exception as exc:
+            print(f"[warn] Discord alert failed: {exc}")
+
+
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
+    out = Path(__file__).parent / "deals.json"
+    prev_ids = load_existing_deal_ids(out)
     auction_deals: List[Dict] = []
 
     # 1. Government surplus aggregators (6 MN platforms)
@@ -857,12 +972,14 @@ def main() -> None:
         "trending_queries": trending_queries,
         "deals": all_deals,
     }
-    out = Path(__file__).parent / "deals.json"
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(
         f"Wrote {len(all_deals)} deals ({sources_summary}) & "
         f"{len(trending_queries)} trending queries to {out}"
     )
+
+    alerts = find_alertable_deals(all_deals, prev_ids, now_utc)
+    send_alerts(alerts)
 
 
 if __name__ == "__main__":

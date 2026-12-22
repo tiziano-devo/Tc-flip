@@ -24,7 +24,15 @@ jobs:
       - name: Install dependencies
         run: python3 -m pip install --upgrade pip && pip install requests beautifulsoup4
 
+      - name: Run scraper syntax & offline unit tests
+        run: |
+          python3 -m py_compile scraper.py
+          python3 -m unittest discover -s tests -v
+
       - name: Run scraper
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python3 scraper.py --deals deals.json
 
       - name: Validate deals.json
