@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 05:36 UTC",
+  "updated_at": "2026-12-22 05:55 UTC",
   "count": 30,
   "sources_summary": {
     "GovDeals": 5,
@@ -10,6 +10,46 @@
     "Bid-2-Buy": 1
   },
   "trending_queries": [
+    {
+      "q": "thermal camera",
+      "tag": "live",
+      "reason": "3 active MN lots in today's feed"
+    },
+    {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "sonos",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "nikon camera",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "sony audio/cam",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "bose speaker",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "rugged tablet",
+      "tag": "live",
+      "reason": "1 active MN lot in today's feed"
+    },
+    {
+      "q": "business laptop",
+      "tag": "live",
+      "reason": "1 active MN lot in today's feed"
+    },
     {
       "q": "hp toner",
       "tag": "core",
@@ -36,37 +76,12 @@
       "reason": "Evergreen high-margin flip"
     },
     {
-      "q": "dji drone",
-      "tag": "live",
-      "reason": "Active in today's MN surplus feed"
-    },
-    {
-      "q": "sonos",
-      "tag": "live",
-      "reason": "Active in today's MN surplus feed"
-    },
-    {
-      "q": "nikon lens",
-      "tag": "live",
-      "reason": "Active in today's MN surplus feed"
-    },
-    {
-      "q": "apc ups",
-      "tag": "live",
-      "reason": "Active in today's MN surplus feed"
-    },
-    {
-      "q": "garmin gps",
-      "tag": "live",
-      "reason": "Active in today's MN surplus feed"
-    },
-    {
-      "q": "thermal camera",
+      "q": "garmin watch",
       "tag": "seasonal",
       "reason": "Dec Twin Cities seasonal pick"
     },
     {
-      "q": "garmin watch",
+      "q": "oscilloscope",
       "tag": "seasonal",
       "reason": "Dec Twin Cities seasonal pick"
     }
