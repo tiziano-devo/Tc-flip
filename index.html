@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.0</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.1</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -305,6 +305,16 @@
           <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Passed</button>
           <button type="button" data-filter="Action" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100">Reprice / List <span id="actionCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold">0</span></button>
           <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
+        </div>
+
+        <!-- Custom BOLO Brand Radar -->
+        <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap">My BOLO Brands:</span>
+            <input id="boloInput" type="text" placeholder="Add brand (e.g. bose, pioneer, milwaukee)" class="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="addBoloBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ BOLO</button>
+          </div>
+          <div id="boloChipsRow" class="flex flex-wrap items-center gap-1 text-[10px]"></div>
         </div>
       </div>
 
@@ -570,8 +580,8 @@
         </button>
       </div>
 
-      <!-- Local Hours Card -->
-      <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-3 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
+      <!-- Local Hours & Weekend Estate Sales Card -->
+      <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
         <div class="bg-white/5 rounded-xl p-3">
           <p class="font-semibold text-amber-300">UMN ReUse Program</p>
           <p class="text-slate-200">883 29th Ave SE, Minneapolis</p>
@@ -589,6 +599,14 @@
           </div>
           <p class="text-slate-200">10501 Winnetka Ave N, Brooklyn Park</p>
           <p class="mt-0.5 text-slate-400">Mon–Thu 9a–7p · Fri–Sat 9a–3p (Appt req.)</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-3">
+          <div class="flex items-center justify-between gap-1">
+            <p class="font-semibold text-amber-300">Twin Cities Estate &amp; Garage Sales</p>
+            <a href="https://www.estatesales.net/MN/Minneapolis-St-Paul" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline">EstateSales ↗</a>
+          </div>
+          <p class="text-slate-200">Edina · Minnetonka · St. Paul · Roseville</p>
+          <p class="mt-0.5 text-slate-400">Thu–Sat 8a–4p · <a href="https://minneapolis.craigslist.org/search/gms" target="_blank" rel="noopener noreferrer" class="text-amber-200/90 underline">CL Garage Sales ↗</a></p>
         </div>
       </div>
     </section>
@@ -646,6 +664,27 @@
             <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Realized (All)</p>
             <p id="ledgerSoldProfit" class="font-display text-lg font-bold text-lime-700">$0</p>
             <p id="ledgerSoldCount" class="text-[10px] text-stone-600">0 sold flips</p>
+          </div>
+        </div>
+
+        <!-- Cash & Tax Shield Strip (Sourcing Float Guard + 25% Tax Reserve) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
+          <div class="rounded-xl p-2.5 bg-amber-50/60 border border-amber-200/80 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Sourcing Float Cap</p>
+              <p id="floatStatusOut" class="text-[11px] font-bold text-lime-700">$3,000 safe to spend</p>
+            </div>
+            <div class="inline-flex items-center rounded-lg border border-amber-300 bg-white px-2 py-1 shrink-0">
+              <span class="text-xs font-bold text-amber-900">$</span>
+              <input id="floatCapInput" type="number" min="250" step="250" value="3000" aria-label="Max Sourcing Float Budget" class="w-16 text-xs font-bold text-stone-900 focus:outline-none bg-transparent pl-0.5" />
+            </div>
+          </div>
+          <div class="rounded-xl p-2.5 bg-amber-50/60 border border-amber-200/80 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Tax Reserve (25% Est.)</p>
+              <p class="text-[10px] text-stone-600">Park for quarterly IRS/MN</p>
+            </div>
+            <p id="taxReserveOut" class="font-display text-base font-bold text-amber-950">$0</p>
           </div>
         </div>
       </div>
@@ -1489,7 +1528,116 @@
       if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(pipeProfit)).toLocaleString()}`;
       if (el('ledgerSoldProfit')) el('ledgerSoldProfit').textContent = `${soldProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(soldProfit)).toLocaleString()}`;
       if (el('ledgerSoldCount')) el('ledgerSoldCount').textContent = `${sold.length} sold · ${mtdSold.length} MTD`;
+
+      // Sourcing Float Guard & 25% Tax Reserve
+      const floatCap = loadFloatCap();
+      const floatLeft = floatCap - invCost;
+      if (el('floatCapInput') && document.activeElement !== el('floatCapInput')) {
+        el('floatCapInput').value = String(floatCap);
+      }
+      if (el('floatStatusOut')) {
+        el('floatStatusOut').textContent = floatLeft >= 0
+          ? `$${Math.round(floatLeft).toLocaleString()} safe to spend`
+          : `Over float cap by $${Math.round(Math.abs(floatLeft)).toLocaleString()}!`;
+        el('floatStatusOut').className = `text-[11px] font-bold ${floatLeft >= 0 ? 'text-lime-700' : 'text-rose-700'}`;
+      }
+      const allExp = expenses.reduce((s, e) => s + (Number(e.deduction) || 0), 0);
+      const taxableNet = Math.max(0, soldProfit - allExp);
+      const taxReserve = Math.round(taxableNet * 0.25);
+      if (el('taxReserveOut')) {
+        el('taxReserveOut').textContent = `$${taxReserve.toLocaleString()}`;
+      }
+
       renderProfitAnalytics(sold, inv);
+    }
+
+    const BOLO_KEY = 'tc_flip_scout_bolo_v1';
+    const FLOAT_KEY = 'tc_flip_scout_float_v1';
+
+    function loadFloatCap() {
+      try {
+        const v = parseFloat(localStorage.getItem(FLOAT_KEY) || '3000');
+        return Number.isFinite(v) && v >= 250 ? Math.round(v) : 3000;
+      } catch (e) {
+        return 3000;
+      }
+    }
+    function saveFloatCap(v) {
+      try { localStorage.setItem(FLOAT_KEY, String(Math.max(250, Math.round(Number(v) || 3000)))); } catch (e) {}
+    }
+
+    function loadBolos() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(BOLO_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveBolos(list) {
+      try { localStorage.setItem(BOLO_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function matchBolo(d) {
+      const bolos = loadBolos();
+      if (!bolos.length || !d) return null;
+      const hay = `${d.name || ''} ${d.note || ''}`.toLowerCase();
+      return bolos.find((b) => b && hay.includes(String(b).toLowerCase())) || null;
+    }
+    function renderBoloChips() {
+      const row = el('boloChipsRow');
+      if (!row) return;
+      const bolos = loadBolos();
+      if (!bolos.length) {
+        row.innerHTML = '<span class="text-stone-500">Add your personal goldmine brands above to auto-highlight matches (+15 Flip Score).</span>';
+        return;
+      }
+      row.innerHTML = bolos.map((b) =>
+        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-950 text-amber-200 font-bold">${escapeHtml(b)}<button type="button" data-del-bolo="${escapeHtml(b)}" class="del-bolo-btn hover:text-rose-300 font-bold" title="Remove BOLO">×</button></span>`
+      ).join('');
+      row.querySelectorAll('.del-bolo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.delBolo.toLowerCase();
+          saveBolos(loadBolos().filter((x) => x.toLowerCase() !== target));
+          renderBoloChips();
+          renderDealList();
+          showToast(`Removed BOLO "${btn.dataset.delBolo}"`);
+        });
+      });
+    }
+
+    function downloadSnipeIcs(item) {
+      const dt = parseDeadlineDate(item.deadline) || new Date(Date.now() + 3600000);
+      const pad = (n) => String(n).padStart(2, '0');
+      const toIcsUtc = (d) =>
+        `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+      const endDt = new Date(dt.getTime() + 15 * 60000);
+      const escIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const maxStr = Number(item.maxBid) > 0 ? ` (Max $${Math.round(Number(item.maxBid))})` : '';
+      const summary = escIcs(`SNIPE: ${item.name || 'Auction Lot'}${maxStr}`);
+      const desc = escIcs(`Platform: ${item.platform || ''}\nCurrent Bid: $${Number(item.bid || 0).toFixed(2)}\nEst Resale: $${Number(item.resale || 0).toFixed(2)}\nLink: ${item.url || 'https://tiziano-devo.github.io/Tc-flip/'}`);
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Twin Cities Flip Scout//Snipe Alarm//EN',
+        'BEGIN:VEVENT',
+        `UID:${String(item.id || Date.now()).replace(/[^a-zA-Z0-9_-]/g, '')}@tc-flip-scout`,
+        `DTSTAMP:${toIcsUtc(new Date())}`,
+        `DTSTART:${toIcsUtc(dt)}`,
+        `DTEND:${toIcsUtc(endDt)}`,
+        `SUMMARY:${summary}`,
+        `LOCATION:${escIcs(item.location || 'Twin Cities, MN')}`,
+        `DESCRIPTION:${desc}`,
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Auction closing in 15 minutes!',
+        'TRIGGER:-PT15M',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const slug = String(item.name || 'snipe').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
+      downloadTextFile(`snipe-${slug}.ics`, ics, 'text/calendar;charset=utf-8');
+      showToast('Calendar snipe alarm (.ics) downloaded!');
     }
 
     const HOT_BRAND_RE = /\b(dji|autel|fluke|sonos|bose|nikon|sony|canon|getac|toughbook|milwaukee|dewalt|makita|cisco|ubiquiti|garmin|iridium|thermal|flir|oscilloscope|tektronix|shure|sennheiser|macbook|ipad|snap-on|zebra|starlink)\b/i;
@@ -1500,8 +1648,8 @@
       const roiPts = Math.min(35, Math.max(0, (m.roi / 140) * 35));
       // 2. Net dollar profit points (0–35, rewards $50/$200/$600+ flips)
       const netPts = Math.min(35, Math.max(0, (Math.log10(Math.max(10, m.net)) - 1) * 18));
-      // 3. High-demand brand signal (0–20)
-      const brandPts = HOT_BRAND_RE.test(d.name || '') ? 20 : 6;
+      // 3. High-demand brand signal (0–20) + custom BOLO boost (+15)
+      const brandPts = (HOT_BRAND_RE.test(d.name || '') ? 20 : 6) + (matchBolo(d) ? 15 : 0);
       // 4. Urgency / Twin Cities local bonus (0–10)
       let bonus = 0;
       if (isClosingToday(d, now)) bonus += 6;
@@ -1724,13 +1872,20 @@
                  <button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap" title="Record actual sale & profit">Sold $</button>`
               : ''))
           : '';
+        const boloHit = matchBolo(d);
+        const boloPill = boloHit
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-400/60 text-[10px] font-extrabold tracking-wide" title="Matched your BOLO: ${escapeHtml(boloHit)}">BOLO</span>`
+          : '';
+        const snipeBtn = (d.status === 'Watching' || d.status === 'Bid Placed') && !d._expired
+          ? `<button type="button" data-snipe-id="${escapeHtml(d.id)}" class="snipe-ics-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap" title="Download 15-min pre-close calendar snipe alarm (.ics)">🔔</button>`
+          : '';
         const sellBtn = !d._catalog
           ? (d.status === 'Sold'
             ? `<button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition" title="Edit actual sold price & fees">Edit Sale</button>`
-            : `${quickStageBtn}
+            : `${quickStageBtn}${snipeBtn}
                <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
                <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
-          : '';
+          : snipeBtn;
         const suggestedDrop = Math.max(1, Math.round((Number(d.resale) || 0) * 0.9));
         const inlineDrawer = inlineEditId === String(d.id)
           ? `<div class="rounded-xl p-2.5 bg-amber-50/90 border border-amber-300 flex flex-wrap items-center gap-2 text-xs">
@@ -1746,6 +1901,7 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
+                  ${boloPill}
                   ${scorePill}
                   ${urgentPill}
                   ${velocityPill}
@@ -1795,6 +1951,13 @@
           showToast(`Cleared ${removed} expired lot${removed === 1 ? '' : 's'}`);
         });
       }
+
+      container.querySelectorAll('.snipe-ics-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = deals.find((x) => String(x.id) === btn.dataset.snipeId);
+          if (item) downloadSnipeIcs(item);
+        });
+      });
 
       container.querySelectorAll('.quick-list-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2825,8 +2988,10 @@
         JSON.stringify({
           exported_at: new Date().toISOString(),
           monthly_goal: loadMonthlyGoal(),
+          float_cap: loadFloatCap(),
           deals,
           expenses,
+          bolos: loadBolos(),
           pinned_keywords: loadPinnedKeywords()
         }, null, 2),
         'application/json'
@@ -2868,6 +3033,10 @@
               });
               saveExpenses();
             }
+            if (Array.isArray(parsed.bolos)) {
+              const combinedBolos = Array.from(new Set([...parsed.bolos, ...loadBolos()])).slice(0, 12);
+              saveBolos(combinedBolos);
+            }
             if (Array.isArray(parsed.pinned_keywords)) {
               const curPins = loadPinnedKeywords();
               const combined = Array.from(new Set([...parsed.pinned_keywords, ...curPins])).slice(0, 8);
@@ -2876,7 +3045,11 @@
             if (Number.isFinite(Number(parsed.monthly_goal)) && Number(parsed.monthly_goal) >= 100) {
               saveMonthlyGoal(Number(parsed.monthly_goal));
             }
+            if (Number.isFinite(Number(parsed.float_cap)) && Number(parsed.float_cap) >= 250) {
+              saveFloatCap(Number(parsed.float_cap));
+            }
             persistDeals();
+            renderBoloChips();
             renderExpenses();
             renderDealList();
             renderLocalLaunchers();
@@ -3134,12 +3307,47 @@ ${condLine}
       el('hustleGoalBtn').addEventListener('click', () => switchTab('local'));
     }
 
+    if (el('floatCapInput')) {
+      el('floatCapInput').value = String(loadFloatCap());
+      el('floatCapInput').addEventListener('input', () => {
+        const val = parseFloat(el('floatCapInput').value);
+        if (Number.isFinite(val) && val >= 250) {
+          saveFloatCap(val);
+          updateResellLedger();
+        }
+      });
+    }
+
+    if (el('addBoloBtn') && el('boloInput')) {
+      const addBolo = () => {
+        const val = (el('boloInput').value || '').trim();
+        if (!val) return;
+        const list = loadBolos();
+        if (!list.map((x) => x.toLowerCase()).includes(val.toLowerCase())) {
+          list.unshift(val);
+          saveBolos(list.slice(0, 12));
+        }
+        el('boloInput').value = '';
+        renderBoloChips();
+        renderDealList();
+        showToast(`Added BOLO "${val}" (+15 Flip Score)`);
+      };
+      el('addBoloBtn').addEventListener('click', addBolo);
+      el('boloInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addBolo();
+        }
+      });
+    }
+
     // Init
     loadDeals();
     loadExpenses();
     updateSearchLinks();
     calcAuction();
     calcThrift();
+    renderBoloChips();
     renderExpenses();
     renderDealList();
     renderLocalLaunchers();
