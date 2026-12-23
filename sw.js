@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tc-flip-scout-v39';
+const CACHE_NAME = 'tc-flip-scout-v40';
 const SHELL_ASSETS = [
   './',
   './index.html',
