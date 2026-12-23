@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 20:29 UTC",
-  "count": 32,
+  "updated_at": "2026-12-23 23:42 UTC",
+  "count": 33,
   "sources_summary": {
     "GovDeals": 5,
-    "Public Surplus": 3,
+    "Public Surplus": 4,
     "GSA Auctions": 1,
     "ShopGoodwill MN": 10,
     "UMN ReUse": 1,
@@ -13,12 +13,17 @@
   },
   "trending_queries": [
     {
-      "q": "thermal camera",
+      "q": "lego / pokemon",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "7 active MN lots in today's feed"
     },
     {
       "q": "dji drone",
+      "tag": "live",
+      "reason": "3 active MN lots in today's feed"
+    },
+    {
+      "q": "thermal camera",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -38,17 +43,12 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
+      "q": "dewalt 20v",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
       "q": "rugged tablet",
-      "tag": "live",
-      "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "business laptop",
-      "tag": "live",
-      "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "apc ups",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     },
@@ -264,6 +264,28 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/lot-of-2-apc-back-ups-pro-1500-battery-backup-br1500g-need-internal-battery-minnesota-publicsurplus-4147926"
+    },
+    {
+      "id": "PUB-8D419A71",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Janome Magnolia 7330 Sewing Machine (#2934)",
+      "platform": "Public Surplus",
+      "location": "MN",
+      "deadline": "2026-12-30 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 4.0,
+      "maxBid": 5.0,
+      "bp": 7.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 8.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/janome-magnolia-7330-sewing-machine-2934-minnesota-publicsurplus-4144185"
     },
     {
       "id": "GSA-DB9DF4E7",
@@ -527,8 +549,38 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "UMN ReUse Program \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/68060"
+      "note": "4 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/68060",
+      "gems": [
+        {
+          "lot": "2SK",
+          "name": "VisualSonics 55 MHz Transducer, MS550D",
+          "bid": 0.0,
+          "tag": "lab / scientific",
+          "url": "https://www.k-bid.com/auction/68060/item/2SK"
+        },
+        {
+          "lot": "3SK",
+          "name": "VisualSonics 38 MHz Transducer, MS400",
+          "bid": 0.0,
+          "tag": "lab / scientific",
+          "url": "https://www.k-bid.com/auction/68060/item/3SK"
+        },
+        {
+          "lot": "4SK",
+          "name": "VisualSonics 70 MHz Transducer, MS700",
+          "bid": 0.0,
+          "tag": "lab / scientific",
+          "url": "https://www.k-bid.com/auction/68060/item/4SK"
+        },
+        {
+          "lot": "5SK",
+          "name": "VisualSonics 24 MHz Transducer, MS250",
+          "bid": 0.0,
+          "tag": "lab / scientific",
+          "url": "https://www.k-bid.com/auction/68060/item/5SK"
+        }
+      ]
     },
     {
       "id": "KBID-68051",
@@ -573,8 +625,17 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Asset Liquidation Auctions \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/68098"
+      "note": "1 worth-chasing lot found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/68098",
+      "gems": [
+        {
+          "lot": "89",
+          "name": "(CSB) Vintage Graf-Apsco Microscope, Discovery Microscope Set and Vintage Doctors Bag",
+          "bid": 0.0,
+          "tag": "lab / scientific",
+          "url": "https://www.k-bid.com/auction/68098/item/89"
+        }
+      ]
     },
     {
       "id": "KBID-68115",
@@ -596,8 +657,31 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Delta Auction \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/68115"
+      "note": "3 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/68115",
+      "gems": [
+        {
+          "lot": "646",
+          "name": "Digital Torque Wrench 1/2 Drive,Preset Value(3.76-250.8Ft.lbs./5.1-340Nm)",
+          "bid": 0.0,
+          "tag": "pro tool",
+          "url": "https://www.k-bid.com/auction/68115/item/646"
+        },
+        {
+          "lot": "664",
+          "name": "T-SUN 16\" Battery Powered Fan with LED Light Compatible with Dewalt 20V",
+          "bid": 0.0,
+          "tag": "dewalt 20v",
+          "url": "https://www.k-bid.com/auction/68115/item/664"
+        },
+        {
+          "lot": "723",
+          "name": "AOSKY Cordless Zebra Blinds for Indoor Windows, 34\" W x 72\" H, White",
+          "bid": 0.0,
+          "tag": "zebra printer",
+          "url": "https://www.k-bid.com/auction/68115/item/723"
+        }
+      ]
     },
     {
       "id": "KBID-68117",
@@ -619,8 +703,31 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Delta Auction \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/68117"
+      "note": "3 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/68117",
+      "gems": [
+        {
+          "lot": "869",
+          "name": "Lekufee Waterproof Hard Carrying Case for DJI Mavic 4 Pro Creator Combo",
+          "bid": 0.0,
+          "tag": "dji drone",
+          "url": "https://www.k-bid.com/auction/68117/item/869"
+        },
+        {
+          "lot": "884",
+          "name": "Cordless Circular Saw Compatible with Dewalt 20V Max Battery(No Battery)",
+          "bid": 0.0,
+          "tag": "dewalt 20v",
+          "url": "https://www.k-bid.com/auction/68117/item/884"
+        },
+        {
+          "lot": "885",
+          "name": "Desktop Electric Lab Laboratory Centrifuge Machine Lab Medical Practice w/Timer and Speed Contr",
+          "bid": 0.0,
+          "tag": "lab / scientific",
+          "url": "https://www.k-bid.com/auction/68117/item/885"
+        }
+      ]
     },
     {
       "id": "KBID-68040",
@@ -688,8 +795,24 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Delta Auction \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/68119"
+      "note": "2 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/68119",
+      "gems": [
+        {
+          "lot": "39",
+          "name": "$1100 Yamaha Stagepas 600BT Portable PA System",
+          "bid": 1100.0,
+          "tag": "audio / hi-fi",
+          "url": "https://www.k-bid.com/auction/68119/item/39"
+        },
+        {
+          "lot": "44",
+          "name": "$270 Breville BOV845BSS Smart Oven Pro Countertop Oven, Brushed Stainless Steel",
+          "bid": 270.0,
+          "tag": "home / kitchen pro",
+          "url": "https://www.k-bid.com/auction/68119/item/44"
+        }
+      ]
     },
     {
       "id": "KBID-68069",
@@ -711,8 +834,45 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "NorthStar Kimball \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/68069"
+      "note": "5 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/68069",
+      "gems": [
+        {
+          "lot": "29",
+          "name": "Playstation Harmonix Rock Band Controller Bundle",
+          "bid": 0.0,
+          "tag": "nintendo switch",
+          "url": "https://www.k-bid.com/auction/68069/item/29"
+        },
+        {
+          "lot": "43",
+          "name": "General Electric 40 Channel Mobile Transmit/Receiver Radio",
+          "bid": 0.0,
+          "tag": "audio / hi-fi",
+          "url": "https://www.k-bid.com/auction/68069/item/43"
+        },
+        {
+          "lot": "52",
+          "name": "Receiver Hitches",
+          "bid": 0.0,
+          "tag": "audio / hi-fi",
+          "url": "https://www.k-bid.com/auction/68069/item/52"
+        },
+        {
+          "lot": "94",
+          "name": "Stihl Gas Hedge Trimmer",
+          "bid": 0.0,
+          "tag": "power tool",
+          "url": "https://www.k-bid.com/auction/68069/item/94"
+        },
+        {
+          "lot": "95",
+          "name": "Stihl Gas Leaf Blower",
+          "bid": 0.0,
+          "tag": "power tool",
+          "url": "https://www.k-bid.com/auction/68069/item/95"
+        }
+      ]
     },
     {
       "id": "KBID-67523",
@@ -734,8 +894,24 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Viking Junk Removal \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/67523"
+      "note": "2 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/67523",
+      "gems": [
+        {
+          "lot": "2FUNKO",
+          "name": "Funko Pop! Marvel Defender Strange #1009 Special Edition \u2013 Doctor Strange Multiverse of Madness",
+          "bid": 0.0,
+          "tag": "audio / hi-fi",
+          "url": "https://www.k-bid.com/auction/67523/item/2FUNKO"
+        },
+        {
+          "lot": "4HLN",
+          "name": "Pokemon Topps Trading Card Large Lot Mewtwo Strikes Back Pikachu's Vacation Vintage",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67523/item/4HLN"
+        }
+      ]
     },
     {
       "id": "KBID-67988",
@@ -757,8 +933,52 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "U-Bid Auctions \u2014 multi-lot local catalog; open listing to scout individual lots",
-      "url": "https://www.k-bid.com/auction/67988"
+      "note": "6 worth-chasing lots found inside (10% BP)",
+      "url": "https://www.k-bid.com/auction/67988",
+      "gems": [
+        {
+          "lot": "1",
+          "name": "CGC Graded 9.5 Mint MEGA LUCARIO EX Pokemon 2026 Black Star Promos - 033 Ascended Heroes Prem. ",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67988/item/1"
+        },
+        {
+          "lot": "2",
+          "name": "2019 Pokemon Playing Cards JPN Old Maid Jigglypuff CGC Graded 10 Prestine",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67988/item/2"
+        },
+        {
+          "lot": "3",
+          "name": "2019 Pokemon Playing Cards JPN Old Maid Psyduck CGC Graded 10 Prestine",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67988/item/3"
+        },
+        {
+          "lot": "4",
+          "name": "CGC Gem Mint 10 Dusknoir 006/008 Pokemon Simplified Chinese csGC",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67988/item/4"
+        },
+        {
+          "lot": "5",
+          "name": "Kyogre V 037/159 Crown Zenith 2023 Full Art Holo Pokemon TCG Card CGC 9 Mint",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67988/item/5"
+        },
+        {
+          "lot": "6",
+          "name": "CGC Graded 9 Mint 2026 Pokemon 30thC Chin.S PIKACHU 035/103",
+          "bid": 0.0,
+          "tag": "lego / pokemon",
+          "url": "https://www.k-bid.com/auction/67988/item/6"
+        }
+      ]
     },
     {
       "id": "AUC-BW175546",

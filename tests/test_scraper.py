@@ -136,6 +136,33 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertIn("https://tiziano-devo.github.io/Tc-flip/", msg)
         self.assertIn("Bose Wave Radio Tested", msg)
 
+    def test_parse_kbid_catalog_gems(self):
+        html = """
+        <div class="catalog">
+          <div class="lot-card">
+            <a href="/auction/68060/item/2SK?offset=2">VisualSonics 55 MHz Transducer, MS550D</a>
+            <a href="/auction/68060/item/2SK?offset=2">Lot: 2SK</a>
+            <span>Current Bid: $25.00</span>
+          </div>
+          <div class="lot-card">
+            <a href="/auction/68060/item/3SK?offset=3">Oak Office Desk and Chair Set</a>
+            <span>Current Bid: $10.00</span>
+          </div>
+          <div class="lot-card">
+            <a href="/auction/68060/item/4SK?offset=4">Digital Torque Wrench 1/2 Drive</a>
+            <span>Current Bid: $31.00</span>
+          </div>
+        </div>
+        """
+        gems = scraper.parse_kbid_catalog_gems(html, "https://www.k-bid.com/auction/68060")
+        self.assertEqual(len(gems), 2)
+        self.assertEqual(gems[0]["lot"], "2SK")
+        self.assertEqual(gems[0]["bid"], 25.0)
+        self.assertEqual(gems[0]["tag"], "lab / scientific")
+        self.assertEqual(gems[0]["url"], "https://www.k-bid.com/auction/68060/item/2SK")
+        self.assertEqual(gems[1]["lot"], "4SK")
+        self.assertEqual(gems[1]["tag"], "pro tool")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -543,6 +543,108 @@ def fetch_kbid_auctions(
     return items
 
 
+EXTRA_GEM_PATTERNS: List[Tuple[str, str]] = [
+    (r"\btransducer|spectrometer|centrifuge|microscope|pipette|calibrator|autoclave|analyzer\b", "lab / scientific"),
+    (r"\btorque\s+wrench|laser\s+level|impact\s+(?:wrench|driver)|rotary\s+hammer|obd2|diagnostic\s+scanner|hilti|knipex|wera\b", "pro tool"),
+    (r"\bbosch|ridgid|craftsman|ryobi|stihl|echo\s+(?:chainsaw|trimmer|blower)\b", "power tool"),
+    (r"\bpioneer|marantz|denon|yamaha|klipsch|jbl|fender|gibson|roland|korg|technics|turntable|receiver|amplifier\b", "audio / hi-fi"),
+    (r"\bleica|zeiss|pentax|olympus|fujifilm|gopro|insta360|binoculars|spotting\s+scope|rangefinder\b", "camera / optics"),
+    (r"\biphone|airpods|apple\s+watch|imac|synology|qnap|nvidia|rtx\s*\d{4}|wacom|epson\s+ecotank\b", "tech / apple"),
+    (r"\bbreville|ninja\s+(?:creami|foodi|espresso|blender)|yeti|roomba|shark\s+(?:robot|vacuum)|espresso\b", "home / kitchen pro"),
+    (r"\bpelican\s+case|arc'?teryx|patagonia|north\s+face|benchmade|spyderco|leatherman|sterling\s+silver|14k\s+gold|18k\s+gold\b", "edc / collectible"),
+]
+
+
+def match_gem_tag(title: str) -> Optional[str]:
+    for pattern, label in RESALE_SIGNAL_PATTERNS:
+        if re.search(pattern, title, re.I):
+            return label
+    for pattern, label in EXTRA_GEM_PATTERNS:
+        if re.search(pattern, title, re.I):
+            return label
+    return None
+
+
+def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 6) -> List[Dict]:
+    """Parse individual worth-chasing lots from a K-BID catalog page HTML."""
+    soup = BeautifulSoup(html_text, "html.parser")
+    gems: List[Dict] = []
+    seen_paths: Set[str] = set()
+    item_re = re.compile(r"^/auction/\d+/item/([^/?#]+)")
+
+    for a in soup.find_all("a", href=item_re):
+        raw_path = a["href"].split("?")[0]
+        if raw_path in seen_paths:
+            continue
+        title = " ".join(html_lib.unescape(a.get_text(" ", strip=True)).split())
+        if not title or len(title) < 5 or title.startswith(("Lot:", "Click for")):
+            continue
+        seen_paths.add(raw_path)
+
+        if BULKY_KEYWORDS.search(title):
+            continue
+        tag = match_gem_tag(title)
+        if not tag:
+            continue
+
+        # Isolate this single item's card container to read its Current Bid
+        card = a
+        for _ in range(6):
+            if not card.parent:
+                break
+            p = card.parent
+            item_paths = {
+                x["href"].split("?")[0]
+                for x in p.find_all("a", href=item_re)
+            }
+            if len(item_paths) == 1:
+                card = p
+            else:
+                break
+
+        card_text = " ".join(html_lib.unescape(card.get_text(" ", strip=True)).split())
+        m_cur = re.search(r"Current\s+Bid:\s*\$([0-9,]+(?:\.[0-9]{1,2})?)", card_text, re.I)
+        bid = float(m_cur.group(1).replace(",", "")) if m_cur else parse_price(card_text)
+        if bid >= MAX_BID_USD:
+            continue
+
+        lot_num = item_re.match(raw_path).group(1)
+        gems.append({
+            "lot": lot_num,
+            "name": title[:95],
+            "bid": round(bid, 2),
+            "tag": tag,
+            "url": f"https://www.k-bid.com{raw_path}",
+        })
+        if len(gems) >= max_gems:
+            break
+
+    return gems
+
+
+def scan_kbid_catalog_gems(auction_url: str, max_pages: int = 2, max_gems: int = 6) -> List[Dict]:
+    """Fetch up to max_pages of a K-BID catalog and return top worth-chasing lots."""
+    found: List[Dict] = []
+    seen_urls: Set[str] = set()
+    for page in range(1, max_pages + 1):
+        target = auction_url if page == 1 else f"{auction_url}?page={page}"
+        try:
+            resp = requests.get(target, headers=HEADERS, timeout=12)
+            resp.raise_for_status()
+        except Exception:
+            break
+        page_gems = parse_kbid_catalog_gems(resp.text, auction_url, max_gems=max_gems)
+        for g in page_gems:
+            if g["url"] not in seen_urls:
+                seen_urls.add(g["url"])
+                found.append(g)
+            if len(found) >= max_gems:
+                return found
+        if f"page={page + 1}" not in resp.text:
+            break
+    return found
+
+
 def fetch_bidwrangler_auctions(
     base_url: str,
     platform: str,
@@ -960,7 +1062,21 @@ def main() -> None:
             seen_urls.add(u)
         deduped_auctions.append(d)
 
-    trending_queries = build_trending_queries([d["name"] for d in deduped_auctions], now_utc)
+    # Deep-scan K-BID / UMN ReUse catalogs for individual worth-chasing gems
+    total_gems = 0
+    gem_titles: List[str] = []
+    for d in deduped_auctions:
+        if d.get("isCatalog") and "k-bid.com/auction/" in str(d.get("url") or ""):
+            gems = scan_kbid_catalog_gems(d["url"], max_pages=2, max_gems=6)
+            if gems:
+                d["gems"] = gems
+                d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
+                total_gems += len(gems)
+                gem_titles.extend(g["name"] for g in gems)
+
+    trending_queries = build_trending_queries(
+        [d["name"] for d in deduped_auctions] + gem_titles, now_utc
+    )
     cl_deals = fetch_craigslist_rss([t["q"] for t in trending_queries])
     all_deals = deduped_auctions + cl_deals
     sources_summary = dict(Counter(d["platform"] for d in all_deals))
@@ -974,7 +1090,7 @@ def main() -> None:
     }
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(
-        f"Wrote {len(all_deals)} deals ({sources_summary}) & "
+        f"Wrote {len(all_deals)} deals ({sources_summary}), {total_gems} catalog gems & "
         f"{len(trending_queries)} trending queries to {out}"
     )
 
