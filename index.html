@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.1</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.2</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -1886,6 +1886,42 @@
                <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
                <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
           : snipeBtn;
+        const gemsList = Array.isArray(d.gems) ? d.gems : [];
+        const isGemsExpanded = window.__expandedGems && window.__expandedGems.has(String(d.id));
+        const visibleGems = isGemsExpanded ? gemsList : gemsList.slice(0, 2);
+        const gemsPill = gemsList.length
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[10px] font-extrabold">${gemsList.length} Worth Chasing</span>`
+          : '';
+        const gemsDrawer = gemsList.length
+          ? `<div class="rounded-xl p-2.5 bg-amber-50/85 border border-amber-300/80 space-y-1.5">
+               <div class="flex items-center justify-between gap-2">
+                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">Worth Chasing Inside This Catalog</span>
+                 ${gemsList.length > 2 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
+               </div>
+               <div class="space-y-1.5">
+                 ${visibleGems.map((g, idx) => {
+                   const gQ = encodeURIComponent(cleanSearchTerm(g.name));
+                   const gSold = `https://www.ebay.com/sch/i.html?_nkw=${gQ}&LH_Sold=1&LH_Complete=1&_sop=15`;
+                   const gUrl = safeHttpUrl(g.url);
+                   const gBidStr = Number(g.bid) > 0 ? `$${Number(g.bid).toFixed(0)}` : '$0';
+                   return `<div class="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-white/90 border border-amber-200/80 text-[11px]">
+                     <div class="min-w-0 flex-1">
+                       <div class="flex flex-wrap items-center gap-1">
+                         <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[9px] font-bold uppercase">${escapeHtml(g.tag || 'gem')}</span>
+                         <span class="text-[10px] font-bold text-stone-600 tabular-nums">Lot #${escapeHtml(g.lot)} · ${gBidStr}</span>
+                       </div>
+                       <p class="font-semibold text-stone-900 leading-snug mt-0.5">${escapeHtml(g.name)}</p>
+                     </div>
+                     <div class="flex items-center gap-1.5 shrink-0">
+                       ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-700 underline">Lot ↗</a>` : ''}
+                       <a href="${gSold}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-lime-700 underline">Sold ↗</a>
+                       <button type="button" data-track-parent="${escapeHtml(d.id)}" data-track-idx="${idx}" class="track-gem-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Track</button>
+                     </div>
+                   </div>`;
+                 }).join('')}
+               </div>
+             </div>`
+          : '';
         const suggestedDrop = Math.max(1, Math.round((Number(d.resale) || 0) * 0.9));
         const inlineDrawer = inlineEditId === String(d.id)
           ? `<div class="rounded-xl p-2.5 bg-amber-50/90 border border-amber-300 flex flex-wrap items-center gap-2 text-xs">
@@ -1901,6 +1937,7 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
+                  ${gemsPill}
                   ${boloPill}
                   ${scorePill}
                   ${urgentPill}
@@ -1913,6 +1950,7 @@
               </div>
               ${rightMetric}
             </div>
+            ${gemsDrawer}
             ${inlineDrawer}
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -1951,6 +1989,58 @@
           showToast(`Cleared ${removed} expired lot${removed === 1 ? '' : 's'}`);
         });
       }
+
+      container.querySelectorAll('.toggle-gems-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!window.__expandedGems) window.__expandedGems = new Set();
+          const id = btn.dataset.toggleGems;
+          if (window.__expandedGems.has(id)) window.__expandedGems.delete(id);
+          else window.__expandedGems.add(id);
+          renderDealList();
+        });
+      });
+
+      container.querySelectorAll('.track-gem-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parent = deals.find((x) => String(x.id) === btn.dataset.trackParent);
+          const idx = parseInt(btn.dataset.trackIdx, 10);
+          const gem = parent && Array.isArray(parent.gems) ? parent.gems[idx] : null;
+          if (!parent || !gem) return;
+          const gemId = `GEM-${parent.id}-${gem.lot}`;
+          if (deals.some((x) => String(x.id) === gemId)) {
+            showToast(`Lot #${gem.lot} is already in your Watchlist`);
+            return;
+          }
+          const bid = Math.max(0, Number(gem.bid) || 0);
+          const estResale = Math.max(45, Math.round((bid > 0 ? bid : 20) * 2.5));
+          deals.unshift({
+            id: gemId,
+            mode: 'Auction',
+            status: 'Watching',
+            isCatalog: false,
+            name: gem.name,
+            platform: parent.platform,
+            location: parent.location,
+            deadline: parent.deadline,
+            deadlineLabel: parent.deadlineLabel,
+            closingToday: parent.closingToday,
+            bid,
+            maxBid: Math.round(estResale * 0.45),
+            bp: Number(parent.bp) || 10,
+            taxExempt: false,
+            inbound: 0,
+            resale: estResale,
+            sellFeePct: 13.25,
+            outbound: 15,
+            size: 'Car trunk friendly',
+            note: `Lot #${gem.lot} (${gem.tag || 'gem'}) from ${parent.platform} — check _sop=15 comps`,
+            url: safeHttpUrl(gem.url) || parent.url
+          });
+          persistDeals();
+          renderDealList();
+          showToast(`Tracked Lot #${gem.lot} in Watchlist!`);
+        });
+      });
 
       container.querySelectorAll('.snipe-ics-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2512,6 +2602,7 @@
                 existing.maxBid = 0;
                 existing.resale = 0;
                 if (incoming.note) existing.note = incoming.note;
+                if (Array.isArray(incoming.gems)) existing.gems = incoming.gems;
               }
             }
           } else {
