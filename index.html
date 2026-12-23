@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v3.9</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.0</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -147,8 +147,8 @@
 
       <!-- Primary Navigation Tabs -->
       <nav class="nav-shell grid grid-cols-4 gap-1 p-1 rounded-2xl" role="tablist" aria-label="App views">
-        <button id="tabList" type="button" role="tab" aria-selected="true" class="tab-btn py-2 px-1 sm:px-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-sm">
-          <span class="inline-flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap">Watchlist <span id="listCountBadge" class="inline-flex items-center justify-center px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] leading-none rounded-full bg-amber-400 text-amber-950 font-extrabold">0</span></span>
+        <button id="tabList" type="button" role="tab" aria-selected="true" class="tab-btn py-2 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-sm overflow-hidden">
+          <span class="inline-flex items-center justify-center gap-1 whitespace-nowrap">Watch <span id="listCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] sm:text-[10px] leading-none rounded-full bg-amber-400 text-amber-950 font-extrabold">0</span></span>
         </button>
         <button id="tabLocal" type="button" role="tab" aria-selected="false" class="tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-200 hover:text-white hover:bg-white/10">
           Resell
@@ -241,6 +241,17 @@
 
     <!-- MY WATCHLIST / ON-SITE TRACKER PANEL -->
     <section id="panelList" class="space-y-4">
+      <!-- Today's Hustle Action Bar -->
+      <div id="hustleActionBar" class="rounded-2xl px-3.5 py-2.5 text-amber-50 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 whitespace-nowrap">Today's Hustle</span>
+        <div class="flex flex-wrap items-center gap-1.5 tabular-nums">
+          <button id="hustleClosingBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap">Closing Today: 0</button>
+          <button id="hustleUnlistedBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-amber-100 border border-amber-300/30 hover:bg-white/20 transition whitespace-nowrap">Unlisted: 0</button>
+          <button id="hustleActionBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-amber-100 border border-amber-300/30 hover:bg-white/20 transition whitespace-nowrap">Reprice: 0</button>
+          <button id="hustleGoalBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-lime-700/80 text-lime-50 border border-lime-400/40 hover:bg-lime-700 transition whitespace-nowrap">Goal: 0%</button>
+        </div>
+      </div>
+
       <!-- Summary Strip -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
         <div class="kpi-card rounded-2xl p-3.5 border-t-4 border-t-amber-950">
@@ -263,13 +274,13 @@
 
       <!-- Filter & Search Controls -->
       <div class="glass-panel rounded-2xl p-3.5 space-y-3">
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, or city..." class="flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <div class="flex flex-wrap sm:flex-nowrap gap-2">
-            <select id="listPlatformSelect" class="flex-1 sm:flex-none px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <div class="flex flex-col gap-2">
+          <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, bin, or city..." class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="listPlatformSelect" class="flex-1 min-w-[115px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="All">All Sources</option>
             </select>
-            <select id="listSortSelect" class="flex-1 sm:flex-none px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <select id="listSortSelect" class="flex-1 min-w-[125px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="score">Sort: Flip Score</option>
               <option value="deadline" selected>Sort: Deadline</option>
               <option value="roi">Sort: Highest ROI</option>
@@ -712,11 +723,22 @@
           <input id="promptOffer" type="number" min="0" step="5" value="120" placeholder="Your Cost / Offer ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
 
+        <!-- eBay Shipping Tier Presets -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+          <span class="font-semibold uppercase tracking-wider text-amber-200/80">eBay Shipping Tier:</span>
+          <div class="flex flex-wrap items-center gap-1">
+            <button type="button" data-ship="6" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$6 Poly</button>
+            <button type="button" data-ship="12" class="studio-ship-btn px-2 py-0.5 rounded-md font-bold bg-amber-400 text-amber-950 transition">$12 Box</button>
+            <button type="button" data-ship="20" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$20 Heavy</button>
+            <button type="button" data-ship="0" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$0 Buyer Pays</button>
+          </div>
+        </div>
+
         <!-- Live Channel Net Comparison Strip -->
         <div id="resellCompareStrip" class="grid grid-cols-3 gap-2 rounded-xl bg-stone-950/60 border border-amber-400/20 p-2.5 text-center tabular-nums">
           <div>
-            <p class="text-[9px] uppercase tracking-wider text-slate-400">eBay Net (13.25%+$15)</p>
-            <p id="resellEbayNet" class="text-xs sm:text-sm font-bold text-amber-300">+$82</p>
+            <p id="resellEbayShipLabel" class="text-[9px] uppercase tracking-wider text-slate-400">eBay Net (13.25%+$12)</p>
+            <p id="resellEbayNet" class="text-xs sm:text-sm font-bold text-amber-300">+$85</p>
           </div>
           <div>
             <p class="text-[9px] uppercase tracking-wider text-slate-400">FB Cash Net (0%)</p>
@@ -724,7 +746,7 @@
           </div>
           <div>
             <p class="text-[9px] uppercase tracking-wider text-slate-400">eBay Break-Even</p>
-            <p id="resellBreakEven" class="text-xs sm:text-sm font-bold text-amber-100">$156</p>
+            <p id="resellBreakEven" class="text-xs sm:text-sm font-bold text-amber-100">$153</p>
           </div>
         </div>
 
@@ -1454,6 +1476,14 @@
         el('goalActionSummary').textContent = `${unlistedCount} unlisted · ${staleCount} need action${expSuffix}`;
       }
 
+      if (el('hustleClosingBtn')) {
+        const closingCnt = deals.filter((d) => isClosingToday(d, now)).length;
+        el('hustleClosingBtn').textContent = `Closing Today: ${closingCnt}`;
+      }
+      if (el('hustleUnlistedBtn')) el('hustleUnlistedBtn').textContent = `Unlisted: ${unlistedCount}`;
+      if (el('hustleActionBtn')) el('hustleActionBtn').textContent = `Reprice: ${staleCount}`;
+      if (el('hustleGoalBtn')) el('hustleGoalBtn').textContent = `Goal: ${pct.toFixed(0)}%`;
+
       if (el('ledgerInvCount')) el('ledgerInvCount').textContent = `${inv.length} lot${inv.length === 1 ? '' : 's'}`;
       if (el('ledgerInvCost')) el('ledgerInvCost').textContent = `$${Math.round(invCost).toLocaleString()} invested`;
       if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(pipeProfit)).toLocaleString()}`;
@@ -1686,13 +1716,18 @@
           : (d.m.realized
             ? `<span>Cost: <strong>${fmt(d.m.landed)}</strong></span><span class="text-lime-800">Sold: <strong>${fmt(d.m.soldPrice)}</strong></span>`
             : `<span>Bid/Cost: <strong>${fmt(d.bid)}</strong></span><span>Resale: <strong>${fmt(d.resale)}</strong></span>`);
-        const repriceBtn = d.status === 'Listed' && !d._catalog
-          ? `<button type="button" data-inline-id="${escapeHtml(d.id)}" class="inline-edit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap" title="Drop price or reset 7/14/30d velocity timer">Reprice ↻</button>`
+        const quickStageBtn = !d._catalog
+          ? (d.status === 'Bought'
+            ? `<button type="button" data-quick-list="${escapeHtml(d.id)}" class="quick-list-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap" title="Mark Listed today">List ✓</button>`
+            : (d.status === 'Listed'
+              ? `<button type="button" data-inline-id="${escapeHtml(d.id)}" class="inline-edit-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap" title="Drop price or reset 7/14/30d velocity timer">Reprice ↻</button>
+                 <button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap" title="Record actual sale & profit">Sold $</button>`
+              : ''))
           : '';
         const sellBtn = !d._catalog
           ? (d.status === 'Sold'
             ? `<button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition" title="Edit actual sold price & fees">Edit Sale</button>`
-            : `${repriceBtn}
+            : `${quickStageBtn}
                <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
                <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
           : '';
@@ -1760,6 +1795,18 @@
           showToast(`Cleared ${removed} expired lot${removed === 1 ? '' : 's'}`);
         });
       }
+
+      container.querySelectorAll('.quick-list-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = deals.find((x) => String(x.id) === btn.dataset.quickList);
+          if (!item) return;
+          item.status = 'Listed';
+          item.listedAt = item.listedAt || todayIsoDate();
+          persistDeals();
+          renderDealList();
+          showToast('Marked Listed — 7/14/30d clock started!');
+        });
+      });
 
       container.querySelectorAll('.inline-edit-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2946,6 +2993,8 @@
       generateResalePrompt();
     }
 
+    let studioShipCost = 12;
+
     function generateResalePrompt() {
       const style = el('promptStyle').value;
       const item = (el('promptItem').value || 'this item').trim();
@@ -2958,15 +3007,18 @@
       // Live channel comparison (List Price vs Cost)
       const listPrice = ask;
       const costBasis = offer;
-      const ebayNet = listPrice - costBasis - (listPrice * 0.1325 + 15);
+      const ebayNet = listPrice - costBasis - (listPrice * 0.1325 + studioShipCost);
       const fbNet = listPrice - costBasis;
-      const breakEven = costBasis > 0 ? Math.ceil((costBasis + 15) / (1 - 0.1325)) : 0;
+      const breakEven = costBasis > 0 ? Math.ceil((costBasis + studioShipCost) / (1 - 0.1325)) : 0;
+      if (el('resellEbayShipLabel')) {
+        el('resellEbayShipLabel').textContent = `eBay Net (13.25%+$${studioShipCost})`;
+      }
       if (el('resellEbayNet')) {
-        el('resellEbayNet').textContent = listPrice > 0 ? `${ebayNet >= 0 ? '+' : ''}$${Math.round(ebayNet)}` : '—';
+        el('resellEbayNet').textContent = listPrice > 0 ? `${ebayNet >= 0 ? '+' : '-'}$${Math.round(Math.abs(ebayNet))}` : '—';
         el('resellEbayNet').className = `text-xs sm:text-sm font-bold ${ebayNet >= 0 ? 'text-amber-300' : 'text-rose-400'}`;
       }
       if (el('resellFbNet')) {
-        el('resellFbNet').textContent = listPrice > 0 ? `${fbNet >= 0 ? '+' : ''}$${Math.round(fbNet)}` : '—';
+        el('resellFbNet').textContent = listPrice > 0 ? `${fbNet >= 0 ? '+' : '-'}$${Math.round(Math.abs(fbNet))}` : '—';
         el('resellFbNet').className = `text-xs sm:text-sm font-bold ${fbNet >= 0 ? 'text-lime-400' : 'text-rose-400'}`;
       }
       if (el('resellBreakEven')) {
@@ -3041,6 +3093,46 @@ ${condLine}
         showToast('Copied!');
       }
     });
+
+    document.querySelectorAll('.studio-ship-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studioShipCost = Math.max(0, parseFloat(btn.dataset.ship) || 0);
+        document.querySelectorAll('.studio-ship-btn').forEach((b) => {
+          const isAct = Number(b.dataset.ship) === studioShipCost;
+          b.className = isAct
+            ? 'studio-ship-btn px-2 py-0.5 rounded-md font-bold bg-amber-400 text-amber-950 transition'
+            : 'studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition';
+        });
+        generateResalePrompt();
+      });
+    });
+
+    function clickFilterChip(filterName) {
+      const target = document.querySelector(`.filter-chip[data-filter="${filterName}"]`);
+      if (target) target.click();
+    }
+    if (el('hustleClosingBtn')) {
+      el('hustleClosingBtn').addEventListener('click', () => {
+        el('listSortSelect').value = 'deadline';
+        clickFilterChip('Watching');
+        showToast('Showing Watching lots sorted by soonest deadline');
+      });
+    }
+    if (el('hustleUnlistedBtn')) {
+      el('hustleUnlistedBtn').addEventListener('click', () => {
+        clickFilterChip('Bought');
+        showToast('Showing unlisted Bought inventory');
+      });
+    }
+    if (el('hustleActionBtn')) {
+      el('hustleActionBtn').addEventListener('click', () => {
+        clickFilterChip('Action');
+        showToast('Showing items due for listing or repricing');
+      });
+    }
+    if (el('hustleGoalBtn')) {
+      el('hustleGoalBtn').addEventListener('click', () => switchTab('local'));
+    }
 
     // Init
     loadDeals();
