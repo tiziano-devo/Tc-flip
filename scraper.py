@@ -604,6 +604,22 @@ def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 6)
 
         card_text = " ".join(html_lib.unescape(card.get_text(" ", strip=True)).split())
         m_cur = re.search(r"Current\s+Bid:\s*\$([0-9,]+(?:\.[0-9]{1,2})?)", card_text, re.I)
+        if not m_cur:
+            # K-BID places "Current Bid: $XX.XX" in a sibling block after the title/lot container
+            chunks: List[str] = []
+            for node in a.next_elements:
+                if getattr(node, "name", None) == "a" and node.has_attr("href"):
+                    nh = node["href"].split("?")[0]
+                    if item_re.match(nh) and nh != raw_path:
+                        break
+                if type(node).__name__ == "NavigableString":
+                    t = " ".join(html_lib.unescape(str(node)).split())
+                    if t:
+                        chunks.append(t)
+                        if len(chunks) >= 40:
+                            break
+            after_text = " ".join(chunks)
+            m_cur = re.search(r"Current\s+Bid:\s*\$([0-9,]+(?:\.[0-9]{1,2})?)", after_text, re.I)
         bid = float(m_cur.group(1).replace(",", "")) if m_cur else parse_price(card_text)
         if bid >= MAX_BID_USD:
             continue

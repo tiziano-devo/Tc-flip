@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.4</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.5</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -2582,7 +2582,7 @@
     if (el('localPriceCheckBtn')) {
       el('localPriceCheckBtn').addEventListener('click', () => {
         const title = (el('localFindTitle') ? el('localFindTitle').value : '').trim();
-        el('itemNameInput').value = title || 'surplus electronics';
+        el('itemNameInput').value = title ? cleanSearchTerm(title) : 'surplus electronics';
         el('compsInput').value = '';
         el('compsResult').textContent = 'Median: —';
         updateSearchLinks();
@@ -2747,20 +2747,35 @@
         data.deals.forEach((incoming) => {
           const existing = byId.get(String(incoming.id)) || (incoming.url ? byUrl.get(String(incoming.url)) : null);
           if (existing) {
-            existing.bid = incoming.bid;
             existing.url = safeHttpUrl(incoming.url) || existing.url;
+            const isOpenWatch = existing.status === 'Watching' || existing.status === 'Bid Placed';
+            if (isOpenWatch && Number.isFinite(Number(incoming.bid)) && Number(incoming.bid) > 0) {
+              existing.bid = incoming.bid;
+            }
             if (existing.status === 'Watching') {
               if (incoming.deadline) existing.deadline = incoming.deadline;
               if (incoming.deadlineLabel) existing.deadlineLabel = incoming.deadlineLabel;
               if (incoming.location) existing.location = incoming.location;
               if (Number.isFinite(Number(incoming.bp))) existing.bp = Number(incoming.bp);
               if (incoming.isCatalog) {
-                existing.isCatalog = true;
-                existing.bid = 0;
-                existing.maxBid = 0;
-                existing.resale = 0;
+                if (Number(existing.resale || 0) === 0) {
+                  existing.isCatalog = true;
+                  existing.bid = 0;
+                  existing.maxBid = 0;
+                  existing.resale = 0;
+                }
                 if (incoming.note) existing.note = incoming.note;
-                if (Array.isArray(incoming.gems)) existing.gems = incoming.gems;
+                if (Array.isArray(incoming.gems)) {
+                  const prevEstByKey = new Map(
+                    (Array.isArray(existing.gems) ? existing.gems : [])
+                      .filter((g) => g && Number(g.estResale) > 0)
+                      .map((g) => [String(g.url || g.lot), Number(g.estResale)])
+                  );
+                  existing.gems = incoming.gems.map((g) => {
+                    const key = String(g.url || g.lot);
+                    return prevEstByKey.has(key) ? { ...g, estResale: prevEstByKey.get(key) } : g;
+                  });
+                }
               }
             }
           } else {

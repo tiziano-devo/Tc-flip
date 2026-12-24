@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tc-flip-scout-v44';
+const CACHE_NAME = 'tc-flip-scout-v45';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for deals.json so offline thrift basements still see last feed
+  // Network-first with cache fallback for deals.json so offline thrift basements still see last feed
   if (url.pathname.endsWith('/deals.json')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
