@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.3</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.4</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -190,6 +190,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] text-slate-500">Clean query:</span>
             <span id="cleanQueryPill" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-950 border border-amber-200/80 text-[11px] font-medium truncate max-w-full">HP 508X LaserJet Toner</span>
+            <button id="trimQueryBtn" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Drop last word for broader eBay comps">Trim -1w</button>
             <button id="clearPhotoBtn" type="button" class="hidden ml-auto text-[11px] font-medium text-rose-600 hover:underline">Remove photo</button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -1288,11 +1289,47 @@
     }
 
     function cleanSearchTerm(raw) {
-      return String(raw || '')
-        .replace(/\b(lot of \d+|new\/unused|new|unused|operational|non-running|powers on|tested|asset#?\s*\w+)\b/gi, ' ')
-        .replace(/\([^)]*\)/g, ' ')
+      let s = String(raw || '')
+        // Strip asterisk seller warnings like **NEED INTERNAL BATTERY**
+        .replace(/\*+[^*]+\*+/g, ' ')
+        // Strip parentheticals & bracketed auction tags like (CSB), (#2938), (No Battery)
+        .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+        // Strip leading MSRP / dollar tags like "$1100 ", "MSRP $270 "
+        .replace(/^\s*(?:msrp\s*)?\$[0-9,]+(?:\.[0-9]{1,2})?\s*/i, ' ')
+        // Strip leading lot / quantity / condition prefixes like "Lot of 2 ", "5 Working ", "Pair of "
+        .replace(/^\s*(?:lot\s+of\s+\d+|set\s+of\s+\d+|pair\s+of|\d+\s+(?:working|used|new|units?|pcs?))\s+/i, ' ')
+        // Strip trailing hyphenated condition notes like "-Powers On", "- Tested", "IOB- Tested"
+        .replace(/[-–—]\s*(?:powers?\s+on|powered\s+on|tested|untested|working|sealed|for\s+parts|as[\s-]?is|iob|nib|nwt|new|used)\b.*$/i, ' ')
+        // Strip trailing "w/..." accessories clauses
+        .replace(/\bw\/\s*[^,;|]+/gi, ' ')
+        // Strip trailing marketing phrases after commas unless it looks like a short model code (e.g. ", MS550D")
+        .replace(/,\s*(?![A-Z0-9-]{3,12}\s*$).*$/i, ' ')
+        // Strip dimensions & laptop spec dumps (34" W x 72" H, 128GB SSD, 16GB RAM, Win 11 Pro)
+        .replace(/\b\d+(?:\.\d+)?\s*(?:"|in\.?|ft\.?|lbs?\.?|oz\.?|nm|gb|tb)\b(?:\s*(?:w|h|d|x|ssd|hdd|ram|nvme))*/gi, ' ')
+        .replace(/\b(?:win(?:dows)?\s*\d+\s*(?:pro|home)?|preset\s+value|see\s+descriptions?)\b/gi, ' ')
+        // Strip common auction & condition noise words
+        .replace(/\b(lot\s+of\s+\d+|large\s+lot|brand\s+new|new\/unused|new|unused|operational|non-running|powers?\s+on|powered\s+on|tested|untested|working|sealed|iob|nib|nwt|bnib|open\s+box|for\s+parts|as[\s-]?is|asset#?\s*\w+|#\d{3,}|vintage|compatible\s+with|point\s*&\s*shoot|special\s+edition|brushed\s+stainless\s+steel|countertop|portable|bundle|men'?s|women'?s|indoor\s+windows?)\b/gi, ' ')
+        // Clean stray punctuation
+        .replace(/[,;|]+/g, ' ')
+        .replace(/\s+[-–—]\s+/g, ' ')
+        .replace(/^[\s\-–—]+|[\s\-–—]+$/g, '')
         .replace(/\s+/g, ' ')
-        .trim() || 'surplus electronics';
+        .trim();
+
+      // Deduplicate consecutive/repeated words (e.g. "Microscope ... Microscope", "Oven ... Oven") & cap at 6 core words
+      const seen = new Set();
+      const words = [];
+      for (const w of s.split(' ')) {
+        const key = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        words.push(w);
+        if (words.length >= 6) break;
+      }
+      while (words.length > 2 && /^(with|for|and|of|the|in|on|to|by|from|or|w)$/i.test(words[words.length - 1])) {
+        words.pop();
+      }
+      return words.join(' ').trim() || 'surplus electronics';
     }
 
     function updateSearchLinks() {
@@ -2087,7 +2124,7 @@
           const idx = parseInt(btn.dataset.compIdx, 10);
           const gem = parent && Array.isArray(parent.gems) ? parent.gems[idx] : null;
           if (!parent || !gem) return;
-          el('itemNameInput').value = gem.name;
+          el('itemNameInput').value = cleanSearchTerm(gem.name);
           el('compsInput').value = '';
           el('compsResult').textContent = 'Median: —';
           updateSearchLinks();
@@ -2204,7 +2241,7 @@
         btn.addEventListener('click', () => {
           const item = deals.find((x) => String(x.id) === btn.dataset.compId);
           if (!item) return;
-          el('itemNameInput').value = item.name;
+          el('itemNameInput').value = cleanSearchTerm(item.name);
           el('compsInput').value = '';
           el('compsResult').textContent = 'Median: —';
           updateSearchLinks();
@@ -2450,6 +2487,19 @@
     });
 
     el('itemNameInput').addEventListener('input', updateSearchLinks);
+    if (el('trimQueryBtn')) {
+      el('trimQueryBtn').addEventListener('click', () => {
+        const cur = cleanSearchTerm(el('itemNameInput').value);
+        const parts = cur.split(/\s+/).filter(Boolean);
+        if (parts.length <= 2) {
+          showToast('Already at minimum 2 keywords');
+          return;
+        }
+        el('itemNameInput').value = parts.slice(0, -1).join(' ');
+        updateSearchLinks();
+        showToast(`Trimmed → "${el('itemNameInput').value}"`);
+      });
+    }
     if (el('strSoldInput')) el('strSoldInput').addEventListener('input', updateStrBadge);
     if (el('strActiveInput')) el('strActiveInput').addEventListener('input', updateStrBadge);
 
