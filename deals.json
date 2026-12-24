@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 23:42 UTC",
+  "updated_at": "2026-12-24 00:20 UTC",
   "count": 33,
   "sources_summary": {
     "GovDeals": 5,
@@ -53,6 +53,11 @@
       "reason": "1 active MN lot in today's feed"
     },
     {
+      "q": "starlink",
+      "tag": "live",
+      "reason": "Google Trends US tech/gear spike"
+    },
+    {
       "q": "hp toner",
       "tag": "core",
       "reason": "Evergreen high-margin flip"
@@ -96,7 +101,7 @@
       "name": "Getac Tough Tablets",
       "platform": "GovDeals",
       "location": "Plymouth, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 310.0,
@@ -118,7 +123,7 @@
       "name": "Autel Evo Max 4T Thermal Drone",
       "platform": "GovDeals",
       "location": "Plymouth, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 3565.0,
@@ -140,7 +145,7 @@
       "name": "5 Working HP ZBook Firefly 15 G7 Laptops",
       "platform": "GovDeals",
       "location": "Crookston, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 525.0,
@@ -162,7 +167,7 @@
       "name": "DJI Matrice 300 Brand new Drone",
       "platform": "GovDeals",
       "location": "Plymouth, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 1575.0,
@@ -184,7 +189,7 @@
       "name": "Parrot ANAFI USA Thermal Drone",
       "platform": "GovDeals",
       "location": "Plymouth, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 900.0,
@@ -206,7 +211,7 @@
       "name": "Century Kid Kick Wavemaster (#2938)",
       "platform": "Public Surplus",
       "location": "MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 16.0,
@@ -228,7 +233,7 @@
       "name": "HP EliteBook x360 1040 G5 Laptop 128GB SSD 16GB RAM Win 11 Pro",
       "platform": "Public Surplus",
       "location": "Maple Grove, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 46.0,
@@ -250,7 +255,7 @@
       "name": "Lot of 2 APC Back-UPS Pro 1500 Battery Backup BR1500G **NEED INTERNAL BATTERY**",
       "platform": "Public Surplus",
       "location": "Maple Grove, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 23.0,
@@ -272,7 +277,7 @@
       "name": "Janome Magnolia 7330 Sewing Machine (#2934)",
       "platform": "Public Surplus",
       "location": "MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 4.0,
@@ -294,7 +299,7 @@
       "name": "Wheelchair Scales",
       "platform": "GSA Auctions",
       "location": "SAINT CLOUD, MN",
-      "deadline": "2026-12-30 23:59",
+      "deadline": "2026-12-31 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 25.0,
@@ -631,7 +636,7 @@
         {
           "lot": "89",
           "name": "(CSB) Vintage Graf-Apsco Microscope, Discovery Microscope Set and Vintage Doctors Bag",
-          "bid": 0.0,
+          "bid": 5.0,
           "tag": "lab / scientific",
           "url": "https://www.k-bid.com/auction/68098/item/89"
         }
@@ -657,29 +662,22 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "3 worth-chasing lots found inside (10% BP)",
+      "note": "2 worth-chasing lots found inside (10% BP)",
       "url": "https://www.k-bid.com/auction/68115",
       "gems": [
         {
           "lot": "646",
           "name": "Digital Torque Wrench 1/2 Drive,Preset Value(3.76-250.8Ft.lbs./5.1-340Nm)",
-          "bid": 0.0,
+          "bid": 31.0,
           "tag": "pro tool",
           "url": "https://www.k-bid.com/auction/68115/item/646"
         },
         {
           "lot": "664",
           "name": "T-SUN 16\" Battery Powered Fan with LED Light Compatible with Dewalt 20V",
-          "bid": 0.0,
+          "bid": 11.0,
           "tag": "dewalt 20v",
           "url": "https://www.k-bid.com/auction/68115/item/664"
-        },
-        {
-          "lot": "723",
-          "name": "AOSKY Cordless Zebra Blinds for Indoor Windows, 34\" W x 72\" H, White",
-          "bid": 0.0,
-          "tag": "zebra printer",
-          "url": "https://www.k-bid.com/auction/68115/item/723"
         }
       ]
     },
@@ -709,21 +707,21 @@
         {
           "lot": "869",
           "name": "Lekufee Waterproof Hard Carrying Case for DJI Mavic 4 Pro Creator Combo",
-          "bid": 0.0,
+          "bid": 5.0,
           "tag": "dji drone",
           "url": "https://www.k-bid.com/auction/68117/item/869"
         },
         {
           "lot": "884",
           "name": "Cordless Circular Saw Compatible with Dewalt 20V Max Battery(No Battery)",
-          "bid": 0.0,
+          "bid": 17.09,
           "tag": "dewalt 20v",
           "url": "https://www.k-bid.com/auction/68117/item/884"
         },
         {
           "lot": "885",
           "name": "Desktop Electric Lab Laboratory Centrifuge Machine Lab Medical Practice w/Timer and Speed Contr",
-          "bid": 0.0,
+          "bid": 5.0,
           "tag": "lab / scientific",
           "url": "https://www.k-bid.com/auction/68117/item/885"
         }
@@ -801,14 +799,14 @@
         {
           "lot": "39",
           "name": "$1100 Yamaha Stagepas 600BT Portable PA System",
-          "bid": 1100.0,
+          "bid": 188.0,
           "tag": "audio / hi-fi",
           "url": "https://www.k-bid.com/auction/68119/item/39"
         },
         {
           "lot": "44",
           "name": "$270 Breville BOV845BSS Smart Oven Pro Countertop Oven, Brushed Stainless Steel",
-          "bid": 270.0,
+          "bid": 6.0,
           "tag": "home / kitchen pro",
           "url": "https://www.k-bid.com/auction/68119/item/44"
         }
@@ -834,34 +832,20 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "5 worth-chasing lots found inside (10% BP)",
+      "note": "3 worth-chasing lots found inside (10% BP)",
       "url": "https://www.k-bid.com/auction/68069",
       "gems": [
         {
           "lot": "29",
           "name": "Playstation Harmonix Rock Band Controller Bundle",
-          "bid": 0.0,
+          "bid": 5.0,
           "tag": "nintendo switch",
           "url": "https://www.k-bid.com/auction/68069/item/29"
         },
         {
-          "lot": "43",
-          "name": "General Electric 40 Channel Mobile Transmit/Receiver Radio",
-          "bid": 0.0,
-          "tag": "audio / hi-fi",
-          "url": "https://www.k-bid.com/auction/68069/item/43"
-        },
-        {
-          "lot": "52",
-          "name": "Receiver Hitches",
-          "bid": 0.0,
-          "tag": "audio / hi-fi",
-          "url": "https://www.k-bid.com/auction/68069/item/52"
-        },
-        {
           "lot": "94",
           "name": "Stihl Gas Hedge Trimmer",
-          "bid": 0.0,
+          "bid": 41.0,
           "tag": "power tool",
           "url": "https://www.k-bid.com/auction/68069/item/94"
         },
@@ -907,7 +891,7 @@
         {
           "lot": "4HLN",
           "name": "Pokemon Topps Trading Card Large Lot Mewtwo Strikes Back Pikachu's Vacation Vintage",
-          "bid": 0.0,
+          "bid": 11.0,
           "tag": "lego / pokemon",
           "url": "https://www.k-bid.com/auction/67523/item/4HLN"
         }
@@ -946,14 +930,14 @@
         {
           "lot": "2",
           "name": "2019 Pokemon Playing Cards JPN Old Maid Jigglypuff CGC Graded 10 Prestine",
-          "bid": 0.0,
+          "bid": 7.01,
           "tag": "lego / pokemon",
           "url": "https://www.k-bid.com/auction/67988/item/2"
         },
         {
           "lot": "3",
           "name": "2019 Pokemon Playing Cards JPN Old Maid Psyduck CGC Graded 10 Prestine",
-          "bid": 0.0,
+          "bid": 7.01,
           "tag": "lego / pokemon",
           "url": "https://www.k-bid.com/auction/67988/item/3"
         },

@@ -163,6 +163,32 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(gems[1]["lot"], "4SK")
         self.assertEqual(gems[1]["tag"], "pro tool")
 
+    def test_parse_kbid_catalog_gems_sibling_bid(self):
+        # Mirrors real K-BID markup where Current Bid sits in a sibling block after the title/lot container
+        html = """
+        <div class="list-wrap">
+          <div class="title-block">
+            <a href="/auction/68115/item/646?offset=1">Digital Torque Wrench 1/2 Drive</a>
+            <a href="/auction/68115/item/646?offset=1">Lot: 646</a>
+          </div>
+          <div class="bid-block">
+            <span>Current Bid:</span> <span>$31.00</span>
+            <span>Next Required Bid:</span> <span>$32.00</span>
+          </div>
+          <div class="title-block">
+            <a href="/auction/68115/item/664?offset=2">T-SUN 16" Fan Compatible with Dewalt 20V</a>
+            <a href="/auction/68115/item/664?offset=2">Lot: 664</a>
+          </div>
+          <div class="bid-block">
+            <span>Current Bid:</span> <span>$14.50</span>
+          </div>
+        </div>
+        """
+        gems = scraper.parse_kbid_catalog_gems(html, "https://www.k-bid.com/auction/68115")
+        self.assertEqual(len(gems), 2)
+        self.assertEqual(gems[0]["bid"], 31.0)
+        self.assertEqual(gems[1]["bid"], 14.5)
+
 
 if __name__ == "__main__":
     unittest.main()
