@@ -123,7 +123,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.2</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.3</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -896,6 +896,9 @@
           <input id="localFindNote" type="text" placeholder="Condition / test notes (optional)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div class="flex flex-wrap gap-2 pt-1">
+          <button id="localPriceCheckBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap">
+            Price Check
+          </button>
           <a id="localEbayCheckBtn" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition">
             eBay Sold (_sop=15) ↗
           </a>
@@ -1320,8 +1323,13 @@
         : 'px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 tabular-nums whitespace-nowrap';
     }
 
+    let compGemTarget = null;
+    let compLocalFind = false;
+
     function setCompTarget(lot) {
       compTargetId = lot ? String(lot.id) : null;
+      compGemTarget = null;
+      compLocalFind = false;
       const banner = el('compTargetBanner');
       const btn = el('applyCompBtn');
       if (lot && banner) {
@@ -1332,6 +1340,77 @@
         if (banner) banner.classList.add('hidden');
         if (btn) btn.textContent = 'Use as Resale';
       }
+    }
+
+    function setCompGemTarget(parent, idx) {
+      const gem = parent && Array.isArray(parent.gems) ? parent.gems[idx] : null;
+      if (!parent || !gem) return;
+      compTargetId = null;
+      compLocalFind = false;
+      compGemTarget = { parentId: String(parent.id), idx };
+      const banner = el('compTargetBanner');
+      const btn = el('applyCompBtn');
+      if (banner) {
+        banner.classList.remove('hidden');
+        el('compTargetText').textContent = `Price-checking Lot #${gem.lot}: ${gem.name}`;
+      }
+      if (btn) btn.textContent = 'Apply & Track';
+    }
+
+    function setCompLocalTarget(title) {
+      compTargetId = null;
+      compGemTarget = null;
+      compLocalFind = true;
+      const banner = el('compTargetBanner');
+      const btn = el('applyCompBtn');
+      if (banner) {
+        banner.classList.remove('hidden');
+        el('compTargetText').textContent = `Price-checking local find: ${title || 'New Local Find'}`;
+      }
+      if (btn) btn.textContent = 'Apply to Find';
+    }
+
+    function promoteCatalogGem(parent, gem, overrideResale) {
+      const gemId = `GEM-${parent.id}-${gem.lot}`;
+      const existing = deals.find((x) => String(x.id) === gemId);
+      const bid = Math.max(0, Number(gem.bid) || 0);
+      const estResale = overrideResale > 0
+        ? Math.round(overrideResale)
+        : (Number(gem.estResale) > 0 ? Math.round(Number(gem.estResale)) : Math.max(45, Math.round((bid > 0 ? bid : 20) * 2.5)));
+      if (overrideResale > 0) gem.estResale = estResale;
+      if (existing) {
+        if (overrideResale > 0) {
+          existing.resale = estResale;
+          existing.maxBid = Math.round(estResale * 0.45);
+          return { action: 'updated', item: existing };
+        }
+        return { action: 'exists', item: existing };
+      }
+      const created = {
+        id: gemId,
+        mode: 'Auction',
+        status: 'Watching',
+        isCatalog: false,
+        name: gem.name,
+        platform: parent.platform,
+        location: parent.location,
+        deadline: parent.deadline,
+        deadlineLabel: parent.deadlineLabel,
+        closingToday: parent.closingToday,
+        bid,
+        maxBid: Math.round(estResale * 0.45),
+        bp: Number(parent.bp) || 10,
+        taxExempt: false,
+        inbound: 0,
+        resale: estResale,
+        sellFeePct: 13.25,
+        outbound: 15,
+        size: 'Car trunk friendly',
+        note: `Lot #${gem.lot} (${gem.tag || 'gem'}) from ${parent.platform} — check _sop=15 comps`,
+        url: safeHttpUrl(gem.url) || parent.url
+      };
+      deals.unshift(created);
+      return { action: 'created', item: created };
     }
 
     function parseComps() {
@@ -1904,17 +1983,19 @@
                    const gSold = `https://www.ebay.com/sch/i.html?_nkw=${gQ}&LH_Sold=1&LH_Complete=1&_sop=15`;
                    const gUrl = safeHttpUrl(g.url);
                    const gBidStr = Number(g.bid) > 0 ? `$${Number(g.bid).toFixed(0)}` : '$0';
+                   const gEstStr = Number(g.estResale) > 0 ? ` · <span class="text-lime-700 font-bold">Est $${Math.round(Number(g.estResale))}</span>` : '';
                    return `<div class="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-white/90 border border-amber-200/80 text-[11px]">
                      <div class="min-w-0 flex-1">
                        <div class="flex flex-wrap items-center gap-1">
                          <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[9px] font-bold uppercase">${escapeHtml(g.tag || 'gem')}</span>
-                         <span class="text-[10px] font-bold text-stone-600 tabular-nums">Lot #${escapeHtml(g.lot)} · ${gBidStr}</span>
+                         <span class="text-[10px] font-bold text-stone-600 tabular-nums">Lot #${escapeHtml(g.lot)} · ${gBidStr}${gEstStr}</span>
                        </div>
                        <p class="font-semibold text-stone-900 leading-snug mt-0.5">${escapeHtml(g.name)}</p>
                      </div>
                      <div class="flex items-center gap-1.5 shrink-0">
                        ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-700 underline">Lot ↗</a>` : ''}
                        <a href="${gSold}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-lime-700 underline">Sold ↗</a>
+                       <button type="button" data-comp-parent="${escapeHtml(d.id)}" data-comp-idx="${idx}" class="comp-gem-btn px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Price-check & set resale comp for this lot">Comp</button>
                        <button type="button" data-track-parent="${escapeHtml(d.id)}" data-track-idx="${idx}" class="track-gem-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Track</button>
                      </div>
                    </div>`;
@@ -2000,42 +2081,35 @@
         });
       });
 
+      container.querySelectorAll('.comp-gem-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parent = deals.find((x) => String(x.id) === btn.dataset.compParent);
+          const idx = parseInt(btn.dataset.compIdx, 10);
+          const gem = parent && Array.isArray(parent.gems) ? parent.gems[idx] : null;
+          if (!parent || !gem) return;
+          el('itemNameInput').value = gem.name;
+          el('compsInput').value = '';
+          el('compsResult').textContent = 'Median: —';
+          updateSearchLinks();
+          setCompGemTarget(parent, idx);
+          priceCheckOpen = true;
+          el('lookupCard').classList.remove('hidden');
+          el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(`Price-checking Lot #${gem.lot}`);
+        });
+      });
+
       container.querySelectorAll('.track-gem-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const parent = deals.find((x) => String(x.id) === btn.dataset.trackParent);
           const idx = parseInt(btn.dataset.trackIdx, 10);
           const gem = parent && Array.isArray(parent.gems) ? parent.gems[idx] : null;
           if (!parent || !gem) return;
-          const gemId = `GEM-${parent.id}-${gem.lot}`;
-          if (deals.some((x) => String(x.id) === gemId)) {
+          const res = promoteCatalogGem(parent, gem, 0);
+          if (res.action === 'exists') {
             showToast(`Lot #${gem.lot} is already in your Watchlist`);
             return;
           }
-          const bid = Math.max(0, Number(gem.bid) || 0);
-          const estResale = Math.max(45, Math.round((bid > 0 ? bid : 20) * 2.5));
-          deals.unshift({
-            id: gemId,
-            mode: 'Auction',
-            status: 'Watching',
-            isCatalog: false,
-            name: gem.name,
-            platform: parent.platform,
-            location: parent.location,
-            deadline: parent.deadline,
-            deadlineLabel: parent.deadlineLabel,
-            closingToday: parent.closingToday,
-            bid,
-            maxBid: Math.round(estResale * 0.45),
-            bp: Number(parent.bp) || 10,
-            taxExempt: false,
-            inbound: 0,
-            resale: estResale,
-            sellFeePct: 13.25,
-            outbound: 15,
-            size: 'Car trunk friendly',
-            note: `Lot #${gem.lot} (${gem.tag || 'gem'}) from ${parent.platform} — check _sop=15 comps`,
-            url: safeHttpUrl(gem.url) || parent.url
-          });
           persistDeals();
           renderDealList();
           showToast(`Tracked Lot #${gem.lot} in Watchlist!`);
@@ -2412,6 +2486,25 @@
         return;
       }
       const rounded = Math.round(med);
+      if (compGemTarget) {
+        const parent = deals.find((x) => String(x.id) === compGemTarget.parentId);
+        const gem = parent && Array.isArray(parent.gems) ? parent.gems[compGemTarget.idx] : null;
+        if (parent && gem) {
+          promoteCatalogGem(parent, gem, rounded);
+          persistDeals();
+          setCompTarget(null);
+          renderDealList();
+          showToast(`Comped Lot #${gem.lot} → ${fmt(rounded)} & tracked!`);
+          return;
+        }
+      }
+      if (compLocalFind) {
+        if (el('localFindResale')) el('localFindResale').value = rounded;
+        updateLocalQuickCalc();
+        setCompTarget(null);
+        showToast(`Applied median ${fmt(rounded)} to Local Find`);
+        return;
+      }
       if (compTargetId) {
         const lot = deals.find((x) => String(x.id) === compTargetId);
         if (lot) {
@@ -2435,6 +2528,21 @@
       }
       showToast(`Applied median ${fmt(rounded)} to resale`);
     });
+
+    if (el('localPriceCheckBtn')) {
+      el('localPriceCheckBtn').addEventListener('click', () => {
+        const title = (el('localFindTitle') ? el('localFindTitle').value : '').trim();
+        el('itemNameInput').value = title || 'surplus electronics';
+        el('compsInput').value = '';
+        el('compsResult').textContent = 'Median: —';
+        updateSearchLinks();
+        setCompLocalTarget(title);
+        priceCheckOpen = true;
+        el('lookupCard').classList.remove('hidden');
+        el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Price-checking local find');
+      });
+    }
 
     el('photoInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
