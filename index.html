@@ -132,7 +132,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.6</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.7</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -153,6 +153,16 @@
           </button>
         </div>
       </header>
+
+      <!-- Metro Area Toggles -->
+      <div id="metroSwitcherBar" class="flex flex-wrap items-center gap-1.5 mb-3" role="group" aria-label="Metro area selector">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-200/80 mr-0.5 whitespace-nowrap">Metro:</span>
+        <button type="button" data-metro="twincities" class="metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap bg-amber-400 text-amber-950 shadow-sm">Twin Cities</button>
+        <button type="button" data-metro="chicago" class="metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition whitespace-nowrap bg-white/10 text-amber-100/90 hover:bg-white/20">Chicago</button>
+        <button type="button" data-metro="milwaukee" class="metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition whitespace-nowrap bg-white/10 text-amber-100/90 hover:bg-white/20">Milwaukee</button>
+        <button type="button" data-metro="desmoines" class="metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition whitespace-nowrap bg-white/10 text-amber-100/90 hover:bg-white/20">Des Moines</button>
+        <button type="button" data-metro="duluth" class="metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition whitespace-nowrap bg-white/10 text-amber-100/90 hover:bg-white/20">Duluth</button>
+      </div>
 
       <!-- Primary Navigation Tabs -->
       <nav class="nav-shell grid grid-cols-4 gap-1 p-1 rounded-2xl" role="tablist" aria-label="App views">
@@ -177,6 +187,15 @@
       <div class="flex items-center gap-1.5">
         <button id="openProModalTopBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">See Pro Plan</button>
         <button id="exitFreePreviewBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Back to Owner</button>
+      </div>
+    </div>
+
+    <!-- Non-TC Metro Mode Notice Banner -->
+    <div id="metroNoticeBanner" class="hidden rounded-2xl px-3.5 py-2.5 mb-4 bg-amber-50/95 border border-amber-300 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span id="metroNoticeText" class="font-medium">Local scanners, EstateSales &amp; sales tax tuned to your selected metro.</span>
+      <div class="flex items-center gap-1.5">
+        <button id="requestMetroFeedBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Request Live Feed</button>
+        <button id="resetTwinCitiesBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Twin Cities</button>
       </div>
     </div>
 
@@ -324,6 +343,17 @@
           <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Passed</button>
           <button type="button" data-filter="Action" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100">Reprice / List <span id="actionCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold">0</span></button>
           <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
+        </div>
+
+        <!-- Twin Cities Pickup Zone Toggles -->
+        <div id="metroZoneRow" class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap">Pickup Area:</span>
+          <button type="button" data-zone="all" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap">All Areas</button>
+          <button type="button" data-zone="mpls" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Minneapolis</button>
+          <button type="button" data-zone="stpaul" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">St. Paul / East</button>
+          <button type="button" data-zone="north" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">NW / North</button>
+          <button type="button" data-zone="westsouth" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">West / South</button>
+          <button type="button" data-zone="other" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Greater MN / Ship</button>
         </div>
 
         <!-- Custom BOLO Brand Radar -->
@@ -658,11 +688,11 @@
         </div>
         <div class="bg-white/5 rounded-xl p-3">
           <div class="flex items-center justify-between gap-1">
-            <p class="font-semibold text-amber-300">Twin Cities Estate &amp; Garage Sales</p>
-            <a href="https://www.estatesales.net/MN/Minneapolis-St-Paul" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline">EstateSales ↗</a>
+            <p id="estateSalesTitle" class="font-semibold text-amber-300">Twin Cities Estate &amp; Garage Sales</p>
+            <a id="estateSalesLink" href="https://www.estatesales.net/MN/Minneapolis-St-Paul" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline">EstateSales ↗</a>
           </div>
-          <p class="text-slate-200">Edina · Minnetonka · St. Paul · Roseville</p>
-          <p class="mt-0.5 text-slate-400">Thu–Sat 8a–4p · <a href="https://minneapolis.craigslist.org/search/gms" target="_blank" rel="noopener noreferrer" class="text-amber-200/90 underline">CL Garage Sales ↗</a></p>
+          <p id="estateSalesCities" class="text-slate-200">Edina · Minnetonka · St. Paul · Roseville</p>
+          <p class="mt-0.5 text-slate-400">Thu–Sat 8a–4p · <a id="clGarageSalesLink" href="https://minneapolis.craigslist.org/search/gms" target="_blank" rel="noopener noreferrer" class="text-amber-200/90 underline">CL Garage Sales ↗</a></p>
         </div>
       </div>
     </section>
@@ -902,16 +932,16 @@
 
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">ShopGoodwill MN (Brooklyn Park Pickup · Seller #106)</p>
-            <a href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
+            <p id="sgwSectionTitle" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">ShopGoodwill MN (Brooklyn Park Pickup · Seller #106)</p>
+            <a id="sgwAllLink" href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
           </div>
           <div id="sgwChipsContainer" class="flex flex-wrap gap-1.5"></div>
-          <p class="text-[10px] text-slate-500">0% BP · $2.99 handling · select <strong>Local Pick Up</strong> in Brooklyn Park to skip shipping.</p>
+          <p id="sgwSubNote" class="text-[10px] text-slate-500">0% BP · $2.99 handling · select <strong>Local Pick Up</strong> in Brooklyn Park to skip shipping.</p>
         </div>
 
         <div class="pt-3 border-t border-slate-100 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Craigslist Minneapolis (0% BP · 0% Tax)</p>
+            <p id="clSectionTitle" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Craigslist Minneapolis (0% BP · 0% Tax)</p>
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Email Alerts</span>
           </div>
           <div id="clChipsContainer" class="flex flex-wrap gap-1.5"></div>
@@ -919,7 +949,7 @@
 
         <div class="pt-3 border-t border-slate-100 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Facebook Marketplace (Twin Cities)</p>
+            <p id="fbSectionTitle" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Facebook Marketplace (Twin Cities)</p>
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Use Native Push</span>
           </div>
           <div id="fbChipsContainer" class="flex flex-wrap gap-1.5"></div>
@@ -1285,6 +1315,124 @@
     let st3Exempt = false;
     let freePreviewMode = false;
     const BETA_REQ_KEY = 'tc_flip_scout_beta_req_v1';
+    const METRO_KEY = 'tc_flip_scout_metro_v1';
+    const METRO_CONFIGS = {
+      twincities: {
+        key: 'twincities',
+        name: 'Twin Cities, MN',
+        shortName: 'Twin Cities',
+        taxRate: 0.08,
+        taxLabel: 'MN Tax 8%',
+        clSub: 'minneapolis',
+        clLabel: 'Craigslist Minneapolis (0% BP · 0% Tax)',
+        fbSlug: 'minneapolis',
+        fbLabel: 'Facebook Marketplace (Twin Cities)',
+        sgwSeller: '106',
+        sgwTitle: 'ShopGoodwill MN (Brooklyn Park Pickup · Seller #106)',
+        sgwAllUrl: 'https://shopgoodwill.com/mn',
+        sgwAllLabel: 'All GESMN ↗',
+        sgwSubNote: '0% BP · $2.99 handling · select Local Pick Up in Brooklyn Park to skip shipping.',
+        estateTitle: 'Twin Cities Estate & Garage Sales',
+        estateUrl: 'https://www.estatesales.net/MN/Minneapolis-St-Paul',
+        estateCities: 'Edina · Minnetonka · St. Paul · Roseville'
+      },
+      chicago: {
+        key: 'chicago',
+        name: 'Chicago, IL',
+        shortName: 'Chicago',
+        taxRate: 0.1025,
+        taxLabel: 'IL Tax 10.25%',
+        clSub: 'chicago',
+        clLabel: 'Craigslist Chicago (0% BP · 0% Tax)',
+        fbSlug: 'chicago',
+        fbLabel: 'Facebook Marketplace (Chicago)',
+        sgwSeller: '',
+        sgwTitle: 'ShopGoodwill (Chicago / Midwest Ship & Pickup)',
+        sgwAllUrl: 'https://shopgoodwill.com/home',
+        sgwAllLabel: 'ShopGoodwill ↗',
+        sgwSubNote: '0% BP · filter by Illinois/Midwest sellers or low-cost shipping.',
+        estateTitle: 'Chicago Estate & Garage Sales',
+        estateUrl: 'https://www.estatesales.net/IL/Chicago',
+        estateCities: 'Evanston · Oak Park · Naperville · Schaumburg'
+      },
+      milwaukee: {
+        key: 'milwaukee',
+        name: 'Milwaukee, WI',
+        shortName: 'Milwaukee',
+        taxRate: 0.079,
+        taxLabel: 'WI Tax 7.9%',
+        clSub: 'milwaukee',
+        clLabel: 'Craigslist Milwaukee (0% BP · 0% Tax)',
+        fbSlug: 'milwaukee',
+        fbLabel: 'Facebook Marketplace (Milwaukee)',
+        sgwSeller: '',
+        sgwTitle: 'ShopGoodwill (Milwaukee / SE Wisconsin)',
+        sgwAllUrl: 'https://shopgoodwill.com/home',
+        sgwAllLabel: 'ShopGoodwill ↗',
+        sgwSubNote: '0% BP · check Goodwill SE Wisconsin pickup or parcel shipping.',
+        estateTitle: 'Milwaukee Estate & Garage Sales',
+        estateUrl: 'https://www.estatesales.net/WI/Milwaukee',
+        estateCities: 'Wauwatosa · Brookfield · West Allis · Waukesha'
+      },
+      desmoines: {
+        key: 'desmoines',
+        name: 'Des Moines, IA',
+        shortName: 'Des Moines',
+        taxRate: 0.07,
+        taxLabel: 'IA Tax 7%',
+        clSub: 'desmoines',
+        clLabel: 'Craigslist Des Moines (0% BP · 0% Tax)',
+        fbSlug: 'desmoines',
+        fbLabel: 'Facebook Marketplace (Des Moines)',
+        sgwSeller: '',
+        sgwTitle: 'ShopGoodwill (Des Moines / Central Iowa)',
+        sgwAllUrl: 'https://shopgoodwill.com/home',
+        sgwAllLabel: 'ShopGoodwill ↗',
+        sgwSubNote: '0% BP · check Central Iowa Goodwill pickup or parcel shipping.',
+        estateTitle: 'Des Moines Estate & Garage Sales',
+        estateUrl: 'https://www.estatesales.net/IA/Des-Moines',
+        estateCities: 'West Des Moines · Ankeny · Urbandale · Ames'
+      },
+      duluth: {
+        key: 'duluth',
+        name: 'Duluth, MN',
+        shortName: 'Duluth',
+        taxRate: 0.08875,
+        taxLabel: 'Duluth 8.9%',
+        clSub: 'duluth',
+        clLabel: 'Craigslist Duluth / Superior (0% BP · 0% Tax)',
+        fbSlug: 'duluth',
+        fbLabel: 'Facebook Marketplace (Duluth)',
+        sgwSeller: '106',
+        sgwTitle: 'ShopGoodwill MN (GESMN · Seller #106)',
+        sgwAllUrl: 'https://shopgoodwill.com/mn',
+        sgwAllLabel: 'All GESMN ↗',
+        sgwSubNote: '0% BP · GESMN ships statewide or pickup on Twin Cities runs.',
+        estateTitle: 'Duluth / Northland Estate Sales',
+        estateUrl: 'https://www.estatesales.net/MN/Duluth',
+        estateCities: 'Duluth · Superior · Hermantown · Cloquet'
+      }
+    };
+    let activeMetro = (() => {
+      try {
+        const saved = localStorage.getItem(METRO_KEY);
+        return saved && METRO_CONFIGS[saved] ? saved : 'twincities';
+      } catch (e) {
+        return 'twincities';
+      }
+    })();
+    let activeZone = 'all';
+    function currentMetroConfig() {
+      return METRO_CONFIGS[activeMetro] || METRO_CONFIGS.twincities;
+    }
+    function classifyDealZone(d) {
+      const txt = `${d.location || ''} ${d.platform || ''} ${d.note || ''}`.toLowerCase();
+      if (/\b(minneapolis|umn reuse|richfield|edina|bloomington|st\.?\s*louis park|golden valley|hopkins|columbia heights)\b/.test(txt)) return 'mpls';
+      if (/\b(saint paul|st\.?\s*paul|white bear|roseville|maplewood|woodbury|stillwater|oakdale|inver grove|mendota|shoreview|new brighton|little canada)\b/.test(txt)) return 'stpaul';
+      if (/\b(brooklyn park|brooklyn center|ham lake|maple grove|blaine|coon rapids|anoka|fridley|osseo|champlin|rogers|ramsey|andover|elk river|forest lake|hugo|lino lakes)\b/.test(txt)) return 'north';
+      if (/\b(plymouth|eden prairie|minnetonka|burnsville|eagan|apple valley|lakeville|shakopee|savage|chanhassen|chaska|prior lake|wayzata|excelsior|st\.?\s*bonifacius|waconia)\b/.test(txt)) return 'westsouth';
+      return 'other';
+    }
     let activePlatform = 'GovDeals USPS';
     let activeFilter = 'All';
     let activeTab = 'list';
@@ -1310,7 +1458,7 @@
     }
 
     function taxRate() {
-      return st3Exempt ? 0 : 0.08;
+      return st3Exempt ? 0 : currentMetroConfig().taxRate;
     }
 
     const futureDateStr = (days = 7) => {
@@ -2001,6 +2149,7 @@
           if (exp || d.status !== activeFilter) return false;
         }
         if (platFilter !== 'All' && d.platform !== platFilter) return false;
+        if (activeMetro === 'twincities' && activeZone !== 'all' && classifyDealZone(d) !== activeZone) return false;
         if (!q) return true;
         return [d.name, d.id, d.location, d.platform, d.note, d.sku].join(' ').toLowerCase().includes(q);
       });
@@ -2624,15 +2773,16 @@
 
     el('st3ToggleBtn').addEventListener('click', () => {
       st3Exempt = !st3Exempt;
+      const mc = currentMetroConfig();
       el('st3Dot').className = st3Exempt ? 'w-2 h-2 rounded-full bg-lime-500' : 'w-2 h-2 rounded-full bg-slate-400';
-      el('st3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : 'MN Tax 8%';
+      el('st3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : mc.taxLabel;
       el('st3ToggleBtn').className = st3Exempt
         ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-lime-50 border-lime-300 text-lime-800 whitespace-nowrap'
         : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap';
       calcAuction();
       calcThrift();
       renderDealList();
-      showToast(st3Exempt ? 'Form ST3 applied (0% tax)' : 'MN 8% sales tax restored');
+      showToast(st3Exempt ? 'Resale Cert / ST3 applied (0% tax)' : `${mc.taxLabel} restored`);
     });
 
     el('itemNameInput').addEventListener('input', updateSearchLinks);
@@ -3083,13 +3233,19 @@
 
     let activeTrendFilter = 'all';
 
+    function buildSgwSearchUrl(q, maxP, mc) {
+      const sellerParam = mc.sgwSeller ? `&s=${mc.sgwSeller}` : '';
+      return `https://shopgoodwill.com/categories/listing?st=${q}${sellerParam}&lp=1&hp=${maxP}&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid`;
+    }
+
     function updateQuickLocalLinks() {
+      const mc = currentMetroConfig();
       const raw = (el('quickLocalSearchInput') ? el('quickLocalSearchInput').value : '').trim() || 'bose wave';
       const maxP = Math.max(10, parseInt(el('localMaxPrice').value, 10) || 450);
       const q = encodeURIComponent(raw);
-      if (el('quickSgwBtn')) el('quickSgwBtn').href = `https://shopgoodwill.com/categories/listing?st=${q}&s=106&lp=1&hp=${maxP}&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid`;
-      if (el('quickClBtn')) el('quickClBtn').href = `https://minneapolis.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
-      if (el('quickFbBtn')) el('quickFbBtn').href = `https://www.facebook.com/marketplace/minneapolis/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
+      if (el('quickSgwBtn')) el('quickSgwBtn').href = buildSgwSearchUrl(q, maxP, mc);
+      if (el('quickClBtn')) el('quickClBtn').href = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
+      if (el('quickFbBtn')) el('quickFbBtn').href = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
       if (el('quickEbayBtn')) el('quickEbayBtn').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
     }
 
@@ -3104,6 +3260,7 @@
       if (typeof updatedStamp === 'string' && updatedStamp) {
         trendUpdatedLabel = updatedStamp;
       }
+      const mc = currentMetroConfig();
       updateQuickLocalLinks();
       const maxP = Math.max(10, parseInt(el('localMaxPrice').value, 10) || 450);
       const allQueries = getActiveQueries();
@@ -3149,20 +3306,20 @@
       if (el('sgwChipsContainer')) {
         el('sgwChipsContainer').innerHTML = queries.length ? queries.map((item) => {
           const q = encodeURIComponent(item.q);
-          const url = `https://shopgoodwill.com/categories/listing?st=${q}&s=106&lp=1&hp=${maxP}&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid`;
+          const url = buildSgwSearchUrl(q, maxP, mc);
           return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
         }).join('') : emptyChip;
       }
 
       el('clChipsContainer').innerHTML = queries.length ? queries.map((item) => {
         const q = encodeURIComponent(item.q);
-        const url = `https://minneapolis.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
+        const url = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-amber-50 text-stone-800 hover:text-amber-900 border border-amber-200/70 hover:border-amber-400 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
       }).join('') : emptyChip;
 
       el('fbChipsContainer').innerHTML = queries.length ? queries.map((item) => {
         const q = encodeURIComponent(item.q);
-        const url = `https://www.facebook.com/marketplace/minneapolis/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
+        const url = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-50/70 hover:bg-blue-100 text-blue-900 border border-blue-200 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
       }).join('') : emptyChip;
     }
@@ -3926,9 +4083,98 @@ ${condLine}
       });
     }
 
+    // Metro Area Switcher & Twin Cities Pickup Zone Toggles
+    function syncMetroUI() {
+      const mc = currentMetroConfig();
+      const isTC = mc.key === 'twincities';
+
+      document.querySelectorAll('.metro-toggle-btn').forEach((btn) => {
+        const isSel = btn.dataset.metro === mc.key;
+        btn.className = isSel
+          ? 'metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap bg-amber-400 text-amber-950 shadow-sm'
+          : 'metro-toggle-btn px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition whitespace-nowrap bg-white/10 text-amber-100/90 hover:bg-white/20';
+        btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+      });
+
+      if (el('metroNoticeBanner')) {
+        el('metroNoticeBanner').classList.toggle('hidden', isTC);
+      }
+      if (el('metroNoticeText') && !isTC) {
+        el('metroNoticeText').innerHTML = `<strong>${escapeHtml(mc.name)} Mode:</strong> Craigslist, FB Marketplace, EstateSales.net &amp; ${escapeHtml(mc.taxLabel)} are tuned to ${escapeHtml(mc.shortName)}. Live auction feed is Twin Cities + Shippable.`;
+      }
+      if (el('metroZoneRow')) {
+        el('metroZoneRow').classList.toggle('hidden', !isTC);
+      }
+      if (!st3Exempt && el('st3Label')) {
+        el('st3Label').textContent = mc.taxLabel;
+      }
+
+      // Update Thrift tab Estate & Garage Sales card
+      if (el('estateSalesTitle')) el('estateSalesTitle').textContent = mc.estateTitle;
+      if (el('estateSalesLink')) el('estateSalesLink').href = mc.estateUrl;
+      if (el('estateSalesCities')) el('estateSalesCities').textContent = mc.estateCities;
+      if (el('clGarageSalesLink')) el('clGarageSalesLink').href = `https://${mc.clSub}.craigslist.org/search/gms`;
+
+      // Update Resell tab Local Scanners headings
+      if (el('sgwSectionTitle')) el('sgwSectionTitle').textContent = mc.sgwTitle;
+      if (el('sgwAllLink')) {
+        el('sgwAllLink').href = mc.sgwAllUrl;
+        el('sgwAllLink').textContent = mc.sgwAllLabel;
+      }
+      if (el('sgwSubNote')) el('sgwSubNote').textContent = mc.sgwSubNote;
+      if (el('clSectionTitle')) el('clSectionTitle').textContent = mc.clLabel;
+      if (el('fbSectionTitle')) el('fbSectionTitle').textContent = mc.fbLabel;
+
+      document.querySelectorAll('.zone-toggle-btn').forEach((btn) => {
+        const isSel = btn.dataset.zone === activeZone;
+        btn.className = isSel
+          ? 'zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap'
+          : 'zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap';
+        btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+      });
+    }
+
+    function setActiveMetro(key) {
+      if (!METRO_CONFIGS[key]) return;
+      activeMetro = key;
+      if (key !== 'twincities') activeZone = 'all';
+      try { localStorage.setItem(METRO_KEY, key); } catch (e) {}
+      syncMetroUI();
+      calcAuction();
+      calcThrift();
+      renderLocalLaunchers();
+      renderDealList();
+      const mc = currentMetroConfig();
+      showToast(`Metro → ${mc.name} (${st3Exempt ? 'ST3 0%' : mc.taxLabel})`);
+    }
+
+    function setActiveZone(zone) {
+      activeZone = zone || 'all';
+      syncMetroUI();
+      renderDealList();
+    }
+
+    document.querySelectorAll('.metro-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveMetro(btn.dataset.metro));
+    });
+    document.querySelectorAll('.zone-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveZone(btn.dataset.zone));
+    });
+    if (el('requestMetroFeedBtn')) {
+      el('requestMetroFeedBtn').addEventListener('click', () => {
+        const mc = currentMetroConfig();
+        if (el('betaCityInput')) el('betaCityInput').value = mc.name;
+        openProModal();
+      });
+    }
+    if (el('resetTwinCitiesBtn')) {
+      el('resetTwinCitiesBtn').addEventListener('click', () => setActiveMetro('twincities'));
+    }
+
     // Init
     loadDeals();
     loadExpenses();
+    syncMetroUI();
     updateSearchLinks();
     calcAuction();
     calcThrift();
