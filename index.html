@@ -4,14 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24180E" />
+  <meta name="description" content="Spot worth-chasing surplus & estate auction lots, auto-clean eBay Sold comps in 1 tap, split Goodwill Bins hauls, and track realized 9-5 exit profit." />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TC Flip Scout" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Twin Cities Flip Scout — Auction X-Ray &amp; Reseller OS" />
+  <meta property="og:description" content="4-hr K-BID, GovDeals &amp; Goodwill X-Ray · 1-Tap Clean eBay Sold Comps · Bins Cart Splitter · Realized P&amp;L &amp; Tax Shield." />
+  <meta property="og:url" content="https://tiziano-devo.github.io/Tc-flip/" />
+  <meta property="og:image" content="https://tiziano-devo.github.io/Tc-flip/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Twin Cities Flip Scout — Auction X-Ray &amp; Reseller OS" />
+  <meta name="twitter:description" content="Spot worth-chasing local auction lots, auto-clean eBay Sold comps, and scale past your 9-5." />
+  <meta name="twitter:image" content="https://tiziano-devo.github.io/Tc-flip/og-preview.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Twin Cities Flip Scout — All-in-One Tracker</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <title>Twin Cities Flip Scout — Auction X-Ray &amp; Reseller OS</title>
+  <link rel="stylesheet" href="./tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -132,7 +146,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.7</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.8</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -198,6 +212,47 @@
         <button id="resetTwinCitiesBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Twin Cities</button>
       </div>
     </div>
+
+    <!-- First-Time Welcome, Android-First 1-Tap App Install & Start Fresh Card -->
+    <section id="welcomeCard" class="glass-panel rounded-2xl p-4 mb-4 space-y-3 border border-amber-300/90">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Quick Start · Android &amp; Web App</span>
+          <h2 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-1">How Flip Scout Works in 30 Seconds</h2>
+        </div>
+        <button id="dismissWelcomeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap shrink-0">Got It ✓</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+        <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
+          <p class="font-bold text-amber-950">1. X-Ray Local Lots</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">4-hr sweeps highlight worth-chasing gems inside K-BID, UMN ReUse, GovDeals &amp; Goodwill MN.</p>
+        </div>
+        <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
+          <p class="font-bold text-amber-950">2. 1-Tap Clean Comps</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">Tap <strong>Comp</strong> on any lot to strip title junk and check lowest-first eBay Sold comps + STR.</p>
+        </div>
+        <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
+          <p class="font-bold text-amber-950">3. Scale Past Your 9–5</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">Split Goodwill Bins carts, log realized P&amp;L, IRS mileage ($0.70/mi), and 25% tax shield.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="installAppBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition whitespace-nowrap">Install Android / Web App</button>
+          <button id="clearSamplesBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Clear Sample Deals</button>
+          <button id="shareAppBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">Share App</button>
+        </div>
+        <span class="text-[10px] text-stone-500">100% local-first · works offline in thrift aisles</span>
+      </div>
+
+      <div id="installGuideBox" class="hidden rounded-xl p-3 bg-amber-950 text-amber-50 text-[11px] space-y-1.5">
+        <p class="font-bold text-amber-300">Install Flip Scout to Your Phone or Desktop:</p>
+        <p><strong>Android (Chrome / Brave / Edge / Samsung):</strong> Tap the <strong>⋮</strong> browser menu → <strong>Install app</strong> (or <strong>Add to Home screen</strong>). Installs as a full Android WebAPK with long-press app shortcuts (<em>Price Check</em>, <em>Cart Split</em>, <em>Watchlist</em>)!</p>
+        <p class="text-amber-100/85"><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar. <strong>iOS Safari:</strong> Tap <em>Share → Add to Home Screen</em>.</p>
+      </div>
+    </section>
 
     <!-- Quick Price Check, STR & Comps Lookup Card (always on Auction/Thrift, toggleable from any tab) -->
     <section id="lookupCard" class="hidden glass-panel rounded-2xl p-4 mb-4 space-y-3">
@@ -1008,12 +1063,14 @@
           <a href="https://www.bid-2-buy.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">Bid-2-Buy</a>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
+          <button id="reopenWelcomeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">How It Works / Install</button>
+          <button id="openTermsModalBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">Terms &amp; Privacy</button>
           <button id="togglePreviewModeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Mode: Pro (Owner)</button>
           <button id="openProModalBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Pro Plan / Beta</button>
         </div>
       </div>
       <p class="text-[10px] text-stone-500 leading-relaxed">
-        <strong>Respectful Sourcing &amp; Estimates:</strong> All listings link directly to their original auction platforms; our automated feed obeys <code>robots.txt</code> and throttles requests centrally. Resale comps, IRS mileage ($0.70/mi), and 25% tax reserve are estimates for convenience — not financial or tax advice. Auctioneer opt-out or city request? Tap <strong>Pro Plan / Beta</strong>.
+        <strong>Respectful Sourcing &amp; Estimates:</strong> All listings link directly to their original auction platforms; our automated feed obeys <code>robots.txt</code> and throttles requests centrally. Resale comps, IRS mileage ($0.70/mi), and 25% tax reserve are estimates for convenience — not financial or tax advice. Independent tool; not affiliated with listed platforms.
       </p>
     </footer>
 
@@ -1063,14 +1120,59 @@
           <input id="betaEmailInput" type="email" placeholder="Email for early access" class="px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="betaCountNote" class="text-[10px] text-stone-600">Saved locally — export or share anytime.</span>
-          <button id="saveBetaRequestBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition">Save Request</button>
+          <span id="betaCountNote" class="text-[10px] text-stone-600">Enter your metro or email to join the Founding Beta list.</span>
+          <button id="saveBetaRequestBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition">Join Waitlist</button>
+        </div>
+        <div id="betaSubmitActions" class="hidden pt-2 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+          <a id="betaGithubIssueLink" href="https://github.com/tiziano-devo/Tc-flip/issues/new" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Send to Founder ↗</a>
+          <div class="flex items-center gap-1.5">
+            <button id="copyBetaReqBtn" type="button" class="px-2 py-1 rounded-lg font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Copy</button>
+            <button id="exportBetaCsvBtn" type="button" class="px-2 py-1 rounded-lg font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">Export CSV</button>
+          </div>
         </div>
       </div>
 
       <div class="flex items-center justify-between gap-2 pt-1">
         <button id="proModalPreviewToggleBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition">Switch to Free Preview</button>
         <button id="proModalDoneBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms, Privacy, Non-Affiliation & Auctioneer Opt-Out Modal -->
+  <div id="termsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 space-y-3 shadow-2xl border border-amber-300 max-h-[90vh] overflow-y-auto text-xs text-stone-700">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-100 text-amber-950 border border-amber-300">Transparency &amp; Trust</span>
+          <h3 id="termsModalTitle" class="font-display text-base font-bold text-stone-900 mt-1">Terms, Privacy &amp; Non-Affiliation</h3>
+        </div>
+        <button id="termsModalCloseX" type="button" class="p-1 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-amber-100 transition" aria-label="Close Terms modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="space-y-2 leading-relaxed text-[11px]">
+        <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
+          <p class="font-bold text-stone-900">1. Independent Tool (No Platform Affiliation)</p>
+          <p class="mt-0.5">Twin Cities Flip Scout is an independent research and bookkeeping app. It is not affiliated with, endorsed by, or sponsored by GovDeals, K-BID, Goodwill / ShopGoodwill, Public Surplus, AuctionMasters, Bid-2-Buy, eBay, Craigslist, or Meta. Every listing links directly to the original source.</p>
+        </div>
+        <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
+          <p class="font-bold text-stone-900">2. Estimates Only (Not Financial or Tax Advice)</p>
+          <p class="mt-0.5">Buyer's premiums, sales tax rates, resale comps, sell-through rates, IRS mileage ($0.70/mi), and 25% tax reserve figures are convenience estimates provided "as-is." Always verify binding auction terms, fees, and condition on the official listing before bidding, and consult a qualified CPA for tax filings.</p>
+        </div>
+        <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
+          <p class="font-bold text-stone-900">3. Local-First Privacy</p>
+          <p class="mt-0.5">Your inventory ledger, realized P&amp;L, mileage log, and custom BOLO brands are stored locally on your device (<code>localStorage</code>) and are never sold or shared. Use <strong>Backup JSON</strong> on the Resell tab anytime to save a portable copy.</p>
+        </div>
+        <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
+          <p class="font-bold text-stone-900">4. Respectful Crawling &amp; Auctioneer Opt-Out</p>
+          <p class="mt-0.5">Our automated feed checks <code>robots.txt</code>, uses a transparent User-Agent, and caches centrally every 4 hours so individual users never scrape auction servers. Auctioneers requesting feed adjustments or opt-out can <a href="https://github.com/tiziano-devo/Tc-flip/issues/new?title=Auctioneer+Feed+Opt-Out+or+Adjustment" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-950 underline">submit a request here ↗</a>.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button id="termsModalDoneBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Close</button>
       </div>
     </div>
   </div>
@@ -1471,14 +1573,20 @@
     };
 
     const CATALOG_PLATFORMS = new Set(['K-BID', 'UMN ReUse', 'AuctionMasters', 'Bid-2-Buy']);
+    const SAMPLES_CLEARED_KEY = 'tc_flip_scout_samples_cleared_v1';
+    const ONBOARDED_KEY = 'tc_flip_scout_onboarded_v1';
+    // Optional zero-backend form endpoint (e.g., 'https://formspree.io/f/your_id') to receive waitlist leads directly by email:
+    const WAITLIST_WEBHOOK_URL = '';
     let compTargetId = null;
     let priceCheckOpen = false;
 
     function loadDeals() {
       try {
+        const samplesCleared = localStorage.getItem(SAMPLES_CLEARED_KEY) === '1';
+        const fallback = () => (samplesCleared ? [] : DEFAULT_DEALS.map((d) => ({ ...d })));
         const raw = localStorage.getItem(STORAGE_KEY);
-        deals = raw ? JSON.parse(raw) : DEFAULT_DEALS.map((d) => ({ ...d }));
-        if (!Array.isArray(deals)) deals = DEFAULT_DEALS.map((d) => ({ ...d }));
+        deals = raw ? JSON.parse(raw) : fallback();
+        if (!Array.isArray(deals)) deals = fallback();
         let migrated = false;
         deals.forEach((d) => {
           if (
@@ -4005,11 +4113,27 @@ ${condLine}
 
     function renderBetaCountNote() {
       const note = el('betaCountNote');
+      const actions = el('betaSubmitActions');
+      const ghLink = el('betaGithubIssueLink');
       if (!note) return;
       const list = loadBetaRequests();
-      note.textContent = list.length
-        ? `${list.length} request${list.length === 1 ? '' : 's'} saved locally (latest: ${list[0].city || list[0].email})`
-        : 'Saved locally — export or share anytime.';
+      if (list.length) {
+        const latest = list[0];
+        const label = latest.city || latest.email || 'Founding Beta';
+        note.textContent = `${list.length} request${list.length === 1 ? '' : 's'} saved (latest: ${label})`;
+        if (actions) actions.classList.remove('hidden');
+        if (ghLink) {
+          const cityText = latest.city || currentMetroConfig().name;
+          const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
+          const body = encodeURIComponent(
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v4.8\n\n(Note: private email kept off public GitHub issue for privacy.)`
+          );
+          ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
+        }
+      } else {
+        note.textContent = 'Enter your metro or email to join the Founding Beta list.';
+        if (actions) actions.classList.add('hidden');
+      }
     }
 
     function syncPreviewModeUI() {
@@ -4065,7 +4189,7 @@ ${condLine}
       });
     }
     if (el('saveBetaRequestBtn')) {
-      el('saveBetaRequestBtn').addEventListener('click', () => {
+      el('saveBetaRequestBtn').addEventListener('click', async () => {
         const city = (el('betaCityInput') ? el('betaCityInput').value : '').trim();
         const email = (el('betaEmailInput') ? el('betaEmailInput').value : '').trim();
         if (!city && !email) {
@@ -4073,13 +4197,186 @@ ${condLine}
           if (el('betaCityInput')) el('betaCityInput').focus();
           return;
         }
+        const entry = { city, email, metro: activeMetro, createdAt: todayIsoDate() };
         const list = loadBetaRequests();
-        list.unshift({ city, email, createdAt: todayIsoDate() });
+        list.unshift(entry);
         try { localStorage.setItem(BETA_REQ_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) {}
         if (el('betaCityInput')) el('betaCityInput').value = '';
         if (el('betaEmailInput')) el('betaEmailInput').value = '';
         renderBetaCountNote();
-        showToast('Saved Founding Beta / City request!');
+        if (WAITLIST_WEBHOOK_URL) {
+          try {
+            await fetch(WAITLIST_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(entry)
+            });
+            showToast('Submitted to Founding Beta waitlist!');
+            return;
+          } catch (e) {}
+        }
+        showToast('Saved! Tap "Send to Founder ↗" to notify directly.');
+      });
+    }
+    if (el('copyBetaReqBtn')) {
+      el('copyBetaReqBtn').addEventListener('click', async () => {
+        const list = loadBetaRequests();
+        if (!list.length) return;
+        const r = list[0];
+        const txt = `TC Flip Scout Beta Request — City: ${r.city || 'Twin Cities'} | Email: ${r.email || 'n/a'} | Date: ${r.createdAt}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Copied request details to clipboard');
+        } catch (e) {
+          showToast('Saved in browser storage');
+        }
+      });
+    }
+    if (el('exportBetaCsvBtn')) {
+      el('exportBetaCsvBtn').addEventListener('click', () => {
+        const list = loadBetaRequests();
+        if (!list.length) {
+          showToast('No waitlist requests saved yet');
+          return;
+        }
+        const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+        const rows = [['Date', 'City', 'Email', 'ActiveMetro'].join(',')].concat(
+          list.map((r) => [esc(r.createdAt), esc(r.city), esc(r.email), esc(r.metro)].join(','))
+        );
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `tc-flip-waitlist-${todayIsoDate()}.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(`Exported ${list.length} waitlist request${list.length === 1 ? '' : 's'}`);
+      });
+    }
+
+    // Terms & Privacy Modal
+    function openTermsModal() {
+      if (el('termsModal')) el('termsModal').classList.remove('hidden');
+    }
+    function closeTermsModal() {
+      if (el('termsModal')) el('termsModal').classList.add('hidden');
+    }
+    if (el('openTermsModalBtn')) el('openTermsModalBtn').addEventListener('click', openTermsModal);
+    if (el('termsModalCloseX')) el('termsModalCloseX').addEventListener('click', closeTermsModal);
+    if (el('termsModalDoneBtn')) el('termsModalDoneBtn').addEventListener('click', closeTermsModal);
+    if (el('termsModal')) {
+      el('termsModal').addEventListener('click', (e) => {
+        if (e.target === el('termsModal')) closeTermsModal();
+      });
+    }
+
+    // First-Time Welcome, Android-First 1-Tap PWA Install & Clear Sample Deals
+    let deferredInstallPrompt = null;
+
+    function syncWelcomeUI() {
+      const card = el('welcomeCard');
+      if (!card) return;
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(ONBOARDED_KEY) === '1'; } catch (e) {}
+      card.classList.toggle('hidden', dismissed);
+      const sampleIds = new Set(DEFAULT_DEALS.map((d) => String(d.id)));
+      const remainingSamples = deals.filter((d) => sampleIds.has(String(d.id)) && (d.status === 'Watching' || d.status === 'Passed')).length;
+      if (el('clearSamplesBtn')) {
+        el('clearSamplesBtn').classList.toggle('hidden', remainingSamples === 0);
+        if (remainingSamples > 0) {
+          el('clearSamplesBtn').textContent = `Clear ${remainingSamples} Sample Deal${remainingSamples === 1 ? '' : 's'}`;
+        }
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (el('installAppBtn')) {
+        el('installAppBtn').textContent = 'Install Android App (1-Tap)';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (el('installGuideBox')) el('installGuideBox').classList.add('hidden');
+      showToast('Flip Scout installed to your app drawer!');
+    });
+
+    if (el('installAppBtn')) {
+      el('installAppBtn').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try {
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Installing Flip Scout Android WebAPK...');
+            }
+          } catch (e) {}
+          deferredInstallPrompt = null;
+          return;
+        }
+        const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        if (isStandalone) {
+          showToast('Flip Scout is already running as an installed app!');
+          return;
+        }
+        if (el('installGuideBox')) {
+          el('installGuideBox').classList.toggle('hidden');
+        }
+      });
+    }
+
+    if (el('dismissWelcomeBtn')) {
+      el('dismissWelcomeBtn').addEventListener('click', () => {
+        try { localStorage.setItem(ONBOARDED_KEY, '1'); } catch (e) {}
+        syncWelcomeUI();
+        showToast('Quick Start hidden — reopen anytime from the footer');
+      });
+    }
+
+    if (el('reopenWelcomeBtn')) {
+      el('reopenWelcomeBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(ONBOARDED_KEY); } catch (e) {}
+        syncWelcomeUI();
+        if (el('welcomeCard')) {
+          el('welcomeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    if (el('clearSamplesBtn')) {
+      el('clearSamplesBtn').addEventListener('click', () => {
+        const sampleIds = new Set(DEFAULT_DEALS.map((d) => String(d.id)));
+        const before = deals.length;
+        deals = deals.filter((d) => !(sampleIds.has(String(d.id)) && (d.status === 'Watching' || d.status === 'Passed')));
+        const removed = before - deals.length;
+        try { localStorage.setItem(SAMPLES_CLEARED_KEY, '1'); } catch (e) {}
+        persistDeals();
+        renderDealList();
+        syncWelcomeUI();
+        showToast(removed > 0 ? `Cleared ${removed} sample deals — live feed kept!` : 'Sample deals already cleared');
+      });
+    }
+
+    if (el('shareAppBtn')) {
+      el('shareAppBtn').addEventListener('click', async () => {
+        const shareData = {
+          title: 'Twin Cities Flip Scout',
+          text: 'Spot worth-chasing local auction gems, auto-clean eBay Sold comps in 1 tap, and track realized 9-5 exit profit:',
+          url: 'https://tiziano-devo.github.io/Tc-flip/'
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (e) {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareData.url);
+          showToast('Copied Flip Scout link to clipboard!');
+        } catch (e) {
+          showToast(shareData.url);
+        }
       });
     }
 
@@ -4171,6 +4468,22 @@ ${condLine}
       el('resetTwinCitiesBtn').addEventListener('click', () => setActiveMetro('twincities'));
     }
 
+    // Android PWA App Shortcut Deep-Linking (?tab=... & ?pricecheck=1)
+    function applyLaunchParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const tab = params.get('tab');
+        if (tab && ['list', 'local', 'auction', 'thrift'].includes(tab)) {
+          switchTab(tab);
+        }
+        if (params.get('pricecheck') === '1') {
+          priceCheckOpen = true;
+          if (el('lookupCard')) el('lookupCard').classList.remove('hidden');
+          if (el('itemNameInput')) el('itemNameInput').focus();
+        }
+      } catch (e) {}
+    }
+
     // Init
     loadDeals();
     loadExpenses();
@@ -4180,12 +4493,14 @@ ${condLine}
     calcThrift();
     updateCartSplitPreview();
     syncPreviewModeUI();
+    syncWelcomeUI();
     renderBoloChips();
     renderExpenses();
     renderDealList();
     renderLocalLaunchers();
     updateLocalQuickCalc();
     populatePromptStyles();
+    applyLaunchParams();
     syncLiveFeed(false);
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

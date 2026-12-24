@@ -1,19 +1,69 @@
 {
+  "id": "./",
   "name": "Twin Cities Flip Scout",
   "short_name": "TC Flip Scout",
-  "description": "Twin Cities surplus auction, thrift, and reselling OS with offline calculators and 9-5 exit tracker.",
+  "description": "Android & web surplus auction X-Ray, 1-tap clean eBay sold comps, Goodwill Bins cart splitter, and 9-5 exit profit tracker.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFFDF7",
   "theme_color": "#24180E",
   "orientation": "portrait-primary",
+  "categories": ["business", "finance", "shopping", "productivity"],
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Watchlist & Gems",
+      "short_name": "Watchlist",
+      "description": "Open active Twin Cities auction lots & catalog gems",
+      "url": "./index.html?tab=list",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "1-Tap Price Check",
+      "short_name": "Price Check",
+      "description": "Clean title & check eBay Sold comps + STR",
+      "url": "./index.html?pricecheck=1",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Bins Cart Split",
+      "short_name": "Cart Split",
+      "description": "Split Goodwill Bins or estate haul cost into Bought",
+      "url": "./index.html?tab=thrift",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Resell & 9-5 Goal",
+      "short_name": "Resell P&L",
+      "description": "Open realized P&L, local scanners & mileage log",
+      "url": "./index.html?tab=local",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

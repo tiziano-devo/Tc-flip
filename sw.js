@@ -1,9 +1,14 @@
-const CACHE_NAME = 'tc-flip-scout-v47';
+const CACHE_NAME = 'tc-flip-scout-v48';
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './tailwind.css',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -42,14 +47,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with background refresh for static shell assets
+  // Cache-first with background refresh for static shell assets (ignoreSearch supports ?tab=... & ?pricecheck=1 shortcuts offline)
+  const isDocNav = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, isDocNav ? { ignoreSearch: true } : undefined).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((resp) => {
           if (resp && resp.ok) {
             const clone = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(isDocNav ? './index.html' : event.request, clone));
           }
           return resp;
         })
