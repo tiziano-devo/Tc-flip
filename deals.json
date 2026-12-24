@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-24 12:43 UTC",
-  "count": 31,
+  "updated_at": "2026-12-24 16:38 UTC",
+  "count": 30,
   "sources_summary": {
-    "GovDeals": 6,
+    "GovDeals": 5,
     "Public Surplus": 1,
     "GSA Auctions": 1,
     "ShopGoodwill MN": 10,
@@ -19,11 +19,6 @@
     },
     {
       "q": "dji drone",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
-      "q": "thermal camera",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -53,6 +48,11 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
+      "q": "rugged tablet",
+      "tag": "live",
+      "reason": "1 active MN lot in today's feed"
+    },
+    {
       "q": "hp toner",
       "tag": "core",
       "reason": "Evergreen high-margin flip"
@@ -78,6 +78,11 @@
       "reason": "Evergreen high-margin flip"
     },
     {
+      "q": "thermal camera",
+      "tag": "seasonal",
+      "reason": "Dec Twin Cities seasonal pick"
+    },
+    {
       "q": "garmin watch",
       "tag": "seasonal",
       "reason": "Dec Twin Cities seasonal pick"
@@ -89,28 +94,6 @@
     }
   ],
   "deals": [
-    {
-      "id": "GOV-37A5FA80",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Autel Evo Max 4T Thermal Drone",
-      "platform": "GovDeals",
-      "location": "Plymouth, MN",
-      "deadline": "2026-12-31 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 3800.0,
-      "maxBid": 4750.0,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 7600.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (19 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/autel-evo-max-4t-thermal-drone-minnesota-govdeals-212-23705"
-    },
     {
       "id": "GOV-8FCC4EAA",
       "mode": "Auction",
@@ -341,16 +324,16 @@
       "deadline": "2026-12-24 19:00",
       "deadlineLabel": "Dec 24 \u00b7 7:00 PM CST",
       "closingToday": true,
-      "bid": 176.0,
-      "maxBid": 220.0,
+      "bid": 190.0,
+      "maxBid": 237.5,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 387.2,
+      "resale": 418.0,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'nikon' (15 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'nikon' (17 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/287957846"
     },
     {
@@ -416,7 +399,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sony' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'sony' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/287923172"
     },
     {
@@ -429,16 +412,16 @@
       "deadline": "2026-12-24 19:08",
       "deadlineLabel": "Dec 24 \u00b7 7:08 PM CST",
       "closingToday": true,
-      "bid": 38.0,
-      "maxBid": 47.5,
+      "bid": 46.0,
+      "maxBid": 57.5,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 83.6,
+      "resale": 101.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'bose' (3 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'bose' (4 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/287901697"
     },
     {
@@ -734,7 +717,7 @@
         {
           "lot": "44",
           "name": "$270 Breville BOV845BSS Smart Oven Pro Countertop Oven, Brushed Stainless Steel",
-          "bid": 10.25,
+          "bid": 27.0,
           "tag": "home / kitchen pro",
           "url": "https://www.k-bid.com/auction/68119/item/44"
         }
@@ -766,14 +749,14 @@
         {
           "lot": "29",
           "name": "Playstation Harmonix Rock Band Controller Bundle",
-          "bid": 13.0,
+          "bid": 14.0,
           "tag": "nintendo switch",
           "url": "https://www.k-bid.com/auction/68069/item/29"
         },
         {
           "lot": "94",
           "name": "Stihl Gas Hedge Trimmer",
-          "bid": 41.0,
+          "bid": 66.0,
           "tag": "power tool",
           "url": "https://www.k-bid.com/auction/68069/item/94"
         },
@@ -819,7 +802,7 @@
         {
           "lot": "4HLN",
           "name": "Pokemon Topps Trading Card Large Lot Mewtwo Strikes Back Pikachu's Vacation Vintage",
-          "bid": 13.0,
+          "bid": 21.0,
           "tag": "lego / pokemon",
           "url": "https://www.k-bid.com/auction/67523/item/4HLN"
         }
