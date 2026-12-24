@@ -1,12 +1,12 @@
-"""Twin Cities Flip Scout v3.8 - automated 12-hour multi-source MN feed, trends & alerts.
+"""Twin Cities Flip Scout v4.6 - polite 4-hour multi-source MN feed, catalog gem scanner & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
 - ShopGoodwill MN (Goodwill-Easter Seals MN, Brooklyn Park local pickup)
-- K-BID Minnesota (Twin Cities metro priority) & UMN ReUse Program (Minneapolis)
+- K-BID Minnesota (Twin Cities metro priority) & UMN ReUse Program (Minneapolis) + Catalog Gem X-Ray
 - AuctionMasters MN & Bid-2-Buy MN (Twin Cities estates & liquidations)
 - Craigslist Minneapolis RSS (driven by live trending + seasonal queries)
-Writes deals.json (including trending_queries and sources_summary) and sends optional
+Honors robots.txt, throttles per-host requests, writes deals.json, and sends optional
 ntfy.sh / Discord phone alerts for new high-signal MN drops or auctions closing <6h.
 """
 from collections import Counter
@@ -16,17 +16,71 @@ import html as html_lib
 import json
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
+from urllib.robotparser import RobotFileParser
 
 import requests
 from bs4 import BeautifulSoup
 
+USER_AGENT = "TwinCitiesFlipScout/4.6 (+https://tiziano-devo.github.io/Tc-flip/)"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; FlipScoutBot/1.0; personal tracker)"
+    "User-Agent": USER_AGENT,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
+
+_ROBOTS_CACHE: Dict[str, Optional[RobotFileParser]] = {}
+_LAST_HOST_HIT: Dict[str, float] = {}
+
+
+def parse_robots_text(robots_txt: str) -> RobotFileParser:
+    rp = RobotFileParser()
+    rp.parse(robots_txt.splitlines())
+    return rp
+
+
+def is_allowed_by_robots(url: str, user_agent: str = USER_AGENT) -> bool:
+    """Check origin robots.txt (cached per host); strictly honors Disallow rules."""
+    parsed = urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    if not parsed.scheme or not parsed.netloc:
+        return True
+    if origin not in _ROBOTS_CACHE:
+        try:
+            r = requests.get(f"{origin}/robots.txt", headers={"User-Agent": user_agent}, timeout=6)
+            if r.status_code == 200 and r.text:
+                _ROBOTS_CACHE[origin] = parse_robots_text(r.text)
+            else:
+                _ROBOTS_CACHE[origin] = None
+        except Exception:
+            _ROBOTS_CACHE[origin] = None
+    rp = _ROBOTS_CACHE[origin]
+    if rp is None:
+        return True
+    return rp.can_fetch(user_agent, url) and rp.can_fetch("*", url)
+
+
+def polite_get(url: str, timeout: int = 15, min_delay: float = 0.8) -> Optional[requests.Response]:
+    """Polite GET wrapper: obeys robots.txt, throttles per-host, and backs off on 429."""
+    if not is_allowed_by_robots(url):
+        print(f"[robots] Skipping disallowed URL: {url}")
+        return None
+    host = urlparse(url).netloc
+    now = time.monotonic()
+    prev = _LAST_HOST_HIT.get(host, 0.0)
+    wait = min_delay - (now - prev)
+    if wait > 0:
+        time.sleep(wait)
+    _LAST_HOST_HIT[host] = time.monotonic()
+    resp = requests.get(url, headers=HEADERS, timeout=timeout)
+    if resp.status_code == 429:
+        print(f"[polite] 429 Too Many Requests from {host}; backing off cleanly.")
+        return None
+    resp.raise_for_status()
+    return resp
 
 BULKY_KEYWORDS = re.compile(
     r"\b(truck|pickup|forklift|trailer|tractor|mower|plow|loader|skid|"
@@ -203,8 +257,9 @@ def parse_auction_card(link) -> Tuple[str, float, str, str, str]:
 def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
     items: List[Dict] = []
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
+        resp = polite_get(url, timeout=20)
+        if resp is None:
+            return items
     except Exception as exc:
         print(f"[warn] {platform} fetch failed: {exc}")
         return items
@@ -446,8 +501,9 @@ def fetch_kbid_auctions(
     """Fetch active local Minnesota auctions from K-BID (Twin Cities metro or specific auctioneer)."""
     items: List[Dict] = []
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
+        resp = polite_get(url, timeout=20)
+        if resp is None:
+            return items
     except Exception as exc:
         print(f"[warn] {platform} fetch failed: {exc}")
         return items
@@ -645,8 +701,9 @@ def scan_kbid_catalog_gems(auction_url: str, max_pages: int = 2, max_gems: int =
     for page in range(1, max_pages + 1):
         target = auction_url if page == 1 else f"{auction_url}?page={page}"
         try:
-            resp = requests.get(target, headers=HEADERS, timeout=12)
-            resp.raise_for_status()
+            resp = polite_get(target, timeout=12)
+            if resp is None:
+                break
         except Exception:
             break
         page_gems = parse_kbid_catalog_gems(resp.text, auction_url, max_gems=max_gems)
@@ -672,8 +729,9 @@ def fetch_bidwrangler_auctions(
     items: List[Dict] = []
     list_url = f"{base_url.rstrip('/')}/auctions"
     try:
-        resp = requests.get(list_url, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
+        resp = polite_get(list_url, timeout=20)
+        if resp is None:
+            return items
     except Exception as exc:
         print(f"[warn] {platform} fetch failed: {exc}")
         return items

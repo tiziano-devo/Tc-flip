@@ -189,6 +189,11 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(gems[0]["bid"], 31.0)
         self.assertEqual(gems[1]["bid"], 14.5)
 
+    def test_robots_txt_enforcement(self):
+        rp = scraper.parse_robots_text("User-agent: *\nDisallow: /private/\nAllow: /auction/\n")
+        self.assertFalse(rp.can_fetch(scraper.USER_AGENT, "https://example.com/private/lot"))
+        self.assertTrue(rp.can_fetch(scraper.USER_AGENT, "https://example.com/auction/123"))
+
 
 if __name__ == "__main__":
     unittest.main()
