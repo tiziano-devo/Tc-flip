@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 00:20 UTC",
+  "updated_at": "2026-12-24 00:38 UTC",
   "count": 33,
   "sources_summary": {
     "GovDeals": 5,
@@ -51,11 +51,6 @@
       "q": "rugged tablet",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "starlink",
-      "tag": "live",
-      "reason": "Google Trends US tech/gear spike"
     },
     {
       "q": "hp toner",
