@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 08:47 UTC",
+  "updated_at": "2026-12-24 12:43 UTC",
   "count": 31,
   "sources_summary": {
     "GovDeals": 6,
@@ -438,7 +438,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'bose' (2 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'bose' (3 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/287901697"
     },
     {
@@ -596,14 +596,14 @@
         {
           "lot": "646",
           "name": "Digital Torque Wrench 1/2 Drive,Preset Value(3.76-250.8Ft.lbs./5.1-340Nm)",
-          "bid": 31.0,
+          "bid": 36.0,
           "tag": "pro tool",
           "url": "https://www.k-bid.com/auction/68115/item/646"
         },
         {
           "lot": "664",
           "name": "T-SUN 16\" Battery Powered Fan with LED Light Compatible with Dewalt 20V",
-          "bid": 12.0,
+          "bid": 18.0,
           "tag": "dewalt 20v",
           "url": "https://www.k-bid.com/auction/68115/item/664"
         }
@@ -734,7 +734,7 @@
         {
           "lot": "44",
           "name": "$270 Breville BOV845BSS Smart Oven Pro Countertop Oven, Brushed Stainless Steel",
-          "bid": 7.0,
+          "bid": 10.25,
           "tag": "home / kitchen pro",
           "url": "https://www.k-bid.com/auction/68119/item/44"
         }
@@ -819,7 +819,7 @@
         {
           "lot": "4HLN",
           "name": "Pokemon Topps Trading Card Large Lot Mewtwo Strikes Back Pikachu's Vacation Vintage",
-          "bid": 11.0,
+          "bid": 13.0,
           "tag": "lego / pokemon",
           "url": "https://www.k-bid.com/auction/67523/item/4HLN"
         }
