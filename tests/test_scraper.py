@@ -194,6 +194,28 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertFalse(rp.can_fetch(scraper.USER_AGENT, "https://example.com/private/lot"))
         self.assertTrue(rp.can_fetch(scraper.USER_AGENT, "https://example.com/auction/123"))
 
+    def test_evaluate_source_health(self):
+        ok = scraper.evaluate_source_health(
+            {"K-BID": 9, "ShopGoodwill MN": 10, "GovDeals": 5},
+            {"K-BID": 8, "ShopGoodwill MN": 10, "GovDeals": 4},
+        )
+        self.assertEqual(ok["status"], "ok")
+        self.assertEqual(ok["dead_sources"], [])
+
+        core_dead = scraper.evaluate_source_health(
+            {"K-BID": 0, "ShopGoodwill MN": 10},
+            {"K-BID": 8, "ShopGoodwill MN": 10},
+        )
+        self.assertEqual(core_dead["status"], "degraded")
+        self.assertIn("K-BID", core_dead["dead_sources"])
+
+        prev_dead = scraper.evaluate_source_health(
+            {"K-BID": 6, "ShopGoodwill MN": 10, "AuctionMasters": 0},
+            {"K-BID": 6, "ShopGoodwill MN": 10, "AuctionMasters": 3},
+        )
+        self.assertEqual(prev_dead["status"], "degraded")
+        self.assertIn("AuctionMasters", prev_dead["dead_sources"])
+
 
 if __name__ == "__main__":
     unittest.main()

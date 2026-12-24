@@ -1,4 +1,4 @@
-"""Twin Cities Flip Scout v4.6 - polite 4-hour multi-source MN feed, catalog gem scanner & alerts.
+"""Twin Cities Flip Scout v4.8 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
@@ -6,8 +6,8 @@ Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - K-BID Minnesota (Twin Cities metro priority) & UMN ReUse Program (Minneapolis) + Catalog Gem X-Ray
 - AuctionMasters MN & Bid-2-Buy MN (Twin Cities estates & liquidations)
 - Craigslist Minneapolis RSS (driven by live trending + seasonal queries)
-Honors robots.txt, throttles per-host requests, writes deals.json, and sends optional
-ntfy.sh / Discord phone alerts for new high-signal MN drops or auctions closing <6h.
+Honors robots.txt, throttles per-host requests, monitors dead/zero-result sources, writes deals.json,
+and sends optional ntfy.sh / Discord phone alerts for new high-signal MN drops or auctions closing <6h.
 """
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -26,7 +26,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-USER_AGENT = "TwinCitiesFlipScout/4.6 (+https://tiziano-devo.github.io/Tc-flip/)"
+USER_AGENT = "TwinCitiesFlipScout/4.8 (+https://tiziano-devo.github.io/Tc-flip/)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -957,15 +957,106 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
     return items
 
 
-def load_existing_deal_ids(path: Path) -> Set[str]:
+def load_existing_feed_state(path: Path) -> Tuple[Set[str], Dict[str, int], List[Dict]]:
     try:
         if not path.exists():
-            return set()
+            return set(), {}, []
         data = json.loads(path.read_text(encoding="utf-8"))
-        deals = data.get("deals", []) if isinstance(data, dict) else []
-        return {str(d.get("id")) for d in deals if isinstance(d, dict) and d.get("id")}
+        if not isinstance(data, dict):
+            return set(), {}, []
+        deals = [d for d in data.get("deals", []) if isinstance(d, dict)]
+        ids = {str(d.get("id")) for d in deals if d.get("id")}
+        raw_summary = data.get("sources_summary") or {}
+        summary = (
+            {str(k): int(v) for k, v in raw_summary.items() if isinstance(v, (int, float))}
+            if isinstance(raw_summary, dict)
+            else {}
+        )
+        return ids, summary, deals
     except Exception:
-        return set()
+        return set(), {}, []
+
+
+def load_existing_deal_ids(path: Path) -> Set[str]:
+    ids, _, _ = load_existing_feed_state(path)
+    return ids
+
+
+CORE_EXPECTED_SOURCES: Tuple[str, ...] = ("K-BID", "ShopGoodwill MN")
+
+
+def evaluate_source_health(
+    current_summary: Dict[str, int],
+    prev_summary: Optional[Dict[str, int]] = None,
+    core_sources: Tuple[str, ...] = CORE_EXPECTED_SOURCES,
+) -> Dict:
+    """Detect zero-result / broken scraper sources before paying users see stale data."""
+    prev = prev_summary or {}
+    dead_sources: List[str] = []
+    warnings: List[str] = []
+
+    for src in core_sources:
+        if int(current_summary.get(src, 0)) == 0:
+            dead_sources.append(src)
+            warnings.append(f"Core source '{src}' returned 0 lots")
+
+    for src, prev_count in prev.items():
+        if src in dead_sources:
+            continue
+        if int(prev_count) >= 2 and int(current_summary.get(src, 0)) == 0:
+            dead_sources.append(src)
+            warnings.append(
+                f"Previously active source '{src}' dropped from {int(prev_count)} lots to 0"
+            )
+
+    total_deals = sum(int(v) for v in current_summary.values())
+    if total_deals == 0:
+        warnings.append("Total scraped deals across all sources is 0")
+
+    status = "degraded" if (dead_sources or total_deals == 0) else "ok"
+    return {
+        "status": status,
+        "total_deals": total_deals,
+        "dead_sources": dead_sources,
+        "warnings": warnings,
+    }
+
+
+def send_health_alert(health: Dict) -> None:
+    if not health or health.get("status") == "ok":
+        return
+    ntfy_topic = (os.environ.get("NTFY_TOPIC") or "").strip()
+    discord_url = (os.environ.get("DISCORD_WEBHOOK_URL") or "").strip()
+    if not ntfy_topic and not discord_url:
+        return
+
+    warnings = health.get("warnings") or ["One or more sources returned 0 lots"]
+    body = "⚠️ TC Flip Scout Scraper Health Check:\n" + "\n".join(f"• {w}" for w in warnings)
+    if ntfy_topic:
+        target = (
+            ntfy_topic
+            if ntfy_topic.startswith(("http://", "https://"))
+            else f"https://ntfy.sh/{ntfy_topic}"
+        )
+        try:
+            requests.post(
+                target,
+                data=body.encode("utf-8"),
+                headers={
+                    "Title": "TC Flip Scout: Scraper Source Warning",
+                    "Priority": "default",
+                    "Tags": "warning,wrench",
+                },
+                timeout=10,
+            )
+        except Exception as exc:
+            print(f"[warn] ntfy health alert failed: {exc}")
+
+    if discord_url:
+        try:
+            requests.post(discord_url, json={"content": body[:1950]}, timeout=10)
+        except Exception as exc:
+            print(f"[warn] Discord health alert failed: {exc}")
 
 
 def is_high_signal_deal(deal: Dict) -> Optional[str]:
@@ -1071,7 +1162,7 @@ def send_alerts(alerts: List[Tuple[str, Dict]]) -> None:
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
     out = Path(__file__).parent / "deals.json"
-    prev_ids = load_existing_deal_ids(out)
+    prev_ids, prev_summary, prev_deals = load_existing_feed_state(out)
     auction_deals: List[Dict] = []
 
     # 1. Government surplus aggregators (6 MN platforms)
@@ -1153,20 +1244,34 @@ def main() -> None:
     )
     cl_deals = fetch_craigslist_rss([t["q"] for t in trending_queries])
     all_deals = deduped_auctions + cl_deals
-    sources_summary = dict(Counter(d["platform"] for d in all_deals))
+    raw_sources_summary = dict(Counter(d["platform"] for d in all_deals))
+    health = evaluate_source_health(raw_sources_summary, prev_summary)
+
+    # Stale-feed protection: never overwrite a populated feed with 0 deals during a transient network outage
+    if not all_deals and prev_deals:
+        print("[warn] All live sources returned 0 deals — preserving previous deals.json snapshot")
+        all_deals = prev_deals
+        sources_summary = prev_summary or dict(Counter(d.get("platform", "Unknown") for d in all_deals))
+    else:
+        sources_summary = raw_sources_summary
 
     payload = {
         "updated_at": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(all_deals),
         "sources_summary": sources_summary,
+        "health": health,
         "trending_queries": trending_queries,
         "deals": all_deals,
     }
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(
         f"Wrote {len(all_deals)} deals ({sources_summary}), {total_gems} catalog gems & "
-        f"{len(trending_queries)} trending queries to {out}"
+        f"{len(trending_queries)} trending queries to {out} [health={health['status']}]"
     )
+
+    if health["status"] != "ok":
+        print(f"[health-warn] {health['warnings']}")
+        send_health_alert(health)
 
     alerts = find_alertable_deals(all_deals, prev_ids, now_utc)
     send_alerts(alerts)
