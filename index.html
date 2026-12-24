@@ -106,6 +106,15 @@
       border-color: #D97706 !important;
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
     }
+    /* Keep compact STR number inputs readable on 390px screens */
+    #strSoldInput::-webkit-outer-spin-button,
+    #strSoldInput::-webkit-inner-spin-button,
+    #strActiveInput::-webkit-outer-spin-button,
+    #strActiveInput::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    #strSoldInput, #strActiveInput { -moz-appearance: textfield; }
   </style>
 </head>
 <body class="min-h-screen pb-14">
@@ -123,7 +132,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-base sm:text-xl font-bold tracking-tight text-white truncate">Twin Cities Flip Scout</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.5</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v4.6</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -160,6 +169,15 @@
           Thrift
         </button>
       </nav>
+    </div>
+
+    <!-- Free Tier Preview Banner (only visible when Free Preview mode is toggled on) -->
+    <div id="freePreviewBanner" class="hidden rounded-2xl px-3.5 py-2.5 mb-4 bg-amber-100/95 border border-amber-400 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="font-semibold"><strong>Free Tier Preview:</strong> Fresh drops, extra catalog gems &amp; unlimited BOLOs show Pro locks.</span>
+      <div class="flex items-center gap-1.5">
+        <button id="openProModalTopBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">See Pro Plan</button>
+        <button id="exitFreePreviewBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Back to Owner</button>
+      </div>
     </div>
 
     <!-- Quick Price Check, STR & Comps Lookup Card (always on Auction/Thrift, toggleable from any tab) -->
@@ -581,6 +599,43 @@
         </button>
       </div>
 
+      <!-- Goodwill Bins / Estate Cart Split (Batch Haul Logger) -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-stone-900">Bins &amp; Estate Cart Split</h2>
+            <p class="text-[11px] text-stone-600">Paid one lump sum at the St. Paul Bins or an estate sale? Split cost &amp; batch-save straight to <strong>Bought</strong>.</p>
+          </div>
+          <span id="cartSplitPreview" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 tabular-nums whitespace-nowrap">$5.60/item</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="cartTotalInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Total Cart Paid ($)</label>
+            <input id="cartTotalInput" type="number" min="1" step="0.5" value="28" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="cartSpotSelect" class="block text-[11px] font-semibold text-stone-700 mb-1">Sourcing Spot</label>
+            <select id="cartSpotSelect" class="w-full px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="St. Paul Goodwill Bins" selected>St. Paul Goodwill Bins</option>
+              <option value="UMN ReUse Program">UMN ReUse Program</option>
+              <option value="Twin Cities Estate Sale">Twin Cities Estate Sale</option>
+              <option value="Local Garage Sale">Local Garage Sale</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="cartDefaultResaleInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Est. Resale / Item ($)</label>
+            <input id="cartDefaultResaleInput" type="number" min="5" step="5" value="45" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label for="cartItemsInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Items in Cart (comma-separated)</label>
+          <input id="cartItemsInput" type="text" placeholder="e.g., Bose Wave Radio, Nikon Coolpix, Pyrex Bowl, Fluke Meter" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <button id="saveCartSplitBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-amber-950 hover:bg-amber-900 text-amber-50 text-xs font-bold transition shadow-sm">
+          Split Cost &amp; Batch Save to Bought
+        </button>
+      </div>
+
       <!-- Local Hours & Weekend Estate Sales Card -->
       <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
         <div class="bg-white/5 rounded-xl p-3">
@@ -910,6 +965,84 @@
       </div>
     </section>
 
+    <!-- Respectful Attribution, Disclaimer & Pro Preview Footer -->
+    <footer class="mt-6 glass-panel rounded-2xl p-4 text-[11px] text-stone-600 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold text-stone-800">Sources:</span>
+          <a href="https://www.govdeals.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">GovDeals</a> ·
+          <a href="https://www.k-bid.com/auction/list/minnesota" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">K-BID MN</a> ·
+          <a href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">ShopGoodwill MN</a> ·
+          <a href="https://www.publicsurplus.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">Public Surplus</a> ·
+          <a href="https://www.auctionmasters.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">AuctionMasters</a> ·
+          <a href="https://www.bid-2-buy.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-900">Bid-2-Buy</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="togglePreviewModeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Mode: Pro (Owner)</button>
+          <button id="openProModalBtn" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Pro Plan / Beta</button>
+        </div>
+      </div>
+      <p class="text-[10px] text-stone-500 leading-relaxed">
+        <strong>Respectful Sourcing &amp; Estimates:</strong> All listings link directly to their original auction platforms; our automated feed obeys <code>robots.txt</code> and throttles requests centrally. Resale comps, IRS mileage ($0.70/mi), and 25% tax reserve are estimates for convenience — not financial or tax advice. Auctioneer opt-out or city request? Tap <strong>Pro Plan / Beta</strong>.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Pro Plan & Request Your City / Beta Modal -->
+  <div id="proModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 space-y-3.5 shadow-2xl border border-amber-300 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Founding Member Beta · $9–$15/mo</span>
+          <h3 id="proModalTitle" class="font-display text-lg font-bold text-stone-900 mt-1">Twin Cities Flip Scout Pro</h3>
+          <p class="text-[11px] text-stone-600">Pay for a full year in one single winning flip.</p>
+        </div>
+        <button id="proModalCloseX" type="button" class="p-1 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-amber-100 transition" aria-label="Close Pro modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+        <div class="rounded-xl p-3 bg-amber-50/70 border border-amber-200 space-y-1">
+          <p class="font-bold text-stone-900">Free Tier</p>
+          <ul class="space-y-1 text-stone-600 list-disc pl-4">
+            <li>Delayed auction feed (24h+)</li>
+            <li>Auction &amp; Thrift calculators</li>
+            <li>Manual Price Check + STR</li>
+            <li>1 preview catalog gem</li>
+            <li>1 custom BOLO brand</li>
+          </ul>
+        </div>
+        <div class="rounded-xl p-3 bg-amber-950 text-amber-50 border border-amber-400/40 space-y-1">
+          <p class="font-bold text-amber-300">Pro Tier ($15/mo)</p>
+          <ul class="space-y-1 text-amber-100/90 list-disc pl-4">
+            <li>Live 4-hour drops &amp; push alerts</li>
+            <li>Full Catalog Gem X-Ray</li>
+            <li>Unlimited BOLOs + Flip Score</li>
+            <li>9–5 Goal, Realized P&amp;L &amp; Tax CSV</li>
+            <li>Multi-Unit Lot Splitter &amp; Sync</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 space-y-2">
+        <p class="text-xs font-bold text-amber-950">Request Your City or Join Founding Beta</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="betaCityInput" type="text" placeholder="City / State (e.g. Chicago, IL)" class="px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="betaEmailInput" type="email" placeholder="Email for early access" class="px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="betaCountNote" class="text-[10px] text-stone-600">Saved locally — export or share anytime.</span>
+          <button id="saveBetaRequestBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition">Save Request</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="proModalPreviewToggleBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition">Switch to Free Preview</button>
+        <button id="proModalDoneBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Close</button>
+      </div>
+    </div>
   </div>
 
   <!-- Close Flip / Actual Sale Modal -->
@@ -1150,6 +1283,8 @@
     ];
 
     let st3Exempt = false;
+    let freePreviewMode = false;
+    const BETA_REQ_KEY = 'tc_flip_scout_beta_req_v1';
     let activePlatform = 'GovDeals USPS';
     let activeFilter = 'All';
     let activeTab = 'list';
@@ -2004,15 +2139,24 @@
           : snipeBtn;
         const gemsList = Array.isArray(d.gems) ? d.gems : [];
         const isGemsExpanded = window.__expandedGems && window.__expandedGems.has(String(d.id));
-        const visibleGems = isGemsExpanded ? gemsList : gemsList.slice(0, 2);
+        const freeGemLocked = freePreviewMode && gemsList.length > 1;
+        const visibleGems = freeGemLocked
+          ? gemsList.slice(0, 1)
+          : (isGemsExpanded ? gemsList : gemsList.slice(0, 2));
         const gemsPill = gemsList.length
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[10px] font-extrabold">${gemsList.length} Worth Chasing</span>`
+          : '';
+        const gemsProTeaser = freeGemLocked
+          ? `<button type="button" class="pro-unlock-trigger w-full px-2.5 py-1.5 rounded-lg bg-amber-950 text-amber-200 hover:bg-amber-900 text-[11px] font-bold transition text-left flex items-center justify-between gap-2">
+               <span>🔒 ${gemsList.length - 1} more Worth Chasing gem${gemsList.length - 1 === 1 ? '' : 's'} (Pro)</span>
+               <span class="underline text-amber-300 shrink-0">Unlock →</span>
+             </button>`
           : '';
         const gemsDrawer = gemsList.length
           ? `<div class="rounded-xl p-2.5 bg-amber-50/85 border border-amber-300/80 space-y-1.5">
                <div class="flex items-center justify-between gap-2">
                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">Worth Chasing Inside This Catalog</span>
-                 ${gemsList.length > 2 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
+                 ${!freeGemLocked && gemsList.length > 2 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
                </div>
                <div class="space-y-1.5">
                  ${visibleGems.map((g, idx) => {
@@ -2037,6 +2181,7 @@
                      </div>
                    </div>`;
                  }).join('')}
+                 ${gemsProTeaser}
                </div>
              </div>`
           : '';
@@ -2116,6 +2261,10 @@
           else window.__expandedGems.add(id);
           renderDealList();
         });
+      });
+
+      container.querySelectorAll('.pro-unlock-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => openProModal());
       });
 
       container.querySelectorAll('.comp-gem-btn').forEach((btn) => {
@@ -3587,6 +3736,11 @@ ${condLine}
         const val = (el('boloInput').value || '').trim();
         if (!val) return;
         const list = loadBolos();
+        if (freePreviewMode && list.length >= 1) {
+          openProModal();
+          showToast('Free tier includes 1 BOLO — upgrade to Pro for unlimited');
+          return;
+        }
         if (!list.map((x) => x.toLowerCase()).includes(val.toLowerCase())) {
           list.unshift(val);
           saveBolos(list.slice(0, 12));
@@ -3605,12 +3759,181 @@ ${condLine}
       });
     }
 
+    // Goodwill Bins / Estate Cart Split (Batch Haul Logger)
+    function parseCartItemsList() {
+      return (el('cartItemsInput') ? el('cartItemsInput').value : '')
+        .split(/[\n,;]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    function updateCartSplitPreview() {
+      const badge = el('cartSplitPreview');
+      if (!badge) return;
+      const total = Math.max(0, parseFloat(el('cartTotalInput') ? el('cartTotalInput').value : '0') || 0);
+      const items = parseCartItemsList();
+      const count = items.length > 0 ? items.length : 5;
+      const perItem = count > 0 ? total / count : 0;
+      badge.textContent = items.length > 0
+        ? `${fmt(perItem)}/item × ${items.length}`
+        : `${fmt(perItem)}/item (est 5)`;
+    }
+
+    ['cartTotalInput', 'cartItemsInput'].forEach((id) => {
+      if (el(id)) el(id).addEventListener('input', updateCartSplitPreview);
+    });
+
+    if (el('saveCartSplitBtn')) {
+      el('saveCartSplitBtn').addEventListener('click', () => {
+        const total = Math.max(0, parseFloat(el('cartTotalInput').value) || 0);
+        const items = parseCartItemsList();
+        if (total <= 0) {
+          showToast('Enter total cart cost paid first');
+          el('cartTotalInput').focus();
+          return;
+        }
+        if (!items.length) {
+          showToast('Enter comma-separated items from your cart');
+          el('cartItemsInput').focus();
+          return;
+        }
+        const spot = (el('cartSpotSelect') && el('cartSpotSelect').value) || 'St. Paul Goodwill Bins';
+        const defaultResale = Math.max(5, parseFloat(el('cartDefaultResaleInput').value) || 45);
+        const perItem = Number((total / items.length).toFixed(2));
+        const today = todayIsoDate();
+        items.slice().reverse().forEach((rawName, idx) => {
+          deals.unshift({
+            id: `cart-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+            mode: 'Thrift',
+            status: 'Bought',
+            boughtAt: today,
+            name: rawName,
+            platform: spot,
+            location: spot,
+            deadline: today + ' 23:59',
+            deadlineLabel: 'Cart Haul',
+            closingToday: false,
+            bid: perItem,
+            maxBid: perItem,
+            bp: 0,
+            taxExempt: true,
+            inbound: 0,
+            resale: defaultResale,
+            sellFeePct: 13.25,
+            outbound: 8,
+            size: 'Small parcel (shelf/box)',
+            note: `Cart split (${items.length} items, ${fmt(total)} total)`,
+            url: ''
+          });
+        });
+        persistDeals();
+        el('cartItemsInput').value = '';
+        updateCartSplitPreview();
+        renderDealList();
+        switchTab('list');
+        clickFilterChip('Bought');
+        showToast(`Saved ${items.length} cart items (${fmt(perItem)}/ea) to Bought!`);
+      });
+    }
+
+    // Free vs. Pro Preview Mode & Request Your City / Beta Modal
+    function loadBetaRequests() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(BETA_REQ_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderBetaCountNote() {
+      const note = el('betaCountNote');
+      if (!note) return;
+      const list = loadBetaRequests();
+      note.textContent = list.length
+        ? `${list.length} request${list.length === 1 ? '' : 's'} saved locally (latest: ${list[0].city || list[0].email})`
+        : 'Saved locally — export or share anytime.';
+    }
+
+    function syncPreviewModeUI() {
+      const banner = el('freePreviewBanner');
+      const footBtn = el('togglePreviewModeBtn');
+      const modalToggle = el('proModalPreviewToggleBtn');
+      if (banner) banner.classList.toggle('hidden', !freePreviewMode);
+      if (footBtn) {
+        footBtn.textContent = freePreviewMode ? 'Mode: Free Preview' : 'Mode: Pro (Owner)';
+        footBtn.className = freePreviewMode
+          ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-amber-950 border border-amber-500 hover:bg-amber-300 transition whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap';
+      }
+      if (modalToggle) {
+        modalToggle.textContent = freePreviewMode ? 'Back to Owner Mode' : 'Switch to Free Preview';
+      }
+    }
+
+    function setFreePreviewMode(enabled) {
+      freePreviewMode = Boolean(enabled);
+      syncPreviewModeUI();
+      renderDealList();
+      showToast(freePreviewMode ? 'Free Preview enabled — see what non-Pro users see' : 'Back to Pro (Owner) mode — all features unlocked');
+    }
+
+    function openProModal() {
+      renderBetaCountNote();
+      syncPreviewModeUI();
+      if (el('proModal')) el('proModal').classList.remove('hidden');
+    }
+
+    function closeProModal() {
+      if (el('proModal')) el('proModal').classList.add('hidden');
+    }
+
+    if (el('togglePreviewModeBtn')) {
+      el('togglePreviewModeBtn').addEventListener('click', () => setFreePreviewMode(!freePreviewMode));
+    }
+    if (el('openProModalBtn')) el('openProModalBtn').addEventListener('click', openProModal);
+    if (el('openProModalTopBtn')) el('openProModalTopBtn').addEventListener('click', openProModal);
+    if (el('exitFreePreviewBtn')) el('exitFreePreviewBtn').addEventListener('click', () => setFreePreviewMode(false));
+    if (el('proModalCloseX')) el('proModalCloseX').addEventListener('click', closeProModal);
+    if (el('proModalDoneBtn')) el('proModalDoneBtn').addEventListener('click', closeProModal);
+    if (el('proModal')) {
+      el('proModal').addEventListener('click', (e) => {
+        if (e.target === el('proModal')) closeProModal();
+      });
+    }
+    if (el('proModalPreviewToggleBtn')) {
+      el('proModalPreviewToggleBtn').addEventListener('click', () => {
+        setFreePreviewMode(!freePreviewMode);
+        closeProModal();
+      });
+    }
+    if (el('saveBetaRequestBtn')) {
+      el('saveBetaRequestBtn').addEventListener('click', () => {
+        const city = (el('betaCityInput') ? el('betaCityInput').value : '').trim();
+        const email = (el('betaEmailInput') ? el('betaEmailInput').value : '').trim();
+        if (!city && !email) {
+          showToast('Enter a city or email first');
+          if (el('betaCityInput')) el('betaCityInput').focus();
+          return;
+        }
+        const list = loadBetaRequests();
+        list.unshift({ city, email, createdAt: todayIsoDate() });
+        try { localStorage.setItem(BETA_REQ_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+        if (el('betaCityInput')) el('betaCityInput').value = '';
+        if (el('betaEmailInput')) el('betaEmailInput').value = '';
+        renderBetaCountNote();
+        showToast('Saved Founding Beta / City request!');
+      });
+    }
+
     // Init
     loadDeals();
     loadExpenses();
     updateSearchLinks();
     calcAuction();
     calcThrift();
+    updateCartSplitPreview();
+    syncPreviewModeUI();
     renderBoloChips();
     renderExpenses();
     renderDealList();
