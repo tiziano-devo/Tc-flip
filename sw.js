@@ -1,9 +1,10 @@
-const CACHE_NAME = 'tc-flip-scout-v49';
+const CACHE_NAME = 'tc-flip-scout-v50';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './tailwind.css',
   './manifest.json',
+  './seed-spiral.svg',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
