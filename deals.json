@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 12:36 UTC",
+  "updated_at": "2026-12-25 16:34 UTC",
   "count": 19,
   "sources_summary": {
     "GovDeals": 5,
@@ -393,16 +393,16 @@
       "deadline": "2026-12-25 19:00",
       "deadlineLabel": "Dec 25 \u00b7 7:00 PM CST",
       "closingToday": true,
-      "bid": 9.99,
-      "maxBid": 12.49,
+      "bid": 16.66,
+      "maxBid": 20.82,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 21.98,
+      "resale": 36.65,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sony' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'sony' (3 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288067188"
     },
     {
