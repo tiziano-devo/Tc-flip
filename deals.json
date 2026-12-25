@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 08:44 UTC",
+  "updated_at": "2026-12-25 12:36 UTC",
   "count": 19,
   "sources_summary": {
     "GovDeals": 5,
@@ -61,11 +61,6 @@
       "reason": "1 active MN lot in today's feed"
     },
     {
-      "q": "nintendo switch",
-      "tag": "live",
-      "reason": "Google Trends US tech/gear spike"
-    },
-    {
       "q": "hp toner",
       "tag": "core",
       "reason": "Evergreen high-margin flip"
@@ -103,6 +98,28 @@
   ],
   "deals": [
     {
+      "id": "GOV-D0757C7D",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Tuxedo TC-950 Tire Changing Machine",
+      "platform": "GovDeals",
+      "location": "Eden Prairie, MN",
+      "deadline": "2027-01-01 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 500.0,
+      "maxBid": 625.0,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 1000.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (20 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/tuxedo-tc-950-tire-changing-machine-minnesota-govdeals-13-29283"
+    },
+    {
       "id": "GOV-8FCC4EAA",
       "mode": "Auction",
       "status": "Watching",
@@ -112,16 +129,16 @@
       "deadline": "2027-01-01 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 310.0,
-      "maxBid": 387.5,
+      "bid": 460.0,
+      "maxBid": 575.0,
       "bp": 13.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 620.0,
+      "resale": 920.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (15 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "note": "Auto-fetched from GovDeals (20 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/getac-tough-tablets-minnesota-govdeals-34-31645"
     },
     {
@@ -167,28 +184,6 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (12 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/dji-matrice-300-brand-new-drone-minnesota-govdeals-214-23705"
-    },
-    {
-      "id": "GOV-D0757C7D",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Tuxedo TC-950 Tire Changing Machine",
-      "platform": "GovDeals",
-      "location": "Eden Prairie, MN",
-      "deadline": "2027-01-01 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 280.0,
-      "maxBid": 350.0,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 560.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (10 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/tuxedo-tc-950-tire-changing-machine-minnesota-govdeals-13-29283"
     },
     {
       "id": "GOV-B28173DC",
@@ -332,16 +327,16 @@
       "deadline": "2026-12-25 19:00",
       "deadlineLabel": "Dec 25 \u00b7 7:00 PM CST",
       "closingToday": true,
-      "bid": 22.0,
-      "maxBid": 27.5,
+      "bid": 24.0,
+      "maxBid": 30.0,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 48.4,
+      "resale": 52.8,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'nikon' (4 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'nikon' (5 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288084826"
     },
     {
@@ -442,16 +437,16 @@
       "deadline": "2026-12-25 19:19",
       "deadlineLabel": "Dec 25 \u00b7 7:19 PM CST",
       "closingToday": true,
-      "bid": 26.0,
-      "maxBid": 32.5,
+      "bid": 27.0,
+      "maxBid": 33.75,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 57.2,
+      "resale": 59.4,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'bose' (5 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'bose' (6 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288011449"
     },
     {
