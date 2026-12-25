@@ -1,39 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="icoBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1A1109"/>
-      <stop offset="55%" stop-color="#24180E"/>
-      <stop offset="100%" stop-color="#362415"/>
+    <linearGradient id="g3cBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191008"/>
+      <stop offset="100%" stop-color="#2F2012"/>
     </linearGradient>
-    <linearGradient id="icoGold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#F59E0B"/>
+    <linearGradient id="g3cGold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
       <stop offset="55%" stop-color="#FBBF24"/>
       <stop offset="100%" stop-color="#FEF08A"/>
     </linearGradient>
-    <g id="icoPBack">
-      <path d="M0 0 C22 -22 58 -17 82 0 C58 17 22 22 0 0 Z" fill="#B45309"/>
-    </g>
-    <g id="icoPFront">
-      <path d="M0 0 C25 -25 65 -19 92 0 C65 19 25 25 0 0 Z" fill="url(#icoGold)" stroke="#1E140B" stroke-width="3"/>
-      <path d="M8 0 C26 -11 52 -9 70 0 C52 9 26 11 8 0 Z" fill="#FEF9C3" fill-opacity="0.72"/>
-    </g>
-    <g id="icoLeaf">
-      <path d="M0 0 C22 -21 54 -16 76 0 C54 16 22 21 0 0 Z" fill="#65A30D"/>
-    </g>
-    <path id="icoCoreSeed" d="M-8 0 C-3 -5.5 4 -4.5 9 0 C4 4.5 -3 5.5 -8 0 Z" fill="#FEF08A"/>
+    <linearGradient id="g3cLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A3E635"/>
+      <stop offset="100%" stop-color="#4D7C0F"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#icoBg)"/><rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#FBBF24" stroke-opacity="0.34" stroke-width="5"/>
-  <use href="#icoLeaf" transform="translate(225.6 385.6) rotate(150) scale(0.800)"/><use href="#icoLeaf" transform="translate(286.4 385.6) rotate(30) scale(0.800)"/><use href="#icoPBack" transform="translate(325.4 160.5) rotate(-17.5) scale(0.800)"/><use href="#icoPFront" transform="translate(325.4 160.5) rotate(-25.5) scale(0.800)"/><use href="#icoPBack" transform="translate(313.7 146.2) rotate(-31.4) scale(0.800)"/><use href="#icoPFront" transform="translate(313.7 146.2) rotate(-39.4) scale(0.800)"/><use href="#icoPBack" transform="translate(295.0 136.3) rotate(-47.8) scale(0.800)"/><use href="#icoPFront" transform="translate(295.0 136.3) rotate(-55.8) scale(0.800)"/><use href="#icoPBack" transform="translate(222.0 135.7) rotate(-112.4) scale(0.800)"/><use href="#icoPFront" transform="translate(222.0 135.7) rotate(-120.4) scale(0.800)"/><use href="#icoPBack" transform="translate(200.6 145.8) rotate(-131.2) scale(0.800)"/><use href="#icoPFront" transform="translate(200.6 145.8) rotate(-139.2) scale(0.800)"/><use href="#icoPBack" transform="translate(185.1 161.2) rotate(-147.5) scale(0.800)"/><use href="#icoPFront" transform="translate(185.1 161.2) rotate(-155.5) scale(0.800)"/><use href="#icoPBack" transform="translate(177.8 182.3) rotate(-163.8) scale(0.800)"/><use href="#icoPFront" transform="translate(177.8 182.3) rotate(-171.8) scale(0.800)"/><use href="#icoPBack" transform="translate(181.3 203.7) rotate(180.3) scale(0.800)"/><use href="#icoPFront" transform="translate(181.3 203.7) rotate(172.3) scale(0.800)"/><use href="#icoPBack" transform="translate(320.7 294.2) rotate(-28.5) scale(0.800)"/><use href="#icoPFront" transform="translate(320.7 294.2) rotate(-20.5) scale(0.800)"/><use href="#icoPBack" transform="translate(332.3 312.2) rotate(-12.7) scale(0.800)"/><use href="#icoPFront" transform="translate(332.3 312.2) rotate(-4.7) scale(0.800)"/><use href="#icoPBack" transform="translate(333.5 334.4) rotate(3.6) scale(0.800)"/><use href="#icoPFront" transform="translate(333.5 334.4) rotate(11.6) scale(0.800)"/><use href="#icoPBack" transform="translate(324.3 354.3) rotate(19.7) scale(0.800)"/><use href="#icoPFront" transform="translate(324.3 354.3) rotate(27.7) scale(0.800)"/><use href="#icoPBack" transform="translate(307.2 368.7) rotate(36.5) scale(0.800)"/><use href="#icoPFront" transform="translate(307.2 368.7) rotate(44.5) scale(0.800)"/><use href="#icoPBack" transform="translate(284.8 377.6) rotate(56.0) scale(0.800)"/><use href="#icoPFront" transform="translate(284.8 377.6) rotate(64.0) scale(0.800)"/><use href="#icoPBack" transform="translate(212.2 374.1) rotate(120.2) scale(0.800)"/><use href="#icoPFront" transform="translate(212.2 374.1) rotate(128.2) scale(0.800)"/><use href="#icoPBack" transform="translate(194.7 363.3) rotate(135.7) scale(0.800)"/><use href="#icoPFront" transform="translate(194.7 363.3) rotate(143.7) scale(0.800)"/>
-  <!-- Twin vertical '$' currency stems -->
-  <line x1="236.8" y1="65.6" x2="236.8" y2="446.4" stroke="#1C1209" stroke-width="22.4" stroke-linecap="round"/>
-  <line x1="275.2" y1="65.6" x2="275.2" y2="446.4" stroke="#1C1209" stroke-width="22.4" stroke-linecap="round"/>
-  <line x1="236.8" y1="65.6" x2="236.8" y2="446.4" stroke="#F59E0B" stroke-width="15.2" stroke-linecap="round"/>
-  <line x1="275.2" y1="65.6" x2="275.2" y2="446.4" stroke="#F59E0B" stroke-width="15.2" stroke-linecap="round"/>
-  <line x1="236.8" y1="65.6" x2="236.8" y2="446.4" stroke="#FEF3C7" stroke-width="6.8" stroke-linecap="round"/>
-  <line x1="275.2" y1="65.6" x2="275.2" y2="446.4" stroke="#FEF3C7" stroke-width="6.8" stroke-linecap="round"/>
-  <!-- Sculpted golden-rimmed S-seed-channel -->
-  <path d="M 328.0 171.2 C 324.8 115.2, 177.6 113.6, 177.6 187.2 C 177.6 252.8, 334.4 259.2, 334.4 324.8 C 334.4 398.4, 185.6 396.8, 184.0 340.8" stroke="#180F08" stroke-width="48.0" stroke-linecap="round"/>
-  <path d="M 328.0 171.2 C 324.8 115.2, 177.6 113.6, 177.6 187.2 C 177.6 252.8, 334.4 259.2, 334.4 324.8 C 334.4 398.4, 185.6 396.8, 184.0 340.8" stroke="#FBBF24" stroke-width="36.8" stroke-linecap="round"/>
-  <path d="M 328.0 171.2 C 324.8 115.2, 177.6 113.6, 177.6 187.2 C 177.6 252.8, 334.4 259.2, 334.4 324.8 C 334.4 398.4, 185.6 396.8, 184.0 340.8" stroke="#24180E" stroke-width="19.2" stroke-linecap="round"/>
-  <use href="#icoCoreSeed" transform="translate(316.7 148.7) rotate(-137.5) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(281.4 132.7) rotate(-168.8) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(236.5 132.2) rotate(170.2) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(197.0 148.4) rotate(142.0) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(177.8 182.3) rotate(95.3) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(191.3 217.8) rotate(45.9) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(229.7 243.6) rotate(26.8) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(277.1 265.9) rotate(26.0) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(317.4 291.0) rotate(42.3) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(334.4 324.8) rotate(89.9) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(318.3 360.7) rotate(137.9) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(280.0 378.8) rotate(167.8) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(234.7 380.1) rotate(-171.3) scale(0.800)"/><use href="#icoCoreSeed" transform="translate(197.7 365.8) rotate(-141.9) scale(0.800)"/>
+  <rect width="512" height="512" rx="112" fill="url(#g3cBg)"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#FBBF24" stroke-opacity="0.24" stroke-width="5"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="url(#g3cGold)" stroke="#191008" stroke-width="3" transform="translate(210.9 157.6) rotate(-70) scale(0.88)"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="#D97706" stroke="#191008" stroke-width="3" transform="translate(220.3 141.9) rotate(-48) scale(0.88)"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="url(#g3cGold)" stroke="#191008" stroke-width="3" transform="translate(236.5 130.1) rotate(-24) scale(1.00)"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="#FEF08A" stroke="#191008" stroke-width="3" transform="translate(256.0 126.0) rotate(0) scale(1.12)"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="url(#g3cGold)" stroke="#191008" stroke-width="3" transform="translate(275.5 130.1) rotate(24) scale(1.00)"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="#D97706" stroke="#191008" stroke-width="3" transform="translate(291.7 141.9) rotate(48) scale(0.88)"/>
+  <path d="M0 0 C-20 -32 -16 -70 0 -92 C16 -70 20 -32 0 0 Z" fill="url(#g3cGold)" stroke="#191008" stroke-width="3" transform="translate(301.1 157.6) rotate(70) scale(0.88)"/>
+  <path d="M256 446 C220 448 176 436 144 402 C188 394 230 412 256 446 Z" fill="url(#g3cLeaf)"/>
+  <path d="M256 446 C292 448 336 436 368 402 C324 394 282 412 256 446 Z" fill="url(#g3cLeaf)"/>
+  <line x1="256" y1="118" x2="256" y2="454" stroke="#191008" stroke-width="34" stroke-linecap="round"/>
+  <line x1="256" y1="118" x2="256" y2="454" stroke="url(#g3cGold)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M326 214 C326 162 184 162 184 222 C184 280 332 280 332 340 C332 398 182 398 182 344" fill="none" stroke="#191008" stroke-width="58" stroke-linecap="round"/>
+  <path d="M326 214 C326 162 184 162 184 222 C184 280 332 280 332 340 C332 398 182 398 182 344" fill="none" stroke="url(#g3cGold)" stroke-width="42" stroke-linecap="round"/>
+  <path d="M318 208 C312 172 196 172 196 222 C196 270 320 272 320 340 C320 386 196 386 194 348" fill="none" stroke="#24180E" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 24"/>
 </svg>

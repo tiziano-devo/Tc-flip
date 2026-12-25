@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Twin Cities Flip Scout",
-  "short_name": "TC Flip Scout",
-  "description": "Android & web surplus auction X-Ray, 1-tap clean eBay sold comps, Goodwill Bins cart splitter, and 9-5 exit profit tracker.",
+  "name": "SunFlip",
+  "short_name": "SunFlip",
+  "description": "SunFlip — Android & web surplus auction X-Ray, 1-tap clean eBay sold comps, Bins cart splitter, and 9-5 exit profit tracker.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

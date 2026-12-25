@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tc-flip-scout-v50';
+const CACHE_NAME = 'sunflip-v51';
 const SHELL_ASSETS = [
   './',
   './index.html',
