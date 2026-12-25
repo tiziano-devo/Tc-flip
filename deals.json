@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 16:34 UTC",
+  "updated_at": "2026-12-25 20:28 UTC",
   "count": 19,
   "sources_summary": {
     "GovDeals": 5,
@@ -305,16 +305,16 @@
       "deadline": "2026-12-25 21:19",
       "deadlineLabel": "Dec 25 \u00b7 9:19 PM CST",
       "closingToday": true,
-      "bid": 14.99,
-      "maxBid": 18.74,
+      "bid": 41.0,
+      "maxBid": 51.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 32.98,
+      "resale": 90.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'canon lens' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'canon lens' (4 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288080435"
     },
     {
@@ -349,16 +349,16 @@
       "deadline": "2026-12-25 19:00",
       "deadlineLabel": "Dec 25 \u00b7 7:00 PM CST",
       "closingToday": true,
-      "bid": 14.99,
-      "maxBid": 18.74,
+      "bid": 26.0,
+      "maxBid": 32.5,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 32.98,
+      "resale": 57.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'nikon' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'nikon' (5 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288088000"
     },
     {
@@ -371,16 +371,16 @@
       "deadline": "2026-12-25 19:00",
       "deadlineLabel": "Dec 25 \u00b7 7:00 PM CST",
       "closingToday": true,
-      "bid": 21.0,
-      "maxBid": 26.25,
+      "bid": 23.0,
+      "maxBid": 28.75,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 46.2,
+      "resale": 50.6,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sony' (4 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'sony' (6 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288052075"
     },
     {
@@ -468,7 +468,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'seiko' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'seiko' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288300157"
     },
     {
