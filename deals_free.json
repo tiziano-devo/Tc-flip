@@ -1,11 +1,12 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-26 16:26 UTC",
-  "count": 24,
+  "updated_at": "2026-12-26 20:16 UTC",
+  "count": 25,
   "sources_summary": {
     "GovDeals": 4,
     "Public Surplus": 1,
     "GSA Auctions": 1,
+    "Purple Wave": 1,
     "ShopGoodwill MN": 10,
     "Bid-2-Buy": 2,
     "AuctionMasters": 3,
@@ -14,7 +15,7 @@
   },
   "health": {
     "status": "ok",
-    "total_deals": 24,
+    "total_deals": 25,
     "dead_sources": [],
     "warnings": []
   },
@@ -81,7 +82,8 @@
       "outbound": 20,
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (20 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/getac-tough-tablets-minnesota-govdeals-34-31645"
+      "url": "https://govauctions.app/auction/getac-tough-tablets-minnesota-govdeals-34-31645",
+      "metro": "twincities"
     },
     {
       "id": "GOV-2DB6098C",
@@ -103,7 +105,8 @@
       "outbound": 20,
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (14 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/5-working-hp-zbook-firefly-15-g7-laptops-minnesota-govdeals-1-33134"
+      "url": "https://govauctions.app/auction/5-working-hp-zbook-firefly-15-g7-laptops-minnesota-govdeals-1-33134",
+      "metro": "twincities"
     },
     {
       "id": "GOV-027C5943",
@@ -125,7 +128,8 @@
       "outbound": 20,
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (12 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/dji-matrice-300-brand-new-drone-minnesota-govdeals-214-23705"
+      "url": "https://govauctions.app/auction/dji-matrice-300-brand-new-drone-minnesota-govdeals-214-23705",
+      "metro": "twincities"
     },
     {
       "id": "GOV-B28173DC",
@@ -137,17 +141,18 @@
       "deadline": "2027-01-02 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 1200.0,
-      "maxBid": 1500.0,
+      "bid": 1300.0,
+      "maxBid": 1625.0,
       "bp": 12.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 2400.0,
+      "resale": 2600.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (9 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/parrot-anafi-usa-thermal-drone-minnesota-govdeals-213-23705"
+      "note": "Auto-fetched from GovDeals (10 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/parrot-anafi-usa-thermal-drone-minnesota-govdeals-213-23705",
+      "metro": "twincities"
     },
     {
       "id": "PUB-0659AEB7",
@@ -169,7 +174,8 @@
       "outbound": 20,
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/century-kid-kick-wavemaster-2938-minnesota-publicsurplus-4150249"
+      "url": "https://govauctions.app/auction/century-kid-kick-wavemaster-2938-minnesota-publicsurplus-4150249",
+      "metro": "twincities"
     },
     {
       "id": "GSA-DB9DF4E7",
@@ -191,7 +197,31 @@
       "outbound": 20,
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GSA Auctions \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/wheelchair-scales-minnesota-gsa-1-1-qsc-i-27-098-025"
+      "url": "https://govauctions.app/auction/wheelchair-scales-minnesota-gsa-1-1-qsc-i-27-098-025",
+      "metro": "twincities"
+    },
+    {
+      "id": "PUR-825D1037",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "1997 John Deere 9600 RWA Combine",
+      "platform": "Purple Wave",
+      "location": "Clearbrook, MN",
+      "deadline": "2027-01-02 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 2250.0,
+      "maxBid": 2812.5,
+      "bp": 10.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 4500.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from Purple Wave (20 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/1997-john-deere-9600-rwa-combine-minnesota-purplewave-949742",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288308662",
@@ -212,8 +242,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sonos' (14 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288308662"
+      "note": "ShopGoodwill MN match 'sonos' (14 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288308662",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288408792",
@@ -234,8 +265,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sonos' (3 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288408792"
+      "note": "ShopGoodwill MN match 'sonos' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288408792",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288611181",
@@ -256,8 +288,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'nikon' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288611181"
+      "note": "ShopGoodwill MN match 'nikon' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288611181",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288706040",
@@ -278,8 +311,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'nikon' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288706040"
+      "note": "ShopGoodwill MN match 'nikon' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288706040",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288325655",
@@ -300,8 +334,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sony' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288325655"
+      "note": "ShopGoodwill MN match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288325655",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288356278",
@@ -322,8 +357,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sony' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288356278"
+      "note": "ShopGoodwill MN match 'sony' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288356278",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288213323",
@@ -344,8 +380,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'bose' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288213323"
+      "note": "ShopGoodwill MN match 'bose' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288213323",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288628063",
@@ -366,8 +403,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'bose' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288628063"
+      "note": "ShopGoodwill MN match 'bose' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288628063",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288300157",
@@ -388,8 +426,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'seiko' (3 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288300157"
+      "note": "ShopGoodwill MN match 'seiko' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288300157",
+      "metro": "twincities"
     },
     {
       "id": "SGW-288300486",
@@ -410,8 +449,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'seiko' (2 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288300486"
+      "note": "ShopGoodwill MN match 'seiko' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288300486",
+      "metro": "twincities"
     },
     {
       "id": "BID2-174988",
@@ -435,6 +475,7 @@
       "size": "849 lots \u00b7 local MN catalog",
       "note": "6 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.bid-2-buy.com/ui/auctions/174988",
+      "metro": "twincities",
       "gems": [
         {
           "lot": "88",
@@ -468,6 +509,7 @@
       "size": "341 lots \u00b7 local MN catalog",
       "note": "6 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.bid-2-buy.com/ui/auctions/175020",
+      "metro": "twincities",
       "gems": [
         {
           "lot": "77",
@@ -500,7 +542,8 @@
       "outbound": 0,
       "size": "78 lots \u00b7 local MN catalog",
       "note": "Open catalog (78 lots, 15% BP) to browse & price-check individual lots",
-      "url": "https://bid.auctionmasters.com/ui/auctions/175389"
+      "url": "https://bid.auctionmasters.com/ui/auctions/175389",
+      "metro": "twincities"
     },
     {
       "id": "AUCT-175546",
@@ -523,7 +566,8 @@
       "outbound": 0,
       "size": "72 lots \u00b7 local MN catalog",
       "note": "Open catalog (72 lots, 15% BP) to browse & price-check individual lots",
-      "url": "https://bid.auctionmasters.com/ui/auctions/175546"
+      "url": "https://bid.auctionmasters.com/ui/auctions/175546",
+      "metro": "twincities"
     },
     {
       "id": "AUCT-175693",
@@ -547,6 +591,7 @@
       "size": "838 lots \u00b7 local MN catalog",
       "note": "2 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.auctionmasters.com/ui/auctions/175693",
+      "metro": "twincities",
       "gems": [
         {
           "lot": "57",
@@ -579,7 +624,8 @@
       "outbound": 0,
       "size": "161 lots \u00b7 local MN catalog",
       "note": "Open catalog (161 lots, 10% BP) to browse & price-check individual lots",
-      "url": "https://bid.do-bid.com/ui/auctions/174781"
+      "url": "https://bid.do-bid.com/ui/auctions/174781",
+      "metro": "twincities"
     },
     {
       "id": "DOBI-168347",
@@ -603,6 +649,7 @@
       "size": "39 lots \u00b7 local MN catalog",
       "note": "1 worth-chasing lot found inside (10% BP)",
       "url": "https://bid.do-bid.com/ui/auctions/168347",
+      "metro": "twincities",
       "gems": [
         {
           "lot": "23",
@@ -635,6 +682,7 @@
       "size": "679 lots \u00b7 local MN catalog",
       "note": "6 worth-chasing lots found inside (14% BP)",
       "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095",
+      "metro": "twincities",
       "gems": [
         {
           "lot": "41",
@@ -646,5 +694,6 @@
       ],
       "lockedGemsCount": 5
     }
-  ]
+  ],
+  "metro": "twincities"
 }
