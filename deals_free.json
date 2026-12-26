@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-26 03:16 UTC",
+  "updated_at": "2026-12-26 03:27 UTC",
   "count": 19,
   "sources_summary": {
     "GovDeals": 5,
@@ -42,6 +42,11 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
+      "q": "seiko watch",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
       "q": "rugged tablet",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
@@ -53,11 +58,6 @@
     },
     {
       "q": "thermal camera",
-      "tag": "live",
-      "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "canon camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     }
@@ -262,28 +262,6 @@
       "url": "https://shopgoodwill.com/item/288408792"
     },
     {
-      "id": "SGW-288080435",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Canon 35mm SLR Film Camera w/Lenses & Accessories",
-      "platform": "ShopGoodwill MN",
-      "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2026-12-25 21:19",
-      "deadlineLabel": "Dec 25 \u00b7 9:19 PM CST",
-      "closingToday": true,
-      "bid": 121.0,
-      "maxBid": 151.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 266.2,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "GESMN match 'canon lens' (6 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288080435"
-    },
-    {
       "id": "SGW-288611181",
       "mode": "Auction",
       "status": "Watching",
@@ -438,6 +416,28 @@
       "url": "https://shopgoodwill.com/item/288300157"
     },
     {
+      "id": "SGW-288300486",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "SEIKO Vintage Tank Style Day/Date Men's Watch",
+      "platform": "ShopGoodwill MN",
+      "location": "Brooklyn Park, MN (Local Pickup)",
+      "deadline": "2026-12-26 19:13",
+      "deadlineLabel": "Dec 26 \u00b7 7:13 PM CST",
+      "closingToday": false,
+      "bid": 14.99,
+      "maxBid": 18.74,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 32.98,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "GESMN match 'seiko' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288300486"
+    },
+    {
       "id": "AUC-BW175546",
       "mode": "Auction",
       "status": "Watching",
@@ -480,8 +480,18 @@
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Bid-2-Buy MN local catalog \u2014 open listing to scout individual lots",
-      "url": "https://www.bid-2-buy.com/auctions/detail/bw175020"
+      "note": "6 worth-chasing lots found inside (15% BP)",
+      "url": "https://www.bid-2-buy.com/auctions/detail/bw175020",
+      "gems": [
+        {
+          "lot": "62",
+          "name": "32\" Craftsman Snowblower with Snow Shield",
+          "bid": 185.0,
+          "tag": "power tool",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27388990"
+        }
+      ],
+      "lockedGemsCount": 5
     }
   ]
 }
