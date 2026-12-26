@@ -1,24 +1,22 @@
 {
   "tier": "pro",
-  "updated_at": "2026-12-26 03:27 UTC",
-  "count": 19,
+  "updated_at": "2026-12-26 04:17 UTC",
+  "count": 23,
   "sources_summary": {
     "GovDeals": 5,
     "Public Surplus": 1,
     "GSA Auctions": 1,
     "ShopGoodwill MN": 10,
+    "Bid-2-Buy": 2,
     "AuctionMasters": 1,
-    "Bid-2-Buy": 1
+    "Do-Bid MN": 2,
+    "Southern MN Auctions": 1
   },
   "health": {
-    "status": "degraded",
-    "total_deals": 19,
-    "dead_sources": [
-      "K-BID"
-    ],
-    "warnings": [
-      "Core source 'K-BID' returned 0 lots"
-    ]
+    "status": "ok",
+    "total_deals": 23,
+    "dead_sources": [],
+    "warnings": []
   },
   "trending_queries": [
     {
@@ -47,17 +45,17 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
+      "q": "kitchen/home pro",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
       "q": "rugged tablet",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     },
     {
       "q": "dji drone",
-      "tag": "live",
-      "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "thermal camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     },
@@ -85,6 +83,11 @@
       "q": "iridium",
       "tag": "core",
       "reason": "Evergreen high-margin flip"
+    },
+    {
+      "q": "thermal camera",
+      "tag": "seasonal",
+      "reason": "Dec Twin Cities seasonal pick"
     },
     {
       "q": "garmin watch",
@@ -341,48 +344,48 @@
       "url": "https://shopgoodwill.com/item/288706040"
     },
     {
-      "id": "SGW-288028929",
+      "id": "SGW-288325655",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Lot of 2 Sony & Aiwa Cassette Player Walkmans Untested",
+      "name": "Guitar Hero: Warriors Of Rock Wireless Guitar Controller Sony PlayStation 3",
       "platform": "ShopGoodwill MN",
       "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2026-12-25 21:50",
-      "deadlineLabel": "Dec 25 \u00b7 9:50 PM CST",
-      "closingToday": true,
-      "bid": 14.99,
-      "maxBid": 18.74,
+      "deadline": "2026-12-26 19:00",
+      "deadlineLabel": "Dec 26 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 5.99,
+      "maxBid": 7.49,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 32.98,
+      "resale": 13.18,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "GESMN match 'sony' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288028929"
+      "url": "https://shopgoodwill.com/item/288325655"
     },
     {
-      "id": "SGW-287999426",
+      "id": "SGW-288356278",
       "mode": "Auction",
       "status": "Watching",
-      "name": "7.8 lbs Assorted Samsung, Sony, DISH, Insignia+ Remote Controls Not Tested",
+      "name": "7.2 lbs Sony, Roku+more Tv, Home Audio & Media Players+more Remote Controlls",
       "platform": "ShopGoodwill MN",
       "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2026-12-25 21:56",
-      "deadlineLabel": "Dec 25 \u00b7 9:56 PM CST",
-      "closingToday": true,
-      "bid": 14.99,
-      "maxBid": 18.74,
+      "deadline": "2026-12-26 21:13",
+      "deadlineLabel": "Dec 26 \u00b7 9:13 PM CST",
+      "closingToday": false,
+      "bid": 7.99,
+      "maxBid": 9.99,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 32.98,
+      "resale": 17.58,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sony' (0 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/287999426"
+      "note": "GESMN match 'sony' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288356278"
     },
     {
       "id": "SGW-288213323",
@@ -473,36 +476,80 @@
       "url": "https://shopgoodwill.com/item/288300486"
     },
     {
-      "id": "AUC-BW175546",
+      "id": "BID2-174988",
       "mode": "Auction",
       "status": "Watching",
       "isCatalog": true,
-      "name": "Home Furniture & More",
-      "platform": "AuctionMasters",
-      "location": "19150 Territorial Road, Maple Grove, MN 55369",
-      "deadline": "2027-01-04 13:00",
-      "deadlineLabel": "Jan 4 \u00b7 1:00 PM CST",
+      "name": "Ideal Corners January Consignment Auction, Pequot Lakes, MN",
+      "platform": "Bid-2-Buy",
+      "location": "Pequot Lakes, MN",
+      "deadline": "2027-01-03 19:00",
+      "deadlineLabel": "Jan 3 \u00b7 7:00 PM CST",
       "closingToday": false,
       "bid": 0.0,
       "maxBid": 0.0,
       "bp": 15.0,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 0.0,
+      "resale": 0,
       "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "AuctionMasters MN local catalog \u2014 open listing to scout individual lots",
-      "url": "https://www.auctionmasters.com/auctions/detail/bw175546"
+      "outbound": 0,
+      "size": "849 lots \u00b7 local MN catalog",
+      "note": "6 worth-chasing lots found inside (15% BP)",
+      "url": "https://bid.bid-2-buy.com/ui/auctions/174988",
+      "gems": [
+        {
+          "lot": "88",
+          "name": "Ryobi 4\" Grinder And Skil 3/8\" Drill",
+          "bid": 1.0,
+          "tag": "power tool",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592892"
+        },
+        {
+          "lot": "175",
+          "name": "Ryobi 3\"x18\" Belt Sander",
+          "bid": 2.0,
+          "tag": "power tool",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592979"
+        },
+        {
+          "lot": "184",
+          "name": "Jason Mercury 7x35 Binoculars",
+          "bid": 1.0,
+          "tag": "camera / optics",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592988"
+        },
+        {
+          "lot": "185",
+          "name": "Rodcirant 20x25 Binoculars w/Case",
+          "bid": 1.0,
+          "tag": "camera / optics",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592989"
+        },
+        {
+          "lot": "196",
+          "name": "(2) DeWalt 18v Power Tools",
+          "bid": 2.0,
+          "tag": "dewalt 20v",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27593000"
+        },
+        {
+          "lot": "295",
+          "name": "Ryobi 7.2v 3/8\" Electric Drill",
+          "bid": 1.0,
+          "tag": "power tool",
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27593099"
+        }
+      ]
     },
     {
-      "id": "BID-BW175020",
+      "id": "BID2-175020",
       "mode": "Auction",
       "status": "Watching",
       "isCatalog": true,
       "name": "White Bear Lake Estate & Moving Auction",
       "platform": "Bid-2-Buy",
-      "location": "Rolling Hills Drive, White Bear Lake, MN 55110",
+      "location": "White Bear Lake, MN",
       "deadline": "2027-01-05 19:00",
       "deadlineLabel": "Jan 5 \u00b7 7:00 PM CST",
       "closingToday": false,
@@ -511,12 +558,12 @@
       "bp": 15.0,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 0.0,
+      "resale": 0,
       "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
+      "outbound": 0,
+      "size": "341 lots \u00b7 local MN catalog",
       "note": "6 worth-chasing lots found inside (15% BP)",
-      "url": "https://www.bid-2-buy.com/auctions/detail/bw175020",
+      "url": "https://bid.bid-2-buy.com/ui/auctions/175020",
       "gems": [
         {
           "lot": "62",
@@ -559,6 +606,174 @@
           "bid": 22.0,
           "tag": "milwaukee m18",
           "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27402033"
+        }
+      ]
+    },
+    {
+      "id": "AUCT-175546",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Home Furniture & More",
+      "platform": "AuctionMasters",
+      "location": "Maple Grove, MN",
+      "deadline": "2027-01-04 13:00",
+      "deadlineLabel": "Jan 4 \u00b7 1:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "72 lots \u00b7 local MN catalog",
+      "note": "Open catalog (72 lots, 15% BP) to browse & price-check individual lots",
+      "url": "https://bid.auctionmasters.com/ui/auctions/175546"
+    },
+    {
+      "id": "DOBI-174781",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "BUHL DO-BID.COM: VINTAGE RADIOS & CAULK SALE \u2605 ONLINE AUCTION",
+      "platform": "Do-Bid MN",
+      "location": "BUHL, MN",
+      "deadline": "2027-01-03 19:00",
+      "deadlineLabel": "Jan 3 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 10.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "161 lots \u00b7 local MN catalog",
+      "note": "3 worth-chasing lots found inside (10% BP)",
+      "url": "https://bid.do-bid.com/ui/auctions/174781",
+      "gems": [
+        {
+          "lot": "138",
+          "name": "Craftsman Style Door Slab",
+          "bid": 4.0,
+          "tag": "power tool",
+          "url": "https://bid.do-bid.com/ui/auctions/174781/27599808"
+        },
+        {
+          "lot": "144",
+          "name": "Craftsman Style Entry Door",
+          "bid": 4.0,
+          "tag": "power tool",
+          "url": "https://bid.do-bid.com/ui/auctions/174781/27599819"
+        },
+        {
+          "lot": "149",
+          "name": "Therma-Tru Craftsman Entry Door",
+          "bid": 4.0,
+          "tag": "power tool",
+          "url": "https://bid.do-bid.com/ui/auctions/174781/27601776"
+        }
+      ]
+    },
+    {
+      "id": "DOBI-168347",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "ICECUBE TOO: WINTER SALE! ONLINE AUCTION",
+      "platform": "Do-Bid MN",
+      "location": "REMER, MN",
+      "deadline": "2027-01-04 19:00",
+      "deadlineLabel": "Jan 4 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 10.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "39 lots \u00b7 local MN catalog",
+      "note": "1 worth-chasing lot found inside (10% BP)",
+      "url": "https://bid.do-bid.com/ui/auctions/168347",
+      "gems": [
+        {
+          "lot": "23",
+          "name": "Ryobi Power Tools",
+          "bid": 8.0,
+          "tag": "power tool",
+          "url": "https://bid.do-bid.com/ui/auctions/168347/27285029"
+        }
+      ]
+    },
+    {
+      "id": "SOUT-173095",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "NICOLLET, MN - Auction 97 - General Consignment",
+      "platform": "Southern MN Auctions",
+      "location": "Nicollet, MN",
+      "deadline": "2027-01-04 19:00",
+      "deadlineLabel": "Jan 4 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 14.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "679 lots \u00b7 local MN catalog",
+      "note": "6 worth-chasing lots found inside (14% BP)",
+      "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095",
+      "gems": [
+        {
+          "lot": "41",
+          "name": "Stihl MS211C 16\" Gas Chainsaw",
+          "bid": 71.0,
+          "tag": "power tool",
+          "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095/27447581"
+        },
+        {
+          "lot": "127",
+          "name": "Gun Tools, Torque Wrench, Snap Caps & More",
+          "bid": 7.0,
+          "tag": "pro tool",
+          "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095/27410182"
+        },
+        {
+          "lot": "128",
+          "name": "Craftsman Black 4-Drawer Open Top Toolbox",
+          "bid": 12.0,
+          "tag": "power tool",
+          "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095/27410184"
+        },
+        {
+          "lot": "152",
+          "name": "Vintage Items Lot (Radios, Binoculars, Oil Cans & More)",
+          "bid": 3.0,
+          "tag": "camera / optics",
+          "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095/27449400"
+        },
+        {
+          "lot": "188",
+          "name": "(2) Pyrex Casserole Dishes With Lids",
+          "bid": 3.0,
+          "tag": "kitchen/home pro",
+          "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095/27466906"
+        },
+        {
+          "lot": "199",
+          "name": "(6) Various Pyrex Dishes",
+          "bid": 1.0,
+          "tag": "kitchen/home pro",
+          "url": "https://southernmnauctions.bidwrangler.com/ui/auctions/173095/27481182"
         }
       ]
     }
