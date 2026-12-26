@@ -109,3 +109,12 @@ create policy "Anyone can submit waitlist request"
   with check (
     coalesce(nullif(trim(city), ''), nullif(trim(email), '')) is not null
   );
+
+-- 5. Explicit Table Privileges (required on newer Supabase projects with sb_publishable_/sb_secret_ keys)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update on public.profiles to authenticated, service_role;
+grant select, insert, update, delete on public.user_state to authenticated, service_role;
+grant select on public.feeds to authenticated;
+grant select, insert, update, delete on public.feeds to service_role;
+grant insert on public.waitlist_requests to anon, authenticated;
+grant select, insert, update, delete on public.waitlist_requests to service_role;
