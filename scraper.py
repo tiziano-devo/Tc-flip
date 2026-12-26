@@ -1,13 +1,13 @@
-"""Twin Cities Flip Scout v4.8 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
+"""SunFlip v5.3 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
 - ShopGoodwill MN (Goodwill-Easter Seals MN, Brooklyn Park local pickup)
-- K-BID Minnesota (Twin Cities metro priority) & UMN ReUse Program (Minneapolis) + Catalog Gem X-Ray
-- AuctionMasters MN & Bid-2-Buy MN (Twin Cities estates & liquidations)
+- K-BID Minnesota & UMN ReUse Program (capped to 1 polite daily sweep, <=6/day + gem preservation)
+- Bid-2-Buy, AuctionMasters, Do-Bid MN, MNauction & Southern MN Auctions (BidWrangler JSON + Gem X-Ray)
 - Craigslist Minneapolis RSS (driven by live trending + seasonal queries)
-Honors robots.txt, throttles per-host requests, monitors dead/zero-result sources, writes deals.json,
-and sends optional ntfy.sh / Discord phone alerts for new high-signal MN drops or auctions closing <6h.
+Honors robots.txt, throttles per-host requests, monitors dead/zero-result sources, pushes full Pro feed
+to RLS-gated Supabase public.feeds, writes public Free feed snapshots, and sends optional ntfy/Discord alerts.
 """
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -26,7 +26,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-USER_AGENT = "TwinCitiesFlipScout/4.8 (+https://tiziano-devo.github.io/Tc-flip/)"
+USER_AGENT = "SunFlip/5.3 (+https://tiziano-devo.github.io/Tc-flip/)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -85,19 +85,28 @@ def polite_get(url: str, timeout: int = 15, min_delay: float = 0.8) -> Optional[
 BULKY_KEYWORDS = re.compile(
     r"\b(truck|pickup|forklift|trailer|tractor|mower|plow|loader|skid|"
     r"backhoe|excavator|bucket|dump|sedan|suv|van|car|boat|atv|utv|"
-    r"snowmobile|snowmobiles|pallet|pallets|flooring|i-beam|beam|container|"
+    r"snowmobile|snowmobiles|snowblower|snow\s+blower|pallet|pallets|flooring|i-beam|beam|container|"
     r"chiller|generator|welder|compressor|scissor lift|boom lift|genie lift|"
     r"crane|desk|cabinet|chair|chairs|table|tables|mattress|sofa|land|parcel|"
     r"real estate|tax[\s-]?forfeit(?:ure)?|building|groomer|bus|ambulance|"
-    r"fire truck|couch|dresser|refrigerator|fridge|washer|dryer|freezer|"
+    r"fire truck|couch|dresser|furniture|refrigerator|fridge|washer|dryer|freezer|"
     r"piano|organ|treadmill|elliptical|floor stripper|burnisher|scrubber|"
     r"lumber|cleanroom|impound|office furniture|restaurant|restaurants|"
     r"brewery|taproom|paving|ag equipment|construction|lockers|tent|"
+    r"door|doors|entry door|door slab|window|windows|tire changing|"
     r"industrial mixer|toilet paper|electric cart|material handling|"
     r"sierra|silverado|taurus|camry|rogue|durango|impala|charger|explorer|"
     r"escape|tahoe|suburban|expedition|equinox|traverse|f-?150|f-?250|f-?350|"
     r"dodge\s+ram|ram\s*(?:1500|2500|3500)|auto\s+auction|vehicle|vehicles|"
     r"2500hd|1500hd|4x4|4wd|awd|outboard|super duty)\b|\b\d{1,3},\d{3}\s*mi\b",
+    re.I,
+)
+
+# Multi-lot umbrella catalogs (>=15 lots) often mix heavy shop gear with shippable Fluke/Milwaukee gems;
+# only skip pure vehicle/impound/real-estate/lumber/furniture-only catalogs at the headline level.
+CATALOG_SKIP_KEYWORDS = re.compile(
+    r"\b(impound|real estate|tax[\s-]?forfeit(?:ure)?|auto\s+auction|vehicle\s+online\s+auction|"
+    r"trailers?\s*&\s*autos?|lumber|cleanroom|nursery\s+overstock|office\s+furniture)\b",
     re.I,
 )
 
@@ -602,7 +611,7 @@ def fetch_kbid_auctions(
 EXTRA_GEM_PATTERNS: List[Tuple[str, str]] = [
     (r"\btransducer|spectrometer|centrifuge|microscope|pipette|calibrator|autoclave|analyzer\b", "lab / scientific"),
     (r"\btorque\s+wrench|laser\s+level|impact\s+(?:wrench|driver)|rotary\s+hammer|obd2|diagnostic\s+scanner|hilti|knipex|wera\b", "pro tool"),
-    (r"\bbosch|ridgid|craftsman|ryobi|stihl|echo\s+(?:chainsaw|trimmer|blower)\b", "power tool"),
+    (r"\b(?:bosch|ridgid|ryobi|stihl)\b|\bcraftsman\b(?!\s+(?:style|door|trim|window|home|house))|\becho\s+(?:chainsaw|trimmer|blower)\b", "power tool"),
     (r"\bpioneer|marantz|denon|yamaha|klipsch|jbl|fender|gibson|roland|korg|technics|turntable|(?:stereo|av|audio|home\s+theater)\s+receiver|amplifier\b", "audio / hi-fi"),
     (r"\bleica|zeiss|pentax|olympus|fujifilm|gopro|insta360|binoculars|spotting\s+scope|rangefinder\b", "camera / optics"),
     (r"\biphone|airpods|apple\s+watch|imac|synology|qnap|nvidia|rtx\s*\d{4}|wacom|epson\s+ecotank\b", "tech / apple"),
@@ -840,7 +849,10 @@ def fetch_bidwrangler_api_auctions(
             continue
 
         title = " ".join(html_lib.unescape(str(a.get("name") or "")).split())
-        if not title or len(title) < 6 or BULKY_KEYWORDS.search(title):
+        if not title or len(title) < 6:
+            continue
+        skip_re = CATALOG_SKIP_KEYWORDS if pub_count >= 15 else BULKY_KEYWORDS
+        if skip_re.search(title):
             continue
         if re.search(r"now accepting.*consignments|\*\*preview\*\*", title, re.I):
             continue
@@ -1143,11 +1155,34 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
     return items
 
 
+def fetch_pro_feed_from_supabase(feed_id: str = "twincities_pro") -> Optional[Dict]:
+    """Read previous full Pro feed from Supabase public.feeds when service credentials are configured."""
+    sb_url = "".join((os.environ.get("SUPABASE_URL") or "").split()).rstrip("/")
+    sb_key = "".join((os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").split())
+    if not sb_url or not sb_key:
+        return None
+    endpoint = f"{sb_url}/rest/v1/feeds?id=eq.{quote_plus(feed_id)}&select=payload"
+    headers = {"apikey": sb_key, "Accept": "application/json"}
+    if sb_key.count(".") == 2:
+        headers["Authorization"] = f"Bearer {sb_key}"
+    try:
+        resp = requests.get(endpoint, headers=headers, timeout=12)
+        if resp.ok:
+            rows = resp.json()
+            if isinstance(rows, list) and rows and isinstance(rows[0].get("payload"), dict):
+                return rows[0]["payload"]
+    except Exception:
+        pass
+    return None
+
+
 def load_existing_feed_state(path: Path) -> Tuple[Set[str], Dict[str, int], List[Dict]]:
     try:
-        if not path.exists():
-            return set(), {}, []
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = fetch_pro_feed_from_supabase()
+        if not isinstance(data, dict):
+            if not path.exists():
+                return set(), {}, []
+            data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             return set(), {}, []
         deals = [d for d in data.get("deals", []) if isinstance(d, dict)]
@@ -1217,7 +1252,7 @@ def send_health_alert(health: Dict) -> None:
         return
 
     warnings = health.get("warnings") or ["One or more sources returned 0 lots"]
-    body = "⚠️ TC Flip Scout Scraper Health Check:\n" + "\n".join(f"• {w}" for w in warnings)
+    body = "⚠️ SunFlip Scraper Health Check:\n" + "\n".join(f"• {w}" for w in warnings)
     if ntfy_topic:
         target = (
             ntfy_topic
@@ -1229,7 +1264,7 @@ def send_health_alert(health: Dict) -> None:
                 target,
                 data=body.encode("utf-8"),
                 headers={
-                    "Title": "TC Flip Scout: Scraper Source Warning",
+                    "Title": "SunFlip: Scraper Source Warning",
                     "Priority": "default",
                     "Tags": "warning,wrench",
                 },
@@ -1294,7 +1329,7 @@ def find_alertable_deals(
 
 
 def format_alert_message(alerts: List[Tuple[str, Dict]]) -> str:
-    lines = ["Twin Cities Flip Scout — Hot MN Drops:"]
+    lines = ["SunFlip — Hot MN Drops:"]
     for reason, d in alerts:
         bid = float(d.get("bid") or 0)
         price_str = f"${bid:,.0f}" if bid > 0 else "Catalog"
@@ -1302,7 +1337,7 @@ def format_alert_message(alerts: List[Tuple[str, Dict]]) -> str:
         lines.append(
             f"• [{reason}] {d.get('name')} ({d.get('platform')}, {price_str}) — {url}"
         )
-    lines.append("Open Scout: https://tiziano-devo.github.io/Tc-flip/")
+    lines.append("Open SunFlip: https://tiziano-devo.github.io/Tc-flip/")
     return "\n".join(lines)
 
 
@@ -1322,7 +1357,7 @@ def send_alerts(alerts: List[Tuple[str, Dict]]) -> None:
                 target,
                 data=body.encode("utf-8"),
                 headers={
-                    "Title": f"TC Flip Scout: {len(alerts)} Hot MN Drop{'s' if len(alerts) != 1 else ''}",
+                    "Title": f"SunFlip: {len(alerts)} Hot MN Drop{'s' if len(alerts) != 1 else ''}",
                     "Priority": "default",
                     "Tags": "moneybag,bell",
                     "Click": "https://tiziano-devo.github.io/Tc-flip/",
@@ -1543,14 +1578,17 @@ def main() -> None:
         "deals": all_deals,
     }
     free_payload = build_free_tier_payload(payload)
-    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    pushed_pro = push_pro_feed_to_supabase(payload)
+    # When Supabase Pro feed push succeeds, keep public GitHub Pages deals.json redacted to Free tier
+    # so locked Pro catalog gems cannot be scraped from the public repo URL.
+    public_deals_payload = free_payload if pushed_pro else payload
+    out.write_text(json.dumps(public_deals_payload, indent=2), encoding="utf-8")
     out_free.write_text(json.dumps(free_payload, indent=2), encoding="utf-8")
     print(
         f"Wrote {len(all_deals)} deals ({sources_summary}), {total_gems} catalog gems & "
-        f"{len(trending_queries)} trending queries to {out} + {out_free} [health={health['status']}]"
+        f"{len(trending_queries)} trending queries to {out} + {out_free} "
+        f"[health={health['status']}, public_tier={public_deals_payload.get('tier')}]"
     )
-
-    push_pro_feed_to_supabase(payload)
 
     if health["status"] != "ok":
         print(f"[health-warn] {health['warnings']}")

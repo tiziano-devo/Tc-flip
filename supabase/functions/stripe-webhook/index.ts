@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
             stripe_subscription_id: subId,
             updated_at: new Date().toISOString(),
           })
-          .eq('email', email);
+          .ilike('email', String(email).trim());
       }
     } else if (
       event.type === 'customer.subscription.updated' ||

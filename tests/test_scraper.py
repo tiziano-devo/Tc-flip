@@ -285,6 +285,44 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(gems[0]["bid"], 102.0)
         self.assertEqual(gems[0]["url"], "https://bid.bid-2-buy.com/ui/auctions/175020/3")
 
+    def test_craftsman_style_doors_and_furniture_rejected(self):
+        # Architectural "Craftsman Style" doors & bulky snowblowers/furniture must not leak as gems
+        sample_items = [
+            {"id": 10, "lot_identifier": "138", "name": "Craftsman Style Door Slab", "start_amount": 4},
+            {"id": 11, "lot_identifier": "144", "name": "Therma-Tru Craftsman Entry Door", "start_amount": 4},
+            {"id": 12, "lot_identifier": "62", "name": '32" Craftsman Snowblower with Snow Shield', "start_amount": 185},
+            {"id": 13, "lot_identifier": "57", "name": "Milwaukee Packout", "start_amount": 36},
+            {"id": 14, "lot_identifier": "80", "name": "Craftsman 20V Cordless Drill Set", "start_amount": 18},
+        ]
+        gems = scraper.parse_bidwrangler_catalog_gems(sample_items, "bid.auctionmasters.com", "175693", max_gems=6)
+        self.assertEqual([g["lot"] for g in gems], ["57", "80"])
+        self.assertTrue(bool(scraper.BULKY_KEYWORDS.search("Home Furniture & More")))
+        # Multi-lot mixed tool catalogs (>=15 lots) should not be rejected just for "Material Handling"
+        self.assertFalse(bool(scraper.CATALOG_SKIP_KEYWORDS.search("Industrial Equipment, Material Handling, Tools & More")))
+
+    def test_load_existing_feed_state_prefers_supabase(self):
+        class FakeGetResp:
+            ok = True
+
+            def json(self):
+                return [{
+                    "payload": {
+                        "sources_summary": {"K-BID": 2},
+                        "deals": [{"id": "KBID-999", "platform": "K-BID", "gems": [{"lot": "1"}, {"lot": "2"}]}],
+                    }
+                }]
+
+        with mock.patch.dict(
+            os.environ,
+            {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_test"},
+            clear=False,
+        ), mock.patch.object(scraper.requests, "get", return_value=FakeGetResp()):
+            ids, summary, deals = scraper.load_existing_feed_state(scraper.Path("/nonexistent/deals.json"))
+
+        self.assertIn("KBID-999", ids)
+        self.assertEqual(summary.get("K-BID"), 2)
+        self.assertEqual(len(deals[0]["gems"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
