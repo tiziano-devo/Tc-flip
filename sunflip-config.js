@@ -7,9 +7,9 @@ window.SUNFLIP_CONFIG = {
   // 2. Supabase Public Anon/Publishable Key (safe for browser; protected by Postgres RLS in supabase/schema.sql)
   supabaseAnonKey: 'sb_publishable_5NgsmTFal_pJFqRGEprQcQ_XFsMao2V',
   // 3. Stripe Payment Link for Monthly Pro ($15/mo or $9/mo Founding Beta)
-  stripeCheckoutUrl: '',
+  stripeCheckoutUrl: 'https://buy.stripe.com/bJe8wP2fSaIa8kS9Eb2sM02',
   // 4. Optional Stripe Payment Link for Annual Pro ($119/yr)
-  stripeAnnualUrl: '',
+  stripeAnnualUrl: 'https://buy.stripe.com/7sY28rbQs3fIat03fN2sM01',
   // Keeps all Pro features unlocked in local-first Owner Mode while supabaseUrl is empty
   ownerModeWhenUnconfigured: true
 };
