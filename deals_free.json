@@ -1,24 +1,29 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-26 12:33 UTC",
-  "count": 23,
+  "updated_at": "2026-12-26 12:54 UTC",
+  "count": 24,
   "sources_summary": {
-    "GovDeals": 5,
+    "GovDeals": 4,
     "Public Surplus": 1,
     "GSA Auctions": 1,
     "ShopGoodwill MN": 10,
     "Bid-2-Buy": 2,
-    "AuctionMasters": 1,
+    "AuctionMasters": 3,
     "Do-Bid MN": 2,
     "Southern MN Auctions": 1
   },
   "health": {
     "status": "ok",
-    "total_deals": 23,
+    "total_deals": 24,
     "dead_sources": [],
     "warnings": []
   },
   "trending_queries": [
+    {
+      "q": "milwaukee m18",
+      "tag": "live",
+      "reason": "3 active MN lots in today's feed"
+    },
     {
       "q": "sonos",
       "tag": "live",
@@ -53,36 +58,9 @@
       "q": "rugged tablet",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "dji drone",
-      "tag": "live",
-      "reason": "1 active MN lot in today's feed"
     }
   ],
   "deals": [
-    {
-      "id": "GOV-D0757C7D",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Tuxedo TC-950 Tire Changing Machine",
-      "platform": "GovDeals",
-      "location": "Eden Prairie, MN",
-      "deadline": "2027-01-02 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 500.0,
-      "maxBid": 625.0,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 1000.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (20 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/tuxedo-tc-950-tire-changing-machine-minnesota-govdeals-13-29283"
-    },
     {
       "id": "GOV-8FCC4EAA",
       "mode": "Auction",
@@ -492,14 +470,37 @@
       "url": "https://bid.bid-2-buy.com/ui/auctions/175020",
       "gems": [
         {
-          "lot": "62",
-          "name": "32\" Craftsman Snowblower with Snow Shield",
-          "bid": 190.0,
+          "lot": "77",
+          "name": "Craftsman Gas 25CC Pole Saw",
+          "bid": 16.0,
           "tag": "power tool",
-          "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27388990"
+          "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27401999"
         }
       ],
       "lockedGemsCount": 5
+    },
+    {
+      "id": "AUCT-175389",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Metal Working Tools/Equipment, Genie Lift & More",
+      "platform": "AuctionMasters",
+      "location": "Eagan, MN",
+      "deadline": "2026-12-28 13:00",
+      "deadlineLabel": "Dec 28 \u00b7 1:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "78 lots \u00b7 local MN catalog",
+      "note": "Open catalog (78 lots, 15% BP) to browse & price-check individual lots",
+      "url": "https://bid.auctionmasters.com/ui/auctions/175389"
     },
     {
       "id": "AUCT-175546",
@@ -525,6 +526,39 @@
       "url": "https://bid.auctionmasters.com/ui/auctions/175546"
     },
     {
+      "id": "AUCT-175693",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Industrial Equipment, Material Handling, Tools & More",
+      "platform": "AuctionMasters",
+      "location": "St Louis Park, MN",
+      "deadline": "2027-01-06 13:00",
+      "deadlineLabel": "Jan 6 \u00b7 1:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "838 lots \u00b7 local MN catalog",
+      "note": "2 worth-chasing lots found inside (15% BP)",
+      "url": "https://bid.auctionmasters.com/ui/auctions/175693",
+      "gems": [
+        {
+          "lot": "57",
+          "name": "Milwaukee Packout",
+          "bid": 36.0,
+          "tag": "milwaukee m18",
+          "url": "https://bid.auctionmasters.com/ui/auctions/175693/27617237"
+        }
+      ],
+      "lockedGemsCount": 1
+    },
+    {
       "id": "DOBI-174781",
       "mode": "Auction",
       "status": "Watching",
@@ -544,18 +578,8 @@
       "sellFeePct": 13.25,
       "outbound": 0,
       "size": "161 lots \u00b7 local MN catalog",
-      "note": "3 worth-chasing lots found inside (10% BP)",
-      "url": "https://bid.do-bid.com/ui/auctions/174781",
-      "gems": [
-        {
-          "lot": "138",
-          "name": "Craftsman Style Door Slab",
-          "bid": 4.0,
-          "tag": "power tool",
-          "url": "https://bid.do-bid.com/ui/auctions/174781/27599808"
-        }
-      ],
-      "lockedGemsCount": 2
+      "note": "Open catalog (161 lots, 10% BP) to browse & price-check individual lots",
+      "url": "https://bid.do-bid.com/ui/auctions/174781"
     },
     {
       "id": "DOBI-168347",
