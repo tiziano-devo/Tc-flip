@@ -4744,7 +4744,7 @@ ${condLine}
       }
       return new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';
+        s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
         s.async = true;
         s.onload = () => (window.supabase ? resolve(window.supabase) : reject(new Error('Supabase SDK missing')));
         s.onerror = () => reject(new Error('Failed to load Supabase SDK'));
