@@ -1159,9 +1159,70 @@ def send_alerts(alerts: List[Tuple[str, Dict]]) -> None:
             print(f"[warn] Discord alert failed: {exc}")
 
 
+def build_free_tier_payload(full_payload: Dict) -> Dict:
+    """Create a public Free-tier feed snapshot: 1 preview gem per catalog + lockedGemsCount."""
+    free_deals: List[Dict] = []
+    for raw in full_payload.get("deals") or []:
+        if not isinstance(raw, dict):
+            continue
+        item = dict(raw)
+        gems = item.get("gems")
+        if isinstance(gems, list) and len(gems) > 1:
+            item["lockedGemsCount"] = len(gems) - 1
+            item["gems"] = [dict(gems[0])]
+        elif isinstance(gems, list):
+            item["gems"] = [dict(g) for g in gems]
+        free_deals.append(item)
+
+    return {
+        "tier": "free",
+        "updated_at": full_payload.get("updated_at"),
+        "count": len(free_deals),
+        "sources_summary": full_payload.get("sources_summary") or {},
+        "health": full_payload.get("health") or {"status": "ok"},
+        "trending_queries": (full_payload.get("trending_queries") or [])[:8],
+        "deals": free_deals,
+    }
+
+
+def push_pro_feed_to_supabase(full_payload: Dict, feed_id: str = "twincities_pro") -> bool:
+    """Optionally push the full live Pro feed into Supabase public.feeds (Pro-only RLS)."""
+    sb_url = (os.environ.get("SUPABASE_URL") or "").strip().rstrip("/")
+    sb_key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    if not sb_url or not sb_key:
+        return False
+
+    endpoint = f"{sb_url}/rest/v1/feeds"
+    row = {
+        "id": feed_id,
+        "payload": full_payload,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        resp = requests.post(
+            endpoint,
+            json=row,
+            headers={
+                "apikey": sb_key,
+                "Authorization": f"Bearer {sb_key}",
+                "Content-Type": "application/json",
+                "Prefer": "resolution=merge-duplicates,return=minimal",
+            },
+            timeout=15,
+        )
+        if resp.ok:
+            print(f"[supabase] Pushed Pro feed '{feed_id}' ({full_payload.get('count', 0)} deals)")
+            return True
+        print(f"[warn] Supabase Pro feed push HTTP {resp.status_code}: {resp.text[:160]}")
+    except Exception as exc:
+        print(f"[warn] Supabase Pro feed push failed: {exc}")
+    return False
+
+
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
     out = Path(__file__).parent / "deals.json"
+    out_free = Path(__file__).parent / "deals_free.json"
     prev_ids, prev_summary, prev_deals = load_existing_feed_state(out)
     auction_deals: List[Dict] = []
 
@@ -1256,6 +1317,7 @@ def main() -> None:
         sources_summary = raw_sources_summary
 
     payload = {
+        "tier": "pro",
         "updated_at": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(all_deals),
         "sources_summary": sources_summary,
@@ -1263,11 +1325,15 @@ def main() -> None:
         "trending_queries": trending_queries,
         "deals": all_deals,
     }
+    free_payload = build_free_tier_payload(payload)
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out_free.write_text(json.dumps(free_payload, indent=2), encoding="utf-8")
     print(
         f"Wrote {len(all_deals)} deals ({sources_summary}), {total_gems} catalog gems & "
-        f"{len(trending_queries)} trending queries to {out} [health={health['status']}]"
+        f"{len(trending_queries)} trending queries to {out} + {out_free} [health={health['status']}]"
     )
+
+    push_pro_feed_to_supabase(payload)
 
     if health["status"] != "ok":
         print(f"[health-warn] {health['warnings']}")

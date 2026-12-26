@@ -216,6 +216,32 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(prev_dead["status"], "degraded")
         self.assertIn("AuctionMasters", prev_dead["dead_sources"])
 
+    def test_build_free_tier_payload(self):
+        full = {
+            "updated_at": "2026-12-26 00:00 UTC",
+            "count": 1,
+            "sources_summary": {"K-BID": 1},
+            "trending_queries": [{"q": f"kw{i}"} for i in range(12)],
+            "deals": [
+                {
+                    "id": "cat-1",
+                    "name": "Test Catalog",
+                    "gems": [
+                        {"lot": "1", "name": "Fluke 87V", "bid": 25},
+                        {"lot": "2", "name": "Bose Wave", "bid": 15},
+                        {"lot": "3", "name": "Nikon Lens", "bid": 40},
+                    ],
+                }
+            ],
+        }
+        free = scraper.build_free_tier_payload(full)
+        self.assertEqual(free["tier"], "free")
+        self.assertEqual(len(free["deals"][0]["gems"]), 1)
+        self.assertEqual(free["deals"][0]["lockedGemsCount"], 2)
+        self.assertEqual(len(free["trending_queries"]), 8)
+        # Ensure original full payload was not mutated
+        self.assertEqual(len(full["deals"][0]["gems"]), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

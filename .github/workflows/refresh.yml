@@ -33,19 +33,23 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python3 scraper.py --deals deals.json
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 scraper.py
 
-      - name: Validate deals.json
-        run: python3 -m json.tool deals.json > /dev/null
-
-      - name: Commit updated deals.json if changed
+      - name: Validate deals.json & deals_free.json
         run: |
-          if git diff --quiet deals.json; then
-            echo "No changes in deals.json; skipping commit."
+          python3 -m json.tool deals.json > /dev/null
+          python3 -m json.tool deals_free.json > /dev/null
+
+      - name: Commit updated feed files if changed
+        run: |
+          if git diff --quiet deals.json deals_free.json; then
+            echo "No changes in feed files; skipping commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add deals.json
-            git commit -m "chore: refresh deals.json ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git add deals.json deals_free.json
+            git commit -m "chore: refresh SunFlip feeds ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push
           fi

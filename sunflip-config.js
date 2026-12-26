@@ -1,0 +1,15 @@
+// SunFlip Public Client Configuration
+// Safe to commit: only public URLs & Supabase anon key belong here (NEVER put Stripe secret or Supabase service_role keys in this file).
+// Follow MONETIZATION_SETUP.md to fill these 4 values when you're ready to open SunFlip to public users & paid Pro subscriptions.
+window.SUNFLIP_CONFIG = {
+  // 1. Supabase Project URL (e.g., 'https://abcdefghijkl.supabase.co')
+  supabaseUrl: '',
+  // 2. Supabase Public Anon Key (safe for browser; protected by Postgres RLS in supabase/schema.sql)
+  supabaseAnonKey: '',
+  // 3. Stripe Payment Link for Monthly Pro ($15/mo or $9/mo Founding Beta)
+  stripeCheckoutUrl: '',
+  // 4. Optional Stripe Payment Link for Annual Pro ($119/yr)
+  stripeAnnualUrl: '',
+  // Keeps all Pro features unlocked in local-first Owner Mode while supabaseUrl is empty
+  ownerModeWhenUnconfigured: true
+};
