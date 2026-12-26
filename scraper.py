@@ -1187,8 +1187,8 @@ def build_free_tier_payload(full_payload: Dict) -> Dict:
 
 def push_pro_feed_to_supabase(full_payload: Dict, feed_id: str = "twincities_pro") -> bool:
     """Optionally push the full live Pro feed into Supabase public.feeds (Pro-only RLS)."""
-    sb_url = (os.environ.get("SUPABASE_URL") or "").strip().rstrip("/")
-    sb_key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    sb_url = "".join((os.environ.get("SUPABASE_URL") or "").split()).rstrip("/")
+    sb_key = "".join((os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").split())
     if not sb_url or not sb_key:
         return False
 
@@ -1198,16 +1198,21 @@ def push_pro_feed_to_supabase(full_payload: Dict, feed_id: str = "twincities_pro
         "payload": full_payload,
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
+    headers = {
+        "apikey": sb_key,
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=minimal",
+    }
+    # Legacy JWT service_role keys (eyJ...) require Authorization: Bearer;
+    # newer opaque sb_secret_... keys authenticate via apikey alone.
+    if sb_key.count(".") == 2:
+        headers["Authorization"] = f"Bearer {sb_key}"
+
     try:
         resp = requests.post(
             endpoint,
             json=row,
-            headers={
-                "apikey": sb_key,
-                "Authorization": f"Bearer {sb_key}",
-                "Content-Type": "application/json",
-                "Prefer": "resolution=merge-duplicates,return=minimal",
-            },
+            headers=headers,
             timeout=15,
         )
         if resp.ok:

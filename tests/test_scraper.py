@@ -1,6 +1,8 @@
 """Offline unit tests for Twin Cities Flip Scout scraper.py parsers, filters & alerts."""
 from datetime import datetime, timezone
+import os
 import unittest
+from unittest import mock
 
 from bs4 import BeautifulSoup
 
@@ -241,6 +243,34 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(len(free["trending_queries"]), 8)
         # Ensure original full payload was not mutated
         self.assertEqual(len(full["deals"][0]["gems"]), 3)
+
+    def test_push_pro_feed_to_supabase_sanitizes_and_supports_sb_secret(self):
+        captured = {}
+
+        class FakeResp:
+            ok = True
+            status_code = 201
+            text = ""
+
+        def fake_post(url, json=None, headers=None, timeout=None):
+            captured["url"] = url
+            captured["headers"] = headers
+            return FakeResp()
+
+        with mock.patch.dict(
+            os.environ,
+            {
+                "SUPABASE_URL": " https://example.supabase.co/\n",
+                "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_abc\r\n123 ",
+            },
+            clear=False,
+        ), mock.patch.object(scraper.requests, "post", side_effect=fake_post):
+            ok = scraper.push_pro_feed_to_supabase({"count": 5, "deals": []})
+
+        self.assertTrue(ok)
+        self.assertEqual(captured["url"], "https://example.supabase.co/rest/v1/feeds")
+        self.assertEqual(captured["headers"]["apikey"], "sb_secret_abc123")
+        self.assertNotIn("Authorization", captured["headers"])
 
 
 if __name__ == "__main__":
