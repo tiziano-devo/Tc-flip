@@ -61,6 +61,9 @@ create table if not exists public.user_state (
   bolos jsonb not null default '[]'::jsonb,
   monthly_goal integer not null default 5000,
   float_cap integer not null default 2000,
+  alert_ntfy_topic text,
+  alert_enabled boolean not null default false,
+  last_alerted_ids jsonb not null default '[]'::jsonb,
   updated_at timestamptz not null default now()
 );
 

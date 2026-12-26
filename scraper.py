@@ -225,7 +225,9 @@ def resolve_bp(platform: str, title: str, default_bp: float) -> float:
     return default_bp
 
 
-def parse_auction_card(link) -> Tuple[str, float, str, str, str]:
+def parse_auction_card(
+    link, state_code: str = "MN", state_name: str = "Minnesota"
+) -> Tuple[str, float, str, str, str]:
     """Extract (title, bid, category, location, bids_label) from one auction <a> card."""
     parts = [
         " ".join(html_lib.unescape(s).split())
@@ -253,24 +255,35 @@ def parse_auction_card(link) -> Tuple[str, float, str, str, str]:
                 bid = parse_price(parent_text)
         meta = []
 
+    st_re = rf"\b{re.escape(state_code)}\b"
     category = next(
         (p for p in meta if p.strip().lower() in EXCLUDED_CATEGORIES),
-        meta[0] if meta and not re.search(r"\bMN\b|\bbids?\b|starting|not open", meta[0], re.I) else "",
+        meta[0] if meta and not re.search(rf"{st_re}|\bbids?\b|starting|not open", meta[0], re.I) else "",
     )
-    location = next((p for p in meta if re.search(r",\s*MN\b|^MN$", p)), "Minnesota (verify pickup)")
+    location = next(
+        (p for p in meta if re.search(rf",\s*{re.escape(state_code)}\b|^{re.escape(state_code)}$", p)),
+        f"{state_name} (verify pickup)",
+    )
     bids_match = re.search(r"\b(\d+\s+bids?)\b", joined, re.I)
     bids_label = bids_match.group(1) if bids_match else ""
     return title, bid, category, location, bids_label
 
 
-def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
+def fetch_source(
+    platform: str,
+    default_bp: float,
+    url: str,
+    state_code: str = "MN",
+    state_name: str = "Minnesota",
+    limit: int = 12,
+) -> List[Dict]:
     items: List[Dict] = []
     try:
         resp = polite_get(url, timeout=20)
         if resp is None:
             return items
     except Exception as exc:
-        print(f"[warn] {platform} fetch failed: {exc}")
+        print(f"[warn] {platform} ({state_code}) fetch failed: {exc}")
         return items
 
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -281,7 +294,9 @@ def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
         if "/auction/" not in href or "_honeypot" in href:
             continue
 
-        title, bid, category, location, bids_label = parse_auction_card(link)
+        title, bid, category, location, bids_label = parse_auction_card(
+            link, state_code=state_code, state_name=state_name
+        )
         if not title or len(title) < 5 or title in seen:
             continue
         if category.strip().lower() in EXCLUDED_CATEGORIES:
@@ -318,7 +333,9 @@ def fetch_source(platform: str, default_bp: float, url: str) -> List[Dict]:
             "note": f"Auto-fetched from {platform}{bid_note} — check _sop=15 eBay comps before bidding",
             "url": full_url,
         })
-    return items[:12]
+        if len(items) >= limit:
+            break
+    return items[:limit]
 
 
 def fetch_google_trends_signals() -> List[str]:
@@ -389,24 +406,29 @@ def build_trending_queries(live_titles: List[str], now_utc: datetime) -> List[Di
     return queries
 
 
-def fetch_craigslist_rss(queries: List[str]) -> List[Dict]:
+def fetch_craigslist_rss(
+    queries: List[str],
+    subdomain: str = "minneapolis",
+    default_location: str = "Twin Cities, MN",
+    max_queries: int = 10,
+) -> List[Dict]:
     items: List[Dict] = []
     seen_urls = set()
 
-    for query in queries[:10]:
+    for query in queries[:max_queries]:
         rss_url = (
-            f"https://minneapolis.craigslist.org/search/sss"
+            f"https://{subdomain}.craigslist.org/search/sss"
             f"?query={quote_plus(query)}&max_price={int(MAX_CL_PRICE_USD)}&sort=date&format=rss"
         )
         try:
             resp = requests.get(rss_url, headers=HEADERS, timeout=15)
             if resp.status_code == 403:
-                print("[info] Craigslist RSS returned 403 from this IP; skipping remaining CL RSS queries.")
+                print(f"[info] Craigslist RSS ({subdomain}) returned 403 from this IP; skipping remaining CL RSS queries.")
                 break
             resp.raise_for_status()
             root = ET.fromstring(resp.content)
         except Exception as exc:
-            print(f"[warn] Craigslist RSS '{query}' failed: {exc}")
+            print(f"[warn] Craigslist RSS ({subdomain}) '{query}' failed: {exc}")
             continue
 
         # Support RSS 1.0 (RDF) and RSS 2.0 item elements
@@ -432,7 +454,7 @@ def fetch_craigslist_rss(queries: List[str]) -> List[Dict]:
             clean_title = re.sub(r"\s*\([^)]*\)\s*$", "", raw_title).strip()
             clean_title = re.sub(r"\s*\$[0-9,]+(?:\.[0-9]{1,2})?\s*$", "", clean_title).strip()
             loc_match = re.search(r"\(([^)]+)\)\s*\$", raw_title) or re.search(r"\(([^)]+)\)\s*$", raw_title)
-            loc = loc_match.group(1).strip() if loc_match else "Twin Cities, MN"
+            loc = loc_match.group(1).strip() if loc_match else default_location
 
             items.append({
                 "id": stable_id("CL", href),
@@ -820,8 +842,10 @@ def fetch_bidwrangler_api_auctions(
     default_bp: float,
     now_utc: datetime,
     limit: int = 6,
+    target_state: str = "MN",
+    target_state_name: str = "Minnesota",
 ) -> List[Dict]:
-    """Fetch active MN auctions from a BidWrangler host's public /api/auctions endpoint (robots.txt allowed)."""
+    """Fetch active regional auctions from a BidWrangler host's public /api/auctions endpoint (robots.txt allowed)."""
     items: List[Dict] = []
     api_url = f"https://{bid_host}/api/auctions"
     try:
@@ -860,12 +884,14 @@ def fetch_bidwrangler_api_auctions(
         loc_obj = a.get("location") if isinstance(a.get("location"), dict) else {}
         state = str(loc_obj.get("state") or "").strip().upper()
         city = str(loc_obj.get("city") or "").strip()
-        # Keep MN auctions (or auctions whose title/city is MN when state is omitted)
-        if state and state != "MN":
+        # Keep target state auctions (or auctions whose title mentions target state when state is omitted)
+        if state and state != target_state.upper():
             continue
-        if not state and not re.search(r"\bMN\b|Minnesota", title, re.I):
+        if not state and not re.search(
+            rf"\b{re.escape(target_state)}\b|{re.escape(target_state_name)}", title, re.I
+        ):
             continue
-        loc_str = f"{city}, MN" if city else "Minnesota"
+        loc_str = f"{city}, {target_state.upper()}" if city else target_state_name
 
         end_unix = a.get("scheduled_end_time_unix")
         if end_unix:
@@ -906,7 +932,7 @@ def fetch_bidwrangler_api_auctions(
             "resale": 0,
             "sellFeePct": 13.25,
             "outbound": 0,
-            "size": f"{pub_count} lots · local MN catalog",
+            "size": f"{pub_count} lots · local {target_state.upper()} catalog",
             "note": f"Open catalog ({pub_count} lots, {default_bp:.0f}% BP) to browse & price-check individual lots",
             "url": full_url,
         })
@@ -1041,8 +1067,14 @@ SGW_MN_KEYWORDS: List[str] = [
 ]
 
 
-def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
-    """Fetch high-margin local auctions from Goodwill-Easter Seals MN (sellerId=106, Brooklyn Park)."""
+def fetch_shopgoodwill_seller(
+    now_utc: datetime,
+    seller_ids: str = "106",
+    platform: str = "ShopGoodwill MN",
+    location: str = "Brooklyn Park, MN (Local Pickup)",
+    limit: int = 10,
+) -> List[Dict]:
+    """Fetch high-margin regional auctions from a ShopGoodwill local-pickup seller."""
     items: List[Dict] = []
     seen_ids = set()
     now_cst_naive = (now_utc - timedelta(hours=6)).replace(tzinfo=None)
@@ -1067,7 +1099,7 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
             "searchText": kw,
             "selectedGroup": "",
             "selectedCategoryIds": "",
-            "selectedSellerIds": "106",
+            "selectedSellerIds": seller_ids,
             "lowPrice": "1",
             "highPrice": "500",
             "searchBuyNowOnly": "",
@@ -1097,7 +1129,7 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
             resp.raise_for_status()
             rows = resp.json().get("searchResults", {}).get("items", []) or []
         except Exception as exc:
-            print(f"[warn] ShopGoodwill MN '{kw}' failed: {exc}")
+            print(f"[warn] {platform} '{kw}' failed: {exc}")
             break
 
         added_kw = 0
@@ -1131,8 +1163,8 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
                 "mode": "Auction",
                 "status": "Watching",
                 "name": title[:95],
-                "platform": "ShopGoodwill MN",
-                "location": "Brooklyn Park, MN (Local Pickup)",
+                "platform": platform,
+                "location": location,
                 "deadline": deadline_str,
                 "deadlineLabel": deadline_label,
                 "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
@@ -1145,7 +1177,7 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
                 "sellFeePct": 13.25,
                 "outbound": 15,
                 "size": "Car trunk friendly",
-                "note": f"GESMN match '{kw}' ({bid_note}, $2.99 handling, appt pickup) — check _sop=15 comps",
+                "note": f"{platform} match '{kw}' ({bid_note}, ~$3 handling) — check _sop=15 comps",
                 "url": f"https://shopgoodwill.com/item/{item_id}",
             })
             added_kw += 1
@@ -1153,6 +1185,17 @@ def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
                 break
 
     return items
+
+
+def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
+    """Fetch high-margin local auctions from Goodwill-Easter Seals MN (sellerId=106, Brooklyn Park)."""
+    return fetch_shopgoodwill_seller(
+        now_utc,
+        seller_ids="106",
+        platform="ShopGoodwill MN",
+        location="Brooklyn Park, MN (Local Pickup)",
+        limit=limit,
+    )
 
 
 def fetch_pro_feed_from_supabase(feed_id: str = "twincities_pro") -> Optional[Dict]:
@@ -1445,10 +1488,296 @@ def push_pro_feed_to_supabase(full_payload: Dict, feed_id: str = "twincities_pro
     return False
 
 
+REGIONAL_METRO_SPECS: Dict[str, Dict] = {
+    "chicago": {
+        "label": "Chicago, IL",
+        "state_code": "IL",
+        "state_name": "Illinois",
+        "gov_slug": "illinois",
+        "cl_sub": "chicago",
+        "sgw_sellers": "135,132",
+        "sgw_platform": "ShopGoodwill IL",
+        "sgw_location": "Chicagoland / Northern IL (Pickup & Ship)",
+        "bidwrangler": [
+            ("firstillinoisaggroup.bidwrangler.com", "First Illinois Auctions", 10.0, 3),
+        ],
+    },
+    "milwaukee": {
+        "label": "Milwaukee, WI",
+        "state_code": "WI",
+        "state_name": "Wisconsin",
+        "gov_slug": "wisconsin",
+        "cl_sub": "milwaukee",
+        "sgw_sellers": "134",
+        "sgw_platform": "ShopGoodwill WI",
+        "sgw_location": "Wisconsin Goodwill (Pickup & Ship)",
+        "bidwrangler": [
+            ("bid.wisconsinestatesolutions.com", "WI Estate Solutions", 0.0, 4),
+            ("bid.jonesauctionservice.com", "Jones Auction WI", 10.0, 3),
+            ("northcentralsalesauction.bidwrangler.com", "North Central WI", 10.0, 3),
+        ],
+    },
+    "desmoines": {
+        "label": "Des Moines, IA",
+        "state_code": "IA",
+        "state_name": "Iowa",
+        "gov_slug": "iowa",
+        "cl_sub": "desmoines",
+        "sgw_sellers": "102",
+        "sgw_platform": "ShopGoodwill IA",
+        "sgw_location": "Johnston / Des Moines, IA (Local Pickup)",
+        "bidwrangler": [
+            ("bid.everitttractors.com", "Everitt Auctions IA", 10.0, 3),
+        ],
+    },
+    "duluth": {
+        "label": "Duluth, MN",
+        "state_code": "MN",
+        "state_name": "Minnesota",
+        "gov_slug": "minnesota",
+        "cl_sub": "duluth",
+        "sgw_sellers": "106",
+        "sgw_platform": "ShopGoodwill MN",
+        "sgw_location": "Minnesota Goodwill (Ship / MN Pickup)",
+        "bidwrangler": [
+            ("bid.do-bid.com", "Do-Bid Northland", 10.0, 5),
+            ("bid.bid-2-buy.com", "Bid-2-Buy MN", 15.0, 3),
+        ],
+    },
+}
+
+
+def build_regional_metro_payload(
+    metro_key: str,
+    spec: Dict,
+    now_utc: datetime,
+    base_trending: List[Dict],
+    prev_payload: Optional[Dict] = None,
+) -> Tuple[Dict, int]:
+    """Build a complete Pro feed payload + Catalog Gem X-Ray for a regional metro."""
+    st_code = spec["state_code"]
+    st_name = spec["state_name"]
+    slug = spec["gov_slug"]
+    gov_sources = [
+        ("GovDeals", 12.5, f"https://govauctions.app/platforms/govdeals/{slug}"),
+        ("Public Surplus", 7.0, f"https://govauctions.app/platforms/publicsurplus/{slug}"),
+        ("GSA Auctions", 0.0, f"https://govauctions.app/platforms/gsa-auctions/{slug}"),
+        ("Municibid", 9.0, f"https://govauctions.app/platforms/municibid/{slug}"),
+    ]
+
+    raw_deals: List[Dict] = []
+    for plat, bp, url in gov_sources:
+        raw_deals.extend(
+            fetch_source(plat, bp, url, state_code=st_code, state_name=st_name, limit=6)
+        )
+
+    raw_deals.extend(
+        fetch_shopgoodwill_seller(
+            now_utc,
+            seller_ids=spec["sgw_sellers"],
+            platform=spec["sgw_platform"],
+            location=spec["sgw_location"],
+            limit=8,
+        )
+    )
+
+    for bw_host, bw_plat, bw_bp, bw_lim in spec.get("bidwrangler") or []:
+        raw_deals.extend(
+            fetch_bidwrangler_api_auctions(
+                bw_host,
+                platform=bw_plat,
+                default_bp=bw_bp,
+                now_utc=now_utc,
+                limit=bw_lim,
+                target_state=st_code,
+                target_state_name=st_name,
+            )
+        )
+
+    cl_sub = spec.get("cl_sub")
+    if cl_sub and base_trending:
+        raw_deals.extend(
+            fetch_craigslist_rss(
+                [t["q"] for t in base_trending if isinstance(t, dict) and t.get("q")],
+                subdomain=cl_sub,
+                default_location=spec["label"],
+                max_queries=4,
+            )
+        )
+
+    deduped: List[Dict] = []
+    seen_urls: Set[str] = set()
+    for d in raw_deals:
+        u = d.get("url", "")
+        if u and u in seen_urls:
+            continue
+        if u:
+            seen_urls.add(u)
+        item = dict(d)
+        item["metro"] = metro_key
+        deduped.append(item)
+
+    gems_count = 0
+    for d in deduped:
+        if not d.get("isCatalog"):
+            continue
+        u = str(d.get("url") or "")
+        if "/auctions/detail/bw" in u or "/ui/auctions/" in u:
+            gems = scan_bidwrangler_catalog_gems(u, max_pages=2, max_gems=6)
+            if gems:
+                d["gems"] = gems
+                d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
+                gems_count += len(gems)
+
+    if not deduped and isinstance(prev_payload, dict) and prev_payload.get("deals"):
+        deduped = [dict(x, metro=metro_key) for x in prev_payload["deals"] if isinstance(x, dict)]
+
+    summary = dict(Counter(d.get("platform", "Unknown") for d in deduped))
+    payload = {
+        "tier": "pro",
+        "metro": metro_key,
+        "updated_at": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(deduped),
+        "sources_summary": summary,
+        "health": {"status": "ok" if deduped else "degraded", "total_deals": len(deduped)},
+        "trending_queries": base_trending,
+        "deals": deduped,
+    }
+    return payload, gems_count
+
+
+def match_user_bolos_in_payload(
+    bolos: List[str], payload: Dict, already_alerted: Set[str], max_matches: int = 6
+) -> List[Tuple[str, str, str, float, str]]:
+    """Return [(unique_id, matched_bolo, title, bid, url)] across both top-level lots and catalog gems."""
+    clean_bolos = [str(b).strip() for b in (bolos or []) if str(b).strip()]
+    if not clean_bolos or not isinstance(payload, dict):
+        return []
+
+    matches: List[Tuple[str, str, str, float, str]] = []
+    for d in payload.get("deals") or []:
+        if not isinstance(d, dict):
+            continue
+        did = str(d.get("id") or "")
+        dname = str(d.get("name") or "")
+        durl = str(d.get("url") or "https://tiziano-devo.github.io/Tc-flip/")
+        dbid = float(d.get("bid") or 0.0)
+        dplat = str(d.get("platform") or "Auction")
+
+        if did and did not in already_alerted and not d.get("isCatalog"):
+            hit = next((b for b in clean_bolos if b.lower() in dname.lower()), None)
+            if hit:
+                matches.append((did, hit, f"{dname} ({dplat})", dbid, durl))
+                if len(matches) >= max_matches:
+                    return matches
+
+        for g in d.get("gems") or []:
+            if not isinstance(g, dict):
+                continue
+            gname = str(g.get("name") or "")
+            gid = f"{did}:LOT-{g.get('lot')}"
+            if gid in already_alerted:
+                continue
+            hit = next((b for b in clean_bolos if b.lower() in gname.lower()), None)
+            if hit:
+                gbid = float(g.get("bid") or 0.0)
+                gurl = str(g.get("url") or durl)
+                matches.append((gid, hit, f"Lot #{g.get('lot')} {gname} ({dplat})", gbid, gurl))
+                if len(matches) >= max_matches:
+                    return matches
+
+    return matches
+
+
+def dispatch_pro_user_bolo_alerts(metro_payloads: Dict[str, Dict]) -> int:
+    """Send personalized ntfy push notifications to active Pro subscribers when their custom BOLOs drop."""
+    sb_url = "".join((os.environ.get("SUPABASE_URL") or "").split()).rstrip("/")
+    sb_key = "".join((os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").split())
+    if not sb_url or not sb_key:
+        return 0
+
+    headers = {"apikey": sb_key, "Accept": "application/json", "Content-Type": "application/json"}
+    if sb_key.count(".") == 2:
+        headers["Authorization"] = f"Bearer {sb_key}"
+
+    try:
+        p_res = requests.get(
+            f"{sb_url}/rest/v1/profiles?plan=eq.pro&select=id,metro",
+            headers=headers,
+            timeout=12,
+        )
+        s_res = requests.get(
+            f"{sb_url}/rest/v1/user_state?alert_enabled=eq.true&select=user_id,bolos,alert_ntfy_topic,last_alerted_ids",
+            headers=headers,
+            timeout=12,
+        )
+        if not p_res.ok or not s_res.ok:
+            return 0
+        pro_by_id = {str(r.get("id")): (r.get("metro") or "twincities") for r in (p_res.json() or []) if isinstance(r, dict)}
+        states = [r for r in (s_res.json() or []) if isinstance(r, dict)]
+    except Exception as exc:
+        print(f"[warn] Pro BOLO alert lookup failed: {exc}")
+        return 0
+
+    sent_users = 0
+    for st in states:
+        uid = str(st.get("user_id") or "")
+        if uid not in pro_by_id:
+            continue
+        topic = "".join(str(st.get("alert_ntfy_topic") or "").split())
+        if len(topic) < 6 or not re.match(r"^[A-Za-z0-9_-]+$", topic):
+            continue
+        bolos = st.get("bolos") if isinstance(st.get("bolos"), list) else []
+        if not bolos:
+            continue
+        metro_key = pro_by_id[uid] if pro_by_id[uid] in metro_payloads else "twincities"
+        prev_list = [str(x) for x in (st.get("last_alerted_ids") or []) if x]
+        matches = match_user_bolos_in_payload(bolos, metro_payloads[metro_key], set(prev_list), max_matches=6)
+        if not matches:
+            continue
+
+        lines = [f"SunFlip Pro BOLO Match ({metro_key.upper()}):"]
+        for _, hit, title, bid, url in matches:
+            p_txt = f"${bid:,.0f}" if bid > 0 else "Open"
+            lines.append(f"• [{hit.upper()}] {title} · {p_txt} — {url}")
+        body = "\n".join(lines)
+
+        try:
+            n_resp = requests.post(
+                f"https://ntfy.sh/{topic}",
+                data=body.encode("utf-8"),
+                headers={
+                    "Title": f"SunFlip BOLO: {len(matches)} New Drop{'s' if len(matches) != 1 else ''}",
+                    "Priority": "high",
+                    "Tags": "sunflower,moneybag",
+                    "Click": "https://tiziano-devo.github.io/Tc-flip/",
+                },
+                timeout=10,
+            )
+            if n_resp.ok:
+                sent_users += 1
+                updated_ids = ([m[0] for m in matches] + prev_list)[:150]
+                requests.patch(
+                    f"{sb_url}/rest/v1/user_state?user_id=eq.{quote_plus(uid)}",
+                    json={"last_alerted_ids": updated_ids},
+                    headers=headers,
+                    timeout=10,
+                )
+        except Exception as exc:
+            print(f"[warn] User BOLO push failed for {uid[:8]}: {exc}")
+
+    if sent_users:
+        print(f"[bolo-alerts] Sent personalized BOLO push alerts to {sent_users} Pro user(s)")
+    return sent_users
+
+
 def main() -> None:
     now_utc = datetime.now(timezone.utc)
-    out = Path(__file__).parent / "deals.json"
-    out_free = Path(__file__).parent / "deals_free.json"
+    base_dir = Path(__file__).parent
+    out = base_dir / "deals.json"
+    out_free = base_dir / "deals_free.json"
+    feeds_dir = base_dir / "feeds"
+    feeds_dir.mkdir(exist_ok=True)
     prev_ids, prev_summary, prev_deals = load_existing_feed_state(out)
     auction_deals: List[Dict] = []
 
@@ -1513,6 +1842,7 @@ def main() -> None:
             continue
         if u:
             seen_urls.add(u)
+        d["metro"] = "twincities"
         deduped_auctions.append(d)
 
     # Deep-scan K-BID (max 1 page) & all 5 BidWrangler MN catalogs for worth-chasing gems
@@ -1547,15 +1877,16 @@ def main() -> None:
                 continue
             if u:
                 seen_urls.add(u)
-            deduped_auctions.append(prev_d)
-            if prev_d.get("gems"):
-                total_gems += len(prev_d["gems"])
-                gem_titles.extend(g.get("name", "") for g in prev_d["gems"] if isinstance(g, dict))
+            prev_copy = dict(prev_d, metro="twincities")
+            deduped_auctions.append(prev_copy)
+            if prev_copy.get("gems"):
+                total_gems += len(prev_copy["gems"])
+                gem_titles.extend(g.get("name", "") for g in prev_copy["gems"] if isinstance(g, dict))
 
     trending_queries = build_trending_queries(
         [d["name"] for d in deduped_auctions] + gem_titles, now_utc
     )
-    cl_deals = fetch_craigslist_rss([t["q"] for t in trending_queries])
+    cl_deals = [dict(x, metro="twincities") for x in fetch_craigslist_rss([t["q"] for t in trending_queries])]
     all_deals = deduped_auctions + cl_deals
     raw_sources_summary = dict(Counter(d["platform"] for d in all_deals))
     health = evaluate_source_health(raw_sources_summary, prev_summary)
@@ -1563,13 +1894,14 @@ def main() -> None:
     # Stale-feed protection: never overwrite a populated feed with 0 deals during a transient network outage
     if not all_deals and prev_deals:
         print("[warn] All live sources returned 0 deals — preserving previous deals.json snapshot")
-        all_deals = prev_deals
+        all_deals = [dict(x, metro="twincities") for x in prev_deals]
         sources_summary = prev_summary or dict(Counter(d.get("platform", "Unknown") for d in all_deals))
     else:
         sources_summary = raw_sources_summary
 
     payload = {
         "tier": "pro",
+        "metro": "twincities",
         "updated_at": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(all_deals),
         "sources_summary": sources_summary,
@@ -1578,17 +1910,36 @@ def main() -> None:
         "deals": all_deals,
     }
     free_payload = build_free_tier_payload(payload)
-    pushed_pro = push_pro_feed_to_supabase(payload)
+    free_payload["metro"] = "twincities"
+    pushed_pro = push_pro_feed_to_supabase(payload, feed_id="twincities_pro")
     # When Supabase Pro feed push succeeds, keep public GitHub Pages deals.json redacted to Free tier
     # so locked Pro catalog gems cannot be scraped from the public repo URL.
     public_deals_payload = free_payload if pushed_pro else payload
     out.write_text(json.dumps(public_deals_payload, indent=2), encoding="utf-8")
     out_free.write_text(json.dumps(free_payload, indent=2), encoding="utf-8")
     print(
-        f"Wrote {len(all_deals)} deals ({sources_summary}), {total_gems} catalog gems & "
-        f"{len(trending_queries)} trending queries to {out} + {out_free} "
-        f"[health={health['status']}, public_tier={public_deals_payload.get('tier')}]"
+        f"Wrote Twin Cities: {len(all_deals)} deals ({sources_summary}), {total_gems} catalog gems & "
+        f"{len(trending_queries)} trending queries [health={health['status']}, public_tier={public_deals_payload.get('tier')}]"
     )
+
+    # 6. Build, write & push the other 4 regional Metros (Chicago, Milwaukee, Des Moines, Duluth)
+    metro_payloads: Dict[str, Dict] = {"twincities": payload}
+    for m_key, m_spec in REGIONAL_METRO_SPECS.items():
+        prev_m = fetch_pro_feed_from_supabase(feed_id=f"{m_key}_pro")
+        m_payload, m_gems = build_regional_metro_payload(
+            m_key, m_spec, now_utc, trending_queries, prev_payload=prev_m
+        )
+        metro_payloads[m_key] = m_payload
+        m_free = build_free_tier_payload(m_payload)
+        m_free["metro"] = m_key
+        (feeds_dir / f"{m_key}_free.json").write_text(json.dumps(m_free, indent=2), encoding="utf-8")
+        push_pro_feed_to_supabase(m_payload, feed_id=f"{m_key}_pro")
+        print(
+            f"Wrote {m_spec['label']} ({m_key}): {m_payload['count']} deals ({m_payload['sources_summary']}), {m_gems} catalog gems"
+        )
+
+    # 7. Dispatch personalized per-user Pro BOLO push alerts across all 5 metros
+    dispatch_pro_user_bolo_alerts(metro_payloads)
 
     if health["status"] != "ok":
         print(f"[health-warn] {health['warnings']}")

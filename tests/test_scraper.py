@@ -323,6 +323,142 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(summary.get("K-BID"), 2)
         self.assertEqual(len(deals[0]["gems"]), 2)
 
+    def test_parse_auction_card_multi_state(self):
+        html = """
+        <div class="grid">
+          <a href="/auction/wi-1">
+            <h3>Milwaukee M18 Fuel Impact Kit</h3>
+            <span>$95.00</span>
+            <span>Tools</span>
+            <span>Waukesha, WI</span>
+            <span>4 bids</span>
+          </a>
+          <a href="/auction/il-1">
+            <h3>Shure SM7B Dynamic Microphone</h3>
+            <span>$140.00</span>
+            <span>Audio</span>
+            <span>Naperville, IL</span>
+          </a>
+          <a href="/auction/ia-1">
+            <h3>Garmin Edge 1040 Bike Computer</h3>
+            <span>$110.00</span>
+            <span>Electronics</span>
+            <span>3 bids</span>
+          </a>
+        </div>
+        """
+        soup = BeautifulSoup(html, "html.parser")
+        links = soup.find_all("a", href=True)
+
+        t_wi, b_wi, c_wi, loc_wi, bids_wi = scraper.parse_auction_card(
+            links[0], state_code="WI", state_name="Wisconsin"
+        )
+        self.assertEqual(t_wi, "Milwaukee M18 Fuel Impact Kit")
+        self.assertEqual(b_wi, 95.0)
+        self.assertEqual(c_wi, "Tools")
+        self.assertEqual(loc_wi, "Waukesha, WI")
+        self.assertEqual(bids_wi, "4 bids")
+
+        _, _, _, loc_il, _ = scraper.parse_auction_card(
+            links[1], state_code="IL", state_name="Illinois"
+        )
+        self.assertEqual(loc_il, "Naperville, IL")
+
+        _, _, _, loc_ia, _ = scraper.parse_auction_card(
+            links[2], state_code="IA", state_name="Iowa"
+        )
+        self.assertEqual(loc_ia, "Iowa (verify pickup)")
+
+    def test_match_user_bolos_and_dispatch_pro_alerts(self):
+        payload = {
+            "deals": [
+                {
+                    "id": "SGW-500",
+                    "name": "Fluke 87V True RMS Multimeter",
+                    "platform": "ShopGoodwill WI",
+                    "bid": 82.0,
+                    "url": "https://shopgoodwill.com/item/500",
+                },
+                {
+                    "id": "BW-700",
+                    "name": "Estate Tool & Audio Catalog",
+                    "platform": "WI Estate Solutions",
+                    "isCatalog": True,
+                    "bid": 0.0,
+                    "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/700",
+                    "gems": [
+                        {
+                            "lot": "42",
+                            "name": "Sonos Beam Gen 2 Soundbar",
+                            "bid": 45.0,
+                            "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/700/999",
+                        },
+                        {
+                            "lot": "43",
+                            "name": "Fluke 117 Electrician Meter",
+                            "bid": 30.0,
+                            "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/700/1000",
+                        },
+                    ],
+                },
+            ]
+        }
+        matches = scraper.match_user_bolos_in_payload(
+            ["Fluke", "Sonos"],
+            payload,
+            already_alerted={"BW-700:LOT-43"},
+        )
+        self.assertEqual([m[0] for m in matches], ["SGW-500", "BW-700:LOT-42"])
+        self.assertEqual(matches[0][1], "Fluke")
+        self.assertEqual(matches[1][1], "Sonos")
+
+        sent_ntfy = {}
+        patched_state = {}
+
+        class FakeResp:
+            def __init__(self, data=None, ok=True):
+                self._data = data
+                self.ok = ok
+
+            def json(self):
+                return self._data
+
+        def fake_get(url, headers=None, timeout=None):
+            if "/profiles?" in url:
+                return FakeResp([{"id": "user-1", "metro": "milwaukee"}])
+            return FakeResp([
+                {
+                    "user_id": "user-1",
+                    "bolos": ["Sonos"],
+                    "alert_ntfy_topic": "sunflip-bolo-test99",
+                    "last_alerted_ids": [],
+                }
+            ])
+
+        def fake_post(url, data=None, headers=None, timeout=None):
+            sent_ntfy["url"] = url
+            sent_ntfy["body"] = data.decode("utf-8")
+            return FakeResp(ok=True)
+
+        def fake_patch(url, json=None, headers=None, timeout=None):
+            patched_state["url"] = url
+            patched_state["json"] = json
+            return FakeResp(ok=True)
+
+        with mock.patch.dict(
+            os.environ,
+            {"SUPABASE_URL": "https://example.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_test"},
+            clear=False,
+        ), mock.patch.object(scraper.requests, "get", side_effect=fake_get), mock.patch.object(
+            scraper.requests, "post", side_effect=fake_post
+        ), mock.patch.object(scraper.requests, "patch", side_effect=fake_patch):
+            count = scraper.dispatch_pro_user_bolo_alerts({"twincities": {"deals": []}, "milwaukee": payload})
+
+        self.assertEqual(count, 1)
+        self.assertEqual(sent_ntfy["url"], "https://ntfy.sh/sunflip-bolo-test99")
+        self.assertIn("Lot #42 Sonos Beam Gen 2 Soundbar", sent_ntfy["body"])
+        self.assertEqual(patched_state["json"]["last_alerted_ids"], ["BW-700:LOT-42"])
+
 
 if __name__ == "__main__":
     unittest.main()

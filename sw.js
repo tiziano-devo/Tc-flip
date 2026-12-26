@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sunflip-v54';
+const CACHE_NAME = 'sunflip-v55';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -34,9 +34,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first with cache fallback for deals.json & deals_free.json so offline thrift basements still see last feed
-  if (url.pathname.endsWith('/deals.json') || url.pathname.endsWith('/deals_free.json')) {
-    const cacheKey = url.pathname.endsWith('/deals_free.json') ? './deals_free.json' : './deals.json';
+  // Network-first with cache fallback for deals.json, deals_free.json & regional feeds/*_free.json
+  const regionalMatch = url.pathname.match(/\/feeds\/([a-z0-9_-]+_free\.json)$/);
+  if (url.pathname.endsWith('/deals.json') || url.pathname.endsWith('/deals_free.json') || regionalMatch) {
+    const cacheKey = regionalMatch
+      ? `./feeds/${regionalMatch[1]}`
+      : (url.pathname.endsWith('/deals_free.json') ? './deals_free.json' : './deals.json');
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         fetch(event.request)
