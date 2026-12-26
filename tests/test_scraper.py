@@ -272,6 +272,19 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertEqual(captured["headers"]["apikey"], "sb_secret_abc123")
         self.assertNotIn("Authorization", captured["headers"])
 
+    def test_parse_bidwrangler_catalog_gems(self):
+        sample_items = [
+            {"id": 1, "lot_identifier": "0A", "name": "PAYMENT AND PICKUP INFORMATION", "start_amount": 0},
+            {"id": 2, "lot_identifier": "1", "name": "2010 Ford F-150 Pickup Truck", "api_bidding_state": {"high": {"amount": 400}}},
+            {"id": 3, "lot_identifier": "132", "name": "Denon 7.2 Channel HD 4K Receiver", "api_bidding_state": {"high": {"amount": 102}}},
+            {"id": 4, "lot_identifier": "77", "name": "Craftsman Gas 25CC Pole Saw", "api_bidding_state": {"high": {"amount": 16}}},
+        ]
+        gems = scraper.parse_bidwrangler_catalog_gems(sample_items, "bid.bid-2-buy.com", "175020", max_gems=6)
+        self.assertEqual(len(gems), 2)
+        self.assertEqual(gems[0]["lot"], "132")
+        self.assertEqual(gems[0]["bid"], 102.0)
+        self.assertEqual(gems[0]["url"], "https://bid.bid-2-buy.com/ui/auctions/175020/3")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -718,6 +718,89 @@ def scan_kbid_catalog_gems(auction_url: str, max_pages: int = 2, max_gems: int =
     return found
 
 
+def parse_bidwrangler_catalog_gems(
+    items_list: List[Dict],
+    bid_host: str,
+    auction_id: str,
+    max_gems: int = 6,
+) -> List[Dict]:
+    """Parse individual worth-chasing lots from a BidWrangler /api/auctions/{id}/items payload."""
+    gems: List[Dict] = []
+    seen_ids: Set[str] = set()
+    for it in items_list or []:
+        if not isinstance(it, dict):
+            continue
+        item_id = str(it.get("id") or "").strip()
+        if not item_id or item_id in seen_ids:
+            continue
+        title = " ".join(html_lib.unescape(str(it.get("name") or "")).split())
+        if not title or len(title) < 5 or BULKY_KEYWORDS.search(title):
+            continue
+        tag = match_gem_tag(title)
+        if not tag:
+            continue
+        bs = it.get("api_bidding_state") or {}
+        high = bs.get("high") if isinstance(bs, dict) else None
+        raw_bid = (
+            high.get("amount")
+            if isinstance(high, dict) and high.get("amount") is not None
+            else it.get("start_amount")
+        )
+        try:
+            bid = float(raw_bid) if raw_bid is not None else 0.0
+        except (TypeError, ValueError):
+            bid = 0.0
+        if bid >= MAX_BID_USD:
+            continue
+        seen_ids.add(item_id)
+        lot_num = str(it.get("lot_identifier") or it.get("sequence") or item_id)
+        gems.append({
+            "lot": lot_num,
+            "name": title[:95],
+            "bid": round(bid, 2),
+            "tag": tag,
+            "url": f"https://{bid_host}/ui/auctions/{auction_id}/{item_id}",
+        })
+        if len(gems) >= max_gems:
+            break
+    return gems
+
+
+def scan_bidwrangler_catalog_gems(
+    auction_url: str, max_pages: int = 2, max_gems: int = 6
+) -> List[Dict]:
+    """Fetch public BidWrangler catalog items JSON (robots.txt allowed) and extract top gems."""
+    m = re.match(r"^https?://(?:www\.)?([^/]+)/auctions/detail/bw(\d+)", str(auction_url or ""), re.I)
+    if not m:
+        return []
+    domain, auction_id = m.group(1).lower(), m.group(2)
+    bid_host = domain if domain.startswith("bid.") else f"bid.{domain}"
+    found: List[Dict] = []
+    seen_urls: Set[str] = set()
+    for page in range(1, max_pages + 1):
+        api_url = f"https://{bid_host}/api/auctions/{auction_id}/items?per_page=150&page={page}"
+        try:
+            resp = polite_get(api_url, timeout=15)
+            if resp is None:
+                break
+            data = resp.json()
+        except Exception:
+            break
+        batch = data.get("items") if isinstance(data, dict) else []
+        if not batch:
+            break
+        for g in parse_bidwrangler_catalog_gems(batch, bid_host, auction_id, max_gems=max_gems):
+            if g["url"] not in seen_urls:
+                seen_urls.add(g["url"])
+                found.append(g)
+            if len(found) >= max_gems:
+                return found
+        total = int(data.get("total") or 0) if isinstance(data, dict) else 0
+        if page * 150 >= total:
+            break
+    return found
+
+
 def fetch_bidwrangler_auctions(
     base_url: str,
     platform: str,
@@ -1293,17 +1376,42 @@ def main() -> None:
             seen_urls.add(u)
         deduped_auctions.append(d)
 
-    # Deep-scan K-BID / UMN ReUse catalogs for individual worth-chasing gems
+    # Deep-scan K-BID, UMN ReUse, AuctionMasters & Bid-2-Buy catalogs for worth-chasing gems
     total_gems = 0
     gem_titles: List[str] = []
     for d in deduped_auctions:
-        if d.get("isCatalog") and "k-bid.com/auction/" in str(d.get("url") or ""):
-            gems = scan_kbid_catalog_gems(d["url"], max_pages=2, max_gems=6)
-            if gems:
-                d["gems"] = gems
-                d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
-                total_gems += len(gems)
-                gem_titles.extend(g["name"] for g in gems)
+        if not d.get("isCatalog"):
+            continue
+        u = str(d.get("url") or "")
+        gems: List[Dict] = []
+        if "k-bid.com/auction/" in u:
+            gems = scan_kbid_catalog_gems(u, max_pages=2, max_gems=6)
+        elif "/auctions/detail/bw" in u:
+            gems = scan_bidwrangler_catalog_gems(u, max_pages=2, max_gems=6)
+        if gems:
+            d["gems"] = gems
+            d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
+            total_gems += len(gems)
+            gem_titles.extend(g["name"] for g in gems)
+
+    # Per-source stale fallback: if a platform temporarily 403s/returns 0 lots, preserve still-active prev lots + gems
+    now_cst_str = (now_utc - timedelta(hours=6)).strftime("%Y-%m-%d %H:%M")
+    live_platforms = {d.get("platform") for d in deduped_auctions if d.get("platform")}
+    for prev_d in prev_deals:
+        plat = prev_d.get("platform")
+        if not plat or plat in live_platforms or plat == "Craigslist":
+            continue
+        dl = str(prev_d.get("deadline") or "")
+        if dl and dl >= now_cst_str:
+            u = prev_d.get("url", "")
+            if u and u in seen_urls:
+                continue
+            if u:
+                seen_urls.add(u)
+            deduped_auctions.append(prev_d)
+            if prev_d.get("gems"):
+                total_gems += len(prev_d["gems"])
+                gem_titles.extend(g.get("name", "") for g in prev_d["gems"] if isinstance(g, dict))
 
     trending_queries = build_trending_queries(
         [d["name"] for d in deduped_auctions] + gem_titles, now_utc
