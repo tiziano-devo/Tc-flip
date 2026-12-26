@@ -26,6 +26,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <title>SunFlip — Auction X-Ray &amp; Reseller OS</title>
   <link rel="stylesheet" href="./tailwind.css" />
+  <script src="./sunflip-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -186,7 +187,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.1</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.2</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -204,6 +205,11 @@
           <button id="st3ToggleBtn" type="button" class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap">
             <span id="st3Dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
             <span id="st3Label">MN Tax 8%</span>
+          </button>
+          <!-- Account / Cloud Sync Modal Trigger -->
+          <button id="accountBtn" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-amber-300/35 text-amber-100 hover:bg-white/20 backdrop-blur-sm whitespace-nowrap" title="Account, Cloud Sync & Pro Plan">
+            <span id="accountDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span id="accountBtnLabel">Account</span>
           </button>
         </div>
       </header>
@@ -1153,6 +1159,19 @@
         </div>
       </div>
 
+      <!-- Live Stripe Checkout / Portal Action Bar -->
+      <div id="proStripeBar" class="rounded-xl p-3 bg-amber-950/95 text-amber-50 border border-amber-400/40 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="proPlanStatusBadge" class="text-[11px] font-bold text-amber-300">Owner Mode (All Pro Features Active)</span>
+          <button id="manageSubBtn" type="button" class="hidden px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/15 text-amber-100 hover:bg-white/25 transition whitespace-nowrap">Manage Billing ↗</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="stripeMonthlyBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition">Upgrade Pro · $15/mo</button>
+          <button id="stripeAnnualBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-amber-100 border border-amber-300/35 transition">Founding Annual · $119/yr</button>
+        </div>
+        <p id="proStripeHint" class="text-[10px] text-amber-200/80">1-click cancel anytime via Stripe Customer Portal. Configure keys in <code>sunflip-config.js</code>.</p>
+      </div>
+
       <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 space-y-2">
         <p class="text-xs font-bold text-amber-950">Request Your City or Join Founding Beta</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1213,6 +1232,74 @@
 
       <div class="flex justify-end pt-1">
         <button id="termsModalDoneBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account, Cloud Sync & Subscription Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 space-y-3.5 shadow-2xl border border-amber-300 max-h-[90vh] overflow-y-auto text-xs text-stone-700">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="authModePill" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Local-First Mode</span>
+          <h3 id="authModalTitle" class="font-display text-base font-bold text-stone-900 mt-1">SunFlip Account &amp; Cloud Sync</h3>
+          <p id="authSubtitle" class="text-[11px] text-stone-600">Sync your inventory, realized P&amp;L, mileage &amp; BOLOs across Android and desktop.</p>
+        </div>
+        <button id="authModalCloseX" type="button" class="p-1 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-amber-100 transition" aria-label="Close Account modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- State A: Unconfigured (Local-First Owner Mode until sunflip-config.js has keys) -->
+      <div id="authUnconfiguredView" class="space-y-2.5">
+        <div class="rounded-xl p-3 bg-amber-50/85 border border-amber-300/80 space-y-1.5 text-[11px]">
+          <p class="font-bold text-amber-950">Backend Scaffolding Ready for Your Keys</p>
+          <p class="text-stone-600 leading-relaxed">SunFlip is running in <strong>Local-First Owner Mode</strong> (all Pro features unlocked). To enable public user accounts, cloud sync, and Stripe subscriptions:</p>
+          <ol class="list-decimal pl-4 space-y-1 text-stone-700">
+            <li>Run <code>supabase/schema.sql</code> in your Supabase SQL Editor.</li>
+            <li>Deploy <code>stripe-webhook</code> &amp; <code>create-portal-session</code> Edge Functions.</li>
+            <li>Paste your public URLs &amp; anon key into <code>sunflip-config.js</code> (see <code>MONETIZATION_SETUP.md</code>).</li>
+          </ol>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="authOpenProFromLocalBtn" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition">View Pro Plan &amp; Waitlist</button>
+          <button id="authToggleFreePreviewBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition">Test Free Preview</button>
+        </div>
+      </div>
+
+      <!-- State B: Signed Out (Supabase Configured) -->
+      <div id="authSignedOutView" class="hidden space-y-3">
+        <div class="space-y-2">
+          <label for="authEmailInput" class="block text-[11px] font-bold text-stone-700">Sign in with Email Magic Link (passwordless)</label>
+          <div class="flex gap-2">
+            <input id="authEmailInput" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="sendMagicLinkBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition whitespace-nowrap">Send Link</button>
+          </div>
+          <p id="authFeedbackText" class="text-[11px] text-lime-700 font-semibold hidden"></p>
+        </div>
+        <div class="flex items-center gap-2 text-[10px] text-stone-400">
+          <div class="flex-1 h-px bg-amber-200"></div><span>OR</span><div class="flex-1 h-px bg-amber-200"></div>
+        </div>
+        <button id="googleSignInBtn" type="button" class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Continue with Google</button>
+      </div>
+
+      <!-- State C: Signed In (Supabase Configured) -->
+      <div id="authSignedInView" class="hidden space-y-3">
+        <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="authUserEmail" class="text-xs font-bold text-stone-900 truncate">—</p>
+            <p id="authSyncMeta" class="text-[10px] text-stone-600">Cloud sync active</p>
+          </div>
+          <span id="authUserPlanPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950 shrink-0">Free Tier</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="cloudSyncNowBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition">Sync Cloud Now ↻</button>
+          <button id="authUpgradeOrManageBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Upgrade to Pro</button>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <button id="signOutBtn" type="button" class="text-xs font-semibold text-rose-700 hover:underline">Sign Out</button>
+          <button id="authModalDoneBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition">Close</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1649,6 +1736,7 @@
 
     function persistDeals() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(deals)); } catch (e) {}
+      if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
     }
 
     const GOAL_KEY = 'tc_flip_scout_goal_v1';
@@ -1662,6 +1750,7 @@
     }
     function saveMonthlyGoal(v) {
       try { localStorage.setItem(GOAL_KEY, String(Math.max(100, Math.round(Number(v) || 5000)))); } catch (e) {}
+      if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
     }
 
     function todayIsoDate() {
@@ -2436,16 +2525,22 @@
           : snipeBtn;
         const gemsList = Array.isArray(d.gems) ? d.gems : [];
         const isGemsExpanded = window.__expandedGems && window.__expandedGems.has(String(d.id));
-        const freeGemLocked = freePreviewMode && gemsList.length > 1;
+        const serverLockedCount = Number(d.lockedGemsCount) || 0;
+        const isProActive = typeof isEffectivePro === 'function' ? isEffectivePro() : !freePreviewMode;
+        const freeGemLocked = (!isProActive && gemsList.length > 1) || (!isProActive && serverLockedCount > 0);
+        const lockedExtraCount = !isProActive
+          ? Math.max(serverLockedCount, Math.max(0, gemsList.length - 1))
+          : 0;
+        const totalGemsDisplay = gemsList.length + (serverLockedCount > 0 && gemsList.length <= 1 ? serverLockedCount : 0);
         const visibleGems = freeGemLocked
           ? gemsList.slice(0, 1)
           : (isGemsExpanded ? gemsList : gemsList.slice(0, 2));
-        const gemsPill = gemsList.length
-          ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[10px] font-extrabold">${gemsList.length} Worth Chasing</span>`
+        const gemsPill = totalGemsDisplay
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[10px] font-extrabold">${totalGemsDisplay} Worth Chasing</span>`
           : '';
-        const gemsProTeaser = freeGemLocked
+        const gemsProTeaser = lockedExtraCount > 0
           ? `<button type="button" class="pro-unlock-trigger w-full px-2.5 py-1.5 rounded-lg bg-amber-950 text-amber-200 hover:bg-amber-900 text-[11px] font-bold transition text-left flex items-center justify-between gap-2">
-               <span>🔒 ${gemsList.length - 1} more Worth Chasing gem${gemsList.length - 1 === 1 ? '' : 's'} (Pro)</span>
+               <span>🔒 ${lockedExtraCount} more Worth Chasing gem${lockedExtraCount === 1 ? '' : 's'} (Pro)</span>
                <span class="underline text-amber-300 shrink-0">Unlock →</span>
              </button>`
           : '';
@@ -3184,9 +3279,17 @@
 
     async function syncLiveFeed(notify) {
       try {
-        const res = await fetch('./deals.json?t=' + Date.now());
-        if (!res.ok) throw new Error('No live feed');
-        const data = await res.json();
+        let data = null;
+        const proAllowed = typeof isEffectivePro === 'function' ? isEffectivePro() : !freePreviewMode;
+        if (typeof fetchSupabaseProFeed === 'function' && proAllowed) {
+          data = await fetchSupabaseProFeed();
+        }
+        if (!data) {
+          const feedFile = !proAllowed ? './deals_free.json' : './deals.json';
+          const res = await fetch(`${feedFile}?t=${Date.now()}`);
+          if (!res.ok) throw new Error('No live feed');
+          data = await res.json();
+        }
         if (!data || !Array.isArray(data.deals)) throw new Error('Invalid feed');
         const byId = new Map(deals.map((d) => [String(d.id), d]));
         const byUrl = new Map(deals.filter((d) => d.url).map((d) => [String(d.url), d]));
@@ -4195,6 +4298,7 @@ ${condLine}
     function setFreePreviewMode(enabled) {
       freePreviewMode = Boolean(enabled);
       syncPreviewModeUI();
+      if (typeof syncAccountUI === 'function') syncAccountUI();
       renderDealList();
       showToast(freePreviewMode ? 'Free Preview enabled — see what non-Pro users see' : 'Back to Pro (Owner) mode — all features unlocked');
     }
@@ -4202,6 +4306,7 @@ ${condLine}
     function openProModal() {
       renderBetaCountNote();
       syncPreviewModeUI();
+      if (typeof syncAccountUI === 'function') syncAccountUI();
       if (el('proModal')) el('proModal').classList.remove('hidden');
     }
 
@@ -4244,6 +4349,17 @@ ${condLine}
         if (el('betaCityInput')) el('betaCityInput').value = '';
         if (el('betaEmailInput')) el('betaEmailInput').value = '';
         renderBetaCountNote();
+        if (sbClient) {
+          try {
+            const { error } = await sbClient
+              .from('waitlist_requests')
+              .insert({ city, email, metro: activeMetro });
+            if (!error) {
+              showToast('Submitted to SunFlip Founding Beta waitlist!');
+              return;
+            }
+          } catch (e) {}
+        }
         if (WAITLIST_WEBHOOK_URL) {
           try {
             await fetch(WAITLIST_WEBHOOK_URL, {
@@ -4524,6 +4640,390 @@ ${condLine}
       } catch (e) {}
     }
 
+    // =========================================================================
+    // SunFlip v5.2 — Supabase Auth, Cloud Sync & Stripe Pro Paywall Engine
+    // =========================================================================
+    const SF_CFG = (typeof window !== 'undefined' && window.SUNFLIP_CONFIG) || {};
+    let sbClient = null;
+    let cloudUser = null;
+    let cloudPlan = 'free';
+    let cloudSyncTimer = null;
+    let isPullingCloud = false;
+
+    function isCloudConfigured() {
+      return Boolean(
+        SF_CFG &&
+        typeof SF_CFG.supabaseUrl === 'string' && SF_CFG.supabaseUrl.trim().startsWith('https://') &&
+        typeof SF_CFG.supabaseAnonKey === 'string' && SF_CFG.supabaseAnonKey.trim().length > 20
+      );
+    }
+
+    function isEffectivePro() {
+      if (freePreviewMode) return false;
+      if (!isCloudConfigured()) {
+        return SF_CFG.ownerModeWhenUnconfigured !== false;
+      }
+      return cloudPlan === 'pro';
+    }
+
+    function openAuthModal() {
+      syncAccountUI();
+      if (el('authModal')) el('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      if (el('authModal')) el('authModal').classList.add('hidden');
+    }
+
+    function syncAccountUI() {
+      const configured = isCloudConfigured();
+      const pro = isEffectivePro();
+
+      if (el('accountDot')) {
+        el('accountDot').className = cloudUser
+          ? (pro ? 'w-2 h-2 rounded-full bg-lime-400' : 'w-2 h-2 rounded-full bg-amber-300')
+          : 'w-2 h-2 rounded-full bg-amber-300';
+      }
+      if (el('accountBtnLabel')) {
+        if (!configured) el('accountBtnLabel').textContent = freePreviewMode ? 'Free Demo' : 'Account';
+        else if (!cloudUser) el('accountBtnLabel').textContent = 'Sign In';
+        else el('accountBtnLabel').textContent = pro ? 'Pro ✓' : 'Free';
+      }
+
+      if (el('authUnconfiguredView')) el('authUnconfiguredView').classList.toggle('hidden', configured);
+      if (el('authSignedOutView')) el('authSignedOutView').classList.toggle('hidden', !configured || Boolean(cloudUser));
+      if (el('authSignedInView')) el('authSignedInView').classList.toggle('hidden', !configured || !cloudUser);
+
+      if (el('authModePill')) {
+        el('authModePill').textContent = !configured
+          ? 'Local-First Mode'
+          : (cloudUser ? (pro ? 'SunFlip Pro · Cloud Sync' : 'Free Account · Cloud Sync') : 'Cloud Sync Ready');
+      }
+
+      if (cloudUser) {
+        if (el('authUserEmail')) el('authUserEmail').textContent = cloudUser.email || 'Signed-in User';
+        if (el('authUserPlanPill')) {
+          el('authUserPlanPill').textContent = pro ? 'Pro Member ✓' : 'Free Tier';
+          el('authUserPlanPill').className = pro
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-lime-600 text-white shrink-0'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950 shrink-0';
+        }
+        if (el('authUpgradeOrManageBtn')) {
+          el('authUpgradeOrManageBtn').textContent = pro ? 'Manage Billing ↗' : 'Upgrade to Pro';
+        }
+      }
+
+      // Sync #proModal Stripe bar
+      if (el('proPlanStatusBadge')) {
+        if (!configured) {
+          el('proPlanStatusBadge').textContent = freePreviewMode
+            ? 'Free Preview Mode (Testing Paywall)'
+            : 'Owner Mode (All Pro Features Active)';
+        } else if (cloudUser && pro) {
+          el('proPlanStatusBadge').textContent = 'SunFlip Pro Active ✓';
+        } else if (cloudUser) {
+          el('proPlanStatusBadge').textContent = `Signed in as ${cloudUser.email} (Free Tier)`;
+        } else {
+          el('proPlanStatusBadge').textContent = 'Sign in to link your Pro subscription';
+        }
+      }
+      if (el('manageSubBtn')) {
+        el('manageSubBtn').classList.toggle('hidden', !(configured && cloudUser && pro));
+      }
+      if (el('proStripeHint')) {
+        const hasStripe = Boolean((SF_CFG.stripeCheckoutUrl || '').trim());
+        el('proStripeHint').innerHTML = hasStripe
+          ? '1-click cancel anytime via Stripe Customer Portal. Instant Pro unlock after checkout.'
+          : '1-click cancel anytime via Stripe Customer Portal. Configure keys in <code>sunflip-config.js</code>.';
+      }
+    }
+
+    function loadSupabaseSdk() {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        return Promise.resolve(window.supabase);
+      }
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';
+        s.async = true;
+        s.onload = () => (window.supabase ? resolve(window.supabase) : reject(new Error('Supabase SDK missing')));
+        s.onerror = () => reject(new Error('Failed to load Supabase SDK'));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function refreshCloudProfile() {
+      if (!sbClient || !cloudUser) {
+        cloudPlan = 'free';
+        syncAccountUI();
+        return;
+      }
+      try {
+        const { data } = await sbClient
+          .from('profiles')
+          .select('plan, metro')
+          .eq('id', cloudUser.id)
+          .single();
+        cloudPlan = data && data.plan === 'pro' ? 'pro' : 'free';
+      } catch (e) {
+        cloudPlan = 'free';
+      }
+      syncAccountUI();
+      renderDealList();
+    }
+
+    async function fetchSupabaseProFeed() {
+      if (!sbClient || !cloudUser || cloudPlan !== 'pro') return null;
+      try {
+        const { data, error } = await sbClient
+          .from('feeds')
+          .select('payload')
+          .eq('id', 'twincities_pro')
+          .single();
+        if (!error && data && data.payload && Array.isArray(data.payload.deals)) {
+          return data.payload;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function pullCloudState(notify) {
+      if (!sbClient || !cloudUser) return;
+      isPullingCloud = true;
+      try {
+        const { data, error } = await sbClient
+          .from('user_state')
+          .select('deals, expenses, bolos, monthly_goal, float_cap, updated_at')
+          .eq('user_id', cloudUser.id)
+          .maybeSingle();
+        if (error) throw error;
+        if (data) {
+          // Non-destructive merge of user deals by ID
+          if (Array.isArray(data.deals) && data.deals.length) {
+            const byId = new Map(deals.map((d) => [String(d.id), d]));
+            data.deals.forEach((cd) => {
+              if (!cd || !cd.id) return;
+              const loc = byId.get(String(cd.id));
+              if (!loc || (loc.status === 'Watching' && cd.status !== 'Watching')) {
+                byId.set(String(cd.id), cd);
+              }
+            });
+            deals = Array.from(byId.values());
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(deals)); } catch (e) {}
+          }
+          if (Array.isArray(data.expenses) && data.expenses.length) {
+            const expById = new Map(expenses.map((x) => [String(x.id), x]));
+            data.expenses.forEach((cx) => { if (cx && cx.id) expById.set(String(cx.id), cx); });
+            expenses = Array.from(expById.values());
+            try { localStorage.setItem(EXPENSE_KEY, JSON.stringify(expenses)); } catch (e) {}
+          }
+          if (Array.isArray(data.bolos) && data.bolos.length) {
+            const mergedBolos = Array.from(new Set([...data.bolos, ...loadBolos()])).slice(0, 12);
+            try { localStorage.setItem(BOLO_KEY, JSON.stringify(mergedBolos)); } catch (e) {}
+          }
+          if (Number(data.monthly_goal) >= 100) {
+            try { localStorage.setItem(GOAL_KEY, String(Math.round(Number(data.monthly_goal)))); } catch (e) {}
+          }
+          renderBoloChips();
+          renderExpenses();
+          renderDealList();
+          if (el('authSyncMeta')) {
+            el('authSyncMeta').textContent = `Synced · ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+          }
+          if (notify) showToast('Cloud state synced!');
+        } else {
+          await pushCloudState(false);
+        }
+      } catch (e) {
+        if (notify) showToast('Cloud sync failed — local data safe');
+      } finally {
+        isPullingCloud = false;
+      }
+    }
+
+    async function pushCloudState(notify) {
+      if (!sbClient || !cloudUser || isPullingCloud) return;
+      try {
+        // Only sync user-touched or non-catalog-default items + full expenses/bolos to keep payload lean
+        const userDeals = deals.filter((d) => d && (d.status !== 'Watching' || d.sku || Number(d.resale) > 0 || d.note)).slice(0, 300);
+        const { error } = await sbClient
+          .from('user_state')
+          .upsert({
+            user_id: cloudUser.id,
+            deals: userDeals,
+            expenses: expenses.slice(0, 300),
+            bolos: loadBolos(),
+            monthly_goal: loadMonthlyGoal(),
+            float_cap: loadFloatCap(),
+            updated_at: new Date().toISOString()
+          });
+        if (error) throw error;
+        if (el('authSyncMeta')) {
+          el('authSyncMeta').textContent = `Cloud saved · ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+        }
+        if (notify) showToast('Saved to SunFlip Cloud!');
+      } catch (e) {
+        if (notify) showToast('Could not reach cloud — saved locally');
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!sbClient || !cloudUser || isPullingCloud) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => pushCloudState(false), 1800);
+    }
+
+    function openStripeCheckout(planKey) {
+      const rawUrl = planKey === 'annual'
+        ? (SF_CFG.stripeAnnualUrl || SF_CFG.stripeCheckoutUrl || '').trim()
+        : (SF_CFG.stripeCheckoutUrl || '').trim();
+      if (!rawUrl) {
+        showToast('Add your Stripe Payment Link in sunflip-config.js to go live!');
+        if (el('betaEmailInput')) el('betaEmailInput').focus();
+        return;
+      }
+      if (isCloudConfigured() && !cloudUser) {
+        closeProModal();
+        openAuthModal();
+        showToast('Sign in first so Stripe links Pro to your account');
+        return;
+      }
+      try {
+        const u = new URL(rawUrl);
+        if (cloudUser && cloudUser.id) u.searchParams.set('client_reference_id', cloudUser.id);
+        if (cloudUser && cloudUser.email) u.searchParams.set('prefilled_email', cloudUser.email);
+        window.open(u.toString(), '_blank', 'noopener,noreferrer');
+      } catch (e) {
+        showToast('Invalid Stripe Payment Link URL in sunflip-config.js');
+      }
+    }
+
+    async function openStripePortal() {
+      if (!sbClient || !cloudUser) {
+        openAuthModal();
+        return;
+      }
+      try {
+        showToast('Opening Stripe Billing Portal...');
+        const { data, error } = await sbClient.functions.invoke('create-portal-session', {
+          body: { returnUrl: window.location.href }
+        });
+        if (error || !data || !data.url) throw new Error('Portal unavailable');
+        window.location.href = data.url;
+      } catch (e) {
+        showToast('Billing portal not configured yet — see MONETIZATION_SETUP.md');
+      }
+    }
+
+    async function initCloudAuth() {
+      syncAccountUI();
+      if (!isCloudConfigured()) return;
+      try {
+        const sdk = await loadSupabaseSdk();
+        sbClient = sdk.createClient(SF_CFG.supabaseUrl.trim(), SF_CFG.supabaseAnonKey.trim());
+        const { data } = await sbClient.auth.getSession();
+        cloudUser = data && data.session ? data.session.user : null;
+        if (cloudUser) {
+          await refreshCloudProfile();
+          await pullCloudState(false);
+          await syncLiveFeed(false);
+        }
+        sbClient.auth.onAuthStateChange(async (_event, session) => {
+          cloudUser = session ? session.user : null;
+          if (cloudUser) {
+            await refreshCloudProfile();
+            await pullCloudState(false);
+            await syncLiveFeed(false);
+          } else {
+            cloudPlan = 'free';
+            syncAccountUI();
+            renderDealList();
+          }
+        });
+      } catch (e) {
+        syncAccountUI();
+      }
+    }
+
+    if (el('accountBtn')) el('accountBtn').addEventListener('click', openAuthModal);
+    if (el('authModalCloseX')) el('authModalCloseX').addEventListener('click', closeAuthModal);
+    if (el('authModalDoneBtn')) el('authModalDoneBtn').addEventListener('click', closeAuthModal);
+    if (el('authModal')) {
+      el('authModal').addEventListener('click', (e) => {
+        if (e.target === el('authModal')) closeAuthModal();
+      });
+    }
+    if (el('authOpenProFromLocalBtn')) {
+      el('authOpenProFromLocalBtn').addEventListener('click', () => {
+        closeAuthModal();
+        openProModal();
+      });
+    }
+    if (el('authToggleFreePreviewBtn')) {
+      el('authToggleFreePreviewBtn').addEventListener('click', () => {
+        closeAuthModal();
+        setFreePreviewMode(!freePreviewMode);
+      });
+    }
+    if (el('sendMagicLinkBtn')) {
+      el('sendMagicLinkBtn').addEventListener('click', async () => {
+        if (!sbClient) return;
+        const email = (el('authEmailInput') ? el('authEmailInput').value : '').trim();
+        if (!email || !email.includes('@')) {
+          showToast('Enter a valid email address');
+          return;
+        }
+        const { error } = await sbClient.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) {
+          showToast(error.message || 'Could not send magic link');
+          return;
+        }
+        if (el('authFeedbackText')) {
+          el('authFeedbackText').textContent = `Magic sign-in link sent to ${email}! Check your inbox.`;
+          el('authFeedbackText').classList.remove('hidden');
+        }
+        showToast('Magic link sent — check your email!');
+      });
+    }
+    if (el('googleSignInBtn')) {
+      el('googleSignInBtn').addEventListener('click', async () => {
+        if (!sbClient) return;
+        await sbClient.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.origin + window.location.pathname }
+        });
+      });
+    }
+    if (el('cloudSyncNowBtn')) {
+      el('cloudSyncNowBtn').addEventListener('click', async () => {
+        await pullCloudState(false);
+        await pushCloudState(true);
+      });
+    }
+    if (el('authUpgradeOrManageBtn')) {
+      el('authUpgradeOrManageBtn').addEventListener('click', () => {
+        closeAuthModal();
+        if (isEffectivePro()) openStripePortal();
+        else openProModal();
+      });
+    }
+    if (el('signOutBtn')) {
+      el('signOutBtn').addEventListener('click', async () => {
+        if (sbClient) await sbClient.auth.signOut();
+        cloudUser = null;
+        cloudPlan = 'free';
+        syncAccountUI();
+        closeAuthModal();
+        showToast('Signed out (local data kept on device)');
+      });
+    }
+    if (el('stripeMonthlyBtn')) el('stripeMonthlyBtn').addEventListener('click', () => openStripeCheckout('monthly'));
+    if (el('stripeAnnualBtn')) el('stripeAnnualBtn').addEventListener('click', () => openStripeCheckout('annual'));
+    if (el('manageSubBtn')) el('manageSubBtn').addEventListener('click', openStripePortal);
+
     // Init
     loadDeals();
     loadExpenses();
@@ -4534,6 +5034,7 @@ ${condLine}
     updateCartSplitPreview();
     syncPreviewModeUI();
     syncWelcomeUI();
+    syncAccountUI();
     renderBoloChips();
     renderExpenses();
     renderDealList();
@@ -4542,6 +5043,7 @@ ${condLine}
     populatePromptStyles();
     applyLaunchParams();
     syncLiveFeed(false);
+    initCloudAuth();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
