@@ -187,7 +187,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.2</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.3</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -3315,6 +3315,7 @@
                   existing.resale = 0;
                 }
                 if (incoming.note) existing.note = incoming.note;
+                existing.lockedGemsCount = Number(incoming.lockedGemsCount) || 0;
                 if (Array.isArray(incoming.gems)) {
                   const prevEstByKey = new Map(
                     (Array.isArray(existing.gems) ? existing.gems : [])
@@ -4144,7 +4145,8 @@ ${condLine}
         const val = (el('boloInput').value || '').trim();
         if (!val) return;
         const list = loadBolos();
-        if (freePreviewMode && list.length >= 1) {
+        const proActive = typeof isEffectivePro === 'function' ? isEffectivePro() : !freePreviewMode;
+        if (!proActive && list.length >= 1) {
           openProModal();
           showToast('Free tier includes 1 BOLO — upgrade to Pro for unlimited');
           return;
@@ -4269,7 +4271,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v4.8\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.3\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -4283,15 +4285,19 @@ ${condLine}
       const banner = el('freePreviewBanner');
       const footBtn = el('togglePreviewModeBtn');
       const modalToggle = el('proModalPreviewToggleBtn');
+      const cloudLive = typeof isCloudConfigured === 'function' && isCloudConfigured();
+      const canUseOwnerPreview = !cloudLive || (typeof cloudPlan !== 'undefined' && cloudPlan === 'pro');
       if (banner) banner.classList.toggle('hidden', !freePreviewMode);
       if (footBtn) {
+        footBtn.classList.toggle('hidden', !canUseOwnerPreview);
         footBtn.textContent = freePreviewMode ? 'Mode: Free Preview' : 'Mode: Pro (Owner)';
-        footBtn.className = freePreviewMode
+        footBtn.className = (freePreviewMode
           ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-amber-950 border border-amber-500 hover:bg-amber-300 transition whitespace-nowrap'
-          : 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap';
+          : 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap') + (canUseOwnerPreview ? '' : ' hidden');
       }
       if (modalToggle) {
-        modalToggle.textContent = freePreviewMode ? 'Back to Owner Mode' : 'Switch to Free Preview';
+        modalToggle.classList.toggle('hidden', !canUseOwnerPreview);
+        modalToggle.textContent = freePreviewMode ? 'Back to Pro Mode' : 'Preview Free Tier';
       }
     }
 
@@ -4300,7 +4306,8 @@ ${condLine}
       syncPreviewModeUI();
       if (typeof syncAccountUI === 'function') syncAccountUI();
       renderDealList();
-      showToast(freePreviewMode ? 'Free Preview enabled — see what non-Pro users see' : 'Back to Pro (Owner) mode — all features unlocked');
+      syncLiveFeed(false);
+      showToast(freePreviewMode ? 'Free Preview enabled — see what non-Pro users see' : 'Back to Pro mode — all features unlocked');
     }
 
     function openProModal() {
@@ -4624,7 +4631,8 @@ ${condLine}
       el('resetTwinCitiesBtn').addEventListener('click', () => setActiveMetro('twincities'));
     }
 
-    // Android PWA App Shortcut Deep-Linking (?tab=... & ?pricecheck=1)
+    // Android PWA App Shortcut Deep-Linking (?tab=... & ?pricecheck=1 & ?upgraded=1)
+    let pendingStripeUpgradeCheck = false;
     function applyLaunchParams() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -4636,6 +4644,14 @@ ${condLine}
           priceCheckOpen = true;
           if (el('lookupCard')) el('lookupCard').classList.remove('hidden');
           if (el('itemNameInput')) el('itemNameInput').focus();
+        }
+        if (params.get('upgraded') === '1') {
+          pendingStripeUpgradeCheck = true;
+          showToast('Welcome to SunFlip Pro! Unlocking your live Pro feed...');
+          params.delete('upgraded');
+          const cleanQs = params.toString();
+          const cleanUrl = window.location.pathname + (cleanQs ? `?${cleanQs}` : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
         }
       } catch (e) {}
     }
@@ -4734,8 +4750,11 @@ ${condLine}
         const hasStripe = Boolean((SF_CFG.stripeCheckoutUrl || '').trim());
         el('proStripeHint').innerHTML = hasStripe
           ? '1-click cancel anytime via Stripe Customer Portal. Instant Pro unlock after checkout.'
-          : '1-click cancel anytime via Stripe Customer Portal. Configure keys in <code>sunflip-config.js</code>.';
+          : (configured
+            ? 'Founding Beta checkout opening soon — join the waitlist below for an instant Pro invite.'
+            : '1-click cancel anytime via Stripe Customer Portal. Configure keys in <code>sunflip-config.js</code>.');
       }
+      if (typeof syncPreviewModeUI === 'function') syncPreviewModeUI();
     }
 
     function loadSupabaseSdk() {
@@ -4878,7 +4897,11 @@ ${condLine}
         ? (SF_CFG.stripeAnnualUrl || SF_CFG.stripeCheckoutUrl || '').trim()
         : (SF_CFG.stripeCheckoutUrl || '').trim();
       if (!rawUrl) {
-        showToast('Add your Stripe Payment Link in sunflip-config.js to go live!');
+        showToast(
+          isCloudConfigured()
+            ? 'Founding Beta checkout opening soon — join the waitlist below for your Pro invite!'
+            : 'Add your Stripe Payment Link in sunflip-config.js to go live!'
+        );
         if (el('betaEmailInput')) el('betaEmailInput').focus();
         return;
       }
@@ -4911,13 +4934,16 @@ ${condLine}
         if (error || !data || !data.url) throw new Error('Portal unavailable');
         window.location.href = data.url;
       } catch (e) {
-        showToast('Billing portal not configured yet — see MONETIZATION_SETUP.md');
+        showToast('No active Stripe billing profile on this account yet');
       }
     }
 
     async function initCloudAuth() {
       syncAccountUI();
-      if (!isCloudConfigured()) return;
+      if (!isCloudConfigured()) {
+        syncLiveFeed(false);
+        return;
+      }
       try {
         const sdk = await loadSupabaseSdk();
         sbClient = sdk.createClient(SF_CFG.supabaseUrl.trim(), SF_CFG.supabaseAnonKey.trim());
@@ -4926,9 +4952,23 @@ ${condLine}
         if (cloudUser) {
           await refreshCloudProfile();
           await pullCloudState(false);
-          await syncLiveFeed(false);
         }
-        sbClient.auth.onAuthStateChange(async (_event, session) => {
+        await syncLiveFeed(false);
+        if (pendingStripeUpgradeCheck && cloudUser && cloudPlan !== 'pro') {
+          [2500, 6000].forEach((ms) => {
+            setTimeout(async () => {
+              if (cloudUser && cloudPlan !== 'pro') {
+                await refreshCloudProfile();
+                if (cloudPlan === 'pro') {
+                  await syncLiveFeed(false);
+                  showToast('SunFlip Pro unlocked! Full Gem X-Ray is live.');
+                }
+              }
+            }, ms);
+          });
+        }
+        sbClient.auth.onAuthStateChange(async (event, session) => {
+          if (event === 'INITIAL_SESSION') return;
           cloudUser = session ? session.user : null;
           if (cloudUser) {
             await refreshCloudProfile();
@@ -4936,12 +4976,15 @@ ${condLine}
             await syncLiveFeed(false);
           } else {
             cloudPlan = 'free';
+            freePreviewMode = false;
             syncAccountUI();
             renderDealList();
+            await syncLiveFeed(false);
           }
         });
       } catch (e) {
         syncAccountUI();
+        await syncLiveFeed(false);
       }
     }
 
@@ -5042,7 +5085,6 @@ ${condLine}
     updateLocalQuickCalc();
     populatePromptStyles();
     applyLaunchParams();
-    syncLiveFeed(false);
     initCloudAuth();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
