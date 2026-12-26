@@ -146,10 +146,39 @@
       margin: 0;
     }
     #strSoldInput, #strActiveInput { -moz-appearance: textfield; }
+
+    /* Safe-area padding for iPhone Notch / Dynamic Island & bottom Home Indicator bar */
+    .safe-app-body {
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .safe-app-container {
+      padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+      padding-left: max(1rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    }
+    @media (min-width: 640px) {
+      .safe-app-container {
+        padding-top: max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+      }
+    }
+    #toast {
+      bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Prevent iOS Safari from violently auto-zooming the viewport on <16px inputs while keeping Android/Desktop crisp */
+    @supports (-webkit-touch-callout: none) {
+      @media (max-width: 640px) {
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+        select,
+        textarea {
+          font-size: 16px !important;
+        }
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen pb-14">
-  <div class="max-w-3xl mx-auto px-4 pt-4 sm:pt-6">
+<body class="min-h-screen safe-app-body">
+  <div class="max-w-3xl mx-auto safe-app-container">
     <!-- Hero Header + Navigation Shell -->
     <div class="hero-shell rounded-3xl p-4 sm:p-5 mb-5 text-white">
       <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-3.5">
@@ -187,7 +216,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.3</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.4</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -259,11 +288,11 @@
       </div>
     </div>
 
-    <!-- First-Time Welcome, Android-First 1-Tap App Install & Start Fresh Card -->
+    <!-- First-Time Welcome, Cross-Platform Android + iPhone Install & Start Fresh Card -->
     <section id="welcomeCard" class="glass-panel rounded-2xl p-4 mb-4 space-y-3 border border-amber-300/90">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Quick Start · Android &amp; Web App</span>
+          <span id="welcomePlatformPill" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Quick Start · Android, iPhone &amp; Web App</span>
           <h2 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-1">How SunFlip Works in 30 Seconds</h2>
         </div>
         <button id="dismissWelcomeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap shrink-0">Got It ✓</button>
@@ -272,7 +301,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
           <p class="font-bold text-amber-950">1. X-Ray Local Lots</p>
-          <p class="text-stone-600 mt-0.5 leading-snug">4-hr sweeps highlight worth-chasing gems inside K-BID, UMN ReUse, GovDeals &amp; Goodwill MN.</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">4-hr sweeps highlight worth-chasing gems inside Bid-2-Buy, AuctionMasters, GovDeals &amp; Goodwill MN.</p>
         </div>
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
           <p class="font-bold text-amber-950">2. 1-Tap Clean Comps</p>
@@ -286,17 +315,25 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button id="installAppBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition whitespace-nowrap">Install Android / Web App</button>
+          <button id="installAppBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition whitespace-nowrap">Install App</button>
+          <span id="installedAppBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-bold bg-lime-100 text-lime-800 border border-lime-300 whitespace-nowrap">App Installed ✓</span>
           <button id="clearSamplesBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Clear Sample Deals</button>
           <button id="shareAppBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">Share App</button>
         </div>
         <span class="text-[10px] text-stone-500">100% local-first · works offline in thrift aisles</span>
       </div>
 
-      <div id="installGuideBox" class="hidden rounded-xl p-3 bg-amber-950 text-amber-50 text-[11px] space-y-1.5">
-        <p class="font-bold text-amber-300">Install SunFlip to Your Phone or Desktop:</p>
-        <p><strong>Android (Chrome / Brave / Edge / Samsung):</strong> Tap the <strong>⋮</strong> browser menu → <strong>Install app</strong> (or <strong>Add to Home screen</strong>). Installs as a full Android WebAPK with long-press app shortcuts (<em>Price Check</em>, <em>Cart Split</em>, <em>Watchlist</em>)!</p>
-        <p class="text-amber-100/85"><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar. <strong>iOS Safari:</strong> Tap <em>Share → Add to Home Screen</em>.</p>
+      <div id="installGuideBox" class="hidden rounded-xl p-3 bg-amber-950 text-amber-50 text-[11px] space-y-2">
+        <p class="font-bold text-amber-300">Install SunFlip to Your Home Screen:</p>
+        <div id="iosInstallStepCard" class="rounded-lg p-2.5 bg-white/10 border border-amber-300/30 space-y-1">
+          <p class="font-bold text-amber-200">iPhone / iPad (Safari &amp; Chrome):</p>
+          <p>1. Tap the <strong>Share ↑</strong> icon in your browser bar → scroll down &amp; tap <strong>Add to Home Screen ⊞</strong> → tap <strong>Add</strong>.</p>
+          <p class="text-[10px] text-amber-200/80">Launches full-screen with the SunFlip icon, offline thrift cache, Apple Calendar snipe alarms &amp; 1-tap Apple Pay!</p>
+        </div>
+        <div id="androidInstallStepCard" class="rounded-lg p-2.5 bg-white/10 border border-amber-300/30 space-y-1">
+          <p class="font-bold text-amber-200">Android (Chrome / Brave / Edge / Samsung):</p>
+          <p>Tap the <strong>⋮</strong> browser menu → <strong>Install app</strong> (or <strong>Add to Home screen</strong>) for a full Android WebAPK with long-press shortcuts (<em>Price Check</em>, <em>Cart Split</em>, <em>Watchlist</em>).</p>
+        </div>
       </div>
     </section>
 
@@ -1243,7 +1280,7 @@
         <div>
           <span id="authModePill" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Local-First Mode</span>
           <h3 id="authModalTitle" class="font-display text-base font-bold text-stone-900 mt-1">SunFlip Account &amp; Cloud Sync</h3>
-          <p id="authSubtitle" class="text-[11px] text-stone-600">Sync your inventory, realized P&amp;L, mileage &amp; BOLOs across Android and desktop.</p>
+          <p id="authSubtitle" class="text-[11px] text-stone-600">Sync your inventory, realized P&amp;L, mileage &amp; BOLOs across Android, iPhone &amp; desktop.</p>
         </div>
         <button id="authModalCloseX" type="button" class="p-1 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-amber-100 transition" aria-label="Close Account modal">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -1272,10 +1309,29 @@
         <div class="space-y-2">
           <label for="authEmailInput" class="block text-[11px] font-bold text-stone-700">Sign in with Email Magic Link (passwordless)</label>
           <div class="flex gap-2">
-            <input id="authEmailInput" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <input id="authEmailInput" type="email" autocomplete="email" placeholder="you@example.com" class="flex-1 px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
             <button id="sendMagicLinkBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition whitespace-nowrap">Send Link</button>
           </div>
           <p id="authFeedbackText" class="text-[11px] text-lime-700 font-semibold hidden"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <button id="toggleVerifyBoxBtn" type="button" class="text-[11px] font-semibold text-amber-900 underline hover:text-amber-700">Paste email code or copied link (iPhone Home Screen)</button>
+            <button id="togglePasswordAuthBtn" type="button" class="text-[11px] font-semibold text-stone-600 underline hover:text-stone-900">Use password</button>
+          </div>
+          <!-- In-App Code / Copied Magic Link Verifier (keeps iPhone Home Screen apps signed in without kicking to Safari) -->
+          <div id="authVerifyBox" class="hidden rounded-xl p-2.5 bg-amber-50/90 border border-amber-300 space-y-1.5">
+            <div class="flex gap-1.5">
+              <input id="authVerifyInput" type="text" autocomplete="one-time-code" placeholder="6-digit code or paste copied Sign-In link" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="verifyCodeOrLinkBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Verify</button>
+            </div>
+            <p class="text-[10px] text-stone-600 leading-snug"><strong>iPhone Home Screen tip:</strong> In Mail/Gmail, long-press <em>Sign in</em> → <strong>Copy Link</strong> → paste here so you sign in right inside your installed app!</p>
+          </div>
+          <!-- Face ID / Android Password Manager Quick Sign-In -->
+          <div id="authPasswordBox" class="hidden rounded-xl p-2.5 bg-amber-50/90 border border-amber-300 space-y-1.5">
+            <div class="flex gap-1.5">
+              <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Password (supports Face ID / Fingerprint)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="passwordSignInBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Sign In</button>
+            </div>
+          </div>
         </div>
         <div class="flex items-center gap-2 text-[10px] text-stone-400">
           <div class="flex-1 h-px bg-amber-200"></div><span>OR</span><div class="flex-1 h-px bg-amber-200"></div>
@@ -1295,6 +1351,13 @@
         <div class="grid grid-cols-2 gap-2">
           <button id="cloudSyncNowBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition">Sync Cloud Now ↻</button>
           <button id="authUpgradeOrManageBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Upgrade to Pro</button>
+        </div>
+        <div class="space-y-1.5">
+          <button id="setPasswordToggleBtn" type="button" class="text-[11px] font-semibold text-amber-900 underline hover:text-amber-700">Set Face ID / Keychain password for instant sign-in</button>
+          <div id="setPasswordBox" class="hidden flex gap-1.5">
+            <input id="newPasswordInput" type="password" autocomplete="new-password" placeholder="New password (8+ chars)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="saveNewPasswordBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Save</button>
+          </div>
         </div>
         <div class="flex items-center justify-between pt-1">
           <button id="signOutBtn" type="button" class="text-xs font-semibold text-rose-700 hover:underline">Sign Out</button>
@@ -2272,6 +2335,11 @@
         'END:VCALENDAR'
       ].join('\r\n');
       const slug = String(item.name || 'snipe').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
+      if (typeof detectDevicePlatform === 'function' && detectDevicePlatform().isIos) {
+        window.location.assign(`data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`);
+        showToast('Opening Apple Calendar snipe alarm...');
+        return;
+      }
       downloadTextFile(`snipe-${slug}.ics`, ics, 'text/calendar;charset=utf-8');
       showToast('Calendar snipe alarm (.ics) downloaded!');
     }
@@ -4271,7 +4339,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.3\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.4\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -4432,8 +4500,24 @@ ${condLine}
       });
     }
 
-    // First-Time Welcome, Android-First 1-Tap PWA Install & Clear Sample Deals
+    // Cross-Platform Device Detection & Smart Android WebAPK / iPhone Home Screen Install
     let deferredInstallPrompt = null;
+
+    function detectDevicePlatform() {
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+      const plat = (typeof navigator !== 'undefined' && navigator.platform) || '';
+      const touchPts = (typeof navigator !== 'undefined' && navigator.maxTouchPoints) || 0;
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (plat === 'MacIntel' && touchPts > 1);
+      const isAndroid = !isIos && /Android/i.test(ua);
+      return { isIos, isAndroid };
+    }
+
+    function isStandaloneApp() {
+      return Boolean(
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        (typeof navigator !== 'undefined' && navigator.standalone === true)
+      );
+    }
 
     function syncWelcomeUI() {
       const card = el('welcomeCard');
@@ -4441,6 +4525,43 @@ ${condLine}
       let dismissed = false;
       try { dismissed = localStorage.getItem(ONBOARDED_KEY) === '1'; } catch (e) {}
       card.classList.toggle('hidden', dismissed);
+
+      const dev = detectDevicePlatform();
+      const standalone = isStandaloneApp();
+      if (el('welcomePlatformPill')) {
+        el('welcomePlatformPill').textContent = dev.isIos
+          ? 'Quick Start · iPhone & Web App'
+          : (dev.isAndroid ? 'Quick Start · Android & Web App' : 'Quick Start · Android, iPhone & Web App');
+      }
+      if (el('installedAppBadge')) {
+        el('installedAppBadge').classList.toggle('hidden', !standalone);
+      }
+      if (el('installAppBtn')) {
+        el('installAppBtn').classList.toggle('hidden', standalone);
+        if (!standalone) {
+          if (deferredInstallPrompt) {
+            el('installAppBtn').textContent = 'Install Android App (1-Tap)';
+          } else if (dev.isIos) {
+            el('installAppBtn').textContent = 'Add to iPhone Home Screen';
+          } else if (dev.isAndroid) {
+            el('installAppBtn').textContent = 'Install Android App';
+          } else {
+            el('installAppBtn').textContent = 'Install Mobile / Web App';
+          }
+        }
+      }
+      // Put the viewer's own OS card first inside #installGuideBox
+      const guide = el('installGuideBox');
+      const iosCard = el('iosInstallStepCard');
+      const andCard = el('androidInstallStepCard');
+      if (guide && iosCard && andCard) {
+        if (dev.isAndroid && iosCard.nextElementSibling === andCard) {
+          guide.insertBefore(andCard, iosCard);
+        } else if (dev.isIos && andCard.nextElementSibling === iosCard) {
+          guide.insertBefore(iosCard, andCard);
+        }
+      }
+
       const sampleIds = new Set(DEFAULT_DEALS.map((d) => String(d.id)));
       const remainingSamples = deals.filter((d) => sampleIds.has(String(d.id)) && (d.status === 'Watching' || d.status === 'Passed')).length;
       if (el('clearSamplesBtn')) {
@@ -4454,14 +4575,13 @@ ${condLine}
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      if (el('installAppBtn')) {
-        el('installAppBtn').textContent = 'Install Android App (1-Tap)';
-      }
+      syncWelcomeUI();
     });
 
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       if (el('installGuideBox')) el('installGuideBox').classList.add('hidden');
+      syncWelcomeUI();
       showToast('SunFlip installed to your app drawer!');
     });
 
@@ -4478,8 +4598,7 @@ ${condLine}
           deferredInstallPrompt = null;
           return;
         }
-        const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
-        if (isStandalone) {
+        if (isStandaloneApp()) {
           showToast('SunFlip is already running as an installed app!');
           return;
         }
@@ -4915,7 +5034,13 @@ ${condLine}
         const u = new URL(rawUrl);
         if (cloudUser && cloudUser.id) u.searchParams.set('client_reference_id', cloudUser.id);
         if (cloudUser && cloudUser.email) u.searchParams.set('prefilled_email', cloudUser.email);
-        window.open(u.toString(), '_blank', 'noopener,noreferrer');
+        // On installed Home Screen apps or iPhone Safari, navigate in-session so Apple Pay (Face ID)
+        // and the ?upgraded=1 redirect return directly into the signed-in app.
+        if (isStandaloneApp() || detectDevicePlatform().isIos) {
+          window.location.assign(u.toString());
+        } else {
+          window.open(u.toString(), '_blank', 'noopener,noreferrer');
+        }
       } catch (e) {
         showToast('Invalid Stripe Payment Link URL in sunflip-config.js');
       }
@@ -5008,6 +5133,22 @@ ${condLine}
         setFreePreviewMode(!freePreviewMode);
       });
     }
+    if (el('toggleVerifyBoxBtn')) {
+      el('toggleVerifyBoxBtn').addEventListener('click', () => {
+        if (el('authVerifyBox')) el('authVerifyBox').classList.toggle('hidden');
+        if (el('authVerifyInput') && !el('authVerifyBox').classList.contains('hidden')) {
+          el('authVerifyInput').focus();
+        }
+      });
+    }
+    if (el('togglePasswordAuthBtn')) {
+      el('togglePasswordAuthBtn').addEventListener('click', () => {
+        if (el('authPasswordBox')) el('authPasswordBox').classList.toggle('hidden');
+        if (el('authPasswordInput') && !el('authPasswordBox').classList.contains('hidden')) {
+          el('authPasswordInput').focus();
+        }
+      });
+    }
     if (el('sendMagicLinkBtn')) {
       el('sendMagicLinkBtn').addEventListener('click', async () => {
         if (!sbClient) return;
@@ -5025,10 +5166,108 @@ ${condLine}
           return;
         }
         if (el('authFeedbackText')) {
-          el('authFeedbackText').textContent = `Magic sign-in link sent to ${email}! Check your inbox.`;
+          el('authFeedbackText').textContent = isStandaloneApp() && detectDevicePlatform().isIos
+            ? `Sent to ${email}! Copy the Sign-In link from Mail & paste below to stay in this app.`
+            : `Magic sign-in link sent to ${email}! Check your inbox.`;
           el('authFeedbackText').classList.remove('hidden');
         }
+        if (el('authVerifyBox')) el('authVerifyBox').classList.remove('hidden');
         showToast('Magic link sent — check your email!');
+      });
+    }
+    if (el('verifyCodeOrLinkBtn')) {
+      el('verifyCodeOrLinkBtn').addEventListener('click', async () => {
+        if (!sbClient) return;
+        const raw = (el('authVerifyInput') ? el('authVerifyInput').value : '').trim();
+        if (!raw) {
+          showToast('Paste your email code or copied Sign-In link');
+          return;
+        }
+        try {
+          let authErr = null;
+          if (/^https?:\/\//i.test(raw)) {
+            const parsed = new URL(raw);
+            const hashParams = new URLSearchParams((parsed.hash || '').replace(/^#/, ''));
+            const accessToken = hashParams.get('access_token');
+            const refreshToken = hashParams.get('refresh_token');
+            const tokenHash = parsed.searchParams.get('token_hash') || parsed.searchParams.get('token');
+            const linkType = parsed.searchParams.get('type') || 'magiclink';
+            if (accessToken && refreshToken) {
+              const { error } = await sbClient.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+              authErr = error;
+            } else if (tokenHash) {
+              const { error } = await sbClient.auth.verifyOtp({ token_hash: tokenHash, type: linkType });
+              authErr = error;
+            } else {
+              showToast('Could not find sign-in token in pasted link');
+              return;
+            }
+          } else {
+            const email = (el('authEmailInput') ? el('authEmailInput').value : '').trim();
+            if (!email || !email.includes('@')) {
+              showToast('Enter your email above first, then verify code');
+              if (el('authEmailInput')) el('authEmailInput').focus();
+              return;
+            }
+            const cleanCode = raw.replace(/\s+/g, '');
+            const { error } = await sbClient.auth.verifyOtp({ email, token: cleanCode, type: 'email' });
+            authErr = error;
+          }
+          if (authErr) {
+            showToast(authErr.message || 'Invalid or expired code/link');
+            return;
+          }
+          if (el('authVerifyInput')) el('authVerifyInput').value = '';
+          closeAuthModal();
+          showToast('Signed in! Cloud sync active.');
+        } catch (e) {
+          showToast('Could not verify code or link');
+        }
+      });
+    }
+    if (el('passwordSignInBtn')) {
+      el('passwordSignInBtn').addEventListener('click', async () => {
+        if (!sbClient) return;
+        const email = (el('authEmailInput') ? el('authEmailInput').value : '').trim();
+        const password = el('authPasswordInput') ? el('authPasswordInput').value : '';
+        if (!email || !email.includes('@') || !password) {
+          showToast('Enter both your email and password');
+          return;
+        }
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          showToast(error.message || 'Invalid email or password');
+          return;
+        }
+        if (el('authPasswordInput')) el('authPasswordInput').value = '';
+        closeAuthModal();
+        showToast('Signed in! Cloud sync active.');
+      });
+    }
+    if (el('setPasswordToggleBtn')) {
+      el('setPasswordToggleBtn').addEventListener('click', () => {
+        if (el('setPasswordBox')) el('setPasswordBox').classList.toggle('hidden');
+        if (el('newPasswordInput') && !el('setPasswordBox').classList.contains('hidden')) {
+          el('newPasswordInput').focus();
+        }
+      });
+    }
+    if (el('saveNewPasswordBtn')) {
+      el('saveNewPasswordBtn').addEventListener('click', async () => {
+        if (!sbClient || !cloudUser) return;
+        const pw = el('newPasswordInput') ? el('newPasswordInput').value : '';
+        if (!pw || pw.length < 8) {
+          showToast('Choose a password with at least 8 characters');
+          return;
+        }
+        const { error } = await sbClient.auth.updateUser({ password: pw });
+        if (error) {
+          showToast(error.message || 'Could not save password');
+          return;
+        }
+        if (el('newPasswordInput')) el('newPasswordInput').value = '';
+        if (el('setPasswordBox')) el('setPasswordBox').classList.add('hidden');
+        showToast('Password saved! Face ID / Password Manager ready.');
       });
     }
     if (el('googleSignInBtn')) {
