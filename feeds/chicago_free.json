@@ -1,0 +1,13 @@
+{
+  "tier": "free",
+  "metro": "chicago",
+  "updated_at": "2026-12-26 19:00 UTC",
+  "count": 0,
+  "sources_summary": {},
+  "health": {
+    "status": "ok",
+    "total_deals": 0
+  },
+  "trending_queries": [],
+  "deals": []
+}

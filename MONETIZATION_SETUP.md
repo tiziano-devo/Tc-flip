@@ -56,8 +56,9 @@ In your GitHub repo (**Settings → Secrets and variables → Actions → New re
 - `SUPABASE_SERVICE_ROLE_KEY` = your Supabase `service_role` key
 
 On every 4-hour sweep, `scraper.py` automatically:
-1. Writes the public 1-gem preview feed to `deals_free.json` (served to Free users).
-2. Pushes the full live catalog gems feed directly into Supabase `public.feeds` (`id = 'twincities_pro'`), which Postgres RLS blocks for non-Pro users!
+1. Writes redacted 1-gem public preview feeds to `deals_free.json` (Twin Cities) and `feeds/{chicago,milwaukee,desmoines,duluth}_free.json`.
+2. Pushes all 5 full Pro feeds (`twincities_pro`, `chicago_pro`, `milwaukee_pro`, `desmoines_pro`, `duluth_pro`) directly into Supabase `public.feeds`, gated by Postgres RLS for Pro members only.
+3. Dispatches personalized `ntfy.sh` push alerts to active Pro subscribers (`profiles.plan = 'pro'` + `user_state.alert_enabled = true`) whenever any lot or catalog gem matches their custom `bolos`.
 
 ---
 
@@ -66,12 +67,32 @@ Edit [`sunflip-config.js`](./sunflip-config.js) with your **public** keys (safe 
 ```js
 window.SUNFLIP_CONFIG = {
   supabaseUrl: 'https://YOUR_PROJECT_REF.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOi...',
+  supabaseAnonKey: 'sb_publishable_...',
   stripeCheckoutUrl: 'https://buy.stripe.com/...',
   stripeAnnualUrl: 'https://buy.stripe.com/...',
   ownerModeWhenUnconfigured: true
 };
 ```
-Commit & push — SunFlip immediately switches into live multi-user SaaS mode with Magic Link / Google sign-in, cross-device cloud sync, Stripe Pro checkout, 1-tap Customer Portal billing, and real server-enforced Pro feed gating!
+Commit & push — SunFlip immediately switches into live multi-user SaaS mode with Magic Link / OTP / Password sign-in, cross-device cloud sync, Stripe Pro checkout, 1-tap Customer Portal billing, and real server-enforced Pro feed gating!
 
-*(Optional custom domain)*: Register `sunflip.app` on Cloudflare Registrar or Porkbun (~$14/yr), add a `CNAME` file containing `sunflip.app` to this repo, and point DNS to GitHub Pages.
+---
+
+## Step 6: Zero-Downtime `sunflip.app` Custom Domain Cutover Checklist
+> **Important:** Do **not** add a `CNAME` file to the repo until your DNS records below are live — adding `CNAME` before DNS points to GitHub Pages temporarily breaks `tiziano-devo.github.io/Tc-flip/`.
+
+1. **Register `sunflip.app`** on Cloudflare Registrar or Porkbun (~$14/yr).
+2. **Add GitHub Pages DNS Records** (DNS-only / gray cloud during initial TLS provisioning):
+   - Apex `A` records (`@`):
+     - `185.199.108.153`
+     - `185.199.109.153`
+     - `185.199.110.153`
+     - `185.199.111.153`
+   - `CNAME` record (`www`): `tiziano-devo.github.io`
+3. **Enable Custom Domain on GitHub:**
+   - Go to **Repo Settings → Pages → Custom domain**, enter `sunflip.app`, click **Save** (this commits `CNAME`), and check **Enforce HTTPS** once the certificate finishes provisioning (~2–5 min).
+   - GitHub Pages automatically 301-redirects `https://tiziano-devo.github.io/Tc-flip/` → `https://sunflip.app/`.
+4. **Update Auth & Billing Redirects (keep old URL in allowlist during transition):**
+   - **Supabase → Authentication → URL Configuration:** Set **Site URL** to `https://sunflip.app/` and add `https://sunflip.app/**` to **Redirect URLs** (keep `https://tiziano-devo.github.io/Tc-flip/**` in Redirect URLs too).
+   - **Stripe → Payment Links (Monthly & Annual):** Update after-payment redirect URL to `https://sunflip.app/?upgraded=1`.
+   - **SEO Metadata:** Update `og:url`, `canonical`, `robots.txt`, and `sitemap.xml` from `https://tiziano-devo.github.io/Tc-flip/` to `https://sunflip.app/`.
+

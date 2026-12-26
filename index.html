@@ -24,7 +24,24 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="canonical" href="https://tiziano-devo.github.io/Tc-flip/" />
   <title>SunFlip — Auction X-Ray &amp; Reseller OS</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SunFlip",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Android, iOS, Web",
+    "url": "https://tiziano-devo.github.io/Tc-flip/",
+    "image": "https://tiziano-devo.github.io/Tc-flip/og-preview.png",
+    "description": "4-hour surplus & estate auction Catalog Gem X-Ray across Twin Cities, Chicago, Milwaukee, Des Moines & Duluth, 1-tap clean eBay Sold comps, Goodwill Bins cart splitting, and realized P&L tracking.",
+    "offers": [
+      { "@type": "Offer", "name": "SunFlip Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "SunFlip Pro Monthly", "price": "15.00", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./tailwind.css" />
   <script src="./sunflip-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -216,7 +233,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.4</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.5</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -281,9 +298,9 @@
 
     <!-- Non-TC Metro Mode Notice Banner -->
     <div id="metroNoticeBanner" class="hidden rounded-2xl px-3.5 py-2.5 mb-4 bg-amber-50/95 border border-amber-300 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span id="metroNoticeText" class="font-medium">Local scanners, EstateSales &amp; sales tax tuned to your selected metro.</span>
+      <span id="metroNoticeText" class="font-medium">Live 4-hr regional auctions, Catalog Gem X-Ray &amp; sales tax tuned to your selected metro.</span>
       <div class="flex items-center gap-1.5">
-        <button id="requestMetroFeedBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Request Live Feed</button>
+        <button id="requestMetroFeedBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Request New City</button>
         <button id="resetTwinCitiesBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Twin Cities</button>
       </div>
     </div>
@@ -494,14 +511,40 @@
           <button type="button" data-zone="other" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Greater MN / Ship</button>
         </div>
 
-        <!-- Custom BOLO Brand Radar -->
+        <!-- Custom BOLO Brand Radar & Pro Push Alerts -->
         <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap">My BOLO Brands:</span>
             <input id="boloInput" type="text" placeholder="Add brand (e.g. bose, pioneer, milwaukee)" class="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
             <button id="addBoloBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ BOLO</button>
+            <button id="boloPushToggleBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="24/7 Android, iPhone &amp; Browser BOLO Push Alerts">🔔 Alerts</button>
           </div>
           <div id="boloChipsRow" class="flex flex-wrap items-center gap-1 text-[10px]"></div>
+
+          <!-- Collapsible Per-User Pro BOLO Push Drawer -->
+          <div id="boloPushDrawer" class="hidden rounded-xl p-3 bg-amber-50/95 border border-amber-300 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 font-bold text-amber-950 cursor-pointer select-none">
+                <input id="boloPushEnableCheck" type="checkbox" class="rounded border-amber-400 text-amber-950 focus:ring-amber-500" />
+                <span>24/7 Cloud Push on BOLO Drops (Android &amp; iPhone)</span>
+              </label>
+              <span id="boloPushStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-950">Paused</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input id="boloPushTopicInput" type="text" placeholder="sunflip-bolo-secret" class="flex-1 min-w-[160px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-amber-300 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="boloCopyTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Copy Topic</button>
+              <button id="boloGenTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">New</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="boloTestPushBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap">Send Test Push 🔔</button>
+              <a id="boloOpenNtfyLink" href="https://ntfy.sh" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Open ntfy App ↗</a>
+              <button id="boloBrowserPermBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Enable Browser Ping</button>
+            </div>
+
+            <p class="text-[10px] text-stone-600 leading-snug">Install the free <strong>ntfy</strong> app on Android or iPhone and subscribe to your private topic above. Every 4-hr sweep checks top lots &amp; inside catalog gems for your BOLOs.</p>
+          </div>
         </div>
       </div>
 
@@ -1419,9 +1462,42 @@
         <span id="soldModalNetPreview" class="font-display text-lg font-extrabold text-lime-700">+$0.00 (0% ROI)</span>
       </div>
 
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="soldModalCancelBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">Cancel</button>
-        <button id="soldModalSaveBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm">Save Realized Flip</button>
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button id="soldModalCancelBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">Cancel</button>
+        <button id="soldModalSaveBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Save Sale</button>
+        <button id="soldModalSaveShareBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm">Save &amp; Share Win 🏆</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Viral 1080x1080 Share Flip Win Card Modal -->
+  <div id="winCardModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="winCardModalTitle">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-4 sm:p-5 space-y-3 shadow-2xl border border-amber-300 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">1080×1080 Trophy Card</span>
+          <h3 id="winCardModalTitle" class="font-display text-base font-bold text-stone-900 mt-1">Share Your Flip Win</h3>
+          <p class="text-[11px] text-stone-600">Flex your realized net &amp; ROI without giving away your niche.</p>
+        </div>
+        <button id="winCardCloseX" type="button" class="p-1 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-amber-100 transition" aria-label="Close Win Card modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <canvas id="winCardCanvas" width="1080" height="1080" class="w-full aspect-square rounded-xl border border-amber-300 shadow-md bg-stone-950"></canvas>
+
+      <div class="rounded-xl p-2.5 bg-amber-50/90 border border-amber-200 space-y-2">
+        <label class="flex items-center gap-2 text-xs font-semibold text-amber-950 cursor-pointer select-none">
+          <input id="winCardHideTitleCheck" type="checkbox" class="rounded border-amber-400 text-amber-950 focus:ring-amber-500" />
+          <span>Hide exact item title (protect your honey-hole niche)</span>
+        </label>
+        <input id="winCardHeadlineInput" type="text" maxlength="64" placeholder="Optional custom headline (e.g. Estate Audio Score)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button id="winCardCloseBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">Done</button>
+        <button id="winCardDownloadBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Download PNG</button>
+        <button id="winCardShareBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm">Share Win Card ↗</button>
       </div>
     </div>
   </div>
@@ -1638,11 +1714,11 @@
         clLabel: 'Craigslist Chicago (0% BP · 0% Tax)',
         fbSlug: 'chicago',
         fbLabel: 'Facebook Marketplace (Chicago)',
-        sgwSeller: '',
-        sgwTitle: 'ShopGoodwill (Chicago / Midwest Ship & Pickup)',
-        sgwAllUrl: 'https://shopgoodwill.com/home',
-        sgwAllLabel: 'ShopGoodwill ↗',
-        sgwSubNote: '0% BP · filter by Illinois/Midwest sellers or low-cost shipping.',
+        sgwSeller: '135',
+        sgwTitle: 'ShopGoodwill IL (Northern Illinois · Seller #135)',
+        sgwAllUrl: 'https://shopgoodwill.com/rockford',
+        sgwAllLabel: 'All IL Goodwill ↗',
+        sgwSubNote: '0% BP · ~$3 handling · Northern Illinois Goodwill pickup or parcel shipping.',
         estateTitle: 'Chicago Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/IL/Chicago',
         estateCities: 'Evanston · Oak Park · Naperville · Schaumburg'
@@ -1657,11 +1733,11 @@
         clLabel: 'Craigslist Milwaukee (0% BP · 0% Tax)',
         fbSlug: 'milwaukee',
         fbLabel: 'Facebook Marketplace (Milwaukee)',
-        sgwSeller: '',
-        sgwTitle: 'ShopGoodwill (Milwaukee / SE Wisconsin)',
+        sgwSeller: '134',
+        sgwTitle: 'ShopGoodwill WI (Wisconsin · Seller #134)',
         sgwAllUrl: 'https://shopgoodwill.com/home',
-        sgwAllLabel: 'ShopGoodwill ↗',
-        sgwSubNote: '0% BP · check Goodwill SE Wisconsin pickup or parcel shipping.',
+        sgwAllLabel: 'WI Goodwill ↗',
+        sgwSubNote: '0% BP · ~$3 handling · Wisconsin Goodwill pickup or Midwest parcel shipping.',
         estateTitle: 'Milwaukee Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/WI/Milwaukee',
         estateCities: 'Wauwatosa · Brookfield · West Allis · Waukesha'
@@ -1676,11 +1752,11 @@
         clLabel: 'Craigslist Des Moines (0% BP · 0% Tax)',
         fbSlug: 'desmoines',
         fbLabel: 'Facebook Marketplace (Des Moines)',
-        sgwSeller: '',
-        sgwTitle: 'ShopGoodwill (Des Moines / Central Iowa)',
-        sgwAllUrl: 'https://shopgoodwill.com/home',
-        sgwAllLabel: 'ShopGoodwill ↗',
-        sgwSubNote: '0% BP · check Central Iowa Goodwill pickup or parcel shipping.',
+        sgwSeller: '102',
+        sgwTitle: 'ShopGoodwill IA (Johnston / Des Moines Pickup · Seller #102)',
+        sgwAllUrl: 'https://shopgoodwill.com/desmoines',
+        sgwAllLabel: 'All Central IA ↗',
+        sgwSubNote: '0% BP · select Local Pick Up at 5355 NW 86th St, Johnston IA to skip shipping.',
         estateTitle: 'Des Moines Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/IA/Des-Moines',
         estateCities: 'West Des Moines · Ankeny · Urbandale · Ames'
@@ -2105,11 +2181,17 @@
       return Boolean(d && (d.isCatalog || (Number(d.bid) === 0 && Number(d.resale) === 0)));
     }
 
+    function isDealInActiveMetroView(d) {
+      if (!d) return false;
+      if (d.status && d.status !== 'Watching' && d.status !== 'Passed') return true;
+      return (d.metro || 'twincities') === activeMetro;
+    }
+
     function syncPlatformFilterOptions() {
       const sel = el('listPlatformSelect');
       if (!sel) return;
       const cur = sel.value || 'All';
-      const plats = Array.from(new Set(deals.map((d) => d.platform).filter(Boolean))).sort();
+      const plats = Array.from(new Set(deals.filter(isDealInActiveMetroView).map((d) => d.platform).filter(Boolean))).sort();
       sel.innerHTML = '<option value="All">All Sources</option>' + plats.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
       if (plats.includes(cur)) sel.value = cur;
     }
@@ -2437,12 +2519,13 @@
       const platFilter = el('listPlatformSelect') ? el('listPlatformSelect').value : 'All';
       const sortBy = el('listSortSelect').value;
 
-      const expiredLots = deals.filter((d) => isLotExpired(d, now));
-      const actionLots = deals.filter((d) => getVelocityAction(d, now) !== null);
-      const active = deals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d), _catalog: isCatalogDeal(d) }));
+      const metroDeals = deals.filter(isDealInActiveMetroView);
+      const expiredLots = metroDeals.filter((d) => isLotExpired(d, now));
+      const actionLots = metroDeals.filter((d) => getVelocityAction(d, now) !== null);
+      const active = metroDeals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d), _catalog: isCatalogDeal(d) }));
       const pricedActive = active.filter((d) => !d._catalog);
 
-      let filtered = deals.filter((d) => {
+      let filtered = metroDeals.filter((d) => {
         const exp = isLotExpired(d, now);
         if (activeFilter === 'Expired') {
           if (!exp) return false;
@@ -2586,7 +2669,8 @@
           : '';
         const sellBtn = !d._catalog
           ? (d.status === 'Sold'
-            ? `<button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition" title="Edit actual sold price & fees">Edit Sale</button>`
+            ? `<button type="button" data-share-win-id="${escapeHtml(d.id)}" class="share-win-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap" title="Generate 1080×1080 Shareable Flip Win Card">🏆 Share Win</button>
+               <button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition whitespace-nowrap" title="Edit actual sold price & fees">Edit Sale</button>`
             : `${quickStageBtn}${snipeBtn}
                <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
                <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
@@ -2843,6 +2927,13 @@
         btn.addEventListener('click', () => {
           const item = deals.find((x) => String(x.id) === btn.dataset.closeId);
           if (item) openSoldModal(item, item.status);
+        });
+      });
+
+      container.querySelectorAll('.share-win-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = deals.find((x) => String(x.id) === btn.dataset.shareWinId);
+          if (item && typeof openWinCardModal === 'function') openWinCardModal(item);
         });
       });
 
@@ -3346,26 +3437,34 @@
     });
 
     async function syncLiveFeed(notify) {
+      const requestedMetro = activeMetro || 'twincities';
       try {
         let data = null;
         const proAllowed = typeof isEffectivePro === 'function' ? isEffectivePro() : !freePreviewMode;
         if (typeof fetchSupabaseProFeed === 'function' && proAllowed) {
-          data = await fetchSupabaseProFeed();
+          data = await fetchSupabaseProFeed(requestedMetro);
         }
         if (!data) {
-          const feedFile = !proAllowed ? './deals_free.json' : './deals.json';
+          const feedFile = requestedMetro === 'twincities'
+            ? (!proAllowed ? './deals_free.json' : './deals.json')
+            : `./feeds/${requestedMetro}_free.json`;
           const res = await fetch(`${feedFile}?t=${Date.now()}`);
           if (!res.ok) throw new Error('No live feed');
           data = await res.json();
         }
         if (!data || !Array.isArray(data.deals)) throw new Error('Invalid feed');
+        const feedMetro = data.metro || requestedMetro;
         const byId = new Map(deals.map((d) => [String(d.id), d]));
         const byUrl = new Map(deals.filter((d) => d.url).map((d) => [String(d.url), d]));
+        const bolos = loadBolos();
+        const newBoloHits = [];
         let added = 0;
         data.deals.forEach((incoming) => {
+          const itemMetro = incoming.metro || feedMetro;
           const existing = byId.get(String(incoming.id)) || (incoming.url ? byUrl.get(String(incoming.url)) : null);
           if (existing) {
             existing.url = safeHttpUrl(incoming.url) || existing.url;
+            existing.metro = itemMetro || existing.metro || 'twincities';
             const isOpenWatch = existing.status === 'Watching' || existing.status === 'Bid Placed';
             if (isOpenWatch && Number.isFinite(Number(incoming.bid)) && Number(incoming.bid) > 0) {
               existing.bid = incoming.bid;
@@ -3399,10 +3498,22 @@
             }
           } else {
             incoming.url = safeHttpUrl(incoming.url);
+            incoming.metro = itemMetro;
             deals.unshift(incoming);
             byId.set(String(incoming.id), incoming);
             if (incoming.url) byUrl.set(String(incoming.url), incoming);
             added++;
+            if (bolos.length) {
+              const directHit = matchBolo(incoming);
+              if (directHit) {
+                newBoloHits.push({ bolo: directHit, title: incoming.name, price: Number(incoming.bid) > 0 ? `$${Math.round(Number(incoming.bid))}` : 'Catalog' });
+              } else if (Array.isArray(incoming.gems)) {
+                incoming.gems.forEach((g) => {
+                  const gh = g && g.name ? bolos.find((b) => String(g.name).toLowerCase().includes(String(b).toLowerCase())) : null;
+                  if (gh) newBoloHits.push({ bolo: gh, title: `Lot #${g.lot} ${g.name}`, price: Number(g.bid) > 0 ? `$${Math.round(Number(g.bid))}` : 'Open' });
+                });
+              }
+            }
           }
         });
         if (Array.isArray(data.trending_queries) && data.trending_queries.length > 0) {
@@ -3411,13 +3522,17 @@
         }
         persistDeals();
         renderDealList();
+        if (newBoloHits.length && typeof maybeFireBrowserBoloNotification === 'function') {
+          maybeFireBrowserBoloNotification(newBoloHits);
+        }
+        const mc = METRO_CONFIGS[requestedMetro] || currentMetroConfig();
         const srcCount = data.sources_summary ? Object.keys(data.sources_summary).length : 0;
         const srcSuffix = srcCount > 1 ? ` · ${srcCount} sources` : '';
-        el('syncStatusText').textContent = `Feed synced: ${data.updated_at || 'just now'} (${data.deals.length} lots${srcSuffix})`;
-        if (notify) showToast(`Synced · ${added} new lot${added === 1 ? '' : 's'}`);
+        el('syncStatusText').textContent = `${mc.shortName} synced: ${data.updated_at || 'just now'} (${data.deals.length} lots${srcSuffix})`;
+        if (notify) showToast(`${mc.shortName} synced · ${added} new lot${added === 1 ? '' : 's'}`);
       } catch (e) {
         el('syncStatusText').textContent = 'Local mode · host with deals.json for auto-sync';
-        if (notify) showToast('No deals.json found — using saved list');
+        if (notify) showToast('No live feed found — using saved list');
       }
     }
     el('syncFeedBtn').addEventListener('click', () => syncLiveFeed(true));
@@ -3823,7 +3938,7 @@
     el('soldModalCancelBtn').addEventListener('click', () => closeSoldModal(true));
     el('soldModalCloseX').addEventListener('click', () => closeSoldModal(true));
     el('soldModal').addEventListener('click', (e) => { if (e.target === el('soldModal')) closeSoldModal(true); });
-    el('soldModalSaveBtn').addEventListener('click', () => {
+    function saveRealizedSale(shareAfter) {
       if (!soldModalTarget) return;
       const price = Math.max(0, parseFloat(el('soldPriceInput').value) || 0);
       if (price <= 0) {
@@ -3831,20 +3946,29 @@
         el('soldPriceInput').focus();
         return;
       }
-      soldModalTarget.status = 'Sold';
-      soldModalTarget.soldPrice = price;
-      soldModalTarget.soldChannel = el('soldChannelSelect').value;
-      soldModalTarget.soldFees = Math.max(0, parseFloat(el('soldFeesInput').value) || 0);
-      soldModalTarget.soldShipping = Math.max(0, parseFloat(el('soldShipInput').value) || 0);
-      soldModalTarget.soldAt = el('soldDateInput').value || todayIsoDate();
+      const savedItem = soldModalTarget;
+      savedItem.status = 'Sold';
+      savedItem.soldPrice = price;
+      savedItem.soldChannel = el('soldChannelSelect').value;
+      savedItem.soldFees = Math.max(0, parseFloat(el('soldFeesInput').value) || 0);
+      savedItem.soldShipping = Math.max(0, parseFloat(el('soldShipInput').value) || 0);
+      savedItem.soldAt = el('soldDateInput').value || todayIsoDate();
       const sku = (el('soldSkuInput').value || '').trim();
-      if (sku) soldModalTarget.sku = sku;
-      else delete soldModalTarget.sku;
+      if (sku) savedItem.sku = sku;
+      else delete savedItem.sku;
       persistDeals();
       closeSoldModal(false);
       renderDealList();
-      showToast('Realized flip saved to ledger!');
-    });
+      if (shareAfter && typeof openWinCardModal === 'function') {
+        openWinCardModal(savedItem);
+      } else {
+        showToast('Realized flip saved to ledger!');
+      }
+    }
+    el('soldModalSaveBtn').addEventListener('click', () => saveRealizedSale(false));
+    if (el('soldModalSaveShareBtn')) {
+      el('soldModalSaveShareBtn').addEventListener('click', () => saveRealizedSale(true));
+    }
 
     // Monthly 9–5 Exit Goal Input
     if (el('monthlyGoalInput')) {
@@ -4339,7 +4463,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.4\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.5\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -4679,7 +4803,7 @@ ${condLine}
         el('metroNoticeBanner').classList.toggle('hidden', isTC);
       }
       if (el('metroNoticeText') && !isTC) {
-        el('metroNoticeText').innerHTML = `<strong>${escapeHtml(mc.name)} Mode:</strong> Craigslist, FB Marketplace, EstateSales.net &amp; ${escapeHtml(mc.taxLabel)} are tuned to ${escapeHtml(mc.shortName)}. Live auction feed is Twin Cities + Shippable.`;
+        el('metroNoticeText').innerHTML = `<strong>${escapeHtml(mc.name)} Live Feed Active:</strong> 4-hr regional auctions, Catalog Gem X-Ray, ShopGoodwill, Craigslist &amp; ${escapeHtml(mc.taxLabel)} tuned to ${escapeHtml(mc.shortName)}.`;
       }
       if (el('metroZoneRow')) {
         el('metroZoneRow').classList.toggle('hidden', !isTC);
@@ -4718,11 +4842,15 @@ ${condLine}
       activeMetro = key;
       if (key !== 'twincities') activeZone = 'all';
       try { localStorage.setItem(METRO_KEY, key); } catch (e) {}
+      if (sbClient && cloudUser) {
+        sbClient.from('profiles').update({ metro: key }).eq('id', cloudUser.id).then(() => {});
+      }
       syncMetroUI();
       calcAuction();
       calcThrift();
       renderLocalLaunchers();
       renderDealList();
+      syncLiveFeed(false);
       const mc = currentMetroConfig();
       showToast(`Metro → ${mc.name} (${st3Exempt ? 'ST3 0%' : mc.taxLabel})`);
     }
@@ -4874,6 +5002,7 @@ ${condLine}
             : '1-click cancel anytime via Stripe Customer Portal. Configure keys in <code>sunflip-config.js</code>.');
       }
       if (typeof syncPreviewModeUI === 'function') syncPreviewModeUI();
+      if (typeof syncBoloPushUI === 'function') syncBoloPushUI();
     }
 
     function loadSupabaseSdk() {
@@ -4903,6 +5032,17 @@ ${condLine}
           .eq('id', cloudUser.id)
           .single();
         cloudPlan = data && data.plan === 'pro' ? 'pro' : 'free';
+        if (data && data.metro && METRO_CONFIGS[data.metro]) {
+          let hasLocalMetro = false;
+          try { hasLocalMetro = Boolean(localStorage.getItem(METRO_KEY)); } catch (e) {}
+          if (!hasLocalMetro && data.metro !== activeMetro) {
+            activeMetro = data.metro;
+            syncMetroUI();
+            renderLocalLaunchers();
+          } else if (hasLocalMetro && data.metro !== activeMetro) {
+            sbClient.from('profiles').update({ metro: activeMetro }).eq('id', cloudUser.id).then(() => {});
+          }
+        }
       } catch (e) {
         cloudPlan = 'free';
       }
@@ -4910,13 +5050,14 @@ ${condLine}
       renderDealList();
     }
 
-    async function fetchSupabaseProFeed() {
+    async function fetchSupabaseProFeed(metroKey) {
       if (!sbClient || !cloudUser || cloudPlan !== 'pro') return null;
+      const targetMetro = METRO_CONFIGS[metroKey] ? metroKey : (activeMetro || 'twincities');
       try {
         const { data, error } = await sbClient
           .from('feeds')
           .select('payload')
-          .eq('id', 'twincities_pro')
+          .eq('id', `${targetMetro}_pro`)
           .single();
         if (!error && data && data.payload && Array.isArray(data.payload.deals)) {
           return data.payload;
@@ -4931,7 +5072,7 @@ ${condLine}
       try {
         const { data, error } = await sbClient
           .from('user_state')
-          .select('deals, expenses, bolos, monthly_goal, float_cap, updated_at')
+          .select('deals, expenses, bolos, monthly_goal, float_cap, alert_ntfy_topic, alert_enabled, updated_at')
           .eq('user_id', cloudUser.id)
           .maybeSingle();
         if (error) throw error;
@@ -4962,6 +5103,16 @@ ${condLine}
           if (Number(data.monthly_goal) >= 100) {
             try { localStorage.setItem(GOAL_KEY, String(Math.round(Number(data.monthly_goal)))); } catch (e) {}
           }
+          if (typeof loadBoloPushPrefs === 'function' && typeof saveBoloPushPrefs === 'function') {
+            const localPush = loadBoloPushPrefs();
+            if (data.alert_ntfy_topic || typeof data.alert_enabled === 'boolean') {
+              saveBoloPushPrefs({
+                topic: data.alert_ntfy_topic || localPush.topic || '',
+                enabled: typeof data.alert_enabled === 'boolean' ? data.alert_enabled : localPush.enabled,
+                browserEnabled: localPush.browserEnabled
+              }, false);
+            }
+          }
           renderBoloChips();
           renderExpenses();
           renderDealList();
@@ -4984,6 +5135,7 @@ ${condLine}
       try {
         // Only sync user-touched or non-catalog-default items + full expenses/bolos to keep payload lean
         const userDeals = deals.filter((d) => d && (d.status !== 'Watching' || d.sku || Number(d.resale) > 0 || d.note)).slice(0, 300);
+        const pushPrefs = typeof loadBoloPushPrefs === 'function' ? loadBoloPushPrefs() : { topic: '', enabled: false };
         const { error } = await sbClient
           .from('user_state')
           .upsert({
@@ -4993,6 +5145,8 @@ ${condLine}
             bolos: loadBolos(),
             monthly_goal: loadMonthlyGoal(),
             float_cap: loadFloatCap(),
+            alert_ntfy_topic: pushPrefs.topic || null,
+            alert_enabled: Boolean(pushPrefs.enabled),
             updated_at: new Date().toISOString()
           });
         if (error) throw error;
@@ -5306,10 +5460,573 @@ ${condLine}
     if (el('stripeAnnualBtn')) el('stripeAnnualBtn').addEventListener('click', () => openStripeCheckout('annual'));
     if (el('manageSubBtn')) el('manageSubBtn').addEventListener('click', openStripePortal);
 
+    // =========================================================================
+    // SunFlip v5.5 — Per-User Pro BOLO Push Alerts & Share Flip Win Card Engine
+    // =========================================================================
+    const BOLO_PUSH_KEY = 'tc_flip_scout_bolo_push_v1';
+
+    function generateSecretBoloTopic() {
+      const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
+      let suffix = '';
+      const arr = new Uint8Array(8);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < arr.length; i++) suffix += alphabet[arr[i] % alphabet.length];
+      } else {
+        for (let i = 0; i < 8; i++) suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return `sunflip-bolo-${suffix}`;
+    }
+
+    function loadBoloPushPrefs() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(BOLO_PUSH_KEY) || '{}');
+        return {
+          topic: typeof raw.topic === 'string' ? raw.topic.trim() : '',
+          enabled: Boolean(raw.enabled),
+          browserEnabled: Boolean(raw.browserEnabled)
+        };
+      } catch (e) {
+        return { topic: '', enabled: false, browserEnabled: false };
+      }
+    }
+
+    function saveBoloPushPrefs(next, pushCloud = true) {
+      const clean = {
+        topic: String(next.topic || '').trim().replace(/[^A-Za-z0-9_-]/g, ''),
+        enabled: Boolean(next.enabled),
+        browserEnabled: Boolean(next.browserEnabled)
+      };
+      try { localStorage.setItem(BOLO_PUSH_KEY, JSON.stringify(clean)); } catch (e) {}
+      syncBoloPushUI();
+      if (pushCloud && typeof scheduleCloudPush === 'function') scheduleCloudPush();
+      return clean;
+    }
+
+    function syncBoloPushUI() {
+      const prefs = loadBoloPushPrefs();
+      const pro = isEffectivePro();
+      const btn = el('boloPushToggleBtn');
+      if (btn) {
+        const activeOn = pro && (prefs.enabled || prefs.browserEnabled);
+        btn.className = activeOn
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap';
+        btn.textContent = activeOn ? '🔔 Alerts On ✓' : (pro ? '🔔 Alerts' : '🔔 Alerts (Pro)');
+      }
+      if (el('boloPushEnableCheck')) el('boloPushEnableCheck').checked = Boolean(prefs.enabled);
+      if (el('boloPushTopicInput') && document.activeElement !== el('boloPushTopicInput')) {
+        el('boloPushTopicInput').value = prefs.topic || '';
+      }
+      if (el('boloPushStatusPill')) {
+        const liveCloud = pro && prefs.enabled && prefs.topic.length >= 6;
+        el('boloPushStatusPill').textContent = liveCloud
+          ? '24/7 Cloud Push Active ✓'
+          : (prefs.browserEnabled ? 'Browser Alerts On' : 'Paused');
+        el('boloPushStatusPill').className = liveCloud
+          ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-lime-700 text-white'
+          : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-950';
+      }
+      if (el('boloOpenNtfyLink')) {
+        const t = prefs.topic || 'sunflip-bolo-demo';
+        el('boloOpenNtfyLink').href = `https://ntfy.sh/${encodeURIComponent(t)}`;
+      }
+      if (el('boloBrowserPermBtn')) {
+        const supported = typeof Notification !== 'undefined';
+        const granted = supported && Notification.permission === 'granted' && prefs.browserEnabled;
+        el('boloBrowserPermBtn').textContent = !supported
+          ? 'Browser Alerts N/A'
+          : (granted ? 'Browser Ping On ✓' : 'Enable Browser Ping');
+        el('boloBrowserPermBtn').className = granted
+          ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition whitespace-nowrap'
+          : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap';
+      }
+    }
+
+    function maybeFireBrowserBoloNotification(hits) {
+      if (!Array.isArray(hits) || !hits.length) return;
+      const prefs = loadBoloPushPrefs();
+      if (!prefs.browserEnabled || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      try {
+        const first = hits[0];
+        const title = hits.length === 1
+          ? `SunFlip BOLO Drop: ${first.bolo.toUpperCase()}`
+          : `SunFlip: ${hits.length} New BOLO Drops!`;
+        const body = hits.slice(0, 3).map((h) => `${h.title} (${h.price})`).join(' · ');
+        new Notification(title, { body, icon: './icon-192.png' });
+      } catch (e) {}
+    }
+
+    if (el('boloPushToggleBtn')) {
+      el('boloPushToggleBtn').addEventListener('click', () => {
+        if (!isEffectivePro()) {
+          openProModal();
+          showToast('Unlock SunFlip Pro for 24/7 Android & iPhone BOLO push alerts!');
+          return;
+        }
+        const drawer = el('boloPushDrawer');
+        if (!drawer) return;
+        const prefs = loadBoloPushPrefs();
+        if (!prefs.topic) {
+          prefs.topic = generateSecretBoloTopic();
+          saveBoloPushPrefs(prefs);
+        }
+        drawer.classList.toggle('hidden');
+        syncBoloPushUI();
+      });
+    }
+    if (el('boloGenTopicBtn')) {
+      el('boloGenTopicBtn').addEventListener('click', () => {
+        const prefs = loadBoloPushPrefs();
+        prefs.topic = generateSecretBoloTopic();
+        saveBoloPushPrefs(prefs);
+        showToast('Generated new private ntfy topic');
+      });
+    }
+    if (el('boloCopyTopicBtn')) {
+      el('boloCopyTopicBtn').addEventListener('click', async () => {
+        const prefs = loadBoloPushPrefs();
+        if (!prefs.topic) {
+          prefs.topic = generateSecretBoloTopic();
+          saveBoloPushPrefs(prefs);
+        }
+        try {
+          await navigator.clipboard.writeText(prefs.topic);
+          showToast(`Copied topic: ${prefs.topic}`);
+        } catch (e) {
+          if (el('boloPushTopicInput')) {
+            el('boloPushTopicInput').select();
+            showToast('Topic selected — copy & paste into ntfy app');
+          }
+        }
+      });
+    }
+    if (el('boloPushTopicInput')) {
+      el('boloPushTopicInput').addEventListener('change', () => {
+        const prefs = loadBoloPushPrefs();
+        prefs.topic = (el('boloPushTopicInput').value || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
+        if (!prefs.topic) prefs.topic = generateSecretBoloTopic();
+        saveBoloPushPrefs(prefs);
+        showToast('Saved BOLO push topic');
+      });
+    }
+    if (el('boloPushEnableCheck')) {
+      el('boloPushEnableCheck').addEventListener('change', () => {
+        const prefs = loadBoloPushPrefs();
+        if (!prefs.topic) prefs.topic = generateSecretBoloTopic();
+        prefs.enabled = Boolean(el('boloPushEnableCheck').checked);
+        saveBoloPushPrefs(prefs);
+        showToast(prefs.enabled ? '24/7 Cloud BOLO push enabled!' : 'Cloud BOLO push paused');
+      });
+    }
+    if (el('boloTestPushBtn')) {
+      el('boloTestPushBtn').addEventListener('click', async () => {
+        const prefs = loadBoloPushPrefs();
+        if (!prefs.topic || prefs.topic.length < 6) {
+          prefs.topic = generateSecretBoloTopic();
+          saveBoloPushPrefs(prefs);
+        }
+        const bolos = loadBolos();
+        const sample = bolos.length ? bolos.slice(0, 3).join(', ') : 'Fluke, Sonos, Milwaukee';
+        const mc = currentMetroConfig();
+        try {
+          el('boloTestPushBtn').disabled = true;
+          const res = await fetch(`https://ntfy.sh/${encodeURIComponent(prefs.topic)}`, {
+            method: 'POST',
+            headers: {
+              'Title': `SunFlip BOLO Radar Live (${mc.shortName})`,
+              'Priority': 'high',
+              'Tags': 'sunflower,moneybag'
+            },
+            body: `Test push connected! Watching [${sample}] across ${mc.name} 4-hr sweeps & Catalog Gem X-Ray.`
+          });
+          if (!res.ok) throw new Error('ntfy HTTP ' + res.status);
+          showToast('Test push sent! Check your ntfy app 🔔');
+        } catch (e) {
+          showToast('Could not reach ntfy.sh — check network');
+        } finally {
+          el('boloTestPushBtn').disabled = false;
+        }
+      });
+    }
+    if (el('boloBrowserPermBtn')) {
+      el('boloBrowserPermBtn').addEventListener('click', async () => {
+        if (typeof Notification === 'undefined') {
+          showToast('Use the ntfy topic above for phone push on this browser');
+          return;
+        }
+        const prefs = loadBoloPushPrefs();
+        if (Notification.permission === 'granted') {
+          prefs.browserEnabled = !prefs.browserEnabled;
+          saveBoloPushPrefs(prefs, false);
+          showToast(prefs.browserEnabled ? 'Browser BOLO ping enabled!' : 'Browser BOLO ping paused');
+          return;
+        }
+        try {
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            prefs.browserEnabled = true;
+            saveBoloPushPrefs(prefs, false);
+            new Notification('SunFlip BOLO Alerts Active', {
+              body: 'You will get a ping whenever a live sync spots your BOLO brands.',
+              icon: './icon-192.png'
+            });
+            showToast('Browser BOLO notifications enabled!');
+          } else {
+            showToast('Permission blocked — use the ntfy app topic for instant push');
+          }
+        } catch (e) {
+          showToast('Use the ntfy app topic above on mobile');
+        }
+      });
+    }
+
+    // Viral 1080×1080 "Share Flip Win Card" PNG Generator
+    let activeWinCardItem = null;
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return ['Verified Flip Win'];
+      const lines = [];
+      let current = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const test = current + ' ' + words[i];
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          lines.push(current);
+          current = words[i];
+          if (lines.length >= maxLines - 1) {
+            for (let j = i + 1; j < words.length; j++) {
+              const nextTry = current + ' ' + words[j];
+              if (ctx.measureText(nextTry + '…').width <= maxWidth) current = nextTry;
+              else { current += '…'; break; }
+            }
+            break;
+          }
+        }
+      }
+      lines.push(current);
+      return lines.slice(0, maxLines);
+    }
+
+    function getDefaultAnonymizedHeadline(item) {
+      if (!item) return 'Verified Auction Flip';
+      const plat = item.platform || 'Local Auction';
+      return `${plat} Honey-Hole Flip`;
+    }
+
+    function drawWinCardCanvas() {
+      const canvas = el('winCardCanvas');
+      if (!canvas || !activeWinCardItem) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const H = 1080;
+      const d = activeWinCardItem;
+      const m = dealMetrics(d);
+      const hideExact = el('winCardHideTitleCheck') && el('winCardHideTitleCheck').checked;
+      const customHeadline = el('winCardHeadlineInput') ? (el('winCardHeadlineInput').value || '').trim() : '';
+      const displayTitle = hideExact
+        ? (customHeadline || getDefaultAnonymizedHeadline(d))
+        : (customHeadline || d.name || 'Verified Flip Win');
+
+      // 1. Deep roasted espresso backdrop
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#181008');
+      bgGrad.addColorStop(0.5, '#25180D');
+      bgGrad.addColorStop(1, '#160E07');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Warm golden radial aura + subtle sage bottom glow
+      const goldAura = ctx.createRadialGradient(W * 0.5, H * 0.34, 40, W * 0.5, H * 0.34, 580);
+      goldAura.addColorStop(0, 'rgba(251, 191, 36, 0.24)');
+      goldAura.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = goldAura;
+      ctx.fillRect(0, 0, W, H);
+
+      const sageAura = ctx.createRadialGradient(W * 0.82, H * 0.85, 30, W * 0.82, H * 0.85, 420);
+      sageAura.addColorStop(0, 'rgba(132, 204, 22, 0.16)');
+      sageAura.addColorStop(1, 'rgba(132, 204, 22, 0)');
+      ctx.fillStyle = sageAura;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Golden-angle Fibonacci sunflower-seed spiral (137.508 deg)
+      const goldenAngle = 137.507764 * (Math.PI / 180);
+      ctx.save();
+      ctx.translate(W / 2, H * 0.48);
+      for (let i = 14; i < 230; i++) {
+        const r = 34 * Math.sqrt(i);
+        const theta = i * goldenAngle;
+        const sx = r * Math.cos(theta);
+        const sy = r * Math.sin(theta);
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(theta + Math.PI / 2);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 7.5, 13, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.11)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // 3. Outer & inner gold border frame
+      roundRectPath(ctx, 36, 36, W - 72, H - 72, 42);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      roundRectPath(ctx, 50, 50, W - 100, H - 100, 34);
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.16)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // 4. Top Brand Row: 3C Sunflower $ Emblem + SUNFLIP + VERIFIED WIN Pill
+      ctx.save();
+      ctx.translate(116, 118);
+      for (let p = 0; p < 12; p++) {
+        ctx.save();
+        ctx.rotate((p * Math.PI) / 6);
+        ctx.beginPath();
+        ctx.ellipse(0, -30, 8.5, 15, 0, 0, Math.PI * 2);
+        ctx.fillStyle = p % 2 === 0 ? '#FBBF24' : '#F59E0B';
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#1E140B';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#FDE68A';
+      ctx.stroke();
+      ctx.fillStyle = '#FBBF24';
+      ctx.font = '800 26px "Space Grotesk", Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('$', 0, 1);
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#FFFDF7';
+      ctx.font = '700 44px "Space Grotesk", Inter, system-ui, sans-serif';
+      ctx.fillText('SunFlip', 170, 126);
+
+      ctx.fillStyle = 'rgba(253, 230, 138, 0.8)';
+      ctx.font = '600 20px Inter, system-ui, sans-serif';
+      const mc = METRO_CONFIGS[d.metro || activeMetro] || currentMetroConfig();
+      ctx.fillText(`Auction X-Ray · ${mc.name}`, 172, 156);
+
+      // Right top badge
+      roundRectPath(ctx, W - 344, 86, 260, 56, 28);
+      ctx.fillStyle = '#FBBF24';
+      ctx.fill();
+      ctx.fillStyle = '#1E140B';
+      ctx.font = '800 21px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('VERIFIED FLIP WIN', W - 214, 122);
+
+      // 5. Main Ivory/Espresso Trophy Card
+      roundRectPath(ctx, 84, 206, W - 168, 690, 36);
+      ctx.fillStyle = 'rgba(255, 253, 245, 0.96)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+      ctx.stroke();
+
+      // Source -> Channel pill
+      const channelTxt = `${d.platform || 'Local Source'}  →  ${d.soldChannel || 'eBay'}${d.soldAt ? '  ·  ' + d.soldAt : ''}`;
+      ctx.font = '700 22px Inter, system-ui, sans-serif';
+      const pillW = Math.min(W - 240, Math.max(300, ctx.measureText(channelTxt).width + 52));
+      roundRectPath(ctx, 130, 248, pillW, 46, 23);
+      ctx.fillStyle = '#261A10';
+      ctx.fill();
+      ctx.fillStyle = '#FDE68A';
+      ctx.textAlign = 'left';
+      ctx.fillText(channelTxt, 156, 279);
+
+      // Item Headline (1–2 lines)
+      ctx.fillStyle = '#261A10';
+      ctx.font = '700 44px "Space Grotesk", Inter, system-ui, sans-serif';
+      const titleLines = wrapCanvasLines(ctx, displayTitle, W - 260, 2);
+      titleLines.forEach((line, idx) => {
+        ctx.fillText(line, 130, 356 + idx * 54);
+      });
+
+      // Giant Realized Net Profit Box
+      const netBoxY = titleLines.length > 1 ? 446 : 418;
+      roundRectPath(ctx, 126, netBoxY, W - 252, 230, 28);
+      const netPositive = m.net >= 0;
+      ctx.fillStyle = netPositive ? '#F7FEE7' : '#FFF1F2';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = netPositive ? '#84CC16' : '#FB7185';
+      ctx.stroke();
+
+      ctx.fillStyle = '#57534E';
+      ctx.font = '800 21px Inter, system-ui, sans-serif';
+      ctx.fillText('REALIZED NET PROFIT (AFTER FEES, TAX & SHIPPING)', 162, netBoxY + 46);
+
+      const netSign = m.net >= 0 ? '+' : '-';
+      const netDisplay = `${netSign}$${Math.abs(m.net).toFixed(2)}`;
+      ctx.fillStyle = netPositive ? '#3F6212' : '#BE123C';
+      ctx.font = '700 104px "Space Grotesk", Inter, system-ui, sans-serif';
+      ctx.fillText(netDisplay, 158, netBoxY + 158);
+
+      // ROI Pill inside Net Profit Box
+      const roiVal = m.roi >= 999 ? '999%+' : `${m.roi >= 0 ? '+' : ''}${m.roi.toFixed(0)}%`;
+      const roiText = `${roiVal} ROI`;
+      ctx.font = '800 28px "Space Grotesk", Inter, system-ui, sans-serif';
+      const roiW = Math.max(180, ctx.measureText(roiText).width + 52);
+      roundRectPath(ctx, W - 162 - roiW, netBoxY + 96, roiW, 66, 33);
+      ctx.fillStyle = '#261A10';
+      ctx.fill();
+      ctx.fillStyle = '#FBBF24';
+      ctx.textAlign = 'center';
+      ctx.fillText(roiText, W - 162 - roiW / 2, netBoxY + 139);
+
+      // 3-Column Metrics Strip (All-In Cost | Sold Price | Fees & Ship)
+      const stripY = netBoxY + 262;
+      const colW = (W - 252 - 32) / 3;
+      const feesAndShip = (Number(m.sellFee) || 0) + (Number(m.outbound) || 0);
+      const cols = [
+        { label: 'ALL-IN COST', val: fmt(m.landed), color: '#261A10' },
+        { label: 'SOLD FOR', val: fmt(m.soldPrice || d.resale || 0), color: '#3F6212' },
+        { label: 'FEES & SHIP', val: fmt(feesAndShip), color: '#78716C' }
+      ];
+      cols.forEach((c, idx) => {
+        const cx = 126 + idx * (colW + 16);
+        roundRectPath(ctx, cx, stripY, colW, 128, 22);
+        ctx.fillStyle = '#FEF3C7';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.32)';
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#78350F';
+        ctx.font = '800 18px Inter, system-ui, sans-serif';
+        ctx.fillText(c.label, cx + 24, stripY + 40);
+
+        ctx.fillStyle = c.color;
+        ctx.font = '700 40px "Space Grotesk", Inter, system-ui, sans-serif';
+        ctx.fillText(c.val, cx + 24, stripY + 96);
+      });
+
+      // 6. Footer Bar
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FBBF24';
+      ctx.font = '700 28px "Space Grotesk", Inter, system-ui, sans-serif';
+      ctx.fillText('SunFlip · Auction X-Ray & Reseller OS', 90, 962);
+
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.78)';
+      ctx.font = '500 21px Inter, system-ui, sans-serif';
+      ctx.fillText('4-Hr Surplus & Catalog Gem X-Ray  ·  1-Tap Clean eBay Sold Comps', 90, 998);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '700 24px "Space Grotesk", Inter, system-ui, sans-serif';
+      ctx.fillText('sunflip.app', W - 90, 982);
+    }
+
+    function openWinCardModal(item) {
+      if (!item) return;
+      activeWinCardItem = item;
+      if (el('winCardHideTitleCheck')) el('winCardHideTitleCheck').checked = false;
+      if (el('winCardHeadlineInput')) el('winCardHeadlineInput').value = '';
+      if (el('winCardModal')) el('winCardModal').classList.remove('hidden');
+      drawWinCardCanvas();
+    }
+
+    function closeWinCardModal() {
+      if (el('winCardModal')) el('winCardModal').classList.add('hidden');
+      activeWinCardItem = null;
+    }
+
+    if (el('winCardCloseX')) el('winCardCloseX').addEventListener('click', closeWinCardModal);
+    if (el('winCardCloseBtn')) el('winCardCloseBtn').addEventListener('click', closeWinCardModal);
+    if (el('winCardModal')) {
+      el('winCardModal').addEventListener('click', (e) => {
+        if (e.target === el('winCardModal')) closeWinCardModal();
+      });
+    }
+    if (el('winCardHideTitleCheck')) {
+      el('winCardHideTitleCheck').addEventListener('change', () => {
+        if (el('winCardHeadlineInput') && el('winCardHideTitleCheck').checked && !el('winCardHeadlineInput').value.trim()) {
+          el('winCardHeadlineInput').placeholder = getDefaultAnonymizedHeadline(activeWinCardItem);
+        } else if (el('winCardHeadlineInput')) {
+          el('winCardHeadlineInput').placeholder = 'Optional custom headline (e.g. Estate Audio Score)';
+        }
+        drawWinCardCanvas();
+      });
+    }
+    if (el('winCardHeadlineInput')) {
+      el('winCardHeadlineInput').addEventListener('input', drawWinCardCanvas);
+    }
+    if (el('winCardDownloadBtn')) {
+      el('winCardDownloadBtn').addEventListener('click', () => {
+        const canvas = el('winCardCanvas');
+        if (!canvas || !activeWinCardItem) return;
+        drawWinCardCanvas();
+        const slug = String(activeWinCardItem.id || 'flip').toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+        const link = document.createElement('a');
+        link.download = `sunflip-win-${slug}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('Downloaded 1080×1080 Win Card PNG!');
+      });
+    }
+    if (el('winCardShareBtn')) {
+      el('winCardShareBtn').addEventListener('click', () => {
+        const canvas = el('winCardCanvas');
+        if (!canvas || !activeWinCardItem) return;
+        drawWinCardCanvas();
+        const m = dealMetrics(activeWinCardItem);
+        const caption = `Locked in +$${Math.max(0, m.net).toFixed(0)} net (${m.roi.toFixed(0)}% ROI) with SunFlip Auction X-Ray 🌻💰 https://tiziano-devo.github.io/Tc-flip/`;
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], 'sunflip-win.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: 'SunFlip Realized Flip Win',
+                text: caption,
+                files: [file]
+              });
+              showToast('Shared Flip Win Card!');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          // Desktop / non-file-share fallback: download PNG + copy caption
+          if (el('winCardDownloadBtn')) el('winCardDownloadBtn').click();
+          try { await navigator.clipboard.writeText(caption); } catch (e) {}
+        }, 'image/png');
+      });
+    }
+
     // Init
     loadDeals();
     loadExpenses();
     syncMetroUI();
+    syncBoloPushUI();
     updateSearchLinks();
     calcAuction();
     calcThrift();
