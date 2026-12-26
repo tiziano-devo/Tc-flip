@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-26 08:34 UTC",
+  "updated_at": "2026-12-26 12:33 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 5,
@@ -423,16 +423,16 @@
       "deadline": "2026-12-26 19:13",
       "deadlineLabel": "Dec 26 \u00b7 7:13 PM CST",
       "closingToday": true,
-      "bid": 14.99,
-      "maxBid": 18.74,
+      "bid": 16.0,
+      "maxBid": 20.0,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 32.98,
+      "resale": 35.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'seiko' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'seiko' (2 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288300486"
     },
     {
@@ -494,7 +494,7 @@
         {
           "lot": "62",
           "name": "32\" Craftsman Snowblower with Snow Shield",
-          "bid": 185.0,
+          "bid": 190.0,
           "tag": "power tool",
           "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27388990"
         }
