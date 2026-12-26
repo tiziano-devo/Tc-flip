@@ -1,6 +1,6 @@
 {
   "tier": "pro",
-  "updated_at": "2026-12-26 04:17 UTC",
+  "updated_at": "2026-12-26 04:37 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 5,
@@ -60,6 +60,11 @@
       "reason": "1 active MN lot in today's feed"
     },
     {
+      "q": "starlink",
+      "tag": "live",
+      "reason": "Google Trends US tech/gear spike"
+    },
+    {
       "q": "hp toner",
       "tag": "core",
       "reason": "Evergreen high-margin flip"
@@ -91,11 +96,6 @@
     },
     {
       "q": "garmin watch",
-      "tag": "seasonal",
-      "reason": "Dec Twin Cities seasonal pick"
-    },
-    {
-      "q": "oscilloscope",
       "tag": "seasonal",
       "reason": "Dec Twin Cities seasonal pick"
     }
