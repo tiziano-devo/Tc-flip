@@ -1,6 +1,6 @@
 {
   "tier": "pro",
-  "updated_at": "2026-12-26 04:37 UTC",
+  "updated_at": "2026-12-26 08:34 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 5,
@@ -60,11 +60,6 @@
       "reason": "1 active MN lot in today's feed"
     },
     {
-      "q": "starlink",
-      "tag": "live",
-      "reason": "Google Trends US tech/gear spike"
-    },
-    {
       "q": "hp toner",
       "tag": "core",
       "reason": "Evergreen high-margin flip"
@@ -96,6 +91,11 @@
     },
     {
       "q": "garmin watch",
+      "tag": "seasonal",
+      "reason": "Dec Twin Cities seasonal pick"
+    },
+    {
+      "q": "oscilloscope",
       "tag": "seasonal",
       "reason": "Dec Twin Cities seasonal pick"
     }
@@ -199,16 +199,16 @@
       "deadline": "2027-01-02 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 900.0,
-      "maxBid": 1125.0,
+      "bid": 1200.0,
+      "maxBid": 1500.0,
       "bp": 12.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 1800.0,
+      "resale": 2400.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (7 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "note": "Auto-fetched from GovDeals (9 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/parrot-anafi-usa-thermal-drone-minnesota-govdeals-213-23705"
     },
     {
@@ -265,16 +265,16 @@
       "deadline": "2026-12-28 21:17",
       "deadlineLabel": "Dec 28 \u00b7 9:17 PM CST",
       "closingToday": false,
-      "bid": 131.0,
-      "maxBid": 163.75,
+      "bid": 141.0,
+      "maxBid": 176.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 288.2,
+      "resale": 310.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'sonos' (12 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'sonos' (14 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288308662"
     },
     {
@@ -352,7 +352,7 @@
       "location": "Brooklyn Park, MN (Local Pickup)",
       "deadline": "2026-12-26 19:00",
       "deadlineLabel": "Dec 26 \u00b7 7:00 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 5.99,
       "maxBid": 7.49,
       "bp": 0.0,
@@ -374,7 +374,7 @@
       "location": "Brooklyn Park, MN (Local Pickup)",
       "deadline": "2026-12-26 21:13",
       "deadlineLabel": "Dec 26 \u00b7 9:13 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 7.99,
       "maxBid": 9.99,
       "bp": 0.0,
@@ -440,17 +440,17 @@
       "location": "Brooklyn Park, MN (Local Pickup)",
       "deadline": "2026-12-26 19:12",
       "deadlineLabel": "Dec 26 \u00b7 7:12 PM CST",
-      "closingToday": false,
-      "bid": 14.99,
-      "maxBid": 18.74,
+      "closingToday": true,
+      "bid": 18.5,
+      "maxBid": 23.12,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 32.98,
+      "resale": 40.7,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "GESMN match 'seiko' (1 bid, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
+      "note": "GESMN match 'seiko' (3 bids, $2.99 handling, appt pickup) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288300157"
     },
     {
@@ -462,7 +462,7 @@
       "location": "Brooklyn Park, MN (Local Pickup)",
       "deadline": "2026-12-26 19:13",
       "deadlineLabel": "Dec 26 \u00b7 7:13 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 14.99,
       "maxBid": 18.74,
       "bp": 0.0,
