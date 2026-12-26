@@ -198,25 +198,25 @@ class TestScraperDomainRules(unittest.TestCase):
 
     def test_evaluate_source_health(self):
         ok = scraper.evaluate_source_health(
-            {"K-BID": 9, "ShopGoodwill MN": 10, "GovDeals": 5},
-            {"K-BID": 8, "ShopGoodwill MN": 10, "GovDeals": 4},
+            {"ShopGoodwill MN": 10, "Bid-2-Buy": 5, "AuctionMasters": 4, "GovDeals": 5},
+            {"ShopGoodwill MN": 10, "Bid-2-Buy": 5, "AuctionMasters": 4, "GovDeals": 4},
         )
         self.assertEqual(ok["status"], "ok")
         self.assertEqual(ok["dead_sources"], [])
 
         core_dead = scraper.evaluate_source_health(
-            {"K-BID": 0, "ShopGoodwill MN": 10},
-            {"K-BID": 8, "ShopGoodwill MN": 10},
+            {"ShopGoodwill MN": 10, "Bid-2-Buy": 0, "AuctionMasters": 4},
+            {"ShopGoodwill MN": 10, "Bid-2-Buy": 5, "AuctionMasters": 4},
         )
         self.assertEqual(core_dead["status"], "degraded")
-        self.assertIn("K-BID", core_dead["dead_sources"])
+        self.assertIn("Bid-2-Buy", core_dead["dead_sources"])
 
         prev_dead = scraper.evaluate_source_health(
-            {"K-BID": 6, "ShopGoodwill MN": 10, "AuctionMasters": 0},
-            {"K-BID": 6, "ShopGoodwill MN": 10, "AuctionMasters": 3},
+            {"ShopGoodwill MN": 10, "Bid-2-Buy": 5, "AuctionMasters": 4, "Do-Bid MN": 0},
+            {"ShopGoodwill MN": 10, "Bid-2-Buy": 5, "AuctionMasters": 4, "Do-Bid MN": 3},
         )
         self.assertEqual(prev_dead["status"], "degraded")
-        self.assertIn("AuctionMasters", prev_dead["dead_sources"])
+        self.assertIn("Do-Bid MN", prev_dead["dead_sources"])
 
     def test_build_free_tier_payload(self):
         full = {

@@ -770,11 +770,15 @@ def scan_bidwrangler_catalog_gems(
     auction_url: str, max_pages: int = 2, max_gems: int = 6
 ) -> List[Dict]:
     """Fetch public BidWrangler catalog items JSON (robots.txt allowed) and extract top gems."""
-    m = re.match(r"^https?://(?:www\.)?([^/]+)/auctions/detail/bw(\d+)", str(auction_url or ""), re.I)
+    m = re.match(
+        r"^https?://(?:www\.)?([^/]+)/(?:auctions/detail/bw|ui/auctions/)(\d+)",
+        str(auction_url or ""),
+        re.I,
+    )
     if not m:
         return []
     domain, auction_id = m.group(1).lower(), m.group(2)
-    bid_host = domain if domain.startswith("bid.") else f"bid.{domain}"
+    bid_host = domain if (domain.startswith("bid.") or domain.endswith(".bidwrangler.com")) else f"bid.{domain}"
     found: List[Dict] = []
     seen_urls: Set[str] = set()
     for page in range(1, max_pages + 1):
@@ -799,6 +803,105 @@ def scan_bidwrangler_catalog_gems(
         if page * 150 >= total:
             break
     return found
+
+
+def fetch_bidwrangler_api_auctions(
+    bid_host: str,
+    platform: str,
+    default_bp: float,
+    now_utc: datetime,
+    limit: int = 6,
+) -> List[Dict]:
+    """Fetch active MN auctions from a BidWrangler host's public /api/auctions endpoint (robots.txt allowed)."""
+    items: List[Dict] = []
+    api_url = f"https://{bid_host}/api/auctions"
+    try:
+        resp = polite_get(api_url, timeout=20)
+        if resp is None:
+            return items
+        raw = resp.json()
+    except Exception as exc:
+        print(f"[warn] {platform} API fetch failed: {exc}")
+        return items
+
+    aucs = raw if isinstance(raw, list) else (raw.get("auctions") if isinstance(raw, dict) else [])
+    now_cst_naive = (now_utc - timedelta(hours=6)).replace(tzinfo=None)
+
+    for a in aucs or []:
+        if not isinstance(a, dict):
+            continue
+        if not a.get("active") or a.get("complete") or a.get("archived"):
+            continue
+        status = str(a.get("status") or "").lower()
+        if status and status not in ("accepting_bids", "open", "live"):
+            continue
+        pub_count = int(a.get("published_items_count") or a.get("items_count") or 0)
+        if pub_count <= 0:
+            continue
+
+        title = " ".join(html_lib.unescape(str(a.get("name") or "")).split())
+        if not title or len(title) < 6 or BULKY_KEYWORDS.search(title):
+            continue
+        if re.search(r"now accepting.*consignments|\*\*preview\*\*", title, re.I):
+            continue
+
+        loc_obj = a.get("location") if isinstance(a.get("location"), dict) else {}
+        state = str(loc_obj.get("state") or "").strip().upper()
+        city = str(loc_obj.get("city") or "").strip()
+        # Keep MN auctions (or auctions whose title/city is MN when state is omitted)
+        if state and state != "MN":
+            continue
+        if not state and not re.search(r"\bMN\b|Minnesota", title, re.I):
+            continue
+        loc_str = f"{city}, MN" if city else "Minnesota"
+
+        end_unix = a.get("scheduled_end_time_unix")
+        if end_unix:
+            try:
+                end_cst = datetime.fromtimestamp(int(end_unix), tz=timezone.utc) - timedelta(hours=6)
+                end_cst_naive = end_cst.replace(tzinfo=None)
+                if end_cst_naive < now_cst_naive:
+                    continue
+                deadline_str = end_cst_naive.strftime("%Y-%m-%d %H:%M")
+                deadline_label = end_cst_naive.strftime("%b %-d · %-I:%M %p CST")
+            except (TypeError, ValueError, OSError):
+                deadline_str = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
+                deadline_label = str(a.get("formatted_scheduled_end_time") or "Verify close on site")
+        else:
+            deadline_str = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
+            deadline_label = str(a.get("formatted_scheduled_end_time") or "Verify close on site")
+
+        aid = str(a.get("id") or "").strip()
+        if not aid:
+            continue
+        full_url = f"https://{bid_host}/ui/auctions/{aid}"
+        items.append({
+            "id": f"{re.sub(r'[^A-Z0-9]', '', platform.upper())[:4]}-{aid}",
+            "mode": "Auction",
+            "status": "Watching",
+            "isCatalog": True,
+            "name": title[:95],
+            "platform": platform,
+            "location": loc_str[:70],
+            "deadline": deadline_str,
+            "deadlineLabel": deadline_label,
+            "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+            "bid": 0.0,
+            "maxBid": 0.0,
+            "bp": default_bp,
+            "taxExempt": False,
+            "inbound": 0,
+            "resale": 0,
+            "sellFeePct": 13.25,
+            "outbound": 0,
+            "size": f"{pub_count} lots · local MN catalog",
+            "note": f"Open catalog ({pub_count} lots, {default_bp:.0f}% BP) to browse & price-check individual lots",
+            "url": full_url,
+        })
+        if len(items) >= limit:
+            break
+
+    return items
 
 
 def fetch_bidwrangler_auctions(
@@ -1065,7 +1168,7 @@ def load_existing_deal_ids(path: Path) -> Set[str]:
     return ids
 
 
-CORE_EXPECTED_SOURCES: Tuple[str, ...] = ("K-BID", "ShopGoodwill MN")
+CORE_EXPECTED_SOURCES: Tuple[str, ...] = ("ShopGoodwill MN", "Bid-2-Buy", "AuctionMasters")
 
 
 def evaluate_source_health(
@@ -1321,49 +1424,50 @@ def main() -> None:
     # 2. Goodwill-Easter Seals Minnesota (ShopGoodwill sellerId=106, Brooklyn Park pickup)
     auction_deals.extend(fetch_shopgoodwill_mn(now_utc, limit=10))
 
-    # 3. UMN ReUse Program (Minneapolis, via K-BID)
-    auction_deals.extend(
-        fetch_kbid_auctions(
-            "https://www.k-bid.com/auction/list?auctioneer=480286",
-            platform="UMN ReUse",
-            default_bp=10.0,
-            now_utc=now_utc,
-            limit=6,
-            twin_cities_only=False,
+    # 3 & 4. K-BID & UMN ReUse — capped to 1 polite sweep/day (max 6 auctions/day) during morning CST window;
+    # on all other sweeps (or if K-BID WAF returns 403), non-expired K-BID lots & gems are preserved below.
+    if now_utc.hour in (12, 13, 14, 15):
+        auction_deals.extend(
+            fetch_kbid_auctions(
+                "https://www.k-bid.com/auction/list?auctioneer=480286",
+                platform="UMN ReUse",
+                default_bp=10.0,
+                now_utc=now_utc,
+                limit=2,
+                twin_cities_only=False,
+            )
         )
-    )
+        auction_deals.extend(
+            fetch_kbid_auctions(
+                "https://www.k-bid.com/auction/list/minnesota",
+                platform="K-BID",
+                default_bp=10.0,
+                now_utc=now_utc,
+                limit=4,
+                twin_cities_only=True,
+            )
+        )
+    else:
+        print("[info] K-BID daily cap (6/day): skipping live K-BID sweep outside morning window; preserving active lots.")
 
-    # 4. K-BID Minnesota (Twin Cities metro auctions)
-    auction_deals.extend(
-        fetch_kbid_auctions(
-            "https://www.k-bid.com/auction/list/minnesota",
-            platform="K-BID",
-            default_bp=10.0,
-            now_utc=now_utc,
-            limit=10,
-            twin_cities_only=True,
+    # 5. Crawler-friendly MN commercial & estate auction houses (BidWrangler JSON API, robots.txt allowed)
+    bidwrangler_houses = [
+        ("bid.bid-2-buy.com", "Bid-2-Buy", 15.0, 6),
+        ("bid.auctionmasters.com", "AuctionMasters", 15.0, 5),
+        ("bid.do-bid.com", "Do-Bid MN", 10.0, 4),
+        ("bid.mnauction.com", "MNauction", 10.0, 3),
+        ("southernmnauctions.bidwrangler.com", "Southern MN Auctions", 14.0, 3),
+    ]
+    for bw_host, bw_platform, bw_bp, bw_limit in bidwrangler_houses:
+        auction_deals.extend(
+            fetch_bidwrangler_api_auctions(
+                bw_host,
+                platform=bw_platform,
+                default_bp=bw_bp,
+                now_utc=now_utc,
+                limit=bw_limit,
+            )
         )
-    )
-
-    # 5. Twin Cities commercial & estate auctioneers (BidWrangler)
-    auction_deals.extend(
-        fetch_bidwrangler_auctions(
-            "https://www.auctionmasters.com",
-            platform="AuctionMasters",
-            default_bp=15.0,
-            now_utc=now_utc,
-            limit=6,
-        )
-    )
-    auction_deals.extend(
-        fetch_bidwrangler_auctions(
-            "https://www.bid-2-buy.com",
-            platform="Bid-2-Buy",
-            default_bp=15.0,
-            now_utc=now_utc,
-            limit=6,
-        )
-    )
 
     # Deduplicate by URL across all auction sources
     deduped_auctions: List[Dict] = []
@@ -1376,7 +1480,7 @@ def main() -> None:
             seen_urls.add(u)
         deduped_auctions.append(d)
 
-    # Deep-scan K-BID, UMN ReUse, AuctionMasters & Bid-2-Buy catalogs for worth-chasing gems
+    # Deep-scan K-BID (max 1 page) & all 5 BidWrangler MN catalogs for worth-chasing gems
     total_gems = 0
     gem_titles: List[str] = []
     for d in deduped_auctions:
@@ -1385,8 +1489,8 @@ def main() -> None:
         u = str(d.get("url") or "")
         gems: List[Dict] = []
         if "k-bid.com/auction/" in u:
-            gems = scan_kbid_catalog_gems(u, max_pages=2, max_gems=6)
-        elif "/auctions/detail/bw" in u:
+            gems = scan_kbid_catalog_gems(u, max_pages=1, max_gems=6)
+        elif "/auctions/detail/bw" in u or "/ui/auctions/" in u:
             gems = scan_bidwrangler_catalog_gems(u, max_pages=2, max_gems=6)
         if gems:
             d["gems"] = gems
