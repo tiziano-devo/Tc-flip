@@ -35,7 +35,7 @@
     "operatingSystem": "Android, iOS, Web",
     "url": "https://sunflip.app/",
     "image": "https://sunflip.app/og-preview.png",
-    "description": "4-hour surplus & estate auction Catalog Gem X-Ray across Twin Cities, Chicago, Milwaukee, Des Moines & Duluth, 1-tap clean eBay Sold comps, Goodwill Bins cart splitting, and realized P&L tracking.",
+    "description": "Find hidden profitable items inside local estate and government auctions across Twin Cities, Chicago, Milwaukee, Des Moines & Duluth, check real eBay sold prices in one tap, divide thrift-store haul costs, and track net resale profit.",
     "offers": [
       { "@type": "Offer", "name": "SunFlip Free", "price": "0", "priceCurrency": "USD" },
       { "@type": "Offer", "name": "SunFlip Pro Monthly", "price": "15.00", "priceCurrency": "USD" }
@@ -323,7 +323,7 @@
         </div>
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
           <p class="font-bold text-amber-950">2. Check Real Sold Prices</p>
-          <p class="text-stone-600 mt-0.5 leading-snug">Tap <strong>Comp</strong> on any item to clean up messy auction titles, see what it actually sold for on eBay, and check how fast it sells.</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">Tap <strong>Check Price</strong> on any item to clean up messy auction titles, see what it actually sold for on eBay, and check buyer demand.</p>
         </div>
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
           <p class="font-bold text-amber-950">3. Know Your Take-Home Profit</p>
@@ -355,7 +355,7 @@
       </div>
     </section>
 
-    <!-- Quick Price Check, STR & Comps Lookup Card (always on Auction/Thrift, toggleable from any tab) -->
+    <!-- Quick Price Check & Buyer Demand Lookup Card (always on Auction/Thrift, toggleable from any tab) -->
     <section id="lookupCard" class="hidden glass-panel rounded-2xl p-4 mb-4 space-y-3">
       <div id="compTargetBanner" class="hidden flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-amber-100/80 border border-amber-300 text-[11px] text-amber-950">
         <span id="compTargetText" class="truncate font-semibold">Checking lot</span>
@@ -381,9 +381,9 @@
             <input id="itemNameInput" type="text" value="Lot of 10 NEW HP 508X LaserJet Toner" placeholder="e.g., Sonos Play 5 or Fluke 87V" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-slate-500">Clean query:</span>
+            <span class="text-[11px] text-slate-500">Clean search:</span>
             <span id="cleanQueryPill" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-950 border border-amber-200/80 text-[11px] font-medium truncate max-w-full">HP 508X LaserJet Toner</span>
-            <button id="trimQueryBtn" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Drop last word for broader eBay comps">Trim -1w</button>
+            <button id="trimQueryBtn" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Remove last word for a broader eBay search">Drop Last Word</button>
             <button id="clearPhotoBtn" type="button" class="hidden ml-auto text-[11px] font-medium text-rose-600 hover:underline">Remove photo</button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -393,7 +393,7 @@
             <a id="ebayActiveLink" href="https://www.ebay.com/sch/i.html?_nkw=HP+508X+LaserJet+Toner&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-400 text-amber-950 hover:bg-amber-300 transition">
               eBay Active ↗
             </a>
-            <a id="priceChartLink" href="https://www.pricecharting.com/search-products?q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-100/80 text-amber-950 border border-amber-200 hover:bg-amber-100 transition">
+            <a id="priceChartLink" href="https://www.pricecharting.com/search-products?q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-100/80 text-amber-950 border border-amber-300 hover:bg-amber-100 transition">
               PriceCharting ↗
             </a>
             <a id="googleShopLink" href="https://www.google.com/search?tbm=shop&q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
@@ -403,17 +403,18 @@
         </div>
       </div>
 
-      <!-- Sold Comps Median + Sell-Through Rate (STR) Calculator -->
+      <!-- Sold Price Median + Buyer Demand (Sold vs For Sale) Calculator -->
       <div class="pt-2.5 border-t border-slate-100 space-y-2">
         <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-          <input id="compsInput" type="text" placeholder="Sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
+          <input id="compsInput" type="text" placeholder="Type recent sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
           <div class="flex items-center gap-1.5">
-            <input id="strSoldInput" type="number" min="0" step="1" placeholder="Sold #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white tabular-nums" title="90-day eBay Sold count" />
-            <span class="text-[11px] text-slate-400">/</span>
-            <input id="strActiveInput" type="number" min="0" step="1" placeholder="Active #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white tabular-nums" title="Current eBay Active listings" />
-            <span id="strBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 tabular-nums whitespace-nowrap">STR: —</span>
+            <input id="strSoldInput" type="number" min="0" step="1" placeholder="Sold #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white tabular-nums" title="How many sold on eBay in the last 90 days" />
+            <span class="text-[11px] text-slate-400">÷</span>
+            <input id="strActiveInput" type="number" min="0" step="1" placeholder="For Sale #" class="w-20 sm:w-24 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white tabular-nums" title="How many are currently listed for sale on eBay" />
+            <span id="strBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 tabular-nums whitespace-nowrap" title="Buyer Demand = Sold ÷ Currently For Sale (50% or higher sells fast)">Demand: —</span>
           </div>
         </div>
+        <p class="text-[10px] text-stone-500">Optional: enter eBay's <strong>Sold #</strong> and <strong>For Sale #</strong> counts to check buyer demand (50%+ means it sells fast).</p>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="compsResult" class="text-xs font-semibold text-slate-700 tabular-nums">Median: —</span>
           <div class="flex items-center gap-1.5">
@@ -701,7 +702,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold text-amber-300">25-Min Thrift Check</h2>
-            <p class="text-[11px] text-slate-400">Tap boxes as you walk aisles &middot; Buy only if STR &ge; 50% &amp; Net &ge; $25 (100% ROI).</p>
+            <p class="text-[11px] text-slate-400">Tap boxes as you walk aisles &middot; Buy only when Demand &ge; 50% (sells fast) &amp; Net Profit &ge; $25.</p>
           </div>
           <button id="resetThriftChecksBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition">Reset</button>
         </div>
@@ -1088,7 +1089,7 @@
               <a id="quickSgwBtn" href="https://shopgoodwill.com/categories/listing?st=bose+wave&s=106&lp=1&hp=450&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition">Goodwill ↗</a>
               <a id="quickClBtn" href="https://minneapolis.craigslist.org/search/sss?query=bose+wave&max_price=450&sort=date" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition">CL ↗</a>
               <a id="quickFbBtn" href="https://www.facebook.com/marketplace/minneapolis/search/?query=bose+wave&maxPrice=450&sortBy=creation_time_descend" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 whitespace-nowrap transition">FB ↗</a>
-              <a id="quickEbayBtn" href="https://www.ebay.com/sch/i.html?_nkw=bose+wave&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 whitespace-nowrap transition">Comps ↗</a>
+              <a id="quickEbayBtn" href="https://www.ebay.com/sch/i.html?_nkw=bose+wave&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 whitespace-nowrap transition" title="Check real eBay sold prices">eBay Sold ↗</a>
             </div>
           </div>
         </div>
@@ -2008,13 +2009,13 @@
       const badge = el('strBadge');
       if (!badge) return;
       if (!Number.isFinite(sold) || !Number.isFinite(act) || act <= 0 || sold < 0) {
-        badge.textContent = 'STR: —';
+        badge.textContent = 'Demand: —';
         badge.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 tabular-nums whitespace-nowrap';
         return;
       }
       const str = (sold / act) * 100;
-      const speed = str >= 50 ? 'Fast' : (str >= 25 ? 'Med' : 'Slow');
-      badge.textContent = `STR: ${Math.round(str)}% · ${speed}`;
+      const speed = str >= 50 ? 'Fast' : (str >= 25 ? 'Steady' : 'Slow');
+      badge.textContent = `Demand: ${Math.round(str)}% · ${speed}`;
       badge.className = str >= 50
         ? 'px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-100 text-lime-800 border border-lime-300 tabular-nums whitespace-nowrap'
         : 'px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 tabular-nums whitespace-nowrap';
@@ -2103,7 +2104,7 @@
         sellFeePct: 13.25,
         outbound: 15,
         size: 'Car trunk friendly',
-        note: `Lot #${gem.lot} (${gem.tag || 'gem'}) from ${parent.platform} — check _sop=15 comps`,
+        note: `Lot #${gem.lot} (${gem.tag || 'gem'}) from ${parent.platform} — check eBay sold prices before bidding`,
         url: safeHttpUrl(gem.url) || parent.url
       };
       deals.unshift(created);
@@ -2673,7 +2674,7 @@
             ? `<button type="button" data-share-win-id="${escapeHtml(d.id)}" class="share-win-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap" title="Generate 1080×1080 Shareable Flip Win Card">🏆 Share Win</button>
                <button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition whitespace-nowrap" title="Edit actual sold price & fees">Edit Sale</button>`
             : `${quickStageBtn}${snipeBtn}
-               <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition" title="Price-check & update resale comp">Comp</button>
+               <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Check real eBay sold prices & update resale estimate">Check Price</button>
                <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
           : snipeBtn;
         const gemsList = Array.isArray(d.gems) ? d.gems : [];
@@ -2721,7 +2722,7 @@
                      <div class="flex items-center gap-1.5 shrink-0">
                        ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-700 underline">Lot ↗</a>` : ''}
                        <a href="${gSold}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-lime-700 underline">Sold ↗</a>
-                       <button type="button" data-comp-parent="${escapeHtml(d.id)}" data-comp-idx="${idx}" class="comp-gem-btn px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Price-check & set resale comp for this lot">Comp</button>
+                       <button type="button" data-comp-parent="${escapeHtml(d.id)}" data-comp-idx="${idx}" class="comp-gem-btn px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Check real eBay sold prices & set resale estimate for this lot">Check Price</button>
                        <button type="button" data-track-parent="${escapeHtml(d.id)}" data-track-idx="${idx}" class="track-gem-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Track</button>
                      </div>
                    </div>`;
@@ -3593,7 +3594,7 @@
         sellFeePct: r.feePct,
         outbound: r.ship,
         size: r.sizeText,
-        note: `${r.speed} STR${cond ? ' · ' + cond : ''}`
+        note: `${r.speed} demand${cond ? ' · ' + cond : ''}`
       });
       persistDeals();
       renderDealList();
@@ -4241,7 +4242,7 @@ Happy to let you test at pickup. Cash/Venmo, pickup ${win}.`;
         } else {
           text = `${item} — ${askStr} FIRM
 
-Price is firm — already well below sold comps. Serious buyers only; message with when you can pick up ${win}. Cash or Venmo.`;
+Price is firm — already priced well below recent sold prices. Serious buyers only; message with when you can pick up ${win}. Cash or Venmo.`;
         }
         el('promptMetaText').textContent = '0% platform fee on local cash — compare against eBay net above.';
       } else {
@@ -5936,7 +5937,7 @@ ${condLine}
 
       ctx.fillStyle = 'rgba(254, 243, 199, 0.78)';
       ctx.font = '500 21px Inter, system-ui, sans-serif';
-      ctx.fillText('4-Hr Surplus & Catalog Gem X-Ray  ·  1-Tap Clean eBay Sold Comps', 90, 998);
+      ctx.fillText('Local Auction Deal Finder  ·  1-Tap Real eBay Sold Prices', 90, 998);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#FDE68A';
