@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1E140B" />
-  <meta name="description" content="Spot worth-chasing surplus & estate auction lots, auto-clean eBay Sold comps in 1 tap, split Goodwill Bins hauls, and track realized 9-5 exit profit." />
+  <meta name="description" content="Find hidden profitable items inside local estate and government auctions, check real eBay sold prices in one tap, and track your resale profit." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SunFlip" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SunFlip — Auction X-Ray &amp; Reseller OS" />
-  <meta property="og:description" content="4-hr Surplus &amp; Estate X-Ray · 1-Tap Clean eBay Sold Comps · Bins Cart Splitter · Realized P&amp;L &amp; Tax Shield." />
+  <meta property="og:title" content="SunFlip — Local Auction Finder &amp; Reseller Profit Tracker" />
+  <meta property="og:description" content="Find undervalued local auction items, check real eBay sold prices in one tap, split thrift hauls, and track your net resale profit." />
   <meta property="og:url" content="https://sunflip.app/" />
   <meta property="og:image" content="https://sunflip.app/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SunFlip — Auction X-Ray &amp; Reseller OS" />
-  <meta name="twitter:description" content="Spot worth-chasing local auction lots, auto-clean eBay Sold comps, and scale past your 9-5." />
+  <meta name="twitter:title" content="SunFlip — Local Auction Finder &amp; Reseller Profit Tracker" />
+  <meta name="twitter:description" content="Find undervalued local auction items, check real eBay sold prices in one tap, and track your net resale profit." />
   <meta name="twitter:image" content="https://sunflip.app/og-preview.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -289,7 +289,7 @@
 
     <!-- Free Tier Preview Banner (only visible when Free Preview mode is toggled on) -->
     <div id="freePreviewBanner" class="hidden rounded-2xl px-3.5 py-2.5 mb-4 bg-amber-100/95 border border-amber-400 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span class="font-semibold"><strong>Free Tier Preview:</strong> Fresh drops, extra catalog gems &amp; unlimited BOLOs show Pro locks.</span>
+      <span class="font-semibold"><strong>Free Plan Preview:</strong> Fresh auction drops, extra catalog finds, and unlimited brand alerts show Pro locks.</span>
       <div class="flex items-center gap-1.5">
         <button id="openProModalTopBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">See Pro Plan</button>
         <button id="exitFreePreviewBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Back to Owner</button>
@@ -298,7 +298,7 @@
 
     <!-- Non-TC Metro Mode Notice Banner -->
     <div id="metroNoticeBanner" class="hidden rounded-2xl px-3.5 py-2.5 mb-4 bg-amber-50/95 border border-amber-300 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span id="metroNoticeText" class="font-medium">Live 4-hr regional auctions, Catalog Gem X-Ray &amp; sales tax tuned to your selected metro.</span>
+      <span id="metroNoticeText" class="font-medium">Live regional auctions, hidden catalog finds, and local sales tax are tuned to your selected city.</span>
       <div class="flex items-center gap-1.5">
         <button id="requestMetroFeedBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Request New City</button>
         <button id="resetTwinCitiesBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Twin Cities</button>
@@ -310,23 +310,24 @@
       <div class="flex items-start justify-between gap-2">
         <div>
           <span id="welcomePlatformPill" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Quick Start · Android, iPhone &amp; Web App</span>
-          <h2 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-1">How SunFlip Works in 30 Seconds</h2>
+          <h2 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-1">Buy Low Locally, Resell for Profit — Without the Guesswork</h2>
+          <p class="text-[11px] text-stone-600 mt-0.5">SunFlip scans local auctions for underpriced items, checks real eBay sold prices, and calculates your true profit after fees.</p>
         </div>
         <button id="dismissWelcomeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap shrink-0">Got It ✓</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
-          <p class="font-bold text-amber-950">1. X-Ray Local Lots</p>
-          <p class="text-stone-600 mt-0.5 leading-snug">4-hr sweeps highlight worth-chasing gems inside Bid-2-Buy, AuctionMasters, GovDeals &amp; Goodwill MN.</p>
+          <p class="font-bold text-amber-950">1. Spot Hidden Auction Deals</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">Every 4 hours, we scan hundreds of local estate, government, and Goodwill auctions to surface valuable items you can fit in your car.</p>
         </div>
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
-          <p class="font-bold text-amber-950">2. 1-Tap Clean Comps</p>
-          <p class="text-stone-600 mt-0.5 leading-snug">Tap <strong>Comp</strong> on any lot to strip title junk and check lowest-first eBay Sold comps + STR.</p>
+          <p class="font-bold text-amber-950">2. Check Real Sold Prices</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">Tap <strong>Comp</strong> on any item to clean up messy auction titles, see what it actually sold for on eBay, and check how fast it sells.</p>
         </div>
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
-          <p class="font-bold text-amber-950">3. Scale Past Your 9–5</p>
-          <p class="text-stone-600 mt-0.5 leading-snug">Split Goodwill Bins carts, log realized P&amp;L, IRS mileage ($0.70/mi), and 25% tax shield.</p>
+          <p class="font-bold text-amber-950">3. Know Your Take-Home Profit</p>
+          <p class="text-stone-600 mt-0.5 leading-snug">See your maximum safe bid before you buy, divide up thrift-store haul costs, and track net profit, driving miles, and tax write-offs.</p>
         </div>
       </div>
 
@@ -337,19 +338,19 @@
           <button id="clearSamplesBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Clear Sample Deals</button>
           <button id="shareAppBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">Share App</button>
         </div>
-        <span class="text-[10px] text-stone-500">100% local-first · works offline in thrift aisles</span>
+        <span class="text-[10px] text-stone-500">Private on your device · works offline inside thrift stores</span>
       </div>
 
       <div id="installGuideBox" class="hidden rounded-xl p-3 bg-amber-950 text-amber-50 text-[11px] space-y-2">
-        <p class="font-bold text-amber-300">Install SunFlip to Your Home Screen:</p>
+        <p class="font-bold text-amber-300">Save SunFlip to Your Phone Home Screen:</p>
         <div id="iosInstallStepCard" class="rounded-lg p-2.5 bg-white/10 border border-amber-300/30 space-y-1">
-          <p class="font-bold text-amber-200">iPhone / iPad (Safari &amp; Chrome):</p>
+          <p class="font-bold text-amber-200">iPhone / iPad (Safari or Chrome):</p>
           <p>1. Tap the <strong>Share ↑</strong> icon in your browser bar → scroll down &amp; tap <strong>Add to Home Screen ⊞</strong> → tap <strong>Add</strong>.</p>
-          <p class="text-[10px] text-amber-200/80">Launches full-screen with the SunFlip icon, offline thrift cache, Apple Calendar snipe alarms &amp; 1-tap Apple Pay!</p>
+          <p class="text-[10px] text-amber-200/80">Opens full-screen like a native app with offline thrift-store access, Apple Calendar auction reminders, and Apple Pay.</p>
         </div>
         <div id="androidInstallStepCard" class="rounded-lg p-2.5 bg-white/10 border border-amber-300/30 space-y-1">
-          <p class="font-bold text-amber-200">Android (Chrome / Brave / Edge / Samsung):</p>
-          <p>Tap the <strong>⋮</strong> browser menu → <strong>Install app</strong> (or <strong>Add to Home screen</strong>) for a full Android WebAPK with long-press shortcuts (<em>Price Check</em>, <em>Cart Split</em>, <em>Watchlist</em>).</p>
+          <p class="font-bold text-amber-200">Android (Chrome, Brave, Edge, or Samsung):</p>
+          <p>Tap the <strong>⋮</strong> browser menu → <strong>Install app</strong> (or <strong>Add to Home screen</strong>) for a full-screen home-screen app with quick shortcuts to <em>Price Check</em>, <em>Thrift Calculator</em>, and your <em>Watchlist</em>.</p>
         </div>
       </div>
     </section>
@@ -511,22 +512,22 @@
           <button type="button" data-zone="other" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Greater MN / Ship</button>
         </div>
 
-        <!-- Custom BOLO Brand Radar & Pro Push Alerts -->
+        <!-- Custom Brand Watch & Pro Push Alerts -->
         <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap">My BOLO Brands:</span>
-            <input id="boloInput" type="text" placeholder="Add brand (e.g. bose, pioneer, milwaukee)" class="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <button id="addBoloBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ BOLO</button>
-            <button id="boloPushToggleBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="24/7 Android, iPhone &amp; Browser BOLO Push Alerts">🔔 Alerts</button>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap" title="Be On the Look Out — auto-highlights and alerts you when these brands appear">Watch Brands:</span>
+            <input id="boloInput" type="text" placeholder="Save a brand to watch (e.g. Bose, Milwaukee, Nikon)" class="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="addBoloBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Watch</button>
+            <button id="boloPushToggleBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Get phone or browser alerts when your watched brands appear">🔔 Alerts</button>
           </div>
           <div id="boloChipsRow" class="flex flex-wrap items-center gap-1 text-[10px]"></div>
 
-          <!-- Collapsible Per-User Pro BOLO Push Drawer -->
+          <!-- Collapsible Per-User Pro Brand Alert Push Drawer -->
           <div id="boloPushDrawer" class="hidden rounded-xl p-3 bg-amber-50/95 border border-amber-300 space-y-2.5 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="inline-flex items-center gap-2 font-bold text-amber-950 cursor-pointer select-none">
                 <input id="boloPushEnableCheck" type="checkbox" class="rounded border-amber-400 text-amber-950 focus:ring-amber-500" />
-                <span>24/7 Cloud Push on BOLO Drops (Android &amp; iPhone)</span>
+                <span>24/7 Phone Alerts When Watched Brands Drop (Android &amp; iPhone)</span>
               </label>
               <span id="boloPushStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-950">Paused</span>
             </div>
@@ -543,7 +544,7 @@
               <button id="boloBrowserPermBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Enable Browser Ping</button>
             </div>
 
-            <p class="text-[10px] text-stone-600 leading-snug">Install the free <strong>ntfy</strong> app on Android or iPhone and subscribe to your private topic above. Every 4-hr sweep checks top lots &amp; inside catalog gems for your BOLOs.</p>
+            <p class="text-[10px] text-stone-600 leading-snug">Install the free <strong>ntfy</strong> app on Android or iPhone and subscribe to your private topic code above. Every 4 hours, SunFlip checks new auctions and hidden catalog items for your saved brands.</p>
           </div>
         </div>
       </div>
@@ -1218,23 +1219,23 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
         <div class="rounded-xl p-3 bg-amber-50/70 border border-amber-200 space-y-1">
-          <p class="font-bold text-stone-900">Free Tier</p>
+          <p class="font-bold text-stone-900">Free Plan</p>
           <ul class="space-y-1 text-stone-600 list-disc pl-4">
-            <li>Delayed auction feed (24h+)</li>
-            <li>Auction &amp; Thrift calculators</li>
-            <li>Manual Price Check + STR</li>
-            <li>1 preview catalog gem</li>
-            <li>1 custom BOLO brand</li>
+            <li>Public auction feed</li>
+            <li>Max-bid &amp; thrift calculators</li>
+            <li>eBay sold-price &amp; demand check</li>
+            <li>1 preview find per auction catalog</li>
+            <li>1 saved brand to watch</li>
           </ul>
         </div>
         <div class="rounded-xl p-3 bg-amber-950 text-amber-50 border border-amber-400/40 space-y-1">
-          <p class="font-bold text-amber-300">Pro Tier ($15/mo)</p>
+          <p class="font-bold text-amber-300">Pro Plan ($15/mo)</p>
           <ul class="space-y-1 text-amber-100/90 list-disc pl-4">
-            <li>Live 4-hour drops &amp; push alerts</li>
-            <li>Full Catalog Gem X-Ray</li>
-            <li>Unlimited BOLOs + Flip Score</li>
-            <li>9–5 Goal, Realized P&amp;L &amp; Tax CSV</li>
-            <li>Multi-Unit Lot Splitter &amp; Sync</li>
+            <li>Live 4-hour auction drops &amp; phone alerts</li>
+            <li>Every hidden gem inside big catalogs</li>
+            <li>Unlimited watched brands &amp; Flip Score</li>
+            <li>Profit tracker, mileage &amp; tax export</li>
+            <li>Bulk-lot splitter &amp; cross-device sync</li>
           </ul>
         </div>
       </div>
@@ -2369,7 +2370,7 @@
       if (!row) return;
       const bolos = loadBolos();
       if (!bolos.length) {
-        row.innerHTML = '<span class="text-stone-500">Add your personal goldmine brands above to auto-highlight matches (+15 Flip Score).</span>';
+        row.innerHTML = '<span class="text-stone-500">Save brands you love flipping above — SunFlip will highlight matching auctions automatically.</span>';
         return;
       }
       row.innerHTML = bolos.map((b) =>
@@ -4716,7 +4717,7 @@ ${condLine}
           try {
             const choice = await deferredInstallPrompt.userChoice;
             if (choice && choice.outcome === 'accepted') {
-              showToast('Installing SunFlip Android WebAPK...');
+              showToast('Installing SunFlip to your phone...');
             }
           } catch (e) {}
           deferredInstallPrompt = null;
@@ -4768,7 +4769,7 @@ ${condLine}
       el('shareAppBtn').addEventListener('click', async () => {
         const shareData = {
           title: 'SunFlip',
-          text: 'Spot worth-chasing local auction gems, auto-clean eBay Sold comps in 1 tap, and track realized 9-5 exit profit:',
+          text: 'Find underpriced local auction items, check real eBay sold prices in one tap, and track your resale profit:',
           url: 'https://sunflip.app/'
         };
         if (navigator.share) {
@@ -4803,7 +4804,7 @@ ${condLine}
         el('metroNoticeBanner').classList.toggle('hidden', isTC);
       }
       if (el('metroNoticeText') && !isTC) {
-        el('metroNoticeText').innerHTML = `<strong>${escapeHtml(mc.name)} Live Feed Active:</strong> 4-hr regional auctions, Catalog Gem X-Ray, ShopGoodwill, Craigslist &amp; ${escapeHtml(mc.taxLabel)} tuned to ${escapeHtml(mc.shortName)}.`;
+        el('metroNoticeText').innerHTML = `<strong>${escapeHtml(mc.name)} Live Feed Active:</strong> Local auctions, hidden catalog finds, ShopGoodwill, Craigslist &amp; ${escapeHtml(mc.taxLabel)} are set to ${escapeHtml(mc.shortName)}.`;
       }
       if (el('metroZoneRow')) {
         el('metroZoneRow').classList.toggle('hidden', !isTC);
