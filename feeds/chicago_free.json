@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-27 08:35 UTC",
-  "count": 15,
+  "updated_at": "2026-12-27 12:33 UTC",
+  "count": 14,
   "sources_summary": {
-    "GovDeals": 2,
+    "GovDeals": 1,
     "Public Surplus": 3,
     "GSA Auctions": 2,
     "ShopGoodwill IL": 8
   },
   "health": {
     "status": "ok",
-    "total_deals": 15
+    "total_deals": 14
   },
   "trending_queries": [
     {
@@ -76,29 +76,6 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (31 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/lot-of-1-miscellaneous-electronic-equipment-illinois-govdeals-3622-25804",
-      "metro": "chicago"
-    },
-    {
-      "id": "GOV-7AE92E4D",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "LOT OF 1 MISCELLANEOUS INDUSTRIAL EQUIPMENT",
-      "platform": "GovDeals",
-      "location": "Chicago, IL",
-      "deadline": "2027-01-03 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 110.0,
-      "maxBid": 137.5,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 220.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (20 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/lot-of-1-miscellaneous-industrial-equipment-illinois-govdeals-3623-25804",
       "metro": "chicago"
     },
     {
