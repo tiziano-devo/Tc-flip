@@ -1,8 +1,8 @@
-# Twin Cities Flip Scout v3.8
+# SunFlip v5.5 — Auction X-Ray & Reseller OS
 
-Free, zero-server Twin Cities reselling OS powered by **GitHub Actions** (runs `scraper.py` twice daily with offline CI unit tests) + **GitHub Pages** (installable offline PWA hosting `index.html` and live `deals.json`).
+Mobile-first Android, iPhone & Web reselling SaaS PWA powered by **GitHub Actions** (4-hour 5-metro auction & Catalog Gem X-Ray sweeps + per-user BOLO push alerts), **Supabase** (Auth, cross-device Cloud Sync, RLS-gated Pro feeds), **Stripe** (Pro checkout & Customer Portal), and **GitHub Pages**.
 
-**Live App:** https://tiziano-devo.github.io/Tc-flip/
+**Live App:** https://sunflip.app/
 
 ## Live Minnesota & Twin Cities Sources (12 Feeds)
 - **Government & Municipal Surplus:** GovDeals MN (12.5% BP · USPS 10% · Getac 13.5%), MNBid MN (0% BP), Public Surplus MN (7% BP), GSA Auctions MN (0% BP), Municibid MN (9% BP), Purple Wave MN (10% BP, non-vehicle only).
