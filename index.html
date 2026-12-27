@@ -12,19 +12,19 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SunFlip — Auction X-Ray &amp; Reseller OS" />
   <meta property="og:description" content="4-hr Surplus &amp; Estate X-Ray · 1-Tap Clean eBay Sold Comps · Bins Cart Splitter · Realized P&amp;L &amp; Tax Shield." />
-  <meta property="og:url" content="https://tiziano-devo.github.io/Tc-flip/" />
-  <meta property="og:image" content="https://tiziano-devo.github.io/Tc-flip/og-preview.png" />
+  <meta property="og:url" content="https://sunflip.app/" />
+  <meta property="og:image" content="https://sunflip.app/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SunFlip — Auction X-Ray &amp; Reseller OS" />
   <meta name="twitter:description" content="Spot worth-chasing local auction lots, auto-clean eBay Sold comps, and scale past your 9-5." />
-  <meta name="twitter:image" content="https://tiziano-devo.github.io/Tc-flip/og-preview.png" />
+  <meta name="twitter:image" content="https://sunflip.app/og-preview.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="canonical" href="https://tiziano-devo.github.io/Tc-flip/" />
+  <link rel="canonical" href="https://sunflip.app/" />
   <title>SunFlip — Auction X-Ray &amp; Reseller OS</title>
   <script type="application/ld+json">
   {
@@ -33,8 +33,8 @@
     "name": "SunFlip",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Android, iOS, Web",
-    "url": "https://tiziano-devo.github.io/Tc-flip/",
-    "image": "https://tiziano-devo.github.io/Tc-flip/og-preview.png",
+    "url": "https://sunflip.app/",
+    "image": "https://sunflip.app/og-preview.png",
     "description": "4-hour surplus & estate auction Catalog Gem X-Ray across Twin Cities, Chicago, Milwaukee, Des Moines & Duluth, 1-tap clean eBay Sold comps, Goodwill Bins cart splitting, and realized P&L tracking.",
     "offers": [
       { "@type": "Offer", "name": "SunFlip Free", "price": "0", "priceCurrency": "USD" },
@@ -2395,7 +2395,7 @@
       const escIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
       const maxStr = Number(item.maxBid) > 0 ? ` (Max $${Math.round(Number(item.maxBid))})` : '';
       const summary = escIcs(`SNIPE: ${item.name || 'Auction Lot'}${maxStr}`);
-      const desc = escIcs(`Platform: ${item.platform || ''}\nCurrent Bid: $${Number(item.bid || 0).toFixed(2)}\nEst Resale: $${Number(item.resale || 0).toFixed(2)}\nLink: ${item.url || 'https://tiziano-devo.github.io/Tc-flip/'}`);
+      const desc = escIcs(`Platform: ${item.platform || ''}\nCurrent Bid: $${Number(item.bid || 0).toFixed(2)}\nEst Resale: $${Number(item.resale || 0).toFixed(2)}\nLink: ${item.url || 'https://sunflip.app/'}`);
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -4769,7 +4769,7 @@ ${condLine}
         const shareData = {
           title: 'SunFlip',
           text: 'Spot worth-chasing local auction gems, auto-clean eBay Sold comps in 1 tap, and track realized 9-5 exit profit:',
-          url: 'https://tiziano-devo.github.io/Tc-flip/'
+          url: 'https://sunflip.app/'
         };
         if (navigator.share) {
           try {
@@ -5998,7 +5998,7 @@ ${condLine}
         if (!canvas || !activeWinCardItem) return;
         drawWinCardCanvas();
         const m = dealMetrics(activeWinCardItem);
-        const caption = `Locked in +$${Math.max(0, m.net).toFixed(0)} net (${m.roi.toFixed(0)}% ROI) with SunFlip Auction X-Ray 🌻💰 https://tiziano-devo.github.io/Tc-flip/`;
+        const caption = `Locked in +$${Math.max(0, m.net).toFixed(0)} net (${m.roi.toFixed(0)}% ROI) with SunFlip Auction X-Ray 🌻💰 https://sunflip.app/`;
         canvas.toBlob(async (blob) => {
           if (!blob) return;
           const file = new File([blob], 'sunflip-win.png', { type: 'image/png' });

@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     });
   }
 
-  let returnUrl = 'https://tiziano-devo.github.io/Tc-flip/';
+  let returnUrl = 'https://sunflip.app/';
   try {
     const body = await req.json();
     if (body?.returnUrl && /^https?:\/\//i.test(body.returnUrl)) {

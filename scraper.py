@@ -26,7 +26,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-USER_AGENT = "SunFlip/5.3 (+https://tiziano-devo.github.io/Tc-flip/)"
+USER_AGENT = "SunFlip/5.5 (+https://sunflip.app/)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -1376,11 +1376,11 @@ def format_alert_message(alerts: List[Tuple[str, Dict]]) -> str:
     for reason, d in alerts:
         bid = float(d.get("bid") or 0)
         price_str = f"${bid:,.0f}" if bid > 0 else "Catalog"
-        url = d.get("url") or "https://tiziano-devo.github.io/Tc-flip/"
+        url = d.get("url") or "https://sunflip.app/"
         lines.append(
             f"• [{reason}] {d.get('name')} ({d.get('platform')}, {price_str}) — {url}"
         )
-    lines.append("Open SunFlip: https://tiziano-devo.github.io/Tc-flip/")
+    lines.append("Open SunFlip: https://sunflip.app/")
     return "\n".join(lines)
 
 
@@ -1403,7 +1403,7 @@ def send_alerts(alerts: List[Tuple[str, Dict]]) -> None:
                     "Title": f"SunFlip: {len(alerts)} Hot MN Drop{'s' if len(alerts) != 1 else ''}",
                     "Priority": "default",
                     "Tags": "moneybag,bell",
-                    "Click": "https://tiziano-devo.github.io/Tc-flip/",
+                    "Click": "https://sunflip.app/",
                 },
                 timeout=10,
             )
@@ -1660,7 +1660,7 @@ def match_user_bolos_in_payload(
             continue
         did = str(d.get("id") or "")
         dname = str(d.get("name") or "")
-        durl = str(d.get("url") or "https://tiziano-devo.github.io/Tc-flip/")
+        durl = str(d.get("url") or "https://sunflip.app/")
         dbid = float(d.get("bid") or 0.0)
         dplat = str(d.get("platform") or "Auction")
 
@@ -1750,7 +1750,7 @@ def dispatch_pro_user_bolo_alerts(metro_payloads: Dict[str, Dict]) -> int:
                     "Title": f"SunFlip BOLO: {len(matches)} New Drop{'s' if len(matches) != 1 else ''}",
                     "Priority": "high",
                     "Tags": "sunflower,moneybag",
-                    "Click": "https://tiziano-devo.github.io/Tc-flip/",
+                    "Click": "https://sunflip.app/",
                 },
                 timeout=10,
             )

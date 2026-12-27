@@ -135,7 +135,7 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertNotIn("KBID-9999", reasons)
 
         msg = scraper.format_alert_message(alerts)
-        self.assertIn("https://tiziano-devo.github.io/Tc-flip/", msg)
+        self.assertIn("https://sunflip.app/", msg)
         self.assertIn("Bose Wave Radio Tested", msg)
 
     def test_parse_kbid_catalog_gems(self):
