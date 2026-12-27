@@ -44,6 +44,24 @@
   </script>
   <link rel="stylesheet" href="./tailwind.css" />
   <script src="./sunflip-config.js"></script>
+  <!-- PostHog Analytics -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    (function () {
+      var cfg = window.SUNFLIP_CONFIG || {};
+      var phKey = String(cfg.posthogKey || 'phc_Awa96cMVzDKP4QFu3b7qte8Gw3br6KHRgVfUtj9bwUDT').trim();
+      var phHost = String(cfg.posthogHost || 'https://us.i.posthog.com').trim();
+      if (phKey && window.posthog && typeof window.posthog.init === 'function') {
+        window.posthog.init(phKey, {
+          api_host: phHost,
+          person_profiles: 'identified_only',
+          capture_pageview: true,
+          capture_pageleave: true,
+          autocapture: true
+        });
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -1792,6 +1810,39 @@
       }
     })();
     let activeZone = 'all';
+
+    // PostHog safe analytics helpers
+    function phCapture(eventName, props) {
+      try {
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture(eventName, Object.assign({
+            metro: activeMetro,
+            is_pro: typeof isEffectivePro === 'function' ? isEffectivePro() : false,
+            standalone: typeof isStandaloneApp === 'function' ? isStandaloneApp() : false
+          }, props || {}));
+        }
+      } catch (e) {}
+    }
+    function phIdentifyUser() {
+      try {
+        if (!window.posthog || typeof window.posthog.identify !== 'function') return;
+        if (typeof cloudUser !== 'undefined' && cloudUser && cloudUser.id) {
+          window.posthog.identify(cloudUser.id, {
+            email: cloudUser.email || undefined,
+            plan: typeof cloudPlan !== 'undefined' ? cloudPlan : 'free',
+            metro: activeMetro
+          });
+        }
+      } catch (e) {}
+    }
+    function phResetUser() {
+      try {
+        if (window.posthog && typeof window.posthog.reset === 'function') {
+          window.posthog.reset();
+        }
+      } catch (e) {}
+    }
+
     function currentMetroConfig() {
       return METRO_CONFIGS[activeMetro] || METRO_CONFIGS.twincities;
     }
@@ -2827,6 +2878,7 @@
           priceCheckOpen = true;
           el('lookupCard').classList.remove('hidden');
           el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          phCapture('price_check_opened', { source: 'catalog_gem', platform: parent.platform });
           showToast(`Price-checking Lot #${gem.lot}`);
         });
       });
@@ -2844,6 +2896,7 @@
           }
           persistDeals();
           renderDealList();
+          phCapture('deal_saved', { mode: 'Auction', source: 'catalog_gem', platform: parent.platform });
           showToast(`Tracked Lot #${gem.lot} in Watchlist!`);
         });
       });
@@ -2951,6 +3004,7 @@
           priceCheckOpen = true;
           el('lookupCard').classList.remove('hidden');
           el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          phCapture('price_check_opened', { source: 'deal_card', platform: item.platform });
           showToast('Opened Price Check for lot');
         });
       });
@@ -3136,6 +3190,7 @@
     }
 
     function switchTab(tab) {
+      const prevTab = activeTab;
       activeTab = tab;
       const tabs = { list: 'tabList', local: 'tabLocal', auction: 'tabAuction', thrift: 'tabThrift' };
       const panels = { list: 'panelList', local: 'panelLocal', auction: 'panelAuction', thrift: 'panelThrift' };
@@ -3149,6 +3204,7 @@
         el(panels[k]).classList.toggle('hidden', !isAct);
       });
       el('lookupCard').classList.toggle('hidden', (tab === 'list' || tab === 'local') && !priceCheckOpen);
+      if (prevTab !== tab) phCapture('tab_switched', { tab });
     }
 
     // Bind events
@@ -3160,6 +3216,7 @@
       if (activeTab === 'auction' || activeTab === 'thrift') {
         el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
         el('itemNameInput').focus();
+        phCapture('price_check_opened', { source: 'header' });
         return;
       }
       priceCheckOpen = !priceCheckOpen;
@@ -3167,6 +3224,7 @@
       if (priceCheckOpen) {
         el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
         el('itemNameInput').focus();
+        phCapture('price_check_opened', { source: 'header' });
       }
     });
 
@@ -3293,6 +3351,7 @@
         priceCheckOpen = true;
         el('lookupCard').classList.remove('hidden');
         el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        phCapture('price_check_opened', { source: 'local_find' });
         showToast('Price-checking local find');
       });
     }
@@ -3564,6 +3623,7 @@
       });
       persistDeals();
       renderDealList();
+      phCapture('deal_saved', { mode: 'Auction', platform: activePlatform });
       switchTab('list');
       showToast('Added to My Watchlist');
     });
@@ -3598,6 +3658,7 @@
       });
       persistDeals();
       renderDealList();
+      phCapture('deal_saved', { mode: 'Thrift', platform: r.spot });
       switchTab('list');
       showToast('Added find to My Watchlist');
     });
@@ -3855,6 +3916,7 @@
       });
       persistDeals();
       renderDealList();
+      phCapture('deal_saved', { mode: isSgw ? 'Auction' : 'Local', platform });
       el('localFindTitle').value = '';
       el('localFindUrl').value = '';
       el('localFindNote').value = '';
@@ -3961,6 +4023,7 @@
       persistDeals();
       closeSoldModal(false);
       renderDealList();
+      phCapture('sale_recorded', { channel: savedItem.soldChannel, sold_price: price, share_after: Boolean(shareAfter) });
       if (shareAfter && typeof openWinCardModal === 'function') {
         openWinCardModal(savedItem);
       } else {
@@ -4258,10 +4321,10 @@ ${seoTitle}
 
 DESCRIPTION:
 ${condLine}
-• Notes: ${win}
-• Includes: Only what is pictured — no extra accessories unless shown.
-• Shipping: Packed securely and shipped within 1 business day via USPS/UPS from Minnesota.
-• Returns: Returns accepted for full refund upon return; no partial refunds.`;
+- Notes: ${win}
+- Includes: Only what is pictured — no extra accessories unless shown.
+- Shipping: Packed securely and shipped within 1 business day via USPS/UPS from Minnesota.
+- Returns: Returns accepted for full refund upon return; no partial refunds.`;
         el('promptMetaText').textContent = `eBay SEO title: ${seoTitle.length}/80 chars · includes no-partial-refund policy.`;
       }
       el('promptOutput').value = text;
@@ -4509,6 +4572,7 @@ ${condLine}
       syncPreviewModeUI();
       if (typeof syncAccountUI === 'function') syncAccountUI();
       if (el('proModal')) el('proModal').classList.remove('hidden');
+      phCapture('pro_modal_opened');
     }
 
     function closeProModal() {
@@ -4550,6 +4614,7 @@ ${condLine}
         if (el('betaCityInput')) el('betaCityInput').value = '';
         if (el('betaEmailInput')) el('betaEmailInput').value = '';
         renderBetaCountNote();
+        phCapture('waitlist_submitted', { requested_city: city || activeMetro, has_email: Boolean(email) });
         if (sbClient) {
           try {
             const { error } = await sbClient
@@ -4708,6 +4773,7 @@ ${condLine}
       deferredInstallPrompt = null;
       if (el('installGuideBox')) el('installGuideBox').classList.add('hidden');
       syncWelcomeUI();
+      phCapture('pwa_installed');
       showToast('SunFlip installed to your app drawer!');
     });
 
@@ -4853,6 +4919,7 @@ ${condLine}
       renderLocalLaunchers();
       renderDealList();
       syncLiveFeed(false);
+      phCapture('metro_switched', { metro: key });
       const mc = currentMetroConfig();
       showToast(`Metro → ${mc.name} (${st3Exempt ? 'ST3 0%' : mc.taxLabel})`);
     }
@@ -5048,6 +5115,7 @@ ${condLine}
       } catch (e) {
         cloudPlan = 'free';
       }
+      phIdentifyUser();
       syncAccountUI();
       renderDealList();
     }
@@ -5168,6 +5236,7 @@ ${condLine}
     }
 
     function openStripeCheckout(planKey) {
+      phCapture('stripe_checkout_clicked', { plan: planKey || 'monthly' });
       const rawUrl = planKey === 'annual'
         ? (SF_CFG.stripeAnnualUrl || SF_CFG.stripeCheckoutUrl || '').trim()
         : (SF_CFG.stripeCheckoutUrl || '').trim();
@@ -5258,6 +5327,7 @@ ${condLine}
           } else {
             cloudPlan = 'free';
             freePreviewMode = false;
+            phResetUser();
             syncAccountUI();
             renderDealList();
             await syncLiveFeed(false);
@@ -5453,6 +5523,7 @@ ${condLine}
         if (sbClient) await sbClient.auth.signOut();
         cloudUser = null;
         cloudPlan = 'free';
+        phResetUser();
         syncAccountUI();
         closeAuthModal();
         showToast('Signed out (local data kept on device)');
@@ -5991,6 +6062,7 @@ ${condLine}
         document.body.appendChild(link);
         link.click();
         link.remove();
+        phCapture('win_card_exported', { action: 'download' });
         showToast('Downloaded 1080×1080 Win Card PNG!');
       });
     }
@@ -6011,6 +6083,7 @@ ${condLine}
                 text: caption,
                 files: [file]
               });
+              phCapture('win_card_exported', { action: 'share' });
               showToast('Shared Flip Win Card!');
               return;
             } catch (err) {
