@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-27 16:26 UTC",
+  "updated_at": "2026-12-27 20:24 UTC",
   "count": 25,
   "sources_summary": {
     "GovDeals": 4,
@@ -480,16 +480,16 @@
       "deadline": "2026-12-27 22:05",
       "deadlineLabel": "Dec 27 \u00b7 10:05 PM CST",
       "closingToday": true,
-      "bid": 111.0,
-      "maxBid": 138.75,
+      "bid": 126.99,
+      "maxBid": 158.74,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 244.2,
+      "resale": 279.38,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'sony' (11 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IA match 'sony' (13 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288412463",
       "metro": "desmoines"
     },

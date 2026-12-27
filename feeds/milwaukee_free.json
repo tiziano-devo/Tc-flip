@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-27 16:26 UTC",
+  "updated_at": "2026-12-27 20:24 UTC",
   "count": 24,
   "sources_summary": {
     "GovDeals": 3,
@@ -67,16 +67,16 @@
       "deadline": "2027-01-03 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 410.0,
-      "maxBid": 512.5,
+      "bid": 625.0,
+      "maxBid": 781.25,
       "bp": 12.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 820.0,
+      "resale": 1250.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (18 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "note": "Auto-fetched from GovDeals (30 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/jetting-camera-wisconsin-govdeals-111-7454",
       "metro": "milwaukee"
     },
