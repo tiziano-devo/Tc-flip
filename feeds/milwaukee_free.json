@@ -1,9 +1,9 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-28 08:53 UTC",
-  "count": 24,
+  "updated_at": "2026-12-28 12:45 UTC",
+  "count": 23,
   "sources_summary": {
-    "GovDeals": 3,
+    "GovDeals": 2,
     "Public Surplus": 5,
     "GSA Auctions": 4,
     "ShopGoodwill WI": 8,
@@ -12,7 +12,7 @@
   },
   "health": {
     "status": "ok",
-    "total_deals": 24
+    "total_deals": 23
   },
   "trending_queries": [
     {
@@ -90,40 +90,17 @@
       "deadline": "2027-01-04 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 210.0,
-      "maxBid": 262.5,
+      "bid": 298.0,
+      "maxBid": 372.5,
       "bp": 12.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 420.0,
+      "resale": 596.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (7 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "note": "Auto-fetched from GovDeals (12 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/dji-avata-1-wisconsin-govdeals-200-11621",
-      "metro": "milwaukee"
-    },
-    {
-      "id": "GOV-37955512",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Milwaukee Brushless Vacuum",
-      "platform": "GovDeals",
-      "location": "Grand Chute, WI",
-      "deadline": "2027-01-04 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 62.0,
-      "maxBid": 77.5,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 124.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (5 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/milwaukee-brushless-vacuum-wisconsin-govdeals-199-11621",
       "metro": "milwaukee"
     },
     {
