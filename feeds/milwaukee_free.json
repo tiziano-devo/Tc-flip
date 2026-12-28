@@ -1,9 +1,9 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-28 12:45 UTC",
-  "count": 23,
+  "updated_at": "2026-12-28 16:41 UTC",
+  "count": 24,
   "sources_summary": {
-    "GovDeals": 2,
+    "GovDeals": 3,
     "Public Surplus": 5,
     "GSA Auctions": 4,
     "ShopGoodwill WI": 8,
@@ -12,7 +12,7 @@
   },
   "health": {
     "status": "ok",
-    "total_deals": 23
+    "total_deals": 24
   },
   "trending_queries": [
     {
@@ -101,6 +101,29 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (12 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/dji-avata-1-wisconsin-govdeals-200-11621",
+      "metro": "milwaukee"
+    },
+    {
+      "id": "GOV-37955512",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Milwaukee Brushless Vacuum",
+      "platform": "GovDeals",
+      "location": "Grand Chute, WI",
+      "deadline": "2027-01-04 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 62.0,
+      "maxBid": 77.5,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 124.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (5 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/milwaukee-brushless-vacuum-wisconsin-govdeals-199-11621",
       "metro": "milwaukee"
     },
     {
@@ -311,6 +334,29 @@
       "metro": "milwaukee"
     },
     {
+      "id": "SGW-289026078",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Fluke Digital Multimeter 8840A Vintage Benchtop IEEE 488",
+      "platform": "ShopGoodwill WI",
+      "location": "Wisconsin Goodwill (Pickup & Ship)",
+      "deadline": "2027-01-04 22:35",
+      "deadlineLabel": "Jan 4 \u00b7 10:35 PM CST",
+      "closingToday": false,
+      "bid": 12.99,
+      "maxBid": 16.24,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 28.58,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill WI match 'fluke' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289026078",
+      "metro": "milwaukee"
+    },
+    {
       "id": "SGW-288691373",
       "mode": "Auction",
       "status": "Watching",
@@ -469,29 +515,6 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288337886",
-      "metro": "milwaukee"
-    },
-    {
-      "id": "SGW-288394037",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Bose SoundDock Series II Digital Music System w/ Remote - Sound Tested",
-      "platform": "ShopGoodwill WI",
-      "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2026-12-29 21:09",
-      "deadlineLabel": "Dec 29 \u00b7 9:09 PM CST",
-      "closingToday": false,
-      "bid": 12.99,
-      "maxBid": 16.24,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 28.58,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'bose' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288394037",
       "metro": "milwaukee"
     },
     {

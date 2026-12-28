@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-28 12:45 UTC",
+  "updated_at": "2026-12-28 16:41 UTC",
   "count": 25,
   "sources_summary": {
     "GovDeals": 4,
@@ -132,26 +132,26 @@
       "metro": "twincities"
     },
     {
-      "id": "GOV-41871701",
+      "id": "GOV-490964D6",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Dell PowerEdge R730xd #4",
+      "name": "Tail gate, rear bumper, front valance",
       "platform": "GovDeals",
-      "location": "Winona, MN",
+      "location": "St Anthony Village, MN",
       "deadline": "2027-01-04 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 260.0,
-      "maxBid": 325.0,
+      "bid": 102.0,
+      "maxBid": 127.5,
       "bp": 12.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 520.0,
+      "resale": 204.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (8 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/dell-poweredge-r730xd-4-minnesota-govdeals-444-3298",
+      "note": "Auto-fetched from GovDeals (4 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/tail-gate-rear-bumper-front-valance-minnesota-govdeals-71-11349",
       "metro": "twincities"
     },
     {
@@ -334,7 +334,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'sony' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288281489",
       "metro": "twincities"
     },
