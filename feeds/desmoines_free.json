@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-29 05:43 UTC",
-  "count": 19,
+  "updated_at": "2026-12-29 08:46 UTC",
+  "count": 18,
   "sources_summary": {
-    "GovDeals": 4,
+    "GovDeals": 3,
     "Public Surplus": 6,
     "ShopGoodwill IA": 8,
     "Everitt Auctions IA": 1
   },
   "health": {
     "status": "ok",
-    "total_deals": 19
+    "total_deals": 18
   },
   "trending_queries": [
     {
@@ -122,29 +122,6 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (23 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/weatherguard-toolbox-iowa-govdeals-725-4653",
-      "metro": "desmoines"
-    },
-    {
-      "id": "GOV-5FF9017E",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "AmScope SM Stereo Zoom Microscope",
-      "platform": "GovDeals",
-      "location": "Iowa City, IA",
-      "deadline": "2027-01-05 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 97.0,
-      "maxBid": 121.25,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 194.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (18 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/amscope-sm-stereo-zoom-microscope-iowa-govdeals-45908-7484",
       "metro": "desmoines"
     },
     {
@@ -340,7 +317,7 @@
       "location": "Johnston / Des Moines, IA (Local Pickup)",
       "deadline": "2026-12-29 21:02",
       "deadlineLabel": "Dec 29 \u00b7 9:02 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 17.99,
       "maxBid": 22.49,
       "bp": 0.0,
@@ -363,7 +340,7 @@
       "location": "Johnston / Des Moines, IA (Local Pickup)",
       "deadline": "2026-12-29 21:09",
       "deadlineLabel": "Dec 29 \u00b7 9:09 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 17.99,
       "maxBid": 22.49,
       "bp": 0.0,
@@ -432,7 +409,7 @@
       "location": "Johnston / Des Moines, IA (Local Pickup)",
       "deadline": "2026-12-29 20:05",
       "deadlineLabel": "Dec 29 \u00b7 8:05 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 16.99,
       "maxBid": 21.24,
       "bp": 0.0,
@@ -455,7 +432,7 @@
       "location": "Johnston / Des Moines, IA (Local Pickup)",
       "deadline": "2026-12-29 22:03",
       "deadlineLabel": "Dec 29 \u00b7 10:03 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 17.99,
       "maxBid": 22.49,
       "bp": 0.0,
