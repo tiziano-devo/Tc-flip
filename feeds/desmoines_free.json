@@ -1,22 +1,22 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-29 16:39 UTC",
-  "count": 18,
+  "updated_at": "2026-12-29 20:35 UTC",
+  "count": 19,
   "sources_summary": {
-    "GovDeals": 3,
+    "GovDeals": 4,
     "Public Surplus": 6,
     "ShopGoodwill IA": 8,
     "Everitt Auctions IA": 1
   },
   "health": {
     "status": "ok",
-    "total_deals": 18
+    "total_deals": 19
   },
   "trending_queries": [
     {
       "q": "milwaukee m18",
       "tag": "live",
-      "reason": "3 active MN lots in today's feed"
+      "reason": "4 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
@@ -49,7 +49,7 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "kitchen/home pro",
+      "q": "dewalt 20v",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     }
@@ -99,6 +99,29 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (26 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/gilson-59016a-portable-concrete-mixer-iowa-govdeals-4714-3650",
+      "metro": "desmoines"
+    },
+    {
+      "id": "GOV-1A38AB00",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "2014 Gravely, Pro Turn, 460 - Runs Rough",
+      "platform": "GovDeals",
+      "location": "Lake View, IA",
+      "deadline": "2027-01-05 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 387.0,
+      "maxBid": 483.75,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 774.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (25 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/2014-gravely-pro-turn-460-runs-rough-iowa-govdeals-25055-3124",
       "metro": "desmoines"
     },
     {
@@ -309,6 +332,29 @@
       "metro": "desmoines"
     },
     {
+      "id": "SGW-289168480",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Nikon COOLPIX L320 16.1MP 26X Zoom Digital Camera Tested Works",
+      "platform": "ShopGoodwill IA",
+      "location": "Johnston / Des Moines, IA (Local Pickup)",
+      "deadline": "2027-01-03 22:39",
+      "deadlineLabel": "Jan 3 \u00b7 10:39 PM CST",
+      "closingToday": false,
+      "bid": 19.99,
+      "maxBid": 24.99,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 43.98,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IA match 'nikon' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289168480",
+      "metro": "desmoines"
+    },
+    {
       "id": "SGW-288754568",
       "mode": "Auction",
       "status": "Watching",
@@ -421,29 +467,6 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'cisco' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288750860",
-      "metro": "desmoines"
-    },
-    {
-      "id": "SGW-288737141",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Journey San Francisco Fest Wells Fargo Arena Des Moines Metal Poster 18x12in",
-      "platform": "ShopGoodwill IA",
-      "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-29 22:03",
-      "deadlineLabel": "Dec 29 \u00b7 10:03 PM CST",
-      "closingToday": true,
-      "bid": 17.99,
-      "maxBid": 22.49,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 39.58,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'cisco' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288737141",
       "metro": "desmoines"
     },
     {
