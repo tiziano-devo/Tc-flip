@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-29 12:45 UTC",
+  "updated_at": "2026-12-29 16:39 UTC",
   "count": 22,
   "sources_summary": {
     "GovDeals": 4,
@@ -421,7 +421,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'sony' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288737581",
       "metro": "duluth"
     },
