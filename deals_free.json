@@ -1,17 +1,17 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-29 08:46 UTC",
+  "updated_at": "2026-12-29 12:45 UTC",
   "count": 28,
   "sources_summary": {
     "GovDeals": 4,
     "Public Surplus": 5,
     "GSA Auctions": 1,
-    "Purple Wave": 1,
     "ShopGoodwill MN": 10,
     "Bid-2-Buy": 2,
     "AuctionMasters": 2,
     "Do-Bid MN": 2,
-    "Southern MN Auctions": 1
+    "Southern MN Auctions": 1,
+    "Purple Wave": 1
   },
   "health": {
     "status": "ok",
@@ -293,29 +293,6 @@
       "metro": "twincities"
     },
     {
-      "id": "PUR-825D1037",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "1997 John Deere 9600 RWA Combine",
-      "platform": "Purple Wave",
-      "location": "Clearbrook, MN",
-      "deadline": "2027-01-05 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 3600.0,
-      "maxBid": 4500.0,
-      "bp": 10.0,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 7200.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from Purple Wave (21 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/1997-john-deere-9600-rwa-combine-minnesota-purplewave-949742",
-      "metro": "twincities"
-    },
-    {
       "id": "SGW-288408792",
       "mode": "Auction",
       "status": "Watching",
@@ -486,16 +463,16 @@
       "deadline": "2026-12-29 19:22",
       "deadlineLabel": "Dec 29 \u00b7 7:22 PM CST",
       "closingToday": true,
-      "bid": 26.0,
-      "maxBid": 32.5,
+      "bid": 29.0,
+      "maxBid": 36.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 57.2,
+      "resale": 63.8,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'bose' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'bose' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288441308",
       "metro": "twincities"
     },
@@ -572,7 +549,7 @@
         {
           "lot": "88",
           "name": "Ryobi 4\" Grinder And Skil 3/8\" Drill",
-          "bid": 1.0,
+          "bid": 3.0,
           "tag": "power tool",
           "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592892"
         }
@@ -761,6 +738,29 @@
         }
       ],
       "lockedGemsCount": 5
+    },
+    {
+      "bp": 10.0,
+      "id": "PUR-825D1037",
+      "bid": 3600.0,
+      "url": "https://govauctions.app/auction/1997-john-deere-9600-rwa-combine-minnesota-purplewave-949742",
+      "mode": "Auction",
+      "name": "1997 John Deere 9600 RWA Combine",
+      "note": "Auto-fetched from Purple Wave (21 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "size": "Verify trunk fit",
+      "metro": "twincities",
+      "maxBid": 4500.0,
+      "resale": 7200.0,
+      "status": "Watching",
+      "inbound": 0,
+      "deadline": "2027-01-05 23:59",
+      "location": "Clearbrook, MN",
+      "outbound": 20,
+      "platform": "Purple Wave",
+      "taxExempt": false,
+      "sellFeePct": 13.25,
+      "closingToday": false,
+      "deadlineLabel": "Verify close on listing"
     }
   ],
   "metro": "twincities"

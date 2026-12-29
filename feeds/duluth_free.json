@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-29 08:46 UTC",
+  "updated_at": "2026-12-29 12:45 UTC",
   "count": 22,
   "sources_summary": {
     "GovDeals": 4,
@@ -458,16 +458,16 @@
       "deadline": "2026-12-29 19:22",
       "deadlineLabel": "Dec 29 \u00b7 7:22 PM CST",
       "closingToday": true,
-      "bid": 26.0,
-      "maxBid": 32.5,
+      "bid": 29.0,
+      "maxBid": 36.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 57.2,
+      "resale": 63.8,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'bose' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'bose' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288441308",
       "metro": "duluth"
     },
@@ -555,7 +555,7 @@
         {
           "lot": "88",
           "name": "Ryobi 4\" Grinder And Skil 3/8\" Drill",
-          "bid": 1.0,
+          "bid": 3.0,
           "tag": "power tool",
           "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592892"
         }
