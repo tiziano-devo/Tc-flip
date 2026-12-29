@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-29 01:04 UTC",
+  "updated_at": "2026-12-29 05:43 UTC",
   "count": 19,
   "sources_summary": {
     "GovDeals": 4,
@@ -34,24 +34,24 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "kitchen/home pro",
+      "q": "sony audio/cam",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "bose speaker",
       "tag": "live",
-      "reason": "1 active MN lot in today's feed"
+      "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "dewalt 20v",
+      "q": "seiko watch",
       "tag": "live",
-      "reason": "1 active MN lot in today's feed"
+      "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "hp toner",
-      "tag": "core",
-      "reason": "Evergreen high-margin flip"
+      "q": "kitchen/home pro",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
     }
   ],
   "deals": [
@@ -125,26 +125,26 @@
       "metro": "desmoines"
     },
     {
-      "id": "GOV-D0AB98B6",
+      "id": "GOV-5FF9017E",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Modular Control Room",
+      "name": "AmScope SM Stereo Zoom Microscope",
       "platform": "GovDeals",
-      "location": "Ames, IA",
+      "location": "Iowa City, IA",
       "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 1125.0,
-      "maxBid": 1406.25,
+      "bid": 97.0,
+      "maxBid": 121.25,
       "bp": 12.5,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 2250.0,
+      "resale": 194.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (23 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/modular-control-room-iowa-govdeals-4713-3650",
+      "note": "Auto-fetched from GovDeals (18 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/amscope-sm-stereo-zoom-microscope-iowa-govdeals-45908-7484",
       "metro": "desmoines"
     },
     {
@@ -332,29 +332,6 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288645870",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Sony BDP-S3100 Wi-Fi Blu-Ray Disc DVD Player Tested Works w/ HDMI Cable",
-      "platform": "ShopGoodwill IA",
-      "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-28 22:28",
-      "deadlineLabel": "Dec 28 \u00b7 10:28 PM CST",
-      "closingToday": true,
-      "bid": 24.99,
-      "maxBid": 31.24,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 54.98,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288645870",
-      "metro": "desmoines"
-    },
-    {
       "id": "SGW-288754568",
       "mode": "Auction",
       "status": "Watching",
@@ -375,6 +352,29 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288754568",
+      "metro": "desmoines"
+    },
+    {
+      "id": "SGW-288750835",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Black Sony Blu-Ray Disc Player w/Power Cord & HDMI Cord - Powers On",
+      "platform": "ShopGoodwill IA",
+      "location": "Johnston / Des Moines, IA (Local Pickup)",
+      "deadline": "2026-12-29 21:09",
+      "deadlineLabel": "Dec 29 \u00b7 9:09 PM CST",
+      "closingToday": false,
+      "bid": 17.99,
+      "maxBid": 22.49,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 39.58,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IA match 'sony' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288750835",
       "metro": "desmoines"
     },
     {
@@ -401,38 +401,15 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288307112",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "TIMEX & SEIKO Wristwatch Jewelry Lot",
-      "platform": "ShopGoodwill IA",
-      "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-28 22:37",
-      "deadlineLabel": "Dec 28 \u00b7 10:37 PM CST",
-      "closingToday": true,
-      "bid": 46.0,
-      "maxBid": 57.5,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 101.2,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'seiko' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288307112",
-      "metro": "desmoines"
-    },
-    {
-      "id": "SGW-288648563",
+      "id": "SGW-289075660",
       "mode": "Auction",
       "status": "Watching",
       "name": "Milwaukee Black Leather Chaps Men's Size Medium",
       "platform": "ShopGoodwill IA",
       "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-28 20:06",
-      "deadlineLabel": "Dec 28 \u00b7 8:06 PM CST",
-      "closingToday": true,
+      "deadline": "2027-01-02 22:10",
+      "deadlineLabel": "Jan 2 \u00b7 10:10 PM CST",
+      "closingToday": false,
       "bid": 15.99,
       "maxBid": 19.99,
       "bp": 0.0,
@@ -443,7 +420,7 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'milwaukee' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288648563",
+      "url": "https://shopgoodwill.com/item/289075660",
       "metro": "desmoines"
     },
     {
@@ -467,6 +444,29 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'cisco' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288750860",
+      "metro": "desmoines"
+    },
+    {
+      "id": "SGW-288737141",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Journey San Francisco Fest Wells Fargo Arena Des Moines Metal Poster 18x12in",
+      "platform": "ShopGoodwill IA",
+      "location": "Johnston / Des Moines, IA (Local Pickup)",
+      "deadline": "2026-12-29 22:03",
+      "deadlineLabel": "Dec 29 \u00b7 10:03 PM CST",
+      "closingToday": false,
+      "bid": 17.99,
+      "maxBid": 22.49,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 39.58,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IA match 'cisco' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288737141",
       "metro": "desmoines"
     },
     {
