@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-28 20:29 UTC",
+  "updated_at": "2026-12-29 01:04 UTC",
   "count": 21,
   "sources_summary": {
     "GovDeals": 3,
@@ -36,50 +36,27 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "sony audio/cam",
-      "tag": "live",
-      "reason": "2 active MN lots in today's feed"
-    },
-    {
-      "q": "bose speaker",
-      "tag": "live",
-      "reason": "2 active MN lots in today's feed"
-    },
-    {
-      "q": "seiko watch",
-      "tag": "live",
-      "reason": "2 active MN lots in today's feed"
-    },
-    {
       "q": "kitchen/home pro",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "1 active MN lot in today's feed"
+    },
+    {
+      "q": "dewalt 20v",
+      "tag": "live",
+      "reason": "1 active MN lot in today's feed"
+    },
+    {
+      "q": "hp toner",
+      "tag": "core",
+      "reason": "Evergreen high-margin flip"
     }
   ],
   "deals": [
-    {
-      "id": "GOV-8FCC4EAA",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Getac Tough Tablets",
-      "platform": "GovDeals",
-      "location": "Plymouth, MN",
-      "deadline": "2027-01-04 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 460.0,
-      "maxBid": 575.0,
-      "bp": 13.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 920.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (20 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/getac-tough-tablets-minnesota-govdeals-34-31645",
-      "metro": "duluth"
-    },
     {
       "id": "GOV-2DB6098C",
       "mode": "Auction",
@@ -87,7 +64,7 @@
       "name": "5 Working HP ZBook Firefly 15 G7 Laptops",
       "platform": "GovDeals",
       "location": "Crookston, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 675.0,
@@ -110,7 +87,7 @@
       "name": "DJI Matrice 300 Brand new Drone",
       "platform": "GovDeals",
       "location": "Plymouth, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 2025.0,
@@ -127,13 +104,36 @@
       "metro": "duluth"
     },
     {
+      "id": "GOV-CFED4DF1",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Lot of Mixed Two-way Radios",
+      "platform": "GovDeals",
+      "location": "Prior Lake, MN",
+      "deadline": "2027-01-05 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 37.0,
+      "maxBid": 46.25,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 74.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (5 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/lot-of-mixed-two-way-radios-minnesota-govdeals-345-10895",
+      "metro": "duluth"
+    },
+    {
       "id": "PUB-1BAE32FA",
       "mode": "Auction",
       "status": "Watching",
       "name": "Elitebook X360 G8",
       "platform": "Public Surplus",
       "location": "Little Falls, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 2.0,
@@ -156,7 +156,7 @@
       "name": "HP OfficeJet Pro 8025e",
       "platform": "Public Surplus",
       "location": "Little Falls, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 1.0,
@@ -179,7 +179,7 @@
       "name": "Century Kid Kick Wavemaster (#2938)",
       "platform": "Public Surplus",
       "location": "MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 16.0,
@@ -202,7 +202,7 @@
       "name": "Apple iPhone 13",
       "platform": "Public Surplus",
       "location": "Little Falls, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 1.0,
@@ -225,7 +225,7 @@
       "name": "Elitebook 850 G6 Yellowed Screen",
       "platform": "Public Surplus",
       "location": "Little Falls, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 1.0,
@@ -248,7 +248,7 @@
       "name": "Wheelchair Scales",
       "platform": "GSA Auctions",
       "location": "SAINT CLOUD, MN",
-      "deadline": "2027-01-04 23:59",
+      "deadline": "2027-01-05 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
       "bid": 25.0,
@@ -403,29 +403,6 @@
       "metro": "duluth"
     },
     {
-      "id": "SGW-288628063",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Bose Companion 2 Computer Speaker Pair IOB",
-      "platform": "ShopGoodwill MN",
-      "location": "Minnesota Goodwill (Ship / MN Pickup)",
-      "deadline": "2026-12-28 19:00",
-      "deadlineLabel": "Dec 28 \u00b7 7:00 PM CST",
-      "closingToday": true,
-      "bid": 7.99,
-      "maxBid": 9.99,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 17.58,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'bose' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288628063",
-      "metro": "duluth"
-    },
-    {
       "id": "SGW-288296782",
       "mode": "Auction",
       "status": "Watching",
@@ -446,6 +423,29 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'bose' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288296782",
+      "metro": "duluth"
+    },
+    {
+      "id": "SGW-288299855",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Bose SoundLink Mini Portable Bluetooth Speaker-Powers On",
+      "platform": "ShopGoodwill MN",
+      "location": "Minnesota Goodwill (Ship / MN Pickup)",
+      "deadline": "2026-12-28 20:24",
+      "deadlineLabel": "Dec 28 \u00b7 8:24 PM CST",
+      "closingToday": true,
+      "bid": 42.0,
+      "maxBid": 52.5,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 92.4,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill MN match 'bose' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288299855",
       "metro": "duluth"
     },
     {
@@ -566,7 +566,7 @@
         {
           "lot": "77",
           "name": "Craftsman Gas 25CC Pole Saw",
-          "bid": 16.0,
+          "bid": 17.0,
           "tag": "power tool",
           "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27401999"
         }
