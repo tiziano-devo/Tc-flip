@@ -459,6 +459,54 @@ class TestScraperDomainRules(unittest.TestCase):
         self.assertIn("Lot #42 Sonos Beam Gen 2 Soundbar", sent_ntfy["body"])
         self.assertEqual(patched_state["json"]["last_alerted_ids"], ["BW-700:LOT-42"])
 
+    def test_v56_junk_rejections_and_expanded_gems(self):
+        for junk in [
+            "1997 John Deere 9600 RWA Combine",
+            "Tail gate, rear bumper, front valance",
+            "TIRES",
+            "Milwaukee Black Leather Chaps",
+            "HP OfficeJet Pro 8025e",
+            "2-Stacks of Dart Foam Dinner Ware",
+        ]:
+            self.assertIsNotNone(scraper.BULKY_KEYWORDS.search(junk), f"Should reject junk: {junk}")
+
+        self.assertEqual(scraper.match_gem_tag("Zenith Trans-Oceanic Vintage Tube Radio"), "vintage audio")
+        self.assertEqual(scraper.match_gem_tag("1989 Upper Deck Ken Griffey Jr PSA 9 Sports Cards"), "gaming / cards")
+        self.assertEqual(scraper.match_gem_tag("GameCube Console w/ Controllers"), "gaming / cards")
+        self.assertEqual(scraper.match_gem_tag("Le Creuset Dutch Oven"), "kitchen/home pro")
+        self.assertEqual(scraper.match_gem_tag("Griswold #8 Cast Iron Skillet"), "coins / vintage")
+        self.assertFalse(scraper.is_appealing_empty_catalog("Home Furniture & More"))
+        self.assertTrue(scraper.is_appealing_empty_catalog("Modern Sports Card Online Auction"))
+
+    def test_v56_score_gem_appeal_and_resale_floors(self):
+        tested_fluke = scraper.score_gem_appeal("Fluke 87V True RMS Multimeter Tested Working", "oscilloscope", 45.0, 5)
+        bose_good = scraper.score_gem_appeal("Bose Wave Music System III Powers On", "bose speaker", 25.0, 3)
+        parts_item = scraper.score_gem_appeal("Craftsman 20V Drill Untested For Parts", "power tool", 25.0, 0)
+        self.assertGreater(tested_fluke, parts_item)
+        self.assertGreater(bose_good, parts_item)
+
+        sample_items = [
+            {"id": 1, "lot_identifier": "1", "name": "Craftsman 20V Drill Untested For Parts", "api_bidding_state": {"high": {"amount": 20}, "bid_count": 0}},
+            {"id": 2, "lot_identifier": "2", "name": "Fluke 87V Multimeter Tested Working", "api_bidding_state": {"high": {"amount": 40}, "bid_count": 4}},
+            {"id": 3, "lot_identifier": "3", "name": "Zenith Vintage Tube Radio", "api_bidding_state": {"high": {"amount": 22}, "bid_count": 2}},
+        ]
+        gems = scraper.parse_bidwrangler_catalog_gems(sample_items, "bid.hansenauctiongroup.com", "175361", max_gems=10)
+        self.assertEqual(gems[0]["lot"], "2")
+        self.assertGreaterEqual(gems[0]["estResale"], 125)
+        self.assertIn("score", gems[0])
+        self.assertEqual(gems[-1]["lot"], "1")
+
+        self.assertGreaterEqual(scraper.estimate_resale_usd("Bose Wave Music System III", 16.0, is_sgw=True), 125.0)
+        self.assertGreaterEqual(scraper.estimate_resale_usd("HP EliteBook X360 G8", 22.0, is_sgw=False), 180.0)
+        self.assertGreaterEqual(scraper.estimate_resale_usd("Unbranded Surplus Item", 25.0, is_sgw=False), 50.0)
+        self.assertGreaterEqual(scraper.estimate_resale_usd("Unbranded Surplus Item", 10.0, is_sgw=False), 45.0)
+        self.assertIsNone(scraper.match_gem_tag('Pioneer 12" Globe'))
+        dup_items = [
+            {"id": 10, "lot_identifier": "10", "name": "(5) Konus Konusvue 10x50 W.A. Binoculars", "api_bidding_state": {"high": {"amount": 41}, "bid_count": 2}},
+            {"id": 11, "lot_identifier": "11", "name": "(5) Konus Konusvue 10x50 W.A. Binoculars", "api_bidding_state": {"high": {"amount": 37}, "bid_count": 1}},
+        ]
+        self.assertEqual(len(scraper.parse_bidwrangler_catalog_gems(dup_items, "bid.hansenauctiongroup.com", "175722", max_gems=10)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
