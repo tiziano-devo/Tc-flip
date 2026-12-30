@@ -1,4 +1,4 @@
-"""SunFlip v5.7 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
+"""SunFlip v5.8 - polite 4-hour multi-source MN feed, catalog gem scanner, thumbnails, health monitor & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
@@ -20,13 +20,13 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
-from urllib.parse import quote_plus, urlparse
+from urllib.parse import parse_qs, quote_plus, urlparse
 from urllib.robotparser import RobotFileParser
 
 import requests
 from bs4 import BeautifulSoup
 
-USER_AGENT = "SunFlip/5.7 (+https://sunflip.app/)"
+USER_AGENT = "SunFlip/5.8 (+https://sunflip.app/)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -227,6 +227,67 @@ def stable_id(prefix: str, url: str) -> str:
     return f"{prefix}-{digest}"
 
 
+_BAD_IMG_RE = re.compile(r"(\.svg$|no[-_]?image|placeholder|spacer\.gif)", re.I)
+
+
+def normalize_image_url(raw_url: Optional[str], base_origin: str = "") -> str:
+    """Normalize and validate an auction thumbnail URL without making HTTP requests."""
+    if not raw_url:
+        return ""
+    u = html_lib.unescape(str(raw_url)).strip()
+    if not u or u.lower().startswith("data:"):
+        return ""
+    u = u.replace("\\", "/")
+    parsed = urlparse(u)
+    if parsed.path.endswith("/api/image") and parsed.query:
+        qs = parse_qs(parsed.query)
+        inner = (qs.get("url") or [""])[0]
+        if inner:
+            u = html_lib.unescape(inner).strip().replace("\\", "/")
+            if not u or u.lower().startswith("data:"):
+                return ""
+    if u.startswith("//"):
+        u = "https:" + u
+    elif u.startswith("/") and base_origin:
+        u = base_origin.rstrip("/") + u
+    parsed = urlparse(u)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return ""
+    if _BAD_IMG_RE.search(parsed.path or ""):
+        return ""
+    return u
+
+
+def _pick_image_entry(entries: object) -> str:
+    if not isinstance(entries, list):
+        return ""
+    for entry in entries[:2]:
+        if isinstance(entry, dict):
+            for key in ("xs", "sm", "lg", "url"):
+                url = normalize_image_url(entry.get(key))
+                if url:
+                    return url
+        elif isinstance(entry, str):
+            url = normalize_image_url(entry)
+            if url:
+                return url
+    return ""
+
+
+def extract_bidwrangler_image(obj: Dict) -> str:
+    """Extract a pre-sized thumbnail URL from a BidWrangler auction or item dict."""
+    if not isinstance(obj, dict):
+        return ""
+    img = _pick_image_entry(obj.get("images"))
+    if img:
+        return img
+    for key in ("thumbnail", "photo_url"):
+        img = normalize_image_url(obj.get(key))
+        if img:
+            return img
+    return _pick_image_entry(obj.get("featured_images"))
+
+
 def resolve_bp(platform: str, title: str, default_bp: float) -> float:
     if platform == "GovDeals":
         if re.search(r"\bgetac\b", title, re.I):
@@ -357,10 +418,20 @@ def fetch_source(
 
         seen.add(title)
         full_url = href if href.startswith("http") else f"https://govauctions.app{href}"
+        img_el = link.find("img")
+        if not img_el and link.parent:
+            parent_hrefs = {
+                a["href"] for a in link.parent.find_all("a", href=True)
+                if "/auction/" in a["href"] and "_honeypot" not in a["href"]
+            }
+            if len(parent_hrefs) == 1:
+                img_el = link.parent.find("img")
+        raw_img = (img_el.get("src") or img_el.get("data-src") or "") if img_el else ""
+        img_url = normalize_image_url(raw_img, base_origin="https://govauctions.app")
         est_resale = estimate_resale_usd(title, bid, is_sgw=False)
         bid_note = f" ({bids_label})" if bids_label else ""
 
-        items.append({
+        deal_obj = {
             "id": stable_id(platform[:3].upper(), full_url),
             "mode": "Auction",
             "status": "Watching",
@@ -381,7 +452,10 @@ def fetch_source(
             "size": "Verify trunk fit",
             "note": f"Auto-fetched from {platform}{bid_note} — check _sop=15 eBay comps before bidding",
             "url": full_url,
-        })
+        }
+        if img_url:
+            deal_obj["image"] = img_url
+        items.append(deal_obj)
         if len(items) >= limit:
             break
     return items[:limit]
@@ -504,8 +578,11 @@ def fetch_craigslist_rss(
             clean_title = re.sub(r"\s*\$[0-9,]+(?:\.[0-9]{1,2})?\s*$", "", clean_title).strip()
             loc_match = re.search(r"\(([^)]+)\)\s*\$", raw_title) or re.search(r"\(([^)]+)\)\s*$", raw_title)
             loc = loc_match.group(1).strip() if loc_match else default_location
+            enc_el = next((c for c in node if c.tag.endswith("enclosure")), None)
+            raw_img = (enc_el.attrib.get("resource") or enc_el.attrib.get("url") or "") if enc_el is not None else ""
+            img_url = normalize_image_url(raw_img)
 
-            items.append({
+            deal_obj = {
                 "id": stable_id("CL", href),
                 "mode": "Local",
                 "status": "Watching",
@@ -526,7 +603,10 @@ def fetch_craigslist_rss(
                 "size": "Car trunk friendly",
                 "note": f"CL RSS match: '{query}' — verify _sop=15 eBay comps before messaging",
                 "url": href,
-            })
+            }
+            if img_url:
+                deal_obj["image"] = img_url
+            items.append(deal_obj)
 
             added_for_query += 1
             if added_for_query >= 3:
@@ -877,7 +957,10 @@ def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 8)
 
         lot_num = item_re.match(raw_path).group(1)
         clean_title = title[:95]
-        gems.append({
+        img_el = card.find("img")
+        raw_img = (img_el.get("src") or img_el.get("data-src") or "") if img_el else ""
+        img_url = normalize_image_url(raw_img, base_origin="https://www.k-bid.com")
+        gem_obj = {
             "lot": lot_num,
             "name": clean_title,
             "bid": round(bid, 2),
@@ -885,7 +968,10 @@ def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 8)
             "estResale": round(estimate_resale_usd(clean_title, bid, is_sgw=False)),
             "score": score_gem_appeal(clean_title, tag, bid, 0),
             "url": f"https://www.k-bid.com{raw_path}",
-        })
+        }
+        if img_url:
+            gem_obj["image"] = img_url
+        gems.append(gem_obj)
         if len(gems) >= max_gems:
             break
 
@@ -957,7 +1043,8 @@ def parse_bidwrangler_catalog_gems(
         seen_ids.add(item_id)
         lot_num = str(it.get("lot_identifier") or it.get("sequence") or item_id)
         clean_title = title[:95]
-        gems.append({
+        img_url = extract_bidwrangler_image(it)
+        gem_obj = {
             "lot": lot_num,
             "name": clean_title,
             "bid": round(bid, 2),
@@ -965,7 +1052,10 @@ def parse_bidwrangler_catalog_gems(
             "estResale": round(estimate_resale_usd(clean_title, bid, is_sgw=False)),
             "score": score_gem_appeal(clean_title, tag, bid, num_bids),
             "url": f"https://{bid_host}/ui/auctions/{auction_id}/{item_id}",
-        })
+        }
+        if img_url:
+            gem_obj["image"] = img_url
+        gems.append(gem_obj)
     if max_gems is not None:
         return _select_diverse_top_gems(gems, max_gems=max_gems, per_tag_cap=3)
     return gems
@@ -1084,7 +1174,8 @@ def fetch_bidwrangler_api_auctions(
         if not aid:
             continue
         full_url = f"https://{bid_host}/ui/auctions/{aid}"
-        items.append({
+        img_url = extract_bidwrangler_image(a)
+        deal_obj = {
             "id": f"{re.sub(r'[^A-Z0-9]', '', platform.upper())[:4]}-{aid}",
             "mode": "Auction",
             "status": "Watching",
@@ -1106,7 +1197,10 @@ def fetch_bidwrangler_api_auctions(
             "size": f"{pub_count} lots · local {target_state.upper()} catalog",
             "note": f"Open catalog ({pub_count} lots, {default_bp:.0f}% BP) to browse & price-check individual lots",
             "url": full_url,
-        })
+        }
+        if img_url:
+            deal_obj["image"] = img_url
+        items.append(deal_obj)
         if len(items) >= limit:
             break
 
@@ -1345,33 +1439,33 @@ def fetch_shopgoodwill_seller(
             score = score_gem_appeal(title, tag, price, num_bids)
             bid_note = f"{num_bids} bid{'s' if num_bids != 1 else ''}"
             est_resale = estimate_resale_usd(title, price, is_sgw=True)
-            candidates.append((
-                score,
-                num_bids,
-                {
-                    "id": f"SGW-{item_id}",
-                    "mode": "Auction",
-                    "status": "Watching",
-                    "name": title[:95],
-                    "platform": platform,
-                    "location": location,
-                    "deadline": deadline_str,
-                    "deadlineLabel": deadline_label,
-                    "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
-                    "bid": round(price, 2),
-                    "maxBid": round(max(price * 1.25, est_resale * 0.45), 2),
-                    "bp": 0.0,
-                    "taxExempt": False,
-                    "inbound": 2.99,
-                    "resale": est_resale,
-                    "sellFeePct": 13.25,
-                    "outbound": 15,
-                    "size": "Car trunk friendly",
-                    "note": f"{platform} match '{kw}' ({bid_note}, ~$3 handling) — check _sop=15 comps",
-                    "url": f"https://shopgoodwill.com/item/{item_id}",
-                    "_item_id": item_id,
-                },
-            ))
+            img_url = normalize_image_url(row.get("imageURL") or row.get("imageUrl") or "")
+            deal_obj = {
+                "id": f"SGW-{item_id}",
+                "mode": "Auction",
+                "status": "Watching",
+                "name": title[:95],
+                "platform": platform,
+                "location": location,
+                "deadline": deadline_str,
+                "deadlineLabel": deadline_label,
+                "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+                "bid": round(price, 2),
+                "maxBid": round(max(price * 1.25, est_resale * 0.45), 2),
+                "bp": 0.0,
+                "taxExempt": False,
+                "inbound": 2.99,
+                "resale": est_resale,
+                "sellFeePct": 13.25,
+                "outbound": 15,
+                "size": "Car trunk friendly",
+                "note": f"{platform} match '{kw}' ({bid_note}, ~$3 handling) — check _sop=15 comps",
+                "url": f"https://shopgoodwill.com/item/{item_id}",
+                "_item_id": item_id,
+            }
+            if img_url:
+                deal_obj["image"] = img_url
+            candidates.append((score, num_bids, deal_obj))
 
         if not candidates:
             continue
@@ -1833,6 +1927,10 @@ def build_regional_metro_payload(
             gems = scan_bidwrangler_catalog_gems(u, max_pages=4, max_gems=10)
             if gems:
                 d["gems"] = gems
+                if not d.get("image"):
+                    cover = next((g.get("image") for g in gems if g.get("image")), "")
+                    if cover:
+                        d["image"] = cover
                 d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
                 gems_count += len(gems)
         if d.get("gems") or is_appealing_empty_catalog(d.get("name", "")):
@@ -2073,6 +2171,10 @@ def main() -> None:
             gems = scan_bidwrangler_catalog_gems(u, max_pages=4, max_gems=10)
         if gems:
             d["gems"] = gems
+            if not d.get("image"):
+                cover = next((g.get("image") for g in gems if g.get("image")), "")
+                if cover:
+                    d["image"] = cover
             d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
             total_gems += len(gems)
             gem_titles.extend(g["name"] for g in gems)

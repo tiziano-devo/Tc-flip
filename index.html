@@ -279,7 +279,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.7</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.8</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -2050,7 +2050,9 @@
         ? Math.round(overrideResale)
         : (Number(gem.estResale) > 0 ? Math.round(Number(gem.estResale)) : Math.max(45, Math.round((bid > 0 ? bid : 20) * 2.5)));
       if (overrideResale > 0) gem.estResale = estResale;
+      const gemImg = safeHttpUrl(gem.image) || safeHttpUrl(parent.image) || '';
       if (existing) {
+        if (gemImg && !existing.image) existing.image = gemImg;
         if (overrideResale > 0) {
           existing.resale = estResale;
           existing.maxBid = Math.round(estResale * 0.45);
@@ -2079,7 +2081,8 @@
         outbound: 15,
         size: 'Car trunk friendly',
         note: `Lot #${gem.lot} (${gem.tag || 'gem'}) from ${parent.platform} — check eBay sold prices before bidding`,
-        url: safeHttpUrl(gem.url) || parent.url
+        url: safeHttpUrl(gem.url) || parent.url,
+        image: gemImg
       };
       deals.unshift(created);
       return { action: 'created', item: created };
@@ -2759,15 +2762,27 @@
                    const gQ = encodeURIComponent(cleanSearchTerm(g.name));
                    const gSold = `https://www.ebay.com/sch/i.html?_nkw=${gQ}&LH_Sold=1&LH_Complete=1&_sop=15`;
                    const gUrl = safeHttpUrl(g.url);
+                   const gImg = safeHttpUrl(g.image);
+                   const gImgTag = gImg
+                     ? `<img src="${escapeHtml(gImg)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" />`
+                     : '';
+                   const gThumb = gImg
+                     ? (gUrl
+                       ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-amber-100/70 border border-amber-200/80 block">${gImgTag}</a>`
+                       : `<div class="shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-amber-100/70 border border-amber-200/80">${gImgTag}</div>`)
+                     : '';
                    const gBidStr = Number(g.bid) > 0 ? `$${Number(g.bid).toFixed(0)}` : '$0';
                    const gEstStr = Number(g.estResale) > 0 ? ` · <span class="text-lime-700 font-bold">Est $${Math.round(Number(g.estResale))}</span>` : '';
                    return `<div class="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-white/90 border border-amber-200/80 text-[11px]">
-                     <div class="min-w-0 flex-1">
-                       <div class="flex flex-wrap items-center gap-1">
-                         <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[9px] font-bold uppercase">${escapeHtml(g.tag || 'gem')}</span>
-                         <span class="text-[10px] font-bold text-stone-600 tabular-nums">Lot #${escapeHtml(g.lot)} · ${gBidStr}${gEstStr}</span>
+                     <div class="flex items-start gap-2 min-w-0 flex-1">
+                       ${gThumb}
+                       <div class="min-w-0 flex-1">
+                         <div class="flex flex-wrap items-center gap-1">
+                           <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[9px] font-bold uppercase">${escapeHtml(g.tag || 'gem')}</span>
+                           <span class="text-[10px] font-bold text-stone-600 tabular-nums">Lot #${escapeHtml(g.lot)} · ${gBidStr}${gEstStr}</span>
+                         </div>
+                         <p class="font-semibold text-stone-900 leading-snug mt-0.5 break-words">${escapeHtml(g.name)}</p>
                        </div>
-                       <p class="font-semibold text-stone-900 leading-snug mt-0.5">${escapeHtml(g.name)}</p>
                      </div>
                      <div class="flex items-center gap-1.5 shrink-0">
                        ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-700 underline">Lot ↗</a>` : ''}
@@ -2790,23 +2805,36 @@
                <button type="button" class="inline-cancel-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 hover:text-stone-900">Cancel</button>
              </div>`
           : '';
+        const cardImg = safeHttpUrl(d.image);
+        const cardThumbUrl = safeHttpUrl(d.url);
+        const cardImgTag = cardImg
+          ? `<img src="${escapeHtml(cardImg)}" alt="${escapeHtml(d.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" />`
+          : '';
+        const cardThumbHtml = cardImg
+          ? (cardThumbUrl
+            ? `<a href="${escapeHtml(cardThumbUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-amber-100/70 border border-amber-200/80 block">${cardImgTag}</a>`
+            : `<div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-amber-100/70 border border-amber-200/80">${cardImgTag}</div>`)
+          : '';
         const cardSpan = d._catalog && gemsList.length ? ' xl:col-span-2' : '';
         return `
           <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}${cardSpan}">
             <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                  <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
-                  ${gemsPill}
-                  ${boloPill}
-                  ${scorePill}
-                  ${urgentPill}
-                  ${velocityPill}
-                  ${skuPill}
-                  <span class="text-[11px] text-slate-500 font-medium">${escapeHtml(deadlineText)}</span>
+              <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                ${cardThumbHtml}
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
+                    ${gemsPill}
+                    ${boloPill}
+                    ${scorePill}
+                    ${urgentPill}
+                    ${velocityPill}
+                    ${skuPill}
+                    <span class="text-[11px] text-slate-500 font-medium">${escapeHtml(deadlineText)}</span>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 leading-snug break-words">${escapeHtml(d.name)}</h3>
+                  <p class="text-[11px] text-slate-500 break-words">${escapeHtml(d.location || d.size)} · ${escapeHtml(d.note || '')}</p>
                 </div>
-                <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(d.name)}</h3>
-                <p class="text-[11px] text-slate-500">${escapeHtml(d.location || d.size)} · ${escapeHtml(d.note || '')}</p>
               </div>
               ${rightMetric}
             </div>
@@ -2873,6 +2901,7 @@
           el('itemNameInput').value = cleanSearchTerm(gem.name);
           el('compsInput').value = '';
           el('compsResult').textContent = 'Median: —';
+          if (el('lensImageUrlInput')) el('lensImageUrlInput').value = safeHttpUrl(gem.image) || safeHttpUrl(parent.image) || '';
           updateSearchLinks();
           setCompGemTarget(parent, idx);
           priceCheckOpen = true;
@@ -2999,6 +3028,7 @@
           el('itemNameInput').value = cleanSearchTerm(item.name);
           el('compsInput').value = '';
           el('compsResult').textContent = 'Median: —';
+          if (el('lensImageUrlInput')) el('lensImageUrlInput').value = safeHttpUrl(item.image) || '';
           updateSearchLinks();
           setCompTarget(item);
           priceCheckOpen = true;
@@ -3550,6 +3580,10 @@
           if (existing) {
             existing.url = safeHttpUrl(incoming.url) || existing.url;
             existing.metro = itemMetro || existing.metro || 'twincities';
+            const incomingImg = safeHttpUrl(incoming.image);
+            if (incomingImg && (existing.status === 'Watching' || !existing.image)) {
+              existing.image = incomingImg;
+            }
             const isOpenWatch = existing.status === 'Watching' || existing.status === 'Bid Placed';
             if (isOpenWatch && Number.isFinite(Number(incoming.bid)) && Number(incoming.bid) > 0) {
               existing.bid = incoming.bid;
@@ -3587,6 +3621,7 @@
             }
           } else {
             incoming.url = safeHttpUrl(incoming.url);
+            incoming.image = safeHttpUrl(incoming.image) || '';
             incoming.metro = itemMetro;
             deals.unshift(incoming);
             byId.set(String(incoming.id), incoming);
@@ -4561,7 +4596,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.7\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.8\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }

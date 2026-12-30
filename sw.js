@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sunflip-v59';
+const CACHE_NAME = 'sunflip-v60';
 const SHELL_ASSETS = [
   './',
   './index.html',
