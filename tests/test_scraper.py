@@ -508,6 +508,38 @@ class TestScraperDomainRules(unittest.TestCase):
         ]
         self.assertEqual(len(scraper.parse_bidwrangler_catalog_gems(dup_items, "bid.hansenauctiongroup.com", "175722", max_gems=10)), 1)
 
+    def test_v58_thumbnail_normalization_and_extraction(self):
+        sgw_raw = r"https://shopgoodwillimages.azureedge.net/production/106\Items\2026-12-21\145d17e7-test.jpeg"
+        self.assertEqual(
+            scraper.normalize_image_url(sgw_raw),
+            "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-21/145d17e7-test.jpeg",
+        )
+        proxied = "/api/image?url=https%3A%2F%2Ffiles.lqdt1.com%2Fabc%2Fphoto.jpg&w=640"
+        self.assertEqual(
+            scraper.normalize_image_url(proxied, base_origin="https://govauctions.app"),
+            "https://files.lqdt1.com/abc/photo.jpg",
+        )
+        self.assertEqual(
+            scraper.normalize_image_url("/uploads/lot-12.jpg", base_origin="https://www.k-bid.com"),
+            "https://www.k-bid.com/uploads/lot-12.jpg",
+        )
+        self.assertEqual(scraper.normalize_image_url("data:image/png;base64,AAAA"), "")
+        self.assertEqual(scraper.normalize_image_url("https://example.com/assets/no-image.png"), "")
+        self.assertEqual(scraper.normalize_image_url("https://example.com/icons/camera.svg"), "")
+        self.assertEqual(scraper.normalize_image_url("https://example.com/img/spacer.gif"), "")
+
+        bw_items = [
+            {
+                "id": 9001,
+                "lot_identifier": "44",
+                "name": "Fluke 87V Multimeter Tested",
+                "api_bidding_state": {"high": {"amount": 42}, "bid_count": 3},
+                "images": [{"xs": "https://d123.cloudfront.net/lots/fluke-xs.png", "sm": "https://d123.cloudfront.net/lots/fluke-sm.png"}],
+            }
+        ]
+        gems = scraper.parse_bidwrangler_catalog_gems(bw_items, "bid.hansenauctiongroup.com", "175361", max_gems=10)
+        self.assertEqual(gems[0].get("image"), "https://d123.cloudfront.net/lots/fluke-xs.png")
+
 
 if __name__ == "__main__":
     unittest.main()
