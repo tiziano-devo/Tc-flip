@@ -467,6 +467,7 @@ class TestScraperDomainRules(unittest.TestCase):
             "Milwaukee Black Leather Chaps",
             "HP OfficeJet Pro 8025e",
             "2-Stacks of Dart Foam Dinner Ware",
+            "No image Infusion Pumps",
         ]:
             self.assertIsNotNone(scraper.BULKY_KEYWORDS.search(junk), f"Should reject junk: {junk}")
 

@@ -243,8 +243,8 @@
 <body class="min-h-screen safe-app-body">
   <div class="max-w-3xl lg:max-w-6xl xl:max-w-7xl mx-auto safe-app-container">
     <!-- Hero Header + Navigation Shell -->
-    <div class="hero-shell rounded-3xl p-4 sm:p-5 mb-5 text-white">
-      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-3.5">
+    <div class="hero-shell rounded-3xl p-3.5 sm:p-5 mb-3.5 sm:mb-5 text-white">
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-2.5 mb-2.5 sm:mb-3.5">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-stone-950/90 border border-amber-400/55 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/25 p-0.5" aria-hidden="true">
             <svg class="w-full h-full" viewBox="0 0 512 512" fill="none">
@@ -279,7 +279,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.6</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.7</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -293,8 +293,8 @@
           <button id="priceCheckToggleBtn" type="button" class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition cursor-pointer bg-amber-400 border-amber-300 text-amber-950 hover:bg-amber-300 shadow-sm whitespace-nowrap">
             <span>Price Check</span>
           </button>
-          <!-- ST3 Global Toggle -->
-          <button id="st3ToggleBtn" type="button" class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap">
+          <!-- ST3 Global Toggle (desktop/tablet; mobile lives inside Filters drawer) -->
+          <button id="st3ToggleBtn" type="button" class="hidden sm:inline-flex flex-1 sm:flex-none justify-center items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap">
             <span id="st3Dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
             <span id="st3Label">MN Tax 8%</span>
           </button>
@@ -352,17 +352,17 @@
     </div>
 
     <!-- First-Time Welcome, Cross-Platform Android + iPhone Install & Start Fresh Card -->
-    <section id="welcomeCard" class="glass-panel rounded-2xl p-4 mb-4 space-y-3 border border-amber-300/90">
+    <section id="welcomeCard" class="glass-panel rounded-2xl p-3.5 sm:p-4 mb-3.5 sm:mb-4 space-y-2.5 border border-amber-300/90">
       <div class="flex items-start justify-between gap-2">
         <div>
           <span id="welcomePlatformPill" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-400 text-amber-950">Quick Start · Android, iPhone &amp; Web App</span>
           <h2 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-1">Buy Low Locally, Resell for Profit — Without the Guesswork</h2>
-          <p class="text-[11px] text-stone-600 mt-0.5">SunFlip scans local auctions for underpriced items, checks real eBay sold prices, and calculates your true profit after fees.</p>
+          <p class="text-[11px] text-stone-600 mt-0.5">Live local auctions &amp; Goodwill finds every 4 hours — tap <strong>Check Price</strong> on any item for real eBay sold prices &amp; true take-home profit.</p>
         </div>
         <button id="dismissWelcomeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap shrink-0">Got It ✓</button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+      <div id="welcomeStepsGrid" class="hidden sm:grid sm:grid-cols-3 gap-2 text-[11px]">
         <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/80">
           <p class="font-bold text-amber-950">1. Spot Hidden Auction Deals</p>
           <p class="text-stone-600 mt-0.5 leading-snug">Every 4 hours, we scan hundreds of local estate, government, and Goodwill auctions to surface valuable items you can fit in your car.</p>
@@ -377,14 +377,14 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="installAppBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 transition whitespace-nowrap">Install App</button>
           <span id="installedAppBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-bold bg-lime-100 text-lime-800 border border-lime-300 whitespace-nowrap">App Installed ✓</span>
-          <button id="clearSamplesBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Clear Sample Deals</button>
+          <button id="toggleWelcomeStepsBtn" type="button" class="sm:hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">How It Works ▾</button>
           <button id="shareAppBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50 transition whitespace-nowrap">Share App</button>
         </div>
-        <span class="text-[10px] text-stone-500">Private on your device · works offline inside thrift stores</span>
+        <span class="hidden sm:inline text-[10px] text-stone-500">Private on your device · works offline inside thrift stores</span>
       </div>
 
       <div id="installGuideBox" class="hidden rounded-xl p-3 bg-amber-950 text-amber-50 text-[11px] space-y-2">
@@ -482,8 +482,8 @@
 
     <!-- MY WATCHLIST / ON-SITE TRACKER PANEL -->
     <section id="panelList" class="space-y-4">
-      <!-- Today's Hustle Action Bar -->
-      <div id="hustleActionBar" class="rounded-2xl px-3.5 py-2.5 text-amber-50 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
+      <!-- Today's Hustle Action Bar (hidden until user has pipeline items) -->
+      <div id="hustleActionBar" class="hidden rounded-2xl px-3.5 py-2.5 text-amber-50 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
         <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 whitespace-nowrap">Today's Hustle</span>
         <div class="flex flex-wrap items-center gap-1.5 tabular-nums">
           <button id="hustleClosingBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap">Closing Today: 0</button>
@@ -493,8 +493,19 @@
         </div>
       </div>
 
-      <!-- Summary Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
+      <!-- Compact 1-line Mobile Summary Strip -->
+      <div id="mobileKpiStrip" class="sm:hidden glass-panel rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+        <div class="truncate">
+          <span class="font-bold text-stone-900"><span id="mStatLots">0</span> Live Flips</span>
+          <span class="text-stone-400 mx-1">·</span>
+          <span id="mStatProfit" class="font-extrabold text-lime-700">+$0</span>
+          <span class="text-stone-500"> est. profit</span>
+        </div>
+        <span id="mStatRoi" class="shrink-0 px-2 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 font-bold">+0% ROI</span>
+      </div>
+
+      <!-- Summary Strip (Tablet & Desktop) -->
+      <div class="hidden sm:grid sm:grid-cols-4 gap-2.5 tabular-nums">
         <div class="kpi-card rounded-2xl p-3.5 border-t-4 border-t-amber-950">
           <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Tracked Lots</p>
           <p id="statTotalLots" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0</p>
@@ -514,87 +525,106 @@
       </div>
 
       <!-- Filter & Search Controls + Deal Feed (2-column desktop command center) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-start">
         <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-4 space-y-3 min-w-0">
-      <div class="glass-panel rounded-2xl p-3.5 space-y-3">
-        <div class="flex flex-col gap-2">
-          <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, bin, or city..." class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="listPlatformSelect" class="flex-1 min-w-[115px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="All">All Sources</option>
-            </select>
-            <select id="listSortSelect" class="flex-1 min-w-[125px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="score" selected>Sort: Best Flips &amp; Gems</option>
-              <option value="deadline">Sort: Deadline</option>
-              <option value="roi">Sort: Highest ROI</option>
-              <option value="profit">Sort: Highest Profit</option>
-            </select>
-            <button id="buildRouteBtn" type="button" class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 whitespace-nowrap transition" title="Open multi-stop Google Maps route for Twin Cities pickups">
-              Route ↗
-            </button>
-            <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition btn-glow" title="Fetch latest deals.json">
-              Sync Feed
-            </button>
+      <div class="glass-panel rounded-2xl p-3 sm:p-3.5 space-y-2.5">
+        <!-- Always-visible High-Intent Discovery Chips -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="All" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 whitespace-nowrap">All</button>
+          <button type="button" data-filter="Gems" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap">💎 Gems <span id="gemsCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold">0</span></button>
+          <button type="button" data-filter="Closing" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Closing Today <span id="closingChipBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/90 text-amber-950 font-bold">0</span></button>
+          <button type="button" data-filter="Under50" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Under $50</button>
+          <button id="mobileFiltersToggleBtn" type="button" aria-expanded="false" class="lg:hidden ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Filters <span id="mobileFiltersDot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-600"></span><span id="mobileFiltersChevron">▾</span></button>
+        </div>
+
+        <!-- Collapsible Filters & Pipeline Drawer (hidden by default on mobile, always open on desktop) -->
+        <div id="advancedFiltersBody" class="hidden lg:block space-y-3 pt-2.5 border-t border-amber-200/60">
+          <div class="flex flex-col gap-2">
+            <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, bin, or city..." class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="listPlatformSelect" class="flex-1 min-w-[115px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="All">All Sources</option>
+              </select>
+              <select id="listSortSelect" class="flex-1 min-w-[125px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="score" selected>Sort: Best Flips &amp; Gems</option>
+                <option value="deadline">Sort: Deadline</option>
+                <option value="roi">Sort: Highest ROI</option>
+                <option value="profit">Sort: Highest Profit</option>
+              </select>
+              <button id="buildRouteBtn" type="button" class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 whitespace-nowrap transition" title="Open multi-stop Google Maps route for Twin Cities pickups">
+                Route ↗
+              </button>
+              <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition btn-glow" title="Fetch latest deals.json">
+                Sync Feed
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="flex flex-wrap gap-1.5" id="statusFilterChips">
-          <button type="button" data-filter="All" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50">All</button>
-          <button type="button" data-filter="Gems" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200">💎 Gems <span id="gemsCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold">0</span></button>
-          <button type="button" data-filter="Watching" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Watching</button>
-          <button type="button" data-filter="Bid Placed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Bid Placed</button>
-          <button type="button" data-filter="Bought" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Bought</button>
-          <button type="button" data-filter="Listed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Listed</button>
-          <button type="button" data-filter="Sold" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Sold</button>
-          <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Passed</button>
-          <button type="button" data-filter="Action" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100">Reprice / List <span id="actionCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold">0</span></button>
-          <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
-        </div>
-
-        <!-- Twin Cities Pickup Zone Toggles -->
-        <div id="metroZoneRow" class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap">Pickup Area:</span>
-          <button type="button" data-zone="all" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap">All Areas</button>
-          <button type="button" data-zone="mpls" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Minneapolis</button>
-          <button type="button" data-zone="stpaul" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">St. Paul / East</button>
-          <button type="button" data-zone="north" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">NW / North</button>
-          <button type="button" data-zone="westsouth" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">West / South</button>
-          <button type="button" data-zone="other" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Greater MN / Ship</button>
-        </div>
-
-        <!-- Custom Brand Watch & Pro Push Alerts -->
-        <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap" title="Be On the Look Out — auto-highlights and alerts you when these brands appear">Watch Brands:</span>
-            <input id="boloInput" type="text" placeholder="Save a brand to watch (e.g. Bose, Milwaukee, Nikon)" class="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <button id="addBoloBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Watch</button>
-            <button id="boloPushToggleBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Get phone or browser alerts when your watched brands appear">🔔 Alerts</button>
+          <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900">My Pipeline:</span>
+            <div class="flex flex-wrap gap-1.5" id="statusFilterChips">
+              <button type="button" data-filter="Watching" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Watching</button>
+              <button type="button" data-filter="Bid Placed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Bid Placed</button>
+              <button type="button" data-filter="Bought" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Bought</button>
+              <button type="button" data-filter="Listed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Listed</button>
+              <button type="button" data-filter="Sold" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Sold</button>
+              <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Passed</button>
+              <button type="button" data-filter="Action" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 whitespace-nowrap">Reprice / List <span id="actionCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold">0</span></button>
+              <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
+            </div>
           </div>
-          <div id="boloChipsRow" class="flex flex-wrap items-center gap-1 text-[10px]"></div>
 
-          <!-- Collapsible Per-User Pro Brand Alert Push Drawer -->
-          <div id="boloPushDrawer" class="hidden rounded-xl p-3 bg-amber-50/95 border border-amber-300 space-y-2.5 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="inline-flex items-center gap-2 font-bold text-amber-950 cursor-pointer select-none">
-                <input id="boloPushEnableCheck" type="checkbox" class="rounded border-amber-400 text-amber-950 focus:ring-amber-500" />
-                <span>24/7 Phone Alerts When Watched Brands Drop (Android &amp; iPhone)</span>
-              </label>
-              <span id="boloPushStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-950">Paused</span>
-            </div>
+          <!-- Mobile Sales Tax / ST3 Toggle -->
+          <div class="sm:hidden flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-amber-900 text-[10px]">Sales Tax Calculation:</span>
+            <button id="mobileSt3Btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-300 transition whitespace-nowrap"><span id="mobileSt3Label">MN Tax 8%</span></button>
+          </div>
 
+          <!-- Twin Cities Pickup Zone Toggles -->
+          <div id="metroZoneRow" class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap">Pickup Area:</span>
+            <button type="button" data-zone="all" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap">All Areas</button>
+            <button type="button" data-zone="mpls" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Minneapolis</button>
+            <button type="button" data-zone="stpaul" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">St. Paul / East</button>
+            <button type="button" data-zone="north" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">NW / North</button>
+            <button type="button" data-zone="westsouth" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">West / South</button>
+            <button type="button" data-zone="other" class="zone-toggle-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">Greater MN / Ship</button>
+          </div>
+
+          <!-- Custom Brand Watch & Pro Push Alerts -->
+          <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
             <div class="flex flex-wrap items-center gap-1.5">
-              <input id="boloPushTopicInput" type="text" placeholder="sunflip-bolo-secret" class="flex-1 min-w-[160px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-amber-300 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              <button id="boloCopyTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Copy Topic</button>
-              <button id="boloGenTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">New</button>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 whitespace-nowrap" title="Be On the Look Out — auto-highlights and alerts you when these brands appear">Watch Brands:</span>
+              <input id="boloInput" type="text" placeholder="Save a brand to watch (e.g. Bose, Milwaukee, Nikon)" class="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="addBoloBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Watch</button>
+              <button id="boloPushToggleBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Get phone or browser alerts when your watched brands appear">🔔 Alerts</button>
             </div>
+            <div id="boloChipsRow" class="flex flex-wrap items-center gap-1 text-[10px]"></div>
 
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="boloTestPushBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap">Send Test Push 🔔</button>
-              <a id="boloOpenNtfyLink" href="https://ntfy.sh" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Open ntfy App ↗</a>
-              <button id="boloBrowserPermBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Enable Browser Ping</button>
+            <!-- Collapsible Per-User Pro Brand Alert Push Drawer -->
+            <div id="boloPushDrawer" class="hidden rounded-xl p-3 bg-amber-50/95 border border-amber-300 space-y-2.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 font-bold text-amber-950 cursor-pointer select-none">
+                  <input id="boloPushEnableCheck" type="checkbox" class="rounded border-amber-400 text-amber-950 focus:ring-amber-500" />
+                  <span>24/7 Phone Alerts When Watched Brands Drop (Android &amp; iPhone)</span>
+                </label>
+                <span id="boloPushStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-950">Paused</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input id="boloPushTopicInput" type="text" placeholder="sunflip-bolo-secret" class="flex-1 min-w-[160px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-amber-300 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button id="boloCopyTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Copy Topic</button>
+                <button id="boloGenTopicBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">New</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="boloTestPushBtn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 transition whitespace-nowrap">Send Test Push 🔔</button>
+                <a id="boloOpenNtfyLink" href="https://ntfy.sh" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Open ntfy App ↗</a>
+                <button id="boloBrowserPermBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition whitespace-nowrap">Enable Browser Ping</button>
+              </div>
+
+              <p class="text-[10px] text-stone-600 leading-snug">Install the free <strong>ntfy</strong> app on Android or iPhone and subscribe to your private topic code above. Every 4 hours, SunFlip checks new auctions and hidden catalog items for your saved brands.</p>
             </div>
-
-            <p class="text-[10px] text-stone-600 leading-snug">Install the free <strong>ntfy</strong> app on Android or iPhone and subscribe to your private topic code above. Every 4 hours, SunFlip checks new auctions and hidden catalog items for your saved brands.</p>
           </div>
         </div>
       </div>
@@ -1583,176 +1613,12 @@
 
   <script>
     const STORAGE_KEY = 'tc_flip_scout_deals_v3';
-    const DEFAULT_DEALS = [
-      {
-        id: '23705-206',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'Autel Evo 2 Enterprise V3 Drone',
-        platform: 'GovDeals',
-        location: 'Plymouth, MN (~20 mi)',
-        deadline: '2026-12-20 14:07',
-        deadlineLabel: 'Dec 20 · 2:07 PM CST',
-        closingToday: true,
-        bid: 925,
-        maxBid: 1200,
-        bp: 12.5,
-        inbound: 0,
-        resale: 1900,
-        sellFeePct: 13.25,
-        outbound: 25,
-        size: 'Car trunk friendly',
-        note: '13 bids; confirm camera/battery status before bidding',
-        url: 'https://prod-seo.govdeals.com/en/asset/206/23705'
-      },
-      {
-        id: 'K-BID-MVP',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'Midwest Vantage Point — NIB Sonos, Xbox & Switch',
-        platform: 'K-BID',
-        location: 'Farmington, MN (313 4th St)',
-        deadline: '2026-12-20 18:55',
-        deadlineLabel: 'Dec 20 · 6:55 PM CST',
-        closingToday: true,
-        bid: 0,
-        maxBid: 500,
-        bp: 10,
-        inbound: 0,
-        resale: 950,
-        sellFeePct: 13.25,
-        outbound: 24,
-        size: 'Car trunk friendly',
-        note: 'Sonos AMP G1US BLK, Xbox One X, Switch, Pokemon TCG — skip 7 pallet lots',
-        url: 'https://www.k-bid.com/auction/list/minnesota'
-      },
-      {
-        id: 'K-BID-TWG41',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'TWG #41 — Compact High-Ticket Electronics',
-        platform: 'K-BID',
-        location: 'Chanhassen, MN',
-        deadline: '2026-12-20 19:15',
-        deadlineLabel: 'Dec 20 · 7:15 PM CST',
-        closingToday: true,
-        bid: 0,
-        maxBid: 850,
-        bp: 10,
-        inbound: 0,
-        resale: 1600,
-        sellFeePct: 13.25,
-        outbound: 28,
-        size: 'Car trunk friendly',
-        note: 'Procolored K13-Lite DTF printer & DREAME X60 — skip bulky items',
-        url: 'https://www.k-bid.com/auction/list/minnesota'
-      },
-      {
-        id: '25804-3514',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'Lot of 5 Iridium 9555 Satellite Phones',
-        platform: 'GovDeals USPS',
-        location: 'Denver, CO (Shippable)',
-        deadline: '2026-12-21 16:00',
-        deadlineLabel: 'Dec 21 · 4:00 PM CST',
-        closingToday: false,
-        bid: 600,
-        maxBid: 750,
-        bp: 10,
-        inbound: 35,
-        resale: 1350,
-        sellFeePct: 13.25,
-        outbound: 25,
-        size: 'Small parcel (shelf/box)',
-        note: 'High value density; eBay used $230–$360/ea',
-        url: 'https://www.govdeals.com/en/unitedstatespostalservice'
-      },
-      {
-        id: '25804-3553',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'Lot of 5 Iridium 9555 Satellite Phones (#2)',
-        platform: 'GovDeals USPS',
-        location: 'Denver, CO (Shippable)',
-        deadline: '2026-12-28 16:00',
-        deadlineLabel: 'Dec 28 · 4:00 PM CST',
-        closingToday: false,
-        bid: 600,
-        maxBid: 750,
-        bp: 10,
-        inbound: 35,
-        resale: 1350,
-        sellFeePct: 13.25,
-        outbound: 25,
-        size: 'Small parcel (shelf/box)',
-        note: 'Second 5-pack closing Dec 28; conservative $270/ea',
-        url: 'https://www.govdeals.com/en/unitedstatespostalservice'
-      },
-      {
-        id: '25804-3560',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'Lot of 10 Iridium Satellite Phones',
-        platform: 'GovDeals USPS',
-        location: 'Denver, CO (Shippable)',
-        deadline: '2026-12-28 16:00',
-        deadlineLabel: 'Dec 28 · 4:00 PM CST',
-        closingToday: false,
-        bid: 1150,
-        maxBid: 1500,
-        bp: 10,
-        inbound: 45,
-        resale: 2700,
-        sellFeePct: 13.25,
-        outbound: 32,
-        size: 'Small parcel (shelf/box)',
-        note: '10-pack; verify shipping terms before bidding',
-        url: 'https://www.govdeals.com/en/unitedstatespostalservice'
-      },
-      {
-        id: '25803-2832',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'HP Toner Cartridges Lot of 10 — Colors',
-        platform: 'GovDeals USPS',
-        location: 'Wallingford, CT (Shippable)',
-        deadline: '2026-12-28 20:00',
-        deadlineLabel: 'Dec 28 · 8:00 PM CST',
-        closingToday: false,
-        bid: 100,
-        maxBid: 350,
-        bp: 10,
-        inbound: 45,
-        resale: 850,
-        sellFeePct: 13.25,
-        outbound: 37,
-        size: 'Small parcel (shelf/box)',
-        note: 'Confirm exact HP SKU numbers before bidding',
-        url: 'https://www.govdeals.com/en/toner-ink-cartridge'
-      },
-      {
-        id: '20337-34',
-        mode: 'Auction',
-        status: 'Watching',
-        name: 'HP 641A Genuine OEM Toner Set (3 units)',
-        platform: 'GovDeals',
-        location: 'Alpine, NJ (Shippable)',
-        deadline: '2027-01-04 11:02',
-        deadlineLabel: 'Jan 4 · 11:02 AM CST',
-        closingToday: false,
-        bid: 80,
-        maxBid: 140,
-        bp: 12.5,
-        inbound: 25,
-        resale: 330,
-        sellFeePct: 13.25,
-        outbound: 21,
-        size: 'Small parcel (shelf/box)',
-        note: 'C9720A/C9722A/C9723A genuine OEM; verify shipping',
-        url: 'https://www.govdeals.com/en/toner-ink-cartridge'
-      }
-    ];
+    const LEGACY_SAMPLE_IDS = new Set([
+      '23705-206', 'K-BID-MVP', 'K-BID-TWG41', '25804-3514',
+      '25804-3553', '25804-3560', '25803-2832', '20337-34'
+    ]);
+    const isUntouchedLegacySample = (d) =>
+      Boolean(d && LEGACY_SAMPLE_IDS.has(String(d.id)) && (d.status === 'Watching' || d.status === 'Passed'));
 
     let st3Exempt = false;
     let freePreviewMode = false;
@@ -1946,21 +1812,24 @@
     };
 
     const CATALOG_PLATFORMS = new Set(['K-BID', 'UMN ReUse', 'AuctionMasters', 'Bid-2-Buy']);
-    const SAMPLES_CLEARED_KEY = 'tc_flip_scout_samples_cleared_v1';
     const ONBOARDED_KEY = 'tc_flip_scout_onboarded_v1';
     // Optional zero-backend form endpoint (e.g., 'https://formspree.io/f/your_id') to receive waitlist leads directly by email:
     const WAITLIST_WEBHOOK_URL = '';
     let compTargetId = null;
     let priceCheckOpen = false;
+    let isInitialFeedSyncing = true;
 
     function loadDeals() {
       try {
-        const samplesCleared = localStorage.getItem(SAMPLES_CLEARED_KEY) === '1';
-        const fallback = () => (samplesCleared ? [] : DEFAULT_DEALS.map((d) => ({ ...d })));
         const raw = localStorage.getItem(STORAGE_KEY);
-        deals = raw ? JSON.parse(raw) : fallback();
-        if (!Array.isArray(deals)) deals = fallback();
+        deals = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(deals)) deals = [];
         let migrated = false;
+        const pruned = deals.filter((d) => !isUntouchedLegacySample(d));
+        if (pruned.length !== deals.length) {
+          deals = pruned;
+          migrated = true;
+        }
         deals.forEach((d) => {
           if (
             d && d.status === 'Watching' &&
@@ -1976,7 +1845,7 @@
         });
         if (migrated) persistDeals();
       } catch (e) {
-        deals = DEFAULT_DEALS.map((d) => ({ ...d }));
+        deals = [];
       }
     }
 
@@ -2403,6 +2272,8 @@
         el('goalActionSummary').textContent = `${unlistedCount} unlisted · ${staleCount} need action${expSuffix}`;
       }
 
+      const hasPipeline = inv.length > 0 || sold.length > 0 || deals.some((d) => d.status === 'Bid Placed');
+      if (el('hustleActionBar')) el('hustleActionBar').classList.toggle('hidden', !hasPipeline);
       if (el('hustleClosingBtn')) {
         const closingCnt = deals.filter((d) => isClosingToday(d, now)).length;
         el('hustleClosingBtn').textContent = `Closing Today: ${closingCnt}`;
@@ -2651,6 +2522,14 @@
           if (getVelocityAction(d, now) === null) return false;
         } else if (activeFilter === 'Gems') {
           if (exp || d.status === 'Passed' || !hasGemsOrHot(d)) return false;
+        } else if (activeFilter === 'Closing') {
+          if (exp || d.status === 'Passed' || !isClosingToday(d, now)) return false;
+        } else if (activeFilter === 'Under50') {
+          if (exp || d.status === 'Passed') return false;
+          const cat = isCatalogDeal(d);
+          const matchSingle = !cat && Number(d.bid) > 0 && Number(d.bid) <= 50;
+          const matchCat = cat && Array.isArray(d.gems) && d.gems.some((g) => Number(g.bid) <= 50);
+          if (!matchSingle && !matchCat) return false;
         } else if (activeFilter === 'All') {
           if (exp) return false;
         } else {
@@ -2674,8 +2553,25 @@
           _score: computeFlipScore(d, m, now)
         };
       });
-      if (sortBy === 'score') filtered.sort((a, b) => (b._score || 0) - (a._score || 0));
-      else if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
+      if (sortBy === 'score') {
+        filtered.sort((a, b) => (b._score || 0) - (a._score || 0));
+        // Interleave 2 unlocked single-lot flips per 1 gem-packed catalog so Free visitors see real flips immediately
+        if (activeFilter === 'All' || activeFilter === 'Gems') {
+          const singles = filtered.filter((d) => !d._catalog);
+          const cats = filtered.filter((d) => d._catalog);
+          if (singles.length && cats.length) {
+            const mixed = [];
+            let si = 0;
+            let ci = 0;
+            while (si < singles.length || ci < cats.length) {
+              if (si < singles.length) mixed.push(singles[si++]);
+              if (si < singles.length) mixed.push(singles[si++]);
+              if (ci < cats.length) mixed.push(cats[ci++]);
+            }
+            filtered = mixed;
+          }
+        }
+      } else if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
       else if (sortBy === 'profit') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.net) - (a._catalog ? -1e9 : a.m.net));
       else if (activeFilter === 'Expired') {
         filtered.sort((a, b) => String(b.deadline || '').localeCompare(String(a.deadline || '')));
@@ -2692,28 +2588,56 @@
         ? Math.max(-100, Math.min(999, (totalProfit / totalLanded) * 100))
         : 0;
       const closingToday = active.filter((d) => isClosingToday(d, now)).length;
+      const profitShort = (totalProfit >= 0 ? '+' : '-') + '$' + Math.round(Math.abs(totalProfit)).toLocaleString();
+      const roiShort = `${avgRoi >= 0 ? '+' : ''}${avgRoi.toFixed(0)}%`;
 
       el('listCountBadge').textContent = String(active.length);
       el('expiredCountBadge').textContent = String(expiredLots.length);
       if (el('actionCountBadge')) el('actionCountBadge').textContent = String(actionLots.length);
       if (el('gemsCountBadge')) el('gemsCountBadge').textContent = String(gemsLots.length);
+      if (el('closingChipBadge')) el('closingChipBadge').textContent = String(closingToday);
       el('statTotalLots').textContent = String(active.length);
-      el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '-') + '$' + Math.round(Math.abs(totalProfit)).toLocaleString();
+      el('statTotalProfit').textContent = profitShort;
       const roiEl = el('statAvgRoi');
-      roiEl.textContent = `${avgRoi >= 0 ? '+' : ''}${avgRoi.toFixed(0)}%`;
+      roiEl.textContent = roiShort;
       roiEl.className = `font-display text-2xl font-bold mt-0.5 ${avgRoi >= 0 ? 'text-lime-700' : 'text-rose-700'}`;
       el('statClosingToday').textContent = String(closingToday);
+      if (el('mStatLots')) el('mStatLots').textContent = String(active.length);
+      if (el('mStatProfit')) {
+        el('mStatProfit').textContent = profitShort;
+        el('mStatProfit').className = `font-extrabold ${totalProfit >= 0 ? 'text-lime-700' : 'text-rose-700'}`;
+      }
+      if (el('mStatRoi')) {
+        el('mStatRoi').textContent = `${roiShort} ROI`;
+        el('mStatRoi').className = `shrink-0 px-2 py-0.5 rounded-full font-bold border ${avgRoi >= 0 ? 'bg-lime-100 text-lime-900 border-lime-300' : 'bg-rose-100 text-rose-900 border-rose-300'}`;
+      }
+      if (el('mobileFiltersDot')) {
+        const isPipelineFilter = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed', 'Action', 'Expired'].includes(activeFilter);
+        const hasHiddenActive = Boolean(q) || platFilter !== 'All' || (activeMetro === 'twincities' && activeZone !== 'all') || isPipelineFilter;
+        el('mobileFiltersDot').classList.toggle('hidden', !hasHiddenActive);
+      }
       updateResellLedger();
 
       const container = el('dealListContainer');
       if (!filtered.length) {
-        const emptyMsg = activeFilter === 'Expired'
-          ? 'No recently expired lots. Active auctions that pass their close time will automatically move here.'
-          : (activeFilter === 'Action'
-            ? 'All caught up! Items marked <strong>Bought</strong> (2d+ unlisted) or <strong>Listed</strong> (7d/14d/30d+ velocity loop) will surface here.'
-            : (activeFilter === 'Gems'
-              ? 'No gem-packed catalogs or hot flips match your current filter yet — tap <strong>Sync Feed</strong> or widen your area.'
-              : 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.'));
+        let emptyMsg;
+        if (isInitialFeedSyncing && !metroDeals.length) {
+          emptyMsg = 'Scanning live local auctions &amp; Goodwill finds...';
+        } else if (!metroDeals.length) {
+          emptyMsg = 'Couldn\'t reach the live auction feed offline — tap <strong>Sync Feed</strong> when online, or use <strong>Price Check</strong>, <strong>Auction</strong>, and <strong>Thrift</strong> calculators anytime.';
+        } else if (activeFilter === 'Expired') {
+          emptyMsg = 'No recently expired lots. Active auctions that pass their close time will automatically move here.';
+        } else if (activeFilter === 'Action') {
+          emptyMsg = 'All caught up! Items marked <strong>Bought</strong> (2d+ unlisted) or <strong>Listed</strong> (7d/14d/30d+ velocity loop) will surface here.';
+        } else if (activeFilter === 'Gems') {
+          emptyMsg = 'No gem-packed catalogs or hot flips match your current filter yet — tap <strong>Sync Feed</strong> or widen your area.';
+        } else if (activeFilter === 'Under50') {
+          emptyMsg = 'No live lots currently bidding $50 or under — check <strong>All</strong> or <strong>💎 Gems</strong>.';
+        } else if (activeFilter === 'Closing') {
+          emptyMsg = 'Nothing closing today in this area yet — check <strong>All</strong> or <strong>💎 Gems</strong>.';
+        } else {
+          emptyMsg = 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.';
+        }
         container.innerHTML = `<div class="xl:col-span-2 glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}</div>`;
         return;
       }
@@ -2801,7 +2725,7 @@
                <button type="button" data-close-id="${escapeHtml(d.id)}" class="close-sale-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 hover:bg-lime-200 transition whitespace-nowrap" title="Edit actual sold price & fees">Edit Sale</button>`
             : `${quickStageBtn}${snipeBtn}
                <button type="button" data-comp-id="${escapeHtml(d.id)}" class="comp-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Check real eBay sold prices & update resale estimate">Check Price</button>
-               <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
+               <button type="button" data-sell-id="${escapeHtml(d.id)}" class="sell-btn ${d.status === 'Watching' ? 'hidden sm:inline-flex' : 'inline-flex'} px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition" title="Open in Reselling Studio">Sell</button>`)
           : snipeBtn;
         const gemsList = Array.isArray(d.gems) ? d.gems : [];
         const isGemsExpanded = window.__expandedGems && window.__expandedGems.has(String(d.id));
@@ -3314,9 +3238,15 @@
       const mc = currentMetroConfig();
       el('st3Dot').className = st3Exempt ? 'w-2 h-2 rounded-full bg-lime-500' : 'w-2 h-2 rounded-full bg-slate-400';
       el('st3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : mc.taxLabel;
+      if (el('mobileSt3Label')) el('mobileSt3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : mc.taxLabel;
       el('st3ToggleBtn').className = st3Exempt
-        ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-lime-50 border-lime-300 text-lime-800 whitespace-nowrap'
-        : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap';
+        ? 'hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-lime-50 border-lime-300 text-lime-800 whitespace-nowrap'
+        : 'hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap';
+      if (el('mobileSt3Btn')) {
+        el('mobileSt3Btn').className = st3Exempt
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 transition whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-300 transition whitespace-nowrap';
+      }
       calcAuction();
       calcThrift();
       renderDealList();
@@ -3553,6 +3483,16 @@
                 ? 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold'
                 : 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold';
             }
+          } else if (c.dataset.filter === 'Closing') {
+            c.className = isAct
+              ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 whitespace-nowrap'
+              : 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 whitespace-nowrap';
+            const badge = el('closingChipBadge');
+            if (badge) {
+              badge.className = isAct
+                ? 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold'
+                : 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/90 text-amber-950 font-bold';
+            }
           } else if (c.dataset.filter === 'Action') {
             c.className = isAct
               ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-700 text-white'
@@ -3565,16 +3505,16 @@
             }
           } else if (c.dataset.filter === 'Gems') {
             c.className = isAct
-              ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
-              : 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200';
+              ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 whitespace-nowrap'
+              : 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap';
             const badge = el('gemsCountBadge');
             if (badge) {
               badge.className = 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold';
             }
           } else {
             c.className = isAct
-              ? 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
-              : 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+              ? 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 whitespace-nowrap'
+              : 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
           }
         });
         renderDealList();
@@ -3669,6 +3609,7 @@
           liveTrendQueries = data.trending_queries.filter((x) => x && x.q);
           renderLocalLaunchers(data.updated_at || 'live');
         }
+        isInitialFeedSyncing = false;
         persistDeals();
         renderDealList();
         if (newBoloHits.length && typeof maybeFireBrowserBoloNotification === 'function') {
@@ -3682,7 +3623,9 @@
         el('syncStatusText').textContent = `${mc.shortName} · ${shortTime} (${data.deals.length} lots${feedGems > 0 ? ` · ${feedGems} gems` : ''}${srcSuffix})`;
         if (notify) showToast(`${mc.shortName} synced · ${added} new lot${added === 1 ? '' : 's'}`);
       } catch (e) {
-        el('syncStatusText').textContent = 'Local mode · host with deals.json for auto-sync';
+        isInitialFeedSyncing = false;
+        renderDealList();
+        el('syncStatusText').textContent = 'Offline mode · cached deals & calculators ready';
         if (notify) showToast('No live feed found — using saved list');
       }
     }
@@ -4456,8 +4399,8 @@ ${condLine}
     if (el('hustleClosingBtn')) {
       el('hustleClosingBtn').addEventListener('click', () => {
         el('listSortSelect').value = 'deadline';
-        clickFilterChip('Watching');
-        showToast('Showing Watching lots sorted by soonest deadline');
+        clickFilterChip('Closing');
+        showToast('Showing lots closing today');
       });
     }
     if (el('hustleUnlistedBtn')) {
@@ -4618,7 +4561,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.6\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.7\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -4843,14 +4786,38 @@ ${condLine}
         }
       }
 
-      const sampleIds = new Set(DEFAULT_DEALS.map((d) => String(d.id)));
-      const remainingSamples = deals.filter((d) => sampleIds.has(String(d.id)) && (d.status === 'Watching' || d.status === 'Passed')).length;
-      if (el('clearSamplesBtn')) {
-        el('clearSamplesBtn').classList.toggle('hidden', remainingSamples === 0);
-        if (remainingSamples > 0) {
-          el('clearSamplesBtn').textContent = `Clear ${remainingSamples} Sample Deal${remainingSamples === 1 ? '' : 's'}`;
-        }
+      // Keep mobile tax label synced whenever metro UI updates
+      if (!st3Exempt && el('mobileSt3Label')) {
+        el('mobileSt3Label').textContent = currentMetroConfig().taxLabel;
       }
+    }
+
+    if (el('toggleWelcomeStepsBtn')) {
+      el('toggleWelcomeStepsBtn').addEventListener('click', () => {
+        const grid = el('welcomeStepsGrid');
+        if (!grid) return;
+        const willOpen = grid.classList.contains('hidden');
+        grid.classList.toggle('hidden', !willOpen);
+        el('toggleWelcomeStepsBtn').textContent = willOpen ? 'Hide Steps ▴' : 'How It Works ▾';
+      });
+    }
+
+    if (el('mobileFiltersToggleBtn')) {
+      el('mobileFiltersToggleBtn').addEventListener('click', () => {
+        const body = el('advancedFiltersBody');
+        const btn = el('mobileFiltersToggleBtn');
+        if (!body || !btn) return;
+        const willOpen = body.classList.contains('hidden');
+        body.classList.toggle('hidden', !willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (el('mobileFiltersChevron')) el('mobileFiltersChevron').textContent = willOpen ? '▴' : '▾';
+      });
+    }
+
+    if (el('mobileSt3Btn')) {
+      el('mobileSt3Btn').addEventListener('click', () => {
+        if (el('st3ToggleBtn')) el('st3ToggleBtn').click();
+      });
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -4908,20 +4875,6 @@ ${condLine}
       });
     }
 
-    if (el('clearSamplesBtn')) {
-      el('clearSamplesBtn').addEventListener('click', () => {
-        const sampleIds = new Set(DEFAULT_DEALS.map((d) => String(d.id)));
-        const before = deals.length;
-        deals = deals.filter((d) => !(sampleIds.has(String(d.id)) && (d.status === 'Watching' || d.status === 'Passed')));
-        const removed = before - deals.length;
-        try { localStorage.setItem(SAMPLES_CLEARED_KEY, '1'); } catch (e) {}
-        persistDeals();
-        renderDealList();
-        syncWelcomeUI();
-        showToast(removed > 0 ? `Cleared ${removed} sample deals — live feed kept!` : 'Sample deals already cleared');
-      });
-    }
-
     if (el('shareAppBtn')) {
       el('shareAppBtn').addEventListener('click', async () => {
         const shareData = {
@@ -4966,8 +4919,9 @@ ${condLine}
       if (el('metroZoneRow')) {
         el('metroZoneRow').classList.toggle('hidden', !isTC);
       }
-      if (!st3Exempt && el('st3Label')) {
-        el('st3Label').textContent = mc.taxLabel;
+      if (!st3Exempt) {
+        if (el('st3Label')) el('st3Label').textContent = mc.taxLabel;
+        if (el('mobileSt3Label')) el('mobileSt3Label').textContent = mc.taxLabel;
       }
 
       // Update Thrift tab Estate & Garage Sales card
@@ -5241,7 +5195,7 @@ ${condLine}
           if (Array.isArray(data.deals) && data.deals.length) {
             const byId = new Map(deals.map((d) => [String(d.id), d]));
             data.deals.forEach((cd) => {
-              if (!cd || !cd.id) return;
+              if (!cd || !cd.id || isUntouchedLegacySample(cd)) return;
               const loc = byId.get(String(cd.id));
               if (!loc || (loc.status === 'Watching' && cd.status !== 'Watching')) {
                 byId.set(String(cd.id), cd);
@@ -5384,6 +5338,7 @@ ${condLine}
         syncLiveFeed(false);
         return;
       }
+      const fastBootSync = deals.length === 0 ? syncLiveFeed(false) : null;
       try {
         const sdk = await loadSupabaseSdk();
         sbClient = sdk.createClient(SF_CFG.supabaseUrl.trim(), SF_CFG.supabaseAnonKey.trim());
@@ -5392,8 +5347,13 @@ ${condLine}
         if (cloudUser) {
           await refreshCloudProfile();
           await pullCloudState(false);
+          if (fastBootSync) await fastBootSync;
+          await syncLiveFeed(false);
+        } else if (fastBootSync) {
+          await fastBootSync;
+        } else {
+          await syncLiveFeed(false);
         }
-        await syncLiveFeed(false);
         if (pendingStripeUpgradeCheck && cloudUser && cloudPlan !== 'pro') {
           [2500, 6000].forEach((ms) => {
             setTimeout(async () => {
@@ -5425,7 +5385,8 @@ ${condLine}
         });
       } catch (e) {
         syncAccountUI();
-        await syncLiveFeed(false);
+        if (fastBootSync) await fastBootSync;
+        else await syncLiveFeed(false);
       }
     }
 

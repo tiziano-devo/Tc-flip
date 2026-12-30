@@ -1,4 +1,4 @@
-"""SunFlip v5.6 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
+"""SunFlip v5.7 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
@@ -26,7 +26,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-USER_AGENT = "SunFlip/5.6 (+https://sunflip.app/)"
+USER_AGENT = "SunFlip/5.7 (+https://sunflip.app/)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -104,7 +104,7 @@ BULKY_KEYWORDS = re.compile(
     r"band\s+saw|table\s+saw|radial\s+arm\s+saw|patio\s+set|planters?|"
     r"dining\s+set|foam\s+dinner|tableware|disassembled\s+shelves|"
     r"sodium\s+lights|paper\s+cutter|weatherguard|toolbox|baleage|firewood|"
-    r"day\s+cab|sleeper\s+truck|infusion\s+pump|leather\s+chaps|chaps|"
+    r"day\s+cab|sleeper\s+truck|infusion\s+pumps?|leather\s+chaps|chaps|"
     r"officejet|deskjet|pixma|miscellaneous\s+industrial|miscellaneous\s+electronic)\b|\b\d{1,3},\d{3}\s*mi\b",
     re.I,
 )
