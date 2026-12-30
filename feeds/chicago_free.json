@@ -1,15 +1,15 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 08:46 UTC",
-  "count": 19,
+  "updated_at": "2026-12-30 12:40 UTC",
+  "count": 20,
   "sources_summary": {
-    "GovDeals": 2,
+    "GovDeals": 3,
     "Public Surplus": 3,
     "ShopGoodwill IL": 14
   },
   "health": {
     "status": "ok",
-    "total_deals": 19
+    "total_deals": 20
   },
   "trending_queries": [
     {
@@ -55,6 +55,52 @@
   ],
   "deals": [
     {
+      "id": "GOV-7DBD4F8D",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Xbox One model 1540 w/ power cord, two XBox games, two PS4 games, one Nintendo 3DS game",
+      "platform": "GovDeals",
+      "location": "Edwardsville, IL",
+      "deadline": "2027-01-06 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 91.0,
+      "maxBid": 113.75,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 182.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (25 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/xbox-one-model-1540-w-power-cord-two-xbox-games-two-ps4-games-one-nintendo-3ds-g-illinois-govdeals-144-19368",
+      "metro": "chicago"
+    },
+    {
+      "id": "GOV-9DDCF683",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Magnetic Power Bank",
+      "platform": "GovDeals",
+      "location": "Chicago, IL",
+      "deadline": "2027-01-06 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 170.0,
+      "maxBid": 212.5,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 340.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (24 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/magnetic-power-bank-illinois-govdeals-3621-25804",
+      "metro": "chicago"
+    },
+    {
       "id": "GOV-4582A7AB",
       "mode": "Auction",
       "status": "Watching",
@@ -75,29 +121,6 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (23 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/lot-of-mini-drones-illinois-govdeals-2574-9952",
-      "metro": "chicago"
-    },
-    {
-      "id": "GOV-9DDCF683",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Magnetic Power Bank",
-      "platform": "GovDeals",
-      "location": "Chicago, IL",
-      "deadline": "2027-01-06 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 160.0,
-      "maxBid": 200.0,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 320.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (23 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/magnetic-power-bank-illinois-govdeals-3621-25804",
       "metro": "chicago"
     },
     {

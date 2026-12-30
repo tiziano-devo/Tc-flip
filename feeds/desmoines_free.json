@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 08:46 UTC",
+  "updated_at": "2026-12-30 12:40 UTC",
   "count": 16,
   "sources_summary": {
     "GovDeals": 1,
@@ -234,7 +234,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'nintendo' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IA match 'nintendo' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289182641",
       "metro": "desmoines"
     },
