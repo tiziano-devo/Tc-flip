@@ -1,15 +1,15 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 07:22 UTC",
-  "count": 17,
+  "updated_at": "2026-12-30 08:46 UTC",
+  "count": 16,
   "sources_summary": {
-    "GovDeals": 2,
+    "GovDeals": 1,
     "Public Surplus": 3,
     "ShopGoodwill IA": 12
   },
   "health": {
     "status": "ok",
-    "total_deals": 17
+    "total_deals": 16
   },
   "trending_queries": [
     {
@@ -75,29 +75,6 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (18 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/amscope-sm-stereo-zoom-microscope-iowa-govdeals-45908-7484",
-      "metro": "desmoines"
-    },
-    {
-      "id": "GOV-BD5BB5E9",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Meat Grinder",
-      "platform": "GovDeals",
-      "location": "Marshalltown, IA",
-      "deadline": "2027-01-06 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 160.0,
-      "maxBid": 200.0,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 320.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (12 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/meat-grinder-iowa-govdeals-25090-3124",
       "metro": "desmoines"
     },
     {
