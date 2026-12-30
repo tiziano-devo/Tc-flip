@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 12:40 UTC",
+  "updated_at": "2026-12-30 14:27 UTC",
   "count": 20,
   "sources_summary": {
     "GovDeals": 3,
@@ -33,17 +33,17 @@
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "makita",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
       "q": "dewalt 20v",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "makita",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -75,6 +75,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (25 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/xbox-one-model-1540-w-power-cord-two-xbox-games-two-ps4-games-one-nintendo-3ds-g-illinois-govdeals-144-19368",
+      "image": "https://files.lqdt1.com/photos/19368/19368_144_b5f2b173-ff18-4f58-ae1b-05e7c57acb4b.jpg?cb=261207145459",
       "metro": "chicago"
     },
     {
@@ -98,6 +99,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (24 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/magnetic-power-bank-illinois-govdeals-3621-25804",
+      "image": "https://govauctions.app/images/govdeals/3621-25804.jpg",
       "metro": "chicago"
     },
     {
@@ -121,6 +123,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (23 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/lot-of-mini-drones-illinois-govdeals-2574-9952",
+      "image": "https://files.lqdt1.com/photos/9952/9952_2574_c0815462-3eae-4d16-a6c4-501d23396f5c.jpg?cb=261106115643",
       "metro": "chicago"
     },
     {
@@ -144,6 +147,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/zebra-p120-i-id-card-printer-illinois-publicsurplus-4148335",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4148335&thumb=m",
       "metro": "chicago"
     },
     {
@@ -167,6 +171,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/shure-audio-master-1200-illinois-publicsurplus-4148061",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4148061&thumb=m",
       "metro": "chicago"
     },
     {
@@ -190,6 +195,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/cisco-catalyst-2960-poe-24-illinois-publicsurplus-4150488",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150488&thumb=m",
       "metro": "chicago"
     },
     {
@@ -213,6 +219,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'bose wave' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289005119",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3faed6fc-ad42-46a3-b1a7-fe4122a796ffhadw_1228t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -236,6 +243,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'garmin' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289021203",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/87160c51-c95e-43bd-944c-2d14edeedc88ward_1228t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -259,6 +267,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'nikon dslr' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288584955",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-24/9d407e97-bd04-4edd-a47f-2a6e88ba980eisto_1224t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -282,6 +291,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'sony alpha' (22 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288899109",
+      "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-11/50b4d92a-a182-4670-a512-7eed4597c010terd_1211t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -305,6 +315,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'seiko automatic' (11 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288572086",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-23/1479381b-4939-4a7f-a2ee-9ca83458acebberd_1223t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -328,6 +339,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'nintendo' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288550593",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-23/bc398edf-9f53-4709-a995-5f517187b753riah_1223t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -351,6 +363,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'gamecube' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289044706",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3d53f184-b69b-4039-b093-49c91f079806isto_1228t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -363,17 +376,18 @@
       "deadline": "2027-01-03 21:27",
       "deadlineLabel": "Jan 3 \u00b7 9:27 PM CST",
       "closingToday": false,
-      "bid": 183.66,
-      "maxBid": 229.57,
+      "bid": 184.8,
+      "maxBid": 231.0,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 404.05,
+      "resale": 406.56,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'playstation' (20 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'playstation' (21 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288985081",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-11-23/b8b3288a-c081-477f-aa66-da32b88ea88briah_1123t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -397,6 +411,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'lego' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289016239",
+      "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-08/5f0d0be5-781b-4c2c-9344-d3c349c03e4fyanc_1208t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -420,6 +435,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'pyrex' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288812377",
+      "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-10/66f04885-685a-41b6-8e0a-704e3d7aa65eoq12_1210t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -443,6 +459,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'le creuset' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289148336",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-29/98f0b229-58dc-4390-9d9e-a39e43963adfriah_1229t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -466,6 +483,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'patagonia' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289018845",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/35f0b4a1-e0d7-4397-aa3b-4af5f135d23eylac_1228t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -489,6 +507,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'turntable' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288538264",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-23/6db9a8da-29f3-4de9-9393-7ec090de4badriah_1223t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -512,6 +531,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'milwaukee m18' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289043422",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/7257d448-5b24-445b-8381-71328e8ffd2aisto_1228t1.jpeg",
       "metro": "chicago"
     }
   ],

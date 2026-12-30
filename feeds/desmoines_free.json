@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 12:40 UTC",
+  "updated_at": "2026-12-30 14:27 UTC",
   "count": 16,
   "sources_summary": {
     "GovDeals": 1,
@@ -33,17 +33,17 @@
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "makita",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
       "q": "dewalt 20v",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "makita",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -75,6 +75,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (18 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/amscope-sm-stereo-zoom-microscope-iowa-govdeals-45908-7484",
+      "image": "https://files.lqdt1.com/photos/7484/7484_45908_51f50b46-bf20-48f9-9607-1119eec5d1fd.jpg?cb=261222135521",
       "metro": "desmoines"
     },
     {
@@ -98,6 +99,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/4-vollrath-stainless-steel-serving-bowls-lot-6145-iowa-publicsurplus-4151113",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151113&thumb=m",
       "metro": "desmoines"
     },
     {
@@ -121,6 +123,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/work-station-setup-lot-0000-iowa-publicsurplus-4132763",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4132763&thumb=m",
       "metro": "desmoines"
     },
     {
@@ -144,6 +147,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/bunn-svap-airpot-lot-6147-iowa-publicsurplus-4151137",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151137&thumb=m",
       "metro": "desmoines"
     },
     {
@@ -167,6 +171,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'sonos' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288925641",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-11/c5ef78c9-8a5d-4be9-8bf8-a62dee6d7679irth_1211t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -190,6 +195,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'canon eos' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289024551",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-28/e165148a-b24c-4bf4-bbf6-0ce629c6171airth_1228t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -213,6 +219,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'sony alpha' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288848635",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-10/e38d5bd0-5c11-4f21-a350-aa2ac59c2215tten_1210t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -236,6 +243,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'nintendo' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289182641",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/a18fcafb-a9a7-4685-96e6-9eed8d7410f5hols_1229t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -259,6 +267,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'playstation' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288911146",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-21/ddf2065e-b6bd-44da-8728-6bd027885d55irth_1221t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -282,6 +291,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'lego' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289029658",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-28/4db80d1f-dc70-414e-8438-9d7d4c821b9chols_1228t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -305,6 +315,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'pyrex' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288825887",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-15/24cba853-2183-42cc-b05f-11f5b2132ffeirth_1215t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -328,6 +339,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'kitchenaid' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289153293",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/87c5cdc6-bb74-48b5-b840-f8f0226c2b87tten_1229t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -351,6 +363,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'dyson' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289162005",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/129eac6e-45a4-484a-be10-b4420b4e688ehols_1229t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -374,6 +387,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'patagonia' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288958211",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-24/d62ed203-30b3-43ae-ac8e-2b86ba8b1f9andle_1224t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -397,19 +411,20 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'pioneer receiver' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289118477",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-08/80d4feea-6573-4951-a006-d4e82c60167ehols_1208t1.jpeg",
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288907401",
+      "id": "SGW-289167174",
       "mode": "Auction",
       "status": "Watching",
-      "name": "ION iTTUSB USB Turntable Record Player, USB, 33RPM/45RPM, Tested",
+      "name": "Audio-Technica AT-LP60 Belt-Drive Turntable w/Built-In RCA Output Cables Works",
       "platform": "ShopGoodwill IA",
       "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-31 21:12",
-      "deadlineLabel": "Dec 31 \u00b7 9:12 PM CST",
+      "deadline": "2027-01-03 20:07",
+      "deadlineLabel": "Jan 3 \u00b7 8:07 PM CST",
       "closingToday": false,
-      "bid": 17.99,
+      "bid": 19.99,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -418,8 +433,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'turntable' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288907401",
+      "note": "ShopGoodwill IA match 'turntable' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289167174",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/f3f864c4-0404-4ef0-82ad-465efffb3abdhols_1229t1.jpeg",
       "metro": "desmoines"
     }
   ],

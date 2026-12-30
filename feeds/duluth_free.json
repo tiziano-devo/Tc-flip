@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 12:40 UTC",
+  "updated_at": "2026-12-30 14:27 UTC",
   "count": 26,
   "sources_summary": {
     "GovDeals": 5,
@@ -36,17 +36,17 @@
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "makita",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
       "q": "dewalt 20v",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "makita",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -78,6 +78,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (17 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/5-working-hp-zbook-firefly-15-g7-laptops-minnesota-govdeals-1-33134",
+      "image": "https://files.lqdt1.com/photos/33134/33134_1_84e208c7-84c7-4e0a-8029-15c6635d5857.jpg?cb=261203113612",
       "metro": "duluth"
     },
     {
@@ -101,6 +102,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (16 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/dji-matrice-300-brand-new-drone-minnesota-govdeals-214-23705",
+      "image": "https://files.lqdt1.com/photos/23705/23705_214_6904840d-5c69-4680-9baf-f96a8a31dfa6.jpg?cb=261218123203",
       "metro": "duluth"
     },
     {
@@ -124,6 +126,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (9 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/lot-of-mixed-two-way-radios-minnesota-govdeals-345-10895",
+      "image": "https://files.lqdt1.com/photos/10895/10895_345_f87e707c-e961-4e31-82d3-58c07b8c43b4.jpg?cb=261223145733",
       "metro": "duluth"
     },
     {
@@ -147,6 +150,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (8 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/teledyne-flir-siras-drone-bundle-thermal-minnesota-govdeals-217-23705",
+      "image": "https://files.lqdt1.com/photos/23705/23705_217_c1c16f65-6ee9-4af2-84e8-76bad9b3850a.jpg?cb=261229154840",
       "metro": "duluth"
     },
     {
@@ -170,6 +174,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (5 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/lot-of-tools-minnesota-govdeals-344-10895",
+      "image": "https://files.lqdt1.com/photos/10895/10895_344_00504d0e-9d75-43cc-be76-6ee330712d09.jpg?cb=261223142735",
       "metro": "duluth"
     },
     {
@@ -193,6 +198,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (2 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/elitebook-x360-g8-minnesota-publicsurplus-4151360",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151360&thumb=m",
       "metro": "duluth"
     },
     {
@@ -216,6 +222,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/elitebook-850-g6-yellowed-screen-minnesota-publicsurplus-4151374",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151374&thumb=m",
       "metro": "duluth"
     },
     {
@@ -239,6 +246,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/apple-iphone-13-minnesota-publicsurplus-4151355",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151355&thumb=m",
       "metro": "duluth"
     },
     {
@@ -262,6 +270,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'sonos' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288534608",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/1bfc36a5-94b7-4954-8e7b-9789956de469niew_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -285,6 +294,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'bose wave' (8 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288534348",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/00389192-12f5-41e6-8d92-2689d7b48775niew_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -308,6 +318,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'nintendo' (14 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288529005",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/ef9dea9f-884f-4797-a857-271f0d7d0544niew_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -331,6 +342,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'gamecube' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288530893",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/c64de0c2-ca8e-4bf4-b66c-ed760d6d6f9aniew_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -354,6 +366,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'playstation' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288534947",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/fea772f9-a317-4235-b400-bafcde68824dniew_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -377,6 +390,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'lego' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288581616",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/877b3311-1b69-44aa-8a0f-05e0a6288f1ceypl_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -400,6 +414,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'pyrex' (17 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288568816",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/b70257c0-49e0-4112-9153-6167b3ca97b0acey_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -423,6 +438,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'le creuset' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289153566",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/e2d0bcc1-856a-4bf7-9e3d-9ff54f5ffab6acob_1229t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -446,6 +462,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'kitchenaid' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288528355",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/eea54366-7f69-40c2-a1d8-818dae6ec545eypl_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -469,6 +486,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'dyson' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289143645",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/42d691ad-aa94-4a62-b809-7053a4559175acey_1229t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -492,6 +510,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'patagonia' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288792827",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-18/845bbba6-9618-492b-b883-9f22ab20ef84ealt_1218t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -515,6 +534,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'pioneer receiver' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288536148",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-23/95134e85-925b-4f0e-becd-8ec288125196ssac_1223t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -539,6 +559,7 @@
       "size": "161 lots \u00b7 local MN catalog",
       "note": "5 worth-chasing lots found inside (10% BP)",
       "url": "https://bid.do-bid.com/ui/auctions/174781",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3Mi85ODYvOTA5L29yaWdpbmFsL1VudGl0bGVkX2Rlc2lnbi5wbmciLCJ2IjoxNzk4MDQ4NTQ1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sInBuZyI6eyJxIjo4NX19fQ==?signature=a36b4229d01912e795571a47f8ca747c867b06f2810e1bddab44959d59c0df81",
       "metro": "duluth",
       "gems": [
         {
@@ -548,7 +569,8 @@
           "tag": "vintage audio",
           "estResale": 68,
           "score": 81,
-          "url": "https://bid.do-bid.com/ui/auctions/174781/27362544"
+          "url": "https://bid.do-bid.com/ui/auctions/174781/27362544",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3Mi82MjcvMzY3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIxNy02My1oOTNpZmsuanBnIiwidiI6MTc5NzUzNzgyNywiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=ea97dc967289e6c65d9f0e9f924e018341527a7aed3d9d083f3b5f94806c06b9"
         }
       ],
       "lockedGemsCount": 4
@@ -575,6 +597,7 @@
       "size": "39 lots \u00b7 local MN catalog",
       "note": "1 worth-chasing lot found inside (10% BP)",
       "url": "https://bid.do-bid.com/ui/auctions/168347",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3Mi8wMjEvMDc0L29yaWdpbmFsL1VudGl0bGVkX2Rlc2lnbi5wbmciLCJ2IjoxNzk2ODQxNzk0LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sInBuZyI6eyJxIjo4NX19fQ==?signature=bc84f7baa0102ed965b8b8595849ebeac5e064155d3c52f6252a2c0f8923bd79",
       "metro": "duluth",
       "gems": [
         {
@@ -584,7 +607,8 @@
           "tag": "power tool",
           "estResale": 68,
           "score": 61,
-          "url": "https://bid.do-bid.com/ui/auctions/168347/27285029"
+          "url": "https://bid.do-bid.com/ui/auctions/168347/27285029",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3MC84MTkvMDMyL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTEyNC0xOTk2NS02NHFsemwuanBnIiwidiI6MTc5NTU1NzMwOSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=f80426b0bb96c57ab520c6e80be431dc685be904de11f0095e5a1bc84a9df5c6"
         }
       ]
     },
@@ -610,6 +634,7 @@
       "size": "163 lots \u00b7 local MN catalog",
       "note": "10 worth-chasing lots found inside (10% BP)",
       "url": "https://bid.do-bid.com/ui/auctions/173240",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3My8yMDIvMTU3L29yaWdpbmFsL1VudGl0bGVkX2Rlc2lnbi5wbmciLCJ2IjoxNzk4NTczMjI4LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sInBuZyI6eyJxIjo4NX19fQ==?signature=90a27ba3054286edefa94733411688b99b682d1da4878c77c94bebfad039fea9",
       "metro": "duluth",
       "gems": [
         {
@@ -619,7 +644,8 @@
           "tag": "milwaukee m18",
           "estResale": 68,
           "score": 81,
-          "url": "https://bid.do-bid.com/ui/auctions/173240/27660284"
+          "url": "https://bid.do-bid.com/ui/auctions/173240/27660284",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3My8yMDkvMjYxL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIyOS0yNTA3NC1nbjJlbXkuanBnIiwidiI6MTc5ODU3Nzc2NiwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=9e6c989377a4dce1b4100e1efa41fea529cd4be85789f5c2acd9b075574d7df8"
         }
       ],
       "lockedGemsCount": 9
@@ -646,6 +672,7 @@
       "size": "279 lots \u00b7 local MN catalog",
       "note": "7 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.hansenauctiongroup.com/ui/auctions/175361",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi82ODYvNDAwL29yaWdpbmFsLzEtNF9NaWxhY2FfX01OLmpwZyIsInYiOjE3OTgwMzM1ODUsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=767fca24a3fa721dfc550af6522e19dd6aa1a8faa1edd106032d17edf73b8608",
       "metro": "duluth",
       "gems": [
         {
@@ -655,7 +682,8 @@
           "tag": "coins / vintage",
           "estResale": 68,
           "score": 87,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175361/27604589"
+          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175361/27604589",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi84MDkvMDYzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIyMS01My10a2F5N3YuanBnIiwidiI6MTc5Nzg3NDIxMCwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=111e3f8bce489d5622c6526206c6843549311c553473677822da908b3c343851"
         }
       ],
       "lockedGemsCount": 6
@@ -682,6 +710,7 @@
       "size": "849 lots \u00b7 local MN catalog",
       "note": "10 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.bid-2-buy.com/ui/auctions/174988",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfODQvMTcyLzk0OS82ODEvb3JpZ2luYWwvMV8wXygzKS5qcGVnIiwidiI6MTc5Nzk5Njg0MywiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=fcd53cc53cb85f412a63cae617326a063c17479a0bb997262c04bacfd81b214f",
       "metro": "duluth",
       "gems": [
         {
@@ -691,7 +720,8 @@
           "tag": "coins / vintage",
           "estResale": 84,
           "score": 87,
-          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592903"
+          "url": "https://bid.bid-2-buy.com/ui/auctions/174988/27592903",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfODQvMTcyLzczMC8wNjkvb3JpZ2luYWwvOTlfMC5KUEciLCJ2IjoxNzk3NjMxMjM5LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=ba43254716caff673d3a36fce24150c1b0f577cba6d072ea68429e2612ad697d"
         }
       ],
       "lockedGemsCount": 9
@@ -718,6 +748,7 @@
       "size": "341 lots \u00b7 local MN catalog",
       "note": "10 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.bid-2-buy.com/ui/auctions/175020",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfODQvMTcyLzM2NC84NDUvb3JpZ2luYWwvM18wLmpwZWciLCJ2IjoxNzk3Mjg1NjM1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=5e425e15f776750e93fd9a2c149f564a497286ed14c458c9b1a101257c7628a2",
       "metro": "duluth",
       "gems": [
         {
@@ -727,7 +758,8 @@
           "tag": "audio / hi-fi",
           "estResale": 400,
           "score": 87,
-          "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27389241"
+          "url": "https://bid.bid-2-buy.com/ui/auctions/175020/27389241",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfODQvMTcxLzQ5MC82Njkvb3JpZ2luYWwvMTMzXzIuSlBFRyIsInYiOjE3OTYzMTE4MDEsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=de2613f6c3feff2b00ae1b3ac246708daea17614a95c5a4794a4c220fed40a2e"
         }
       ],
       "lockedGemsCount": 9

@@ -1,18 +1,17 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 12:40 UTC",
-  "count": 24,
+  "updated_at": "2026-12-30 14:27 UTC",
+  "count": 23,
   "sources_summary": {
     "GovDeals": 3,
     "Public Surplus": 2,
-    "GSA Auctions": 1,
     "ShopGoodwill WI": 12,
     "Hansen Auctions WI": 4,
     "WI Estate Solutions": 2
   },
   "health": {
     "status": "ok",
-    "total_deals": 24
+    "total_deals": 23
   },
   "trending_queries": [
     {
@@ -36,17 +35,17 @@
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "makita",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
       "q": "dewalt 20v",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "makita",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -78,6 +77,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (44 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/jetting-camera-wisconsin-govdeals-111-7454",
+      "image": "https://files.lqdt1.com/photos/7454/7454_111_1b282b95-357b-4ea9-8e3b-d1f5cb22b5ee.jpg?cb=261216161914",
       "metro": "milwaukee"
     },
     {
@@ -101,6 +101,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (14 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/dji-avata-1-wisconsin-govdeals-200-11621",
+      "image": "https://files.lqdt1.com/photos/11621/11621_200_3ec6b74c-3b24-460b-ac1f-8b7000fd6a7c.png?cb=261217092347",
       "metro": "milwaukee"
     },
     {
@@ -124,6 +125,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from GovDeals (9 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/milwaukee-brushless-vacuum-wisconsin-govdeals-199-11621",
+      "image": "https://files.lqdt1.com/photos/11621/11621_199_a2032703-d9bd-4a0d-9cee-7c0204a5ee68.jpg?cb=261215151331",
       "metro": "milwaukee"
     },
     {
@@ -147,6 +149,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/toshiba-dr430-wisconsin-publicsurplus-4144467",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4144467&thumb=m",
       "metro": "milwaukee"
     },
     {
@@ -170,29 +173,7 @@
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/blue-yeti-usb-microphone-wisconsin-publicsurplus-4152222",
-      "metro": "milwaukee"
-    },
-    {
-      "id": "GSA-991791C2",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "No image Infusion Pumps",
-      "platform": "GSA Auctions",
-      "location": "MADISON, WI",
-      "deadline": "2027-01-06 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 25.0,
-      "maxBid": 31.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 50.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GSA Auctions \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/infusion-pumps-wisconsin-gsa-1-1-qsc-i-27-085-034",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4152222&thumb=m",
       "metro": "milwaukee"
     },
     {
@@ -216,6 +197,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'fluke' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289026078",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/56d146fe-0ce4-439c-810a-af169daeb4b5mack_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -239,6 +221,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'bose wave' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288531075",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/5d8e3c21-f220-4b0d-9581-79de3feee1fbhiel_1223t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -262,6 +245,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'garmin' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288691373",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/a114f427-85b2-4310-9f48-1a762015cf0alley_1224t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -285,6 +269,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'canon eos' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289009459",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/d40f1205-0c34-4edb-8f78-74ccbb553cc9eger_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -308,6 +293,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'shure' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289029044",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/72d88a91-844b-48a3-b360-b4bd4102843eados_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -331,6 +317,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'nintendo' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288691726",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/5efe4f90-6cb7-4225-9bd4-e26c8d7689e7lley_1224t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -354,6 +341,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'gamecube' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288666074",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/98af0f5b-406d-485d-8c0e-e13b47a10f27lley_1224t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -377,6 +365,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'playstation' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289005575",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/b4bcb3a6-9ea9-4971-98d5-830e5e660467rson_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -400,6 +389,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'lego' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288544020",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/261fa4ef-1a61-4263-bdad-5e18c40f565crowe_1223t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -423,6 +413,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'pyrex' (9 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288535170",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/052f126c-85b2-4548-b5f6-e548c7a589bcados_1223t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -446,6 +437,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'le creuset' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288838141",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-01/87844d7a-fd2d-4c24-a1ed-29bfa0093335eger_1201t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -469,6 +461,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'kitchenaid' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288566872",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/c285743c-77ae-489b-8902-1a1050c2134eados_1223t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -493,6 +486,7 @@
       "size": "255 lots \u00b7 local WI catalog",
       "note": "3 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi83OTcvODkxL29yaWdpbmFsLzEtNF9Gb3J0X0F0a2luc29uLmpwZyIsInYiOjE3OTc4Njg5MDksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=ab73909e4b583debf75840fb055f5745779dc234837431bcab51f3417e4772a9",
       "metro": "milwaukee",
       "gems": [
         {
@@ -502,7 +496,8 @@
           "tag": "camera / optics",
           "estResale": 82,
           "score": 87,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722/27545047"
+          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722/27545047",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi83MDIvMTExL29yaWdpbmFsLzc1MzBfMC5KUEciLCJ2IjoxNzk3NjE4MjY0LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=926c6e5c8b5ed75db4de2dc10f84ec14d618425c0d83e3c8818f2c7b6f87e832"
         }
       ],
       "lockedGemsCount": 2
@@ -529,6 +524,7 @@
       "size": "342 lots \u00b7 local WI catalog",
       "note": "Open catalog (342 lots, 15% BP) to browse & price-check individual lots",
       "url": "https://bid.hansenauctiongroup.com/ui/auctions/169271",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi85MTAvNTY1L29yaWdpbmFsLzJfNV9OZWVuYWguanBnIiwidiI6MTc5Nzk2NTIwOSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=53cdb2e9f63a50fb4c343a4a02276d54883bf5709739f1dd52546044a2001ff1",
       "metro": "milwaukee"
     },
     {
@@ -553,6 +549,7 @@
       "size": "237 lots \u00b7 local WI catalog",
       "note": "10 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.hansenauctiongroup.com/ui/auctions/169274",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi85MDkvMTcyL29yaWdpbmFsLzRfNV9OZWVuYWguanBnIiwidiI6MTc5Nzk2NDUyNywiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=52368e3757425176a25652a635a82d3a7f9f1014aa6b6cf4928255d4ce938025",
       "metro": "milwaukee",
       "gems": [
         {
@@ -562,7 +559,8 @@
           "tag": "milwaukee m18",
           "estResale": 68,
           "score": 81,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/169274/27600724"
+          "url": "https://bid.hansenauctiongroup.com/ui/auctions/169274/27600724",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi84MDQvODAyL29yaWdpbmFsLzY2MjBfMC5qcGciLCJ2IjoxNzk3ODcyNzM3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=c558709a2182e8d8a6c7db8d55ef2dc60756b46cb7cc31d038835bae6bed2be3"
         }
       ],
       "lockedGemsCount": 9
@@ -589,6 +587,7 @@
       "size": "309 lots \u00b7 local WI catalog",
       "note": "2 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.hansenauctiongroup.com/ui/auctions/175383",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi85MDgvOTY5L29yaWdpbmFsLzVfNV9OZWVuYWhfKDEpLmpwZyIsInYiOjE3OTc5NjQzMzUsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=28e0fc7e33af6c1678fb8404a3583f91f8984cd73ff74e08db1f2561df8ff214",
       "metro": "milwaukee",
       "gems": [
         {
@@ -598,7 +597,8 @@
           "tag": "lab / scientific",
           "estResale": 68,
           "score": 81,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175383/27571864"
+          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175383/27571864",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi82MDgvODM5L29yaWdpbmFsLzU1OTdfMC5qcGciLCJ2IjoxNzk3NTI5MTUzLCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=5faca0882cfd3ac8415216159f9922788dbab4d5db5982583afa774718286b78"
         }
       ],
       "lockedGemsCount": 1
@@ -625,6 +625,7 @@
       "size": "711 lots \u00b7 local WI catalog",
       "note": "10 worth-chasing lots found inside (0% BP)",
       "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174506",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3Mi8zNDgvNDM3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIxNC01MjAyLTJhYnFmbC5qcGciLCJ2IjoxNzk3Mjc2NTMzLCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=d77e6f806a9ad1d97fbfbf16859df5f35c79b34740fe2cbc5cd761ad9cb9f70d",
       "metro": "milwaukee",
       "gems": [
         {
@@ -634,7 +635,8 @@
           "tag": "gaming / cards",
           "estResale": 380,
           "score": 87,
-          "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174506/27528188"
+          "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174506/27528188",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3Mi8zNzAvMjI4L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIxNC02NzcxOC1na2E3NG0uanBnIiwidiI6MTc5NzI4ODg3OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=6cf5d0f954d27adc42c5c537950da54a881b061e2bc3a72abf82a096156e5b78"
         }
       ],
       "lockedGemsCount": 9
@@ -661,6 +663,7 @@
       "size": "700 lots \u00b7 local WI catalog",
       "note": "10 worth-chasing lots found inside (0% BP)",
       "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174507",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3Mi8xNTkvNjg0L29yaWdpbmFsL2phY2tzb24uanBnIiwidiI6MTc5NjkzMzc1NCwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=ebcae869aa13e75c752a7982e9714a14d328d44a7258e42b8698679ca37b7aac",
       "metro": "milwaukee",
       "gems": [
         {
@@ -670,7 +673,8 @@
           "tag": "gaming / cards",
           "estResale": 155,
           "score": 87,
-          "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174507/27340119"
+          "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174507/27340119",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3MS8xNzkvMTkzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTEzMC0xNDgyMy0xNHhqejcuanBnIiwidiI6MTc5NjA3NzU0NSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=5fc830c6166315c90914fb82d6552d799dd729d694e2ba01c9a61c8052b215e1"
         }
       ],
       "lockedGemsCount": 9
