@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 14:27 UTC",
+  "updated_at": "2026-12-30 16:37 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 3,
@@ -45,12 +45,12 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "makita",
+      "q": "dji drone",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "1 active MN lot in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "thermal camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     }
@@ -186,16 +186,16 @@
       "deadline": "2027-01-04 22:35",
       "deadlineLabel": "Jan 4 \u00b7 10:35 PM CST",
       "closingToday": false,
-      "bid": 61.0,
-      "maxBid": 76.25,
+      "bid": 66.66,
+      "maxBid": 83.32,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 134.2,
+      "resale": 146.65,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'fluke' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'fluke' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289026078",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/56d146fe-0ce4-439c-810a-af169daeb4b5mack_1228t1.jpeg",
       "metro": "milwaukee"
@@ -210,7 +210,7 @@
       "deadline": "2026-12-30 22:28",
       "deadlineLabel": "Dec 30 \u00b7 10:28 PM CST",
       "closingToday": true,
-      "bid": 12.99,
+      "bid": 23.0,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -219,7 +219,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'bose wave' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'bose wave' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288531075",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/5d8e3c21-f220-4b0d-9581-79de3feee1fbhiel_1223t1.jpeg",
       "metro": "milwaukee"
@@ -378,16 +378,16 @@
       "deadline": "2026-12-30 22:12",
       "deadlineLabel": "Dec 30 \u00b7 10:12 PM CST",
       "closingToday": true,
-      "bid": 21.0,
-      "maxBid": 30.6,
+      "bid": 31.0,
+      "maxBid": 38.75,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 68.0,
+      "resale": 68.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'lego' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'lego' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288544020",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/261fa4ef-1a61-4263-bdad-5e18c40f565crowe_1223t1.jpeg",
       "metro": "milwaukee"
@@ -490,14 +490,14 @@
       "metro": "milwaukee",
       "gems": [
         {
-          "lot": "7530",
+          "lot": "7528",
           "name": "(5) Konus Konusvue 10x50 W.A. Binoculars",
-          "bid": 41.0,
+          "bid": 47.0,
           "tag": "camera / optics",
-          "estResale": 82,
+          "estResale": 94,
           "score": 87,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722/27545047",
-          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi83MDIvMTExL29yaWdpbmFsLzc1MzBfMC5KUEciLCJ2IjoxNzk3NjE4MjY0LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=926c6e5c8b5ed75db4de2dc10f84ec14d618425c0d83e3c8818f2c7b6f87e832"
+          "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722/27545045",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi83MDIvMTA1L29yaWdpbmFsLzc1MjhfMC5KUEciLCJ2IjoxNzk3NjE4MjY0LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=9b534467aee06b59d3c4200f51235c8dea220a8cd66c86888362ac00ec49e6a1"
         }
       ],
       "lockedGemsCount": 2

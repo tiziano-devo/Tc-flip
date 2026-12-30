@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 14:27 UTC",
+  "updated_at": "2026-12-30 16:37 UTC",
   "count": 30,
   "sources_summary": {
     "GovDeals": 5,
@@ -50,12 +50,12 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "makita",
+      "q": "dji drone",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "1 active MN lot in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "thermal camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     }
@@ -431,7 +431,7 @@
       "deadline": "2027-01-05 20:37",
       "deadlineLabel": "Jan 5 \u00b7 8:37 PM CST",
       "closingToday": false,
-      "bid": 31.0,
+      "bid": 36.0,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -440,7 +440,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'le creuset' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'le creuset' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289153566",
       "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/e2d0bcc1-856a-4bf7-9e3d-9ff54f5ffab6acob_1229t1.jpeg",
       "metro": "twincities"
@@ -542,14 +542,14 @@
       "metro": "twincities"
     },
     {
-      "id": "SGW-289271112",
+      "id": "SGW-289284632",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Marantz SR7200 AV Surround Receiver Powered On",
+      "name": "Marantz SR7000 5.1 Channel AV Surround Receiver Power on",
       "platform": "ShopGoodwill MN",
       "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2027-01-06 20:07",
-      "deadlineLabel": "Jan 6 \u00b7 8:07 PM CST",
+      "deadline": "2027-01-06 19:25",
+      "deadlineLabel": "Jan 6 \u00b7 7:25 PM CST",
       "closingToday": false,
       "bid": 14.99,
       "maxBid": 81.0,
@@ -561,8 +561,8 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'marantz' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289271112",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-30/ead57089-19c3-4e0c-b22d-3c8db04cdf66liaf_1230t1.jpeg",
+      "url": "https://shopgoodwill.com/item/289284632",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-30/e442b56b-6609-4bac-bf6b-5ffd012e3cf9ssac_1230t1.jpeg",
       "metro": "twincities"
     },
     {
@@ -684,7 +684,7 @@
       "resale": 0,
       "sellFeePct": 13.25,
       "outbound": 0,
-      "size": "835 lots \u00b7 local MN catalog",
+      "size": "850 lots \u00b7 local MN catalog",
       "note": "10 worth-chasing lots found inside (15% BP)",
       "url": "https://bid.auctionmasters.com/ui/auctions/175693",
       "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTM5LzE3Mi84NzYvNzY5L29yaWdpbmFsL2FkMS5qcGciLCJ2IjoxNzk3OTU0NDMyLCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=a96598132a91c181b3ccc82993e260eedfc1ff6453fa5132d39430dabb9ecf45",
@@ -693,9 +693,9 @@
         {
           "lot": "603",
           "name": "Milwaukee Magnum Core Drill with Stand on Wheels, Cat. #4035, 120V",
-          "bid": 45.0,
+          "bid": 50.0,
           "tag": "milwaukee m18",
-          "estResale": 90,
+          "estResale": 100,
           "score": 87,
           "url": "https://bid.auctionmasters.com/ui/auctions/175693/27617677",
           "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTM5LzE3Mi84ODgvNTUwL29yaWdpbmFsLzYwM18wLmpwZyIsInYiOjE3OTc5NTc0MDYsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=7eeedb945c72587979d3daca4064ae661a036d29d0a1991370f6d3be4644478e"
@@ -835,7 +835,7 @@
       "resale": 0,
       "sellFeePct": 13.25,
       "outbound": 0,
-      "size": "163 lots \u00b7 local MN catalog",
+      "size": "170 lots \u00b7 local MN catalog",
       "note": "10 worth-chasing lots found inside (10% BP)",
       "url": "https://bid.do-bid.com/ui/auctions/173240",
       "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDA3LzE3My8yMDIvMTU3L29yaWdpbmFsL1VudGl0bGVkX2Rlc2lnbi5wbmciLCJ2IjoxNzk4NTczMjI4LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sInBuZyI6eyJxIjo4NX19fQ==?signature=90a27ba3054286edefa94733411688b99b682d1da4878c77c94bebfad039fea9",

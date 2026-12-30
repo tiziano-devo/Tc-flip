@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-30 14:27 UTC",
+  "updated_at": "2026-12-30 16:37 UTC",
   "count": 16,
   "sources_summary": {
     "GovDeals": 1,
@@ -43,12 +43,12 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "makita",
+      "q": "dji drone",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "1 active MN lot in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "thermal camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     }
