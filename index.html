@@ -42,7 +42,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./tailwind.css" />
+  <link rel="stylesheet" href="./tailwind.css?v=5.8.1" />
   <script src="./sunflip-config.js"></script>
 
   <!-- PostHog Analytics + eBay Partner Network Referral Links -->
@@ -171,6 +171,36 @@
       box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.58);
     }
 
+    /* Hard-locked thumbnail boxes so photos never blow up if external CSS lags */
+    .deal-thumb {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      overflow: hidden;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .deal-thumb {
+        width: 64px;
+        height: 64px;
+        flex: 0 0 64px;
+      }
+    }
+    .gem-thumb {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      overflow: hidden;
+      display: block;
+    }
+    .deal-thumb img,
+    .gem-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.38); opacity: 0.55; }
@@ -279,7 +309,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.8</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.8.1</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -2755,7 +2785,7 @@
           ? `<div class="rounded-xl p-2.5 bg-amber-50/85 border border-amber-300/80 space-y-1.5">
                <div class="flex items-center justify-between gap-2">
                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">Worth Chasing Inside This Catalog</span>
-                 ${!freeGemLocked && gemsList.length > 4 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
+                 ${!freeGemLocked && gemsList.length > 4 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn shrink-0 whitespace-nowrap text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
                </div>
                <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
                  ${visibleGems.map((g, idx) => {
@@ -2764,31 +2794,35 @@
                    const gUrl = safeHttpUrl(g.url);
                    const gImg = safeHttpUrl(g.image);
                    const gImgTag = gImg
-                     ? `<img src="${escapeHtml(gImg)}" alt="${escapeHtml(g.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" />`
+                     ? `<img src="${escapeHtml(gImg)}" alt="${escapeHtml(g.name)}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" />`
                      : '';
                    const gThumb = gImg
                      ? (gUrl
-                       ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-amber-100/70 border border-amber-200/80 block">${gImgTag}</a>`
-                       : `<div class="shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-amber-100/70 border border-amber-200/80">${gImgTag}</div>`)
+                       ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="gem-thumb shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-amber-100/70 border border-amber-200/80 block">${gImgTag}</a>`
+                       : `<div class="gem-thumb shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-amber-100/70 border border-amber-200/80">${gImgTag}</div>`)
                      : '';
                    const gBidStr = Number(g.bid) > 0 ? `$${Number(g.bid).toFixed(0)}` : '$0';
                    const gEstStr = Number(g.estResale) > 0 ? ` · <span class="text-lime-700 font-bold">Est $${Math.round(Number(g.estResale))}</span>` : '';
-                   return `<div class="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-white/90 border border-amber-200/80 text-[11px]">
-                     <div class="flex items-start gap-2 min-w-0 flex-1">
+                   return `<div class="flex flex-col gap-1.5 px-2.5 py-2 rounded-lg bg-white/95 border border-amber-200/80 text-[11px]">
+                     <div class="flex items-start gap-2.5 min-w-0">
                        ${gThumb}
                        <div class="min-w-0 flex-1">
-                         <div class="flex flex-wrap items-center gap-1">
-                           <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[9px] font-bold uppercase">${escapeHtml(g.tag || 'gem')}</span>
-                           <span class="text-[10px] font-bold text-stone-600 tabular-nums">Lot #${escapeHtml(g.lot)} · ${gBidStr}${gEstStr}</span>
+                         <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                           <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[9px] font-bold uppercase whitespace-nowrap">${escapeHtml(g.tag || 'gem')}</span>
+                           <span class="text-[10px] font-bold text-stone-600 tabular-nums whitespace-nowrap">Lot #${escapeHtml(g.lot)} · ${gBidStr}${gEstStr}</span>
                          </div>
-                         <p class="font-semibold text-stone-900 leading-snug mt-0.5 break-words">${escapeHtml(g.name)}</p>
+                         <p class="font-semibold text-stone-900 leading-snug mt-0.5">${escapeHtml(g.name)}</p>
                        </div>
                      </div>
-                     <div class="flex items-center gap-1.5 shrink-0">
-                       ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-700 underline">Lot ↗</a>` : ''}
-                       <a href="${gSold}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-lime-700 underline">Sold ↗</a>
-                       <button type="button" data-comp-parent="${escapeHtml(d.id)}" data-comp-idx="${idx}" class="comp-gem-btn px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Check real eBay sold prices & set resale estimate for this lot">Check Price</button>
-                       <button type="button" data-track-parent="${escapeHtml(d.id)}" data-track-idx="${idx}" class="track-gem-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Track</button>
+                     <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-amber-100">
+                       <div class="flex items-center gap-2 shrink-0">
+                         ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-700 underline whitespace-nowrap">Lot ↗</a>` : ''}
+                         <a href="${gSold}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-lime-700 underline whitespace-nowrap">Sold ↗</a>
+                       </div>
+                       <div class="flex items-center gap-1.5 shrink-0">
+                         <button type="button" data-comp-parent="${escapeHtml(d.id)}" data-comp-idx="${idx}" class="comp-gem-btn px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Check real eBay sold prices & set resale estimate for this lot">Check Price</button>
+                         <button type="button" data-track-parent="${escapeHtml(d.id)}" data-track-idx="${idx}" class="track-gem-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">+ Track</button>
+                       </div>
                      </div>
                    </div>`;
                  }).join('')}
@@ -2808,22 +2842,23 @@
         const cardImg = safeHttpUrl(d.image);
         const cardThumbUrl = safeHttpUrl(d.url);
         const cardImgTag = cardImg
-          ? `<img src="${escapeHtml(cardImg)}" alt="${escapeHtml(d.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" />`
+          ? `<img src="${escapeHtml(cardImg)}" alt="${escapeHtml(d.name)}" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" />`
           : '';
         const cardThumbHtml = cardImg
           ? (cardThumbUrl
-            ? `<a href="${escapeHtml(cardThumbUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-amber-100/70 border border-amber-200/80 block">${cardImgTag}</a>`
-            : `<div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-amber-100/70 border border-amber-200/80">${cardImgTag}</div>`)
+            ? `<a href="${escapeHtml(cardThumbUrl)}" target="_blank" rel="noopener noreferrer" class="deal-thumb shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-amber-100/70 border border-amber-200/80 block">${cardImgTag}</a>`
+            : `<div class="deal-thumb shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-amber-100/70 border border-amber-200/80">${cardImgTag}</div>`)
           : '';
         const cardSpan = d._catalog && gemsList.length ? ' xl:col-span-2' : '';
+        const metaNote = `${d.location || d.size || ''}${d.note ? ` · ${d.note}` : ''}`;
         return `
-          <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}${cardSpan}">
-            <div class="flex items-start justify-between gap-3">
+          <article class="glass-panel rounded-2xl p-3.5 space-y-2${cardExtra}${cardSpan}">
+            <div class="flex items-start justify-between gap-2.5">
               <div class="flex items-start gap-2.5 min-w-0 flex-1">
                 ${cardThumbHtml}
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                    <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold">${escapeHtml(d.platform)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-50 text-[10px] font-bold whitespace-nowrap">${escapeHtml(d.platform)}</span>
                     ${gemsPill}
                     ${boloPill}
                     ${scorePill}
@@ -2832,12 +2867,12 @@
                     ${skuPill}
                     <span class="text-[11px] text-slate-500 font-medium">${escapeHtml(deadlineText)}</span>
                   </div>
-                  <h3 class="text-sm font-bold text-slate-900 leading-snug break-words">${escapeHtml(d.name)}</h3>
-                  <p class="text-[11px] text-slate-500 break-words">${escapeHtml(d.location || d.size)} · ${escapeHtml(d.note || '')}</p>
+                  <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(d.name)}</h3>
                 </div>
               </div>
               ${rightMetric}
             </div>
+            ${metaNote ? `<p class="text-[11px] text-slate-500 leading-snug">${escapeHtml(metaNote)}</p>` : ''}
             ${gemsDrawer}
             ${inlineDrawer}
 
@@ -4596,7 +4631,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.8\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.8.1\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -6204,8 +6239,21 @@ ${condLine}
     applyLaunchParams();
     initCloudAuth();
     if ('serviceWorker' in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) return;
+        try {
+          if (sessionStorage.getItem('sunflip_sw_reloaded_v61')) return;
+          sessionStorage.setItem('sunflip_sw_reloaded_v61', '1');
+        } catch (_) {}
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => {
+            if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+          })
+          .catch(() => {});
       });
     }
   </script>
