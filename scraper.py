@@ -1,10 +1,10 @@
-"""SunFlip v5.3 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
+"""SunFlip v5.6 - polite 4-hour multi-source MN feed, catalog gem scanner, health monitor & alerts.
 
 Fetches public surplus & local auction listings for Minnesota & the Twin Cities:
 - GovDeals MN, MNBid MN, Public Surplus MN, GSA Auctions MN, Municibid MN, Purple Wave MN
 - ShopGoodwill MN (Goodwill-Easter Seals MN, Brooklyn Park local pickup)
 - K-BID Minnesota & UMN ReUse Program (capped to 1 polite daily sweep, <=6/day + gem preservation)
-- Bid-2-Buy, AuctionMasters, Do-Bid MN, MNauction & Southern MN Auctions (BidWrangler JSON + Gem X-Ray)
+- Bid-2-Buy, AuctionMasters, Do-Bid MN, MNauction, Hansen Auctions MN, Graves & Southern MN Auctions (BidWrangler JSON + Gem X-Ray)
 - Craigslist Minneapolis RSS (driven by live trending + seasonal queries)
 Honors robots.txt, throttles per-host requests, monitors dead/zero-result sources, pushes full Pro feed
 to RLS-gated Supabase public.feeds, writes public Free feed snapshots, and sends optional ntfy/Discord alerts.
@@ -26,7 +26,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
 
-USER_AGENT = "SunFlip/5.5 (+https://sunflip.app/)"
+USER_AGENT = "SunFlip/5.6 (+https://sunflip.app/)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -98,7 +98,14 @@ BULKY_KEYWORDS = re.compile(
     r"sierra|silverado|taurus|camry|rogue|durango|impala|charger|explorer|"
     r"escape|tahoe|suburban|expedition|equinox|traverse|f-?150|f-?250|f-?350|"
     r"dodge\s+ram|ram\s*(?:1500|2500|3500)|auto\s+auction|vehicle|vehicles|"
-    r"2500hd|1500hd|4x4|4wd|awd|outboard|super duty)\b|\b\d{1,3},\d{3}\s*mi\b",
+    r"2500hd|1500hd|4x4|4wd|awd|outboard|super duty|"
+    r"combine|john\s+deere|tail\s*gate|bumper|valance|fender|tires?|wheelchair|"
+    r"dust\s+collector|feed\s+bin|parallel\s+bars|wavemaster|punching\s+bag|"
+    r"band\s+saw|table\s+saw|radial\s+arm\s+saw|patio\s+set|planters?|"
+    r"dining\s+set|foam\s+dinner|tableware|disassembled\s+shelves|"
+    r"sodium\s+lights|paper\s+cutter|weatherguard|toolbox|baleage|firewood|"
+    r"day\s+cab|sleeper\s+truck|infusion\s+pump|leather\s+chaps|chaps|"
+    r"officejet|deskjet|pixma|miscellaneous\s+industrial|miscellaneous\s+electronic)\b|\b\d{1,3},\d{3}\s*mi\b",
     re.I,
 )
 
@@ -106,7 +113,11 @@ BULKY_KEYWORDS = re.compile(
 # only skip pure vehicle/impound/real-estate/lumber/furniture-only catalogs at the headline level.
 CATALOG_SKIP_KEYWORDS = re.compile(
     r"\b(impound|real estate|tax[\s-]?forfeit(?:ure)?|auto\s+auction|vehicle\s+online\s+auction|"
-    r"trailers?\s*&\s*autos?|lumber|cleanroom|nursery\s+overstock|office\s+furniture)\b",
+    r"trailers?\s*&\s*autos?|lumber|cleanroom|nursery\s+overstock|office\s+furniture|"
+    r"home\s+furniture|commercial\s+restaurant|building\s+materials|auto,\s*farm|"
+    r"farm\s+retirement|hay\s+consignment|day\s+cab|container|bedroom\s+home|"
+    r"land\s+auction|farmland|demo\s+auction|paving\s+contractor|recreational\s+vehicles|"
+    r"straight\s+truck|pole\s+barn|\bacres\b)\b",
     re.I,
 )
 
@@ -225,6 +236,42 @@ def resolve_bp(platform: str, title: str, default_bp: float) -> float:
     return default_bp
 
 
+_HIGH_TICKET_FLOOR_RE = re.compile(
+    r"\b(dji|autel|flir|thermal\s+(?:camera|imaging|drone)|oscilloscope|tektronix|rigol|"
+    r"starlink|trimble|macbook|iphone\s*1[2-7]|ipad\s*pro|toughbook|getac|elitebook|"
+    r"thinkpad|sony\s+alpha|a7\w*|leica|mcintosh|marantz|festool|sawstop|rolex|"
+    r"omega\s+watch|tag\s+heuer|mitutoyo)\b",
+    re.I,
+)
+_STRONG_TICKET_FLOOR_RE = re.compile(
+    r"\b(fluke|sonos|bose\s+wave|bose\s+(?:quietcomfort|901|301|soundlink|lifestyle)|"
+    r"nikon\s+(?:d\d|z\d|nikkor)|canon\s+(?:eos|rf|ef|l\s+lens)|"
+    r"garmin\s+(?:fenix|epix|forerunner|edge|gpsmap|inreach)|milwaukee\s+m18|makita|"
+    r"dewalt\s+20v|snap[\s-]?on|hilti|shure\s+(?:sm7|beta|qlx|ulx)|sennheiser|denon|"
+    r"pioneer(?!\s+(?:\d+\"?\s*)?(?:globe|woman|seed|hybrid|school|book))|yamaha|klipsch|technics|turntable|breville|vitamix|kitchenaid|dyson|"
+    r"zebra|cisco|ubiquiti|unifi|synology|steam\s+deck|ps5|playstation\s*5|"
+    r"nintendo\s+switch|gamecube|le\s+creuset|patagonia|arc'?teryx|benchmade|"
+    r"spyderco|leupold|vortex)\b",
+    re.I,
+)
+
+
+def estimate_resale_usd(title: str, bid: float, is_sgw: bool = False) -> float:
+    """Return a conservative category-aware resale estimate so low early bids show realistic ROI."""
+    mult = 2.2 if is_sgw else 2.0
+    base = max(0.0, float(bid or 0.0)) * mult
+    t = str(title or "")
+    if _HIGH_TICKET_FLOOR_RE.search(t):
+        floor = 180.0
+    elif _STRONG_TICKET_FLOOR_RE.search(t):
+        floor = 125.0
+    elif match_gem_tag(t):
+        floor = 68.0
+    else:
+        floor = 45.0
+    return round(max(base, floor), 2)
+
+
 def parse_auction_card(
     link, state_code: str = "MN", state_name: str = "Minnesota"
 ) -> Tuple[str, float, str, str, str]:
@@ -305,10 +352,12 @@ def fetch_source(
             continue
         if bid <= 0 or bid >= MAX_BID_USD:
             continue
+        if bid < 8.0 and not match_gem_tag(title):
+            continue
 
         seen.add(title)
         full_url = href if href.startswith("http") else f"https://govauctions.app{href}"
-        est_resale = round(bid * 2.0, 2)
+        est_resale = estimate_resale_usd(title, bid, is_sgw=False)
         bid_note = f" ({bids_label})" if bids_label else ""
 
         items.append({
@@ -322,7 +371,7 @@ def fetch_source(
             "deadlineLabel": "Verify close on listing",
             "closingToday": False,
             "bid": bid,
-            "maxBid": round(bid * 1.25, 2),
+            "maxBid": round(max(bid * 1.25, est_resale * 0.42), 2),
             "bp": resolve_bp(platform, title, default_bp),
             "taxExempt": False,
             "inbound": 0,
@@ -634,12 +683,127 @@ EXTRA_GEM_PATTERNS: List[Tuple[str, str]] = [
     (r"\btransducer|spectrometer|centrifuge|microscope|pipette|calibrator|autoclave|analyzer\b", "lab / scientific"),
     (r"\btorque\s+wrench|laser\s+level|impact\s+(?:wrench|driver)|rotary\s+hammer|obd2|diagnostic\s+scanner|hilti|knipex|wera\b", "pro tool"),
     (r"\b(?:bosch|ridgid|ryobi|stihl)\b|\bcraftsman\b(?!\s+(?:style|door|trim|window|home|house))|\becho\s+(?:chainsaw|trimmer|blower)\b", "power tool"),
-    (r"\bpioneer|marantz|denon|yamaha|klipsch|jbl|fender|gibson|roland|korg|technics|turntable|(?:stereo|av|audio|home\s+theater)\s+receiver|amplifier\b", "audio / hi-fi"),
+    (r"\bpioneer(?!\s+(?:\d+\"?\s*)?(?:globe|woman|seed|hybrid|school|book))|marantz|denon|yamaha|klipsch|jbl|fender|gibson|roland|korg|technics|turntable|(?:stereo|av|audio|home\s+theater)\s+receiver|amplifier\b", "audio / hi-fi"),
     (r"\bleica|zeiss|pentax|olympus|fujifilm|gopro|insta360|binoculars|spotting\s+scope|rangefinder\b", "camera / optics"),
     (r"\biphone|airpods|apple\s+watch|imac|synology|qnap|nvidia|rtx\s*\d{4}|wacom|epson\s+ecotank\b", "tech / apple"),
     (r"\bbreville|ninja\s+(?:creami|foodi|espresso|blender)|yeti|roomba|shark\s+(?:robot|vacuum)|espresso\b", "home / kitchen pro"),
     (r"\bpelican\s+case|arc'?teryx|patagonia|north\s+face|benchmade|spyderco|leatherman|sterling\s+silver|14k\s+gold|18k\s+gold\b", "edc / collectible"),
+    # Vintage Audio & Radios
+    (r"\b(zenith|philco|tube\s+radio|vacuum\s+tube|vintage\s+radio|transistor\s+radio|shortwave|ham\s+radio|hallicrafters|heathkit|mcintosh|sansui|nakamichi|akai|teac|revox|bang\s*&\s*olufsen|polk\s+audio|vinyl\s+(?:lp|record)s?|phonograph|walkman|discman|boombox)\b", "vintage audio"),
+    # Retro Gaming & Sports/Trading Cards
+    (r"\b(gamecube|snes|super\s+nintendo|n64|nintendo\s+64|game\s*boy|sega\s+(?:genesis|saturn|dreamcast)|atari|turbografx|sports?\s+cards?|trading\s+cards?|psa\s*\d|bgs\s*\d|sgc\s*\d|topps|panini|prizm|bowman|upper\s+deck|magic\s+the\s+gathering|yu[\s-]?gi[\s-]?oh|hot\s+wheels|star\s+wars|barbie|american\s+girl|lionel\s+train|funko|diecast)\b", "gaming / cards"),
+    # Silver, Coins, Watches & Fine Glass/Cast Iron
+    (r"\b(sterling|925\s+silver|silver\s+eagle|morgan\s+dollar|peace\s+dollar|bullion|rolex|omega\s+watch|hamilton\s+watch|tissot|movado|tag\s+heuer|citizen\s+watch|orient\s+watch|swatch|fenton|murano|waterford|swarovski|tiffany|royal\s+doulton|wedgwood|crown\s+ducal|lenox|hummel|lladro|griswold|wagner\s+ware|cast\s+iron|corningware|fiestaware)\b", "coins / vintage"),
+    # Outdoor, Optics, Fishing & Heritage Gear
+    (r"\b(woolrich|pendleton|carhartt|red\s+wing|filson|oakley|ray[\s-]?ban|leupold|vortex|bushnell|shimano|daiwa|rapala|abu\s+garcia|coleman\s+lantern|zippo|ka[\s-]?bar|buck\s+knife|gerber|victorinox|chris\s+reeve)\b", "outdoor / gear"),
+    # Pro Woodworking, Shop & Instruments
+    (r"\b(festool|sawstop|starrett|mitutoyo|greenlee|mac\s+tools|matco|cornwell|wiha|channellock|husqvarna|martin\s+guitar|taylor\s+guitar|ibanez|marshall\s+amp|moog|akg|neumann|audio[\s-]?technica|rode\s+(?:mic|nt|podmic|wireless)|blue\s+yeti)\b", "shop / music"),
+    (r"\bfluke\b", "fluke meter"),
 ]
+
+_HIGH_DEMAND_TAGS = {
+    "fluke meter", "thermal camera", "dji drone", "oscilloscope", "sonos", "bose speaker",
+    "milwaukee m18", "snap-on tools", "audio / hi-fi", "vintage audio",
+    "gaming / cards", "camera / optics", "tech / apple", "lab / scientific",
+    "garmin watch", "shure mic", "rugged tablet", "business laptop",
+    "nikon camera", "canon camera", "sony audio/cam", "starlink",
+    "trimble gps", "seiko watch", "coins / vintage",
+}
+_SOLID_DEMAND_TAGS = {
+    "pro tool", "makita", "dewalt 20v", "zebra printer", "cisco switch",
+    "ubiquiti", "home / kitchen pro", "kitchen/home pro", "edc / collectible",
+    "outdoor / gear", "shop / music", "lego / pokemon", "nintendo switch",
+    "ipad pro", "steam deck",
+}
+_GOOD_COND_RE = re.compile(
+    r"\b(tested|working|works|powers?\s+on|new\s+in\s+box|nib|bnib|sealed|mint|in\s+box|iob)\b",
+    re.I,
+)
+_BAD_COND_RE = re.compile(
+    r"\b(untested|for\s+parts|as[\s-]?is|broken|damaged|cracked|needs?\s+repair|"
+    r"not\s+working|no\s+power|empty\s+box|box\s+only|manual\s+only)\b",
+    re.I,
+)
+_APPEALING_EMPTY_CAT_RE = re.compile(
+    r"\b(coins?|silver|gold|bullion|sports?\s+cards?|trading\s+cards?|vintage\s+radio|"
+    r"audio|cameras?|watch(?:es)?|tools?|estate|collectibles?|antiques?|electronics?|"
+    r"jewelry|sporting|outdoor|fishing|knives|video\s+games?|toys?)\b",
+    re.I,
+)
+_UNAPPEALING_EMPTY_CAT_RE = re.compile(
+    r"\b(furniture|restaurant|container|real\s+estate|farm|hay|paving|commercial\s+kitchen)\b",
+    re.I,
+)
+
+
+def score_gem_appeal(title: str, tag: str, bid: float, num_bids: int = 0) -> int:
+    """Rank individual lots 1–100 by resale demand, bid sweet spot, activity & condition."""
+    score = 50
+    t_norm = str(tag or "").strip().lower()
+    if t_norm in _HIGH_DEMAND_TAGS:
+        score += 25
+    elif t_norm in _SOLID_DEMAND_TAGS:
+        score += 15
+    else:
+        score += 5
+
+    b = max(0.0, float(bid or 0.0))
+    if 10.0 <= b <= 250.0:
+        score += 12
+    elif (1.0 <= b < 10.0) or (250.0 < b <= 600.0):
+        score += 6
+    elif b == 0.0:
+        score += 2
+
+    if num_bids > 0:
+        score += min(10, int(num_bids) * 2)
+
+    txt = str(title or "")
+    if _GOOD_COND_RE.search(txt):
+        score += 12
+    if _BAD_COND_RE.search(txt):
+        score -= 22
+
+    return max(1, min(100, int(score)))
+
+
+def is_appealing_empty_catalog(title: str) -> bool:
+    """Keep a 0-gem catalog only if its title strongly signals desirable small-item categories."""
+    t = str(title or "")
+    if CATALOG_SKIP_KEYWORDS.search(t) or _UNAPPEALING_EMPTY_CAT_RE.search(t):
+        return False
+    return bool(_APPEALING_EMPTY_CAT_RE.search(t))
+
+
+def _select_diverse_top_gems(candidates: List[Dict], max_gems: int, per_tag_cap: int = 3) -> List[Dict]:
+    """Rank candidates by (-score, -bid), deduplicate identical titles, and enforce a per-tag cap."""
+    ranked = sorted(
+        candidates,
+        key=lambda g: (-int(g.get("score") or 0), -float(g.get("bid") or 0.0)),
+    )
+    selected: List[Dict] = []
+    overflow: List[Dict] = []
+    tag_counts: Counter = Counter()
+    seen_titles: Set[str] = set()
+    for g in ranked:
+        norm_name = re.sub(r"[^a-z0-9]+", " ", str(g.get("name") or "").lower()).strip()[:40]
+        if norm_name and norm_name in seen_titles:
+            continue
+        if norm_name:
+            seen_titles.add(norm_name)
+        t = str(g.get("tag") or "gem").lower()
+        if tag_counts[t] < per_tag_cap:
+            selected.append(g)
+            tag_counts[t] += 1
+            if len(selected) >= max_gems:
+                return selected
+        else:
+            overflow.append(g)
+    for g in overflow:
+        selected.append(g)
+        if len(selected) >= max_gems:
+            break
+    return selected
 
 
 def match_gem_tag(title: str) -> Optional[str]:
@@ -652,7 +816,7 @@ def match_gem_tag(title: str) -> Optional[str]:
     return None
 
 
-def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 6) -> List[Dict]:
+def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 8) -> List[Dict]:
     """Parse individual worth-chasing lots from a K-BID catalog page HTML."""
     soup = BeautifulSoup(html_text, "html.parser")
     gems: List[Dict] = []
@@ -712,11 +876,14 @@ def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 6)
             continue
 
         lot_num = item_re.match(raw_path).group(1)
+        clean_title = title[:95]
         gems.append({
             "lot": lot_num,
-            "name": title[:95],
+            "name": clean_title,
             "bid": round(bid, 2),
             "tag": tag,
+            "estResale": round(estimate_resale_usd(clean_title, bid, is_sgw=False)),
+            "score": score_gem_appeal(clean_title, tag, bid, 0),
             "url": f"https://www.k-bid.com{raw_path}",
         })
         if len(gems) >= max_gems:
@@ -725,7 +892,7 @@ def parse_kbid_catalog_gems(html_text: str, auction_url: str, max_gems: int = 6)
     return gems
 
 
-def scan_kbid_catalog_gems(auction_url: str, max_pages: int = 2, max_gems: int = 6) -> List[Dict]:
+def scan_kbid_catalog_gems(auction_url: str, max_pages: int = 1, max_gems: int = 8) -> List[Dict]:
     """Fetch up to max_pages of a K-BID catalog and return top worth-chasing lots."""
     found: List[Dict] = []
     seen_urls: Set[str] = set()
@@ -753,7 +920,7 @@ def parse_bidwrangler_catalog_gems(
     items_list: List[Dict],
     bid_host: str,
     auction_id: str,
-    max_gems: int = 6,
+    max_gems: Optional[int] = 10,
 ) -> List[Dict]:
     """Parse individual worth-chasing lots from a BidWrangler /api/auctions/{id}/items payload."""
     gems: List[Dict] = []
@@ -783,24 +950,31 @@ def parse_bidwrangler_catalog_gems(
             bid = 0.0
         if bid >= MAX_BID_USD:
             continue
+        try:
+            num_bids = int(bs.get("bid_count") or 0) if isinstance(bs, dict) else 0
+        except (TypeError, ValueError):
+            num_bids = 0
         seen_ids.add(item_id)
         lot_num = str(it.get("lot_identifier") or it.get("sequence") or item_id)
+        clean_title = title[:95]
         gems.append({
             "lot": lot_num,
-            "name": title[:95],
+            "name": clean_title,
             "bid": round(bid, 2),
             "tag": tag,
+            "estResale": round(estimate_resale_usd(clean_title, bid, is_sgw=False)),
+            "score": score_gem_appeal(clean_title, tag, bid, num_bids),
             "url": f"https://{bid_host}/ui/auctions/{auction_id}/{item_id}",
         })
-        if len(gems) >= max_gems:
-            break
+    if max_gems is not None:
+        return _select_diverse_top_gems(gems, max_gems=max_gems, per_tag_cap=3)
     return gems
 
 
 def scan_bidwrangler_catalog_gems(
-    auction_url: str, max_pages: int = 2, max_gems: int = 6
+    auction_url: str, max_pages: int = 4, max_gems: int = 10
 ) -> List[Dict]:
-    """Fetch public BidWrangler catalog items JSON (robots.txt allowed) and extract top gems."""
+    """Deep-scan up to max_pages (600 items) of a BidWrangler catalog and return top ranked diverse gems."""
     m = re.match(
         r"^https?://(?:www\.)?([^/]+)/(?:auctions/detail/bw|ui/auctions/)(\d+)",
         str(auction_url or ""),
@@ -824,16 +998,14 @@ def scan_bidwrangler_catalog_gems(
         batch = data.get("items") if isinstance(data, dict) else []
         if not batch:
             break
-        for g in parse_bidwrangler_catalog_gems(batch, bid_host, auction_id, max_gems=max_gems):
+        for g in parse_bidwrangler_catalog_gems(batch, bid_host, auction_id, max_gems=None):
             if g["url"] not in seen_urls:
                 seen_urls.add(g["url"])
                 found.append(g)
-            if len(found) >= max_gems:
-                return found
         total = int(data.get("total") or 0) if isinstance(data, dict) else 0
         if page * 150 >= total:
             break
-    return found
+    return _select_diverse_top_gems(found, max_gems=max_gems, per_tag_cap=3)
 
 
 def fetch_bidwrangler_api_auctions(
@@ -875,8 +1047,7 @@ def fetch_bidwrangler_api_auctions(
         title = " ".join(html_lib.unescape(str(a.get("name") or "")).split())
         if not title or len(title) < 6:
             continue
-        skip_re = CATALOG_SKIP_KEYWORDS if pub_count >= 15 else BULKY_KEYWORDS
-        if skip_re.search(title):
+        if CATALOG_SKIP_KEYWORDS.search(title) or (pub_count < 15 and BULKY_KEYWORDS.search(title)):
             continue
         if re.search(r"now accepting.*consignments|\*\*preview\*\*", title, re.I):
             continue
@@ -1054,16 +1225,30 @@ def fetch_bidwrangler_auctions(
 SGW_MN_KEYWORDS: List[str] = [
     "fluke",
     "sonos",
+    "bose wave",
     "garmin",
-    "canon lens",
-    "nikon",
-    "sony",
-    "bose",
+    "nikon dslr",
+    "canon eos",
+    "sony alpha",
     "shure",
-    "seiko",
-    "milwaukee",
+    "seiko automatic",
+    "nintendo",
+    "gamecube",
+    "playstation",
+    "lego",
+    "pyrex",
+    "le creuset",
+    "kitchenaid",
+    "dyson",
+    "patagonia",
+    "pioneer receiver",
+    "marantz",
+    "turntable",
+    "milwaukee m18",
     "makita",
-    "cisco",
+    "benchmade",
+    "yeti",
+    "breville",
 ]
 
 
@@ -1072,7 +1257,7 @@ def fetch_shopgoodwill_seller(
     seller_ids: str = "106",
     platform: str = "ShopGoodwill MN",
     location: str = "Brooklyn Park, MN (Local Pickup)",
-    limit: int = 10,
+    limit: int = 14,
 ) -> List[Dict]:
     """Fetch high-margin regional auctions from a ShopGoodwill local-pickup seller."""
     items: List[Dict] = []
@@ -1114,7 +1299,7 @@ def fetch_shopgoodwill_seller(
             "searchInternationalShippingOnly": "false",
             "sortColumn": "1",
             "page": "1",
-            "pageSize": "10",
+            "pageSize": "12",
             "sortDescending": "false",
             "savedSearchId": 0,
             "useBuyerPrefs": "true",
@@ -1132,7 +1317,7 @@ def fetch_shopgoodwill_seller(
             print(f"[warn] {platform} '{kw}' failed: {exc}")
             break
 
-        added_kw = 0
+        candidates: List[Tuple[int, int, Dict]] = []
         for row in rows:
             item_id = row.get("itemId")
             title = " ".join(html_lib.unescape(str(row.get("title") or "")).split())
@@ -1155,39 +1340,52 @@ def fetch_shopgoodwill_seller(
                 deadline_str = (now_utc + timedelta(days=5)).strftime("%Y-%m-%d 23:59")
                 deadline_label = "Verify close on ShopGoodwill"
 
-            seen_ids.add(item_id)
             num_bids = int(row.get("numBids") or 0)
+            tag = match_gem_tag(title) or kw
+            score = score_gem_appeal(title, tag, price, num_bids)
             bid_note = f"{num_bids} bid{'s' if num_bids != 1 else ''}"
-            items.append({
-                "id": f"SGW-{item_id}",
-                "mode": "Auction",
-                "status": "Watching",
-                "name": title[:95],
-                "platform": platform,
-                "location": location,
-                "deadline": deadline_str,
-                "deadlineLabel": deadline_label,
-                "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
-                "bid": round(price, 2),
-                "maxBid": round(price * 1.25, 2),
-                "bp": 0.0,
-                "taxExempt": False,
-                "inbound": 2.99,
-                "resale": round(price * 2.2, 2),
-                "sellFeePct": 13.25,
-                "outbound": 15,
-                "size": "Car trunk friendly",
-                "note": f"{platform} match '{kw}' ({bid_note}, ~$3 handling) — check _sop=15 comps",
-                "url": f"https://shopgoodwill.com/item/{item_id}",
-            })
-            added_kw += 1
-            if added_kw >= 2 or len(items) >= limit:
-                break
+            est_resale = estimate_resale_usd(title, price, is_sgw=True)
+            candidates.append((
+                score,
+                num_bids,
+                {
+                    "id": f"SGW-{item_id}",
+                    "mode": "Auction",
+                    "status": "Watching",
+                    "name": title[:95],
+                    "platform": platform,
+                    "location": location,
+                    "deadline": deadline_str,
+                    "deadlineLabel": deadline_label,
+                    "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+                    "bid": round(price, 2),
+                    "maxBid": round(max(price * 1.25, est_resale * 0.45), 2),
+                    "bp": 0.0,
+                    "taxExempt": False,
+                    "inbound": 2.99,
+                    "resale": est_resale,
+                    "sellFeePct": 13.25,
+                    "outbound": 15,
+                    "size": "Car trunk friendly",
+                    "note": f"{platform} match '{kw}' ({bid_note}, ~$3 handling) — check _sop=15 comps",
+                    "url": f"https://shopgoodwill.com/item/{item_id}",
+                    "_item_id": item_id,
+                },
+            ))
+
+        if not candidates:
+            continue
+        non_parts = [c for c in candidates if not _BAD_COND_RE.search(c[2]["name"])]
+        pool = non_parts if non_parts else candidates
+        pool.sort(key=lambda x: (-x[0], -x[1]))
+        best = pool[0][2]
+        seen_ids.add(best.pop("_item_id"))
+        items.append(best)
 
     return items
 
 
-def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 10) -> List[Dict]:
+def fetch_shopgoodwill_mn(now_utc: datetime, limit: int = 14) -> List[Dict]:
     """Fetch high-margin local auctions from Goodwill-Easter Seals MN (sellerId=106, Brooklyn Park)."""
     return fetch_shopgoodwill_seller(
         now_utc,
@@ -1496,11 +1694,10 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "gov_slug": "illinois",
         "cl_sub": "chicago",
         "sgw_sellers": "135,132",
+        "sgw_limit": 14,
         "sgw_platform": "ShopGoodwill IL",
         "sgw_location": "Chicagoland / Northern IL (Pickup & Ship)",
-        "bidwrangler": [
-            ("firstillinoisaggroup.bidwrangler.com", "First Illinois Auctions", 10.0, 3),
-        ],
+        "bidwrangler": [],
     },
     "milwaukee": {
         "label": "Milwaukee, WI",
@@ -1509,12 +1706,16 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "gov_slug": "wisconsin",
         "cl_sub": "milwaukee",
         "sgw_sellers": "134",
+        "sgw_limit": 12,
         "sgw_platform": "ShopGoodwill WI",
         "sgw_location": "Wisconsin Goodwill (Pickup & Ship)",
         "bidwrangler": [
+            ("bid.hansenauctiongroup.com", "Hansen Auctions WI", 15.0, 5),
             ("bid.wisconsinestatesolutions.com", "WI Estate Solutions", 0.0, 4),
             ("bid.jonesauctionservice.com", "Jones Auction WI", 10.0, 3),
             ("northcentralsalesauction.bidwrangler.com", "North Central WI", 10.0, 3),
+            ("sellitnowstore.bidwrangler.com", "Sell It Now WI", 15.0, 3),
+            ("bid.estateauctionsvc.com", "Estate Auction WI", 10.0, 3),
         ],
     },
     "desmoines": {
@@ -1524,6 +1725,7 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "gov_slug": "iowa",
         "cl_sub": "desmoines",
         "sgw_sellers": "102",
+        "sgw_limit": 12,
         "sgw_platform": "ShopGoodwill IA",
         "sgw_location": "Johnston / Des Moines, IA (Local Pickup)",
         "bidwrangler": [
@@ -1537,11 +1739,14 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "gov_slug": "minnesota",
         "cl_sub": "duluth",
         "sgw_sellers": "106",
+        "sgw_limit": 12,
         "sgw_platform": "ShopGoodwill MN",
         "sgw_location": "Minnesota Goodwill (Ship / MN Pickup)",
         "bidwrangler": [
             ("bid.do-bid.com", "Do-Bid Northland", 10.0, 5),
+            ("bid.hansenauctiongroup.com", "Hansen Auctions MN", 15.0, 3),
             ("bid.bid-2-buy.com", "Bid-2-Buy MN", 15.0, 3),
+            ("upnorthestateservices.bidwrangler.com", "Up North Estate MN", 10.0, 3),
         ],
     },
 }
@@ -1577,7 +1782,7 @@ def build_regional_metro_payload(
             seller_ids=spec["sgw_sellers"],
             platform=spec["sgw_platform"],
             location=spec["sgw_location"],
-            limit=8,
+            limit=int(spec.get("sgw_limit") or 12),
         )
     )
 
@@ -1618,16 +1823,21 @@ def build_regional_metro_payload(
         deduped.append(item)
 
     gems_count = 0
+    filtered_deals: List[Dict] = []
     for d in deduped:
         if not d.get("isCatalog"):
+            filtered_deals.append(d)
             continue
         u = str(d.get("url") or "")
         if "/auctions/detail/bw" in u or "/ui/auctions/" in u:
-            gems = scan_bidwrangler_catalog_gems(u, max_pages=2, max_gems=6)
+            gems = scan_bidwrangler_catalog_gems(u, max_pages=4, max_gems=10)
             if gems:
                 d["gems"] = gems
                 d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
                 gems_count += len(gems)
+        if d.get("gems") or is_appealing_empty_catalog(d.get("name", "")):
+            filtered_deals.append(d)
+    deduped = filtered_deals
 
     if not deduped and isinstance(prev_payload, dict) and prev_payload.get("deals"):
         deduped = [dict(x, metro=metro_key) for x in prev_payload["deals"] if isinstance(x, dict)]
@@ -1786,7 +1996,7 @@ def main() -> None:
         auction_deals.extend(fetch_source(platform, bp, url))
 
     # 2. Goodwill-Easter Seals Minnesota (ShopGoodwill sellerId=106, Brooklyn Park pickup)
-    auction_deals.extend(fetch_shopgoodwill_mn(now_utc, limit=10))
+    auction_deals.extend(fetch_shopgoodwill_mn(now_utc, limit=14))
 
     # 3 & 4. K-BID & UMN ReUse — capped to 1 polite sweep/day (max 6 auctions/day) during morning CST window;
     # on all other sweeps (or if K-BID WAF returns 403), non-expired K-BID lots & gems are preserved below.
@@ -1818,8 +2028,10 @@ def main() -> None:
     bidwrangler_houses = [
         ("bid.bid-2-buy.com", "Bid-2-Buy", 15.0, 6),
         ("bid.auctionmasters.com", "AuctionMasters", 15.0, 5),
+        ("bid.hansenauctiongroup.com", "Hansen Auctions MN", 15.0, 5),
         ("bid.do-bid.com", "Do-Bid MN", 10.0, 4),
         ("bid.mnauction.com", "MNauction", 10.0, 3),
+        ("gravesonlineauctions.bidwrangler.com", "Graves Auctions MN", 10.0, 3),
         ("southernmnauctions.bidwrangler.com", "Southern MN Auctions", 14.0, 3),
     ]
     for bw_host, bw_platform, bw_bp, bw_limit in bidwrangler_houses:
@@ -1845,31 +2057,45 @@ def main() -> None:
         d["metro"] = "twincities"
         deduped_auctions.append(d)
 
-    # Deep-scan K-BID (max 1 page) & all 5 BidWrangler MN catalogs for worth-chasing gems
+    # Deep-scan K-BID (max 1 page) & all BidWrangler MN catalogs (up to 4 pages, top 10 diverse gems)
     total_gems = 0
     gem_titles: List[str] = []
+    kept_auctions: List[Dict] = []
     for d in deduped_auctions:
         if not d.get("isCatalog"):
+            kept_auctions.append(d)
             continue
         u = str(d.get("url") or "")
         gems: List[Dict] = []
         if "k-bid.com/auction/" in u:
-            gems = scan_kbid_catalog_gems(u, max_pages=1, max_gems=6)
+            gems = scan_kbid_catalog_gems(u, max_pages=1, max_gems=8)
         elif "/auctions/detail/bw" in u or "/ui/auctions/" in u:
-            gems = scan_bidwrangler_catalog_gems(u, max_pages=2, max_gems=6)
+            gems = scan_bidwrangler_catalog_gems(u, max_pages=4, max_gems=10)
         if gems:
             d["gems"] = gems
             d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
             total_gems += len(gems)
             gem_titles.extend(g["name"] for g in gems)
+        if gems or is_appealing_empty_catalog(d.get("name", "")):
+            kept_auctions.append(d)
+    deduped_auctions = kept_auctions
 
-    # Per-source stale fallback: if a platform temporarily 403s/returns 0 lots, preserve still-active prev lots + gems
+    # Per-source stale fallback: if a platform temporarily 403s/returns 0 lots, preserve still-active non-junk prev lots + gems
     now_cst_str = (now_utc - timedelta(hours=6)).strftime("%Y-%m-%d %H:%M")
     live_platforms = {d.get("platform") for d in deduped_auctions if d.get("platform")}
     for prev_d in prev_deals:
         plat = prev_d.get("platform")
         if not plat or plat in live_platforms or plat == "Craigslist":
             continue
+        pname = str(prev_d.get("name") or "")
+        if prev_d.get("isCatalog"):
+            if CATALOG_SKIP_KEYWORDS.search(pname):
+                continue
+            if not prev_d.get("gems") and not is_appealing_empty_catalog(pname):
+                continue
+        else:
+            if BULKY_KEYWORDS.search(pname):
+                continue
         dl = str(prev_d.get("deadline") or "")
         if dl and dl >= now_cst_str:
             u = prev_d.get("url", "")

@@ -130,6 +130,12 @@
         background-position: center 28%, center top, left bottom, center top;
       }
     }
+    @media (min-width: 1280px) {
+      body::before {
+        background-size: 1680px 1726px, auto, auto, auto;
+        background-position: center 38%, center top, left bottom, center top;
+      }
+    }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { opacity: 0.6; }
@@ -235,7 +241,7 @@
   </style>
 </head>
 <body class="min-h-screen safe-app-body">
-  <div class="max-w-3xl mx-auto safe-app-container">
+  <div class="max-w-3xl lg:max-w-6xl xl:max-w-7xl mx-auto safe-app-container">
     <!-- Hero Header + Navigation Shell -->
     <div class="hero-shell rounded-3xl p-4 sm:p-5 mb-5 text-white">
       <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-3.5">
@@ -273,7 +279,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.5</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.6</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -507,7 +513,9 @@
         </div>
       </div>
 
-      <!-- Filter & Search Controls -->
+      <!-- Filter & Search Controls + Deal Feed (2-column desktop command center) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-4 space-y-3 min-w-0">
       <div class="glass-panel rounded-2xl p-3.5 space-y-3">
         <div class="flex flex-col gap-2">
           <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, bin, or city..." class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
@@ -516,8 +524,8 @@
               <option value="All">All Sources</option>
             </select>
             <select id="listSortSelect" class="flex-1 min-w-[125px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="score">Sort: Flip Score</option>
-              <option value="deadline" selected>Sort: Deadline</option>
+              <option value="score" selected>Sort: Best Flips &amp; Gems</option>
+              <option value="deadline">Sort: Deadline</option>
               <option value="roi">Sort: Highest ROI</option>
               <option value="profit">Sort: Highest Profit</option>
             </select>
@@ -532,6 +540,7 @@
 
         <div class="flex flex-wrap gap-1.5" id="statusFilterChips">
           <button type="button" data-filter="All" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50">All</button>
+          <button type="button" data-filter="Gems" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200">💎 Gems <span id="gemsCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold">0</span></button>
           <button type="button" data-filter="Watching" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Watching</button>
           <button type="button" data-filter="Bid Placed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Bid Placed</button>
           <button type="button" data-filter="Bought" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Bought</button>
@@ -589,13 +598,19 @@
           </div>
         </div>
       </div>
+        </aside>
 
-      <!-- Inline Deal Cards -->
-      <div id="dealListContainer" class="space-y-2.5"></div>
+        <!-- Inline Deal Cards -->
+        <div class="lg:col-span-8 xl:col-span-9 min-w-0">
+          <div id="dealListContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-3 items-start"></div>
+        </div>
+      </div>
     </section>
 
     <!-- AUCTION MAX-BID PANEL -->
     <section id="panelAuction" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-4 min-w-0">
       <div id="auctionVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -629,6 +644,8 @@
           </div>
         </div>
       </div>
+        </div>
+        <div class="lg:col-span-7 min-w-0">
 
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -733,28 +750,14 @@
           </button>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
     <!-- LOCAL THRIFT SCOUT PANEL -->
     <section id="panelThrift" class="hidden space-y-4">
-      <!-- 25-Min In-Store Thrift Check -->
-      <div class="rounded-2xl p-4 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-amber-300">25-Min Thrift Check</h2>
-            <p class="text-[11px] text-slate-400">Tap boxes as you walk aisles &middot; Buy only when Demand &ge; 50% (sells fast) &amp; Net Profit &ge; $25.</p>
-          </div>
-          <button id="resetThriftChecksBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition">Reset</button>
-        </div>
-        <div id="thriftChecklistBox" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Glass showcase (cameras, meters, GPS)</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Electronics/IT (Cisco, Sonos, UPS)</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Sealed OEM toner &amp; Zebra gear</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Small tools &amp; lab accessories</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Battery tray / seals / glass clean</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Tested power-on &amp; cords accounted</span></label>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-4 space-y-4 min-w-0">
       <div id="thriftVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -788,6 +791,27 @@
           </div>
         </div>
       </div>
+
+      <!-- 25-Min In-Store Thrift Check -->
+      <div class="rounded-2xl p-4 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-amber-300">25-Min Thrift Check</h2>
+            <p class="text-[11px] text-slate-400">Tap boxes as you walk aisles &middot; Buy only when Demand &ge; 50% (sells fast) &amp; Net Profit &ge; $25.</p>
+          </div>
+          <button id="resetThriftChecksBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition">Reset</button>
+        </div>
+        <div id="thriftChecklistBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs">
+          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Glass showcase (cameras, meters, GPS)</span></label>
+          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Electronics/IT (Cisco, Sonos, UPS)</span></label>
+          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Sealed OEM toner &amp; Zebra gear</span></label>
+          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Small tools &amp; lab accessories</span></label>
+          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Battery tray / seals / glass clean</span></label>
+          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Tested power-on &amp; cords accounted</span></label>
+        </div>
+      </div>
+        </div>
+        <div class="lg:col-span-7 space-y-4 min-w-0">
 
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -918,10 +942,14 @@
           <p class="mt-0.5 text-slate-400">Thu–Sat 8a–4p · <a id="clGarageSalesLink" href="https://minneapolis.craigslist.org/search/gms" target="_blank" rel="noopener noreferrer" class="text-amber-200/90 underline">CL Garage Sales ↗</a></p>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
     <!-- RESELL WORKBENCH & LOCAL SCANNERS PANEL -->
     <section id="panelLocal" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-6 space-y-4 min-w-0">
       <!-- Realized Flip Ledger, 9–5 Exit Goal & Backup -->
       <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1048,6 +1076,8 @@
         </div>
         <div id="sourceAnalyticsContainer" class="space-y-1.5 tabular-nums"></div>
       </div>
+        </div>
+        <div class="lg:col-span-6 space-y-4 min-w-0">
 
       <!-- Reselling Listing & Offer Studio -->
       <div class="rounded-2xl p-4 sm:p-5 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
@@ -1214,6 +1244,8 @@
           <button id="saveLocalFindBtn" type="button" class="flex-1 px-4 py-2 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-semibold transition shadow-sm">
             Save to Watchlist
           </button>
+        </div>
+      </div>
         </div>
       </div>
     </section>
@@ -2501,10 +2533,15 @@
       showToast('Calendar snipe alarm (.ics) downloaded!');
     }
 
-    const HOT_BRAND_RE = /\b(dji|autel|fluke|sonos|bose|nikon|sony|canon|getac|toughbook|milwaukee|dewalt|makita|cisco|ubiquiti|garmin|iridium|thermal|flir|oscilloscope|tektronix|shure|sennheiser|macbook|ipad|snap-on|zebra|starlink)\b/i;
+    const HOT_BRAND_RE = /\b(dji|autel|fluke|sonos|bose|nikon|sony|canon|getac|toughbook|milwaukee|dewalt|makita|cisco|ubiquiti|garmin|iridium|thermal|flir|oscilloscope|tektronix|shure|sennheiser|macbook|ipad|snap-on|zebra|starlink|zenith|philco|tube radio|mcintosh|marantz|denon|pioneer|klipsch|technics|turntable|gamecube|nintendo|playstation|lego|pyrex|le creuset|kitchenaid|dyson|breville|vitamix|patagonia|benchmade|spyderco|seiko|rolex|omega|sterling|festool|starrett|mitutoyo|topps|panini|psa)\b/i;
 
     function computeFlipScore(d, m, now = new Date()) {
-      if (!d || isCatalogDeal(d) || m.net <= 0) return 0;
+      if (!d) return 0;
+      if (isCatalogDeal(d)) {
+        const gCount = (Array.isArray(d.gems) ? d.gems.length : 0) + (Number(d.lockedGemsCount) || 0);
+        return gCount > 0 ? Math.min(98, 62 + Math.min(35, gCount * 4) + (matchBolo(d) ? 10 : 0)) : 0;
+      }
+      if (m.net <= 0) return 0;
       // 1. ROI points (0–35)
       const roiPts = Math.min(35, Math.max(0, (m.roi / 140) * 35));
       // 2. Net dollar profit points (0–35, rewards $50/$200/$600+ flips)
@@ -2599,6 +2636,12 @@
       const actionLots = metroDeals.filter((d) => getVelocityAction(d, now) !== null);
       const active = metroDeals.filter((d) => d.status !== 'Passed' && !isLotExpired(d, now)).map((d) => ({ ...d, m: dealMetrics(d), _catalog: isCatalogDeal(d) }));
       const pricedActive = active.filter((d) => !d._catalog);
+      const hasGemsOrHot = (d) => {
+        const gCnt = (Array.isArray(d.gems) ? d.gems.length : 0) + (Number(d.lockedGemsCount) || 0);
+        if (gCnt > 0) return true;
+        return !isCatalogDeal(d) && computeFlipScore(d, dealMetrics(d), now) >= 65;
+      };
+      const gemsLots = active.filter((d) => hasGemsOrHot(d));
 
       let filtered = metroDeals.filter((d) => {
         const exp = isLotExpired(d, now);
@@ -2606,6 +2649,8 @@
           if (!exp) return false;
         } else if (activeFilter === 'Action') {
           if (getVelocityAction(d, now) === null) return false;
+        } else if (activeFilter === 'Gems') {
+          if (exp || d.status === 'Passed' || !hasGemsOrHot(d)) return false;
         } else if (activeFilter === 'All') {
           if (exp) return false;
         } else {
@@ -2629,7 +2674,7 @@
           _score: computeFlipScore(d, m, now)
         };
       });
-      if (sortBy === 'score') filtered.sort((a, b) => (b._catalog ? -1 : b._score) - (a._catalog ? -1 : a._score));
+      if (sortBy === 'score') filtered.sort((a, b) => (b._score || 0) - (a._score || 0));
       else if (sortBy === 'roi') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.roi) - (a._catalog ? -1e9 : a.m.roi));
       else if (sortBy === 'profit') filtered.sort((a, b) => (b._catalog ? -1e9 : b.m.net) - (a._catalog ? -1e9 : a.m.net));
       else if (activeFilter === 'Expired') {
@@ -2640,17 +2685,23 @@
         filtered.sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
       }
 
-      // Summary stats (active non-expired, non-passed; exclude unpriced multi-lot catalogs from $ totals)
+      // Summary stats (active non-expired, non-passed; weighted portfolio ROI avoids $1 outlier skew)
       const totalProfit = pricedActive.reduce((s, d) => s + d.m.net, 0);
-      const avgRoi = pricedActive.length ? pricedActive.reduce((s, d) => s + Math.min(d.m.roi, 500), 0) / pricedActive.length : 0;
+      const totalLanded = pricedActive.reduce((s, d) => s + Math.max(0, d.m.landed), 0);
+      const avgRoi = totalLanded > 0
+        ? Math.max(-100, Math.min(999, (totalProfit / totalLanded) * 100))
+        : 0;
       const closingToday = active.filter((d) => isClosingToday(d, now)).length;
 
       el('listCountBadge').textContent = String(active.length);
       el('expiredCountBadge').textContent = String(expiredLots.length);
       if (el('actionCountBadge')) el('actionCountBadge').textContent = String(actionLots.length);
+      if (el('gemsCountBadge')) el('gemsCountBadge').textContent = String(gemsLots.length);
       el('statTotalLots').textContent = String(active.length);
       el('statTotalProfit').textContent = (totalProfit >= 0 ? '+' : '-') + '$' + Math.round(Math.abs(totalProfit)).toLocaleString();
-      el('statAvgRoi').textContent = `${avgRoi.toFixed(0)}%`;
+      const roiEl = el('statAvgRoi');
+      roiEl.textContent = `${avgRoi >= 0 ? '+' : ''}${avgRoi.toFixed(0)}%`;
+      roiEl.className = `font-display text-2xl font-bold mt-0.5 ${avgRoi >= 0 ? 'text-lime-700' : 'text-rose-700'}`;
       el('statClosingToday').textContent = String(closingToday);
       updateResellLedger();
 
@@ -2660,18 +2711,20 @@
           ? 'No recently expired lots. Active auctions that pass their close time will automatically move here.'
           : (activeFilter === 'Action'
             ? 'All caught up! Items marked <strong>Bought</strong> (2d+ unlisted) or <strong>Listed</strong> (7d/14d/30d+ velocity loop) will surface here.'
-            : 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.');
-        container.innerHTML = `<div class="glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}</div>`;
+            : (activeFilter === 'Gems'
+              ? 'No gem-packed catalogs or hot flips match your current filter yet — tap <strong>Sync Feed</strong> or widen your area.'
+              : 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.'));
+        container.innerHTML = `<div class="xl:col-span-2 glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}</div>`;
         return;
       }
 
       const expiredBanner = activeFilter === 'Expired'
-        ? `<div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
+        ? `<div class="xl:col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
             <span><strong>${filtered.length}</strong> recently ended lot${filtered.length === 1 ? '' : 's'} (hidden from active KPIs). Mark any you won as <strong>Bought</strong>, or clear old ones.</span>
             <button id="clearExpiredBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Clear Expired</button>
           </div>`
         : (activeFilter === 'Action'
-          ? `<div class="rounded-2xl px-3.5 py-2.5 bg-rose-50/90 border border-rose-200 text-xs text-rose-950">
+          ? `<div class="xl:col-span-2 rounded-2xl px-3.5 py-2.5 bg-rose-50/90 border border-rose-200 text-xs text-rose-950">
               <strong>Velocity Loop:</strong> Day 7 send 10% offers / renew FB · Day 14 cut 10% &amp; check title · Day 30+ End &amp; Sell Similar or liquidate locally.
             </div>`
           : '');
@@ -2761,12 +2814,12 @@
         const totalGemsDisplay = gemsList.length + (serverLockedCount > 0 && gemsList.length <= 1 ? serverLockedCount : 0);
         const visibleGems = freeGemLocked
           ? gemsList.slice(0, 1)
-          : (isGemsExpanded ? gemsList : gemsList.slice(0, 2));
+          : (isGemsExpanded ? gemsList : gemsList.slice(0, 4));
         const gemsPill = totalGemsDisplay
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[10px] font-extrabold">${totalGemsDisplay} Worth Chasing</span>`
           : '';
         const gemsProTeaser = lockedExtraCount > 0
-          ? `<button type="button" class="pro-unlock-trigger w-full px-2.5 py-1.5 rounded-lg bg-amber-950 text-amber-200 hover:bg-amber-900 text-[11px] font-bold transition text-left flex items-center justify-between gap-2">
+          ? `<button type="button" class="pro-unlock-trigger lg:col-span-2 w-full px-2.5 py-1.5 rounded-lg bg-amber-950 text-amber-200 hover:bg-amber-900 text-[11px] font-bold transition text-left flex items-center justify-between gap-2">
                <span>🔒 ${lockedExtraCount} more Worth Chasing gem${lockedExtraCount === 1 ? '' : 's'} (Pro)</span>
                <span class="underline text-amber-300 shrink-0">Unlock →</span>
              </button>`
@@ -2775,9 +2828,9 @@
           ? `<div class="rounded-xl p-2.5 bg-amber-50/85 border border-amber-300/80 space-y-1.5">
                <div class="flex items-center justify-between gap-2">
                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">Worth Chasing Inside This Catalog</span>
-                 ${!freeGemLocked && gemsList.length > 2 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
+                 ${!freeGemLocked && gemsList.length > 4 ? `<button type="button" data-toggle-gems="${escapeHtml(d.id)}" class="toggle-gems-btn text-[10px] font-bold text-amber-900 underline hover:text-amber-700">${isGemsExpanded ? 'Show fewer ▴' : `Show all ${gemsList.length} ▾`}</button>` : ''}
                </div>
-               <div class="space-y-1.5">
+               <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
                  ${visibleGems.map((g, idx) => {
                    const gQ = encodeURIComponent(cleanSearchTerm(g.name));
                    const gSold = `https://www.ebay.com/sch/i.html?_nkw=${gQ}&LH_Sold=1&LH_Complete=1&_sop=15`;
@@ -2813,8 +2866,9 @@
                <button type="button" class="inline-cancel-btn px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 hover:text-stone-900">Cancel</button>
              </div>`
           : '';
+        const cardSpan = d._catalog && gemsList.length ? ' xl:col-span-2' : '';
         return `
-          <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}">
+          <article class="glass-panel rounded-2xl p-3.5 space-y-2.5${cardExtra}${cardSpan}">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
@@ -3509,6 +3563,14 @@
                 ? 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-white text-rose-800 font-bold'
                 : 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold';
             }
+          } else if (c.dataset.filter === 'Gems') {
+            c.className = isAct
+              ? 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
+              : 'filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200';
+            const badge = el('gemsCountBadge');
+            if (badge) {
+              badge.className = 'inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold';
+            }
           } else {
             c.className = isAct
               ? 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50'
@@ -3557,6 +3619,10 @@
               if (incoming.deadlineLabel) existing.deadlineLabel = incoming.deadlineLabel;
               if (incoming.location) existing.location = incoming.location;
               if (Number.isFinite(Number(incoming.bp))) existing.bp = Number(incoming.bp);
+              if (!incoming.isCatalog && Number(incoming.resale) > Number(existing.resale || 0) && /Auto-fetched|match '/i.test(existing.note || '')) {
+                existing.resale = Number(incoming.resale);
+                if (Number(incoming.maxBid) > 0) existing.maxBid = Number(incoming.maxBid);
+              }
               if (incoming.isCatalog) {
                 if (Number(existing.resale || 0) === 0) {
                   existing.isCatalog = true;
@@ -3611,7 +3677,9 @@
         const mc = METRO_CONFIGS[requestedMetro] || currentMetroConfig();
         const srcCount = data.sources_summary ? Object.keys(data.sources_summary).length : 0;
         const srcSuffix = srcCount > 1 ? ` · ${srcCount} sources` : '';
-        el('syncStatusText').textContent = `${mc.shortName} synced: ${data.updated_at || 'just now'} (${data.deals.length} lots${srcSuffix})`;
+        const feedGems = data.deals.reduce((s, d) => s + (Array.isArray(d.gems) ? d.gems.length : 0) + (Number(d.lockedGemsCount) || 0), 0);
+        const shortTime = String(data.updated_at || 'just now').replace(/^\d{4}-/, '').replace(/\s*UTC$/i, ' UTC');
+        el('syncStatusText').textContent = `${mc.shortName} · ${shortTime} (${data.deals.length} lots${feedGems > 0 ? ` · ${feedGems} gems` : ''}${srcSuffix})`;
         if (notify) showToast(`${mc.shortName} synced · ${added} new lot${added === 1 ? '' : 's'}`);
       } catch (e) {
         el('syncStatusText').textContent = 'Local mode · host with deals.json for auto-sync';
@@ -4550,7 +4618,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.5\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.6\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
