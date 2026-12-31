@@ -1,20 +1,20 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 12:43 UTC",
-  "count": 31,
+  "updated_at": "2026-12-31 16:40 UTC",
+  "count": 32,
   "sources_summary": {
     "GovDeals": 5,
     "Public Surplus": 3,
     "ShopGoodwill MN": 14,
     "Bid-2-Buy": 2,
-    "AuctionMasters": 2,
+    "AuctionMasters": 3,
     "Hansen Auctions MN": 1,
     "Do-Bid MN": 3,
     "Southern MN Auctions": 1
   },
   "health": {
     "status": "ok",
-    "total_deals": 31,
+    "total_deals": 32,
     "dead_sources": [],
     "warnings": []
   },
@@ -25,14 +25,14 @@
       "reason": "12 active MN lots in today's feed"
     },
     {
-      "q": "kitchen/home pro",
+      "q": "sony audio/cam",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "sony audio/cam",
+      "q": "kitchen/home pro",
       "tag": "live",
-      "reason": "3 active MN lots in today's feed"
+      "reason": "4 active MN lots in today's feed"
     },
     {
       "q": "dewalt 20v",
@@ -254,14 +254,14 @@
       "metro": "twincities"
     },
     {
-      "id": "SGW-289158948",
+      "id": "SGW-289405580",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Sonos Play:1 Speaker-Powers On",
+      "name": "Sonos Play:1 Wireless Smart Speakers Power on",
       "platform": "ShopGoodwill MN",
       "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2027-01-05 19:22",
-      "deadlineLabel": "Jan 5 \u00b7 7:22 PM CST",
+      "deadline": "2027-01-07 20:55",
+      "deadlineLabel": "Jan 7 \u00b7 8:55 PM CST",
       "closingToday": false,
       "bid": 14.99,
       "maxBid": 56.25,
@@ -272,9 +272,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'sonos' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289158948",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/e80c2069-97df-43cb-9e63-bcc79d56207bniew_1229t1.jpeg",
+      "note": "ShopGoodwill MN match 'sonos' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289405580",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/18bd086d-ab14-41e5-bbbb-994a61cb0e72ssac_1231t1.jpeg",
       "metro": "twincities"
     },
     {
@@ -302,6 +302,30 @@
       "metro": "twincities"
     },
     {
+      "id": "SGW-289415841",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Sony Alpha a33 SLT-A33 Digital Camera - Does Not Power On",
+      "platform": "ShopGoodwill MN",
+      "location": "Brooklyn Park, MN (Local Pickup)",
+      "deadline": "2027-01-07 20:47",
+      "deadlineLabel": "Jan 7 \u00b7 8:47 PM CST",
+      "closingToday": false,
+      "bid": 14.99,
+      "maxBid": 81.0,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 180.0,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill MN match 'sony alpha' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289415841",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/cdcb8d76-ec03-4da5-876c-e9f76c58d933eypl_1231t1.jpeg",
+      "metro": "twincities"
+    },
+    {
       "id": "SGW-288704808",
       "mode": "Auction",
       "status": "Watching",
@@ -326,30 +350,6 @@
       "metro": "twincities"
     },
     {
-      "id": "SGW-289140742",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Star Wars GameCube Games Lot of 3",
-      "platform": "ShopGoodwill MN",
-      "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2027-01-05 19:13",
-      "deadlineLabel": "Jan 5 \u00b7 7:13 PM CST",
-      "closingToday": false,
-      "bid": 14.99,
-      "maxBid": 56.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 125.0,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'gamecube' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289140742",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/adbdc6f8-a9c3-4682-a850-8941ba7e58d4niew_1229t1.jpeg",
-      "metro": "twincities"
-    },
-    {
       "id": "SGW-288734897",
       "mode": "Auction",
       "status": "Watching",
@@ -371,30 +371,6 @@
       "note": "ShopGoodwill MN match 'playstation' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288734897",
       "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-11-20/16e9c5ce-3f32-4b9a-b917-730d260c8b70niew_1120t1.jpeg",
-      "metro": "twincities"
-    },
-    {
-      "id": "SGW-289145686",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Bulk LEGO Bionicle Assorted Figurine Parts 5 lbs",
-      "platform": "ShopGoodwill MN",
-      "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2027-01-05 20:09",
-      "deadlineLabel": "Jan 5 \u00b7 8:09 PM CST",
-      "closingToday": false,
-      "bid": 41.0,
-      "maxBid": 51.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 90.2,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'lego' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289145686",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/d6ecd541-2b8a-4e8d-a0a0-f5abc244c097acey_1229t1.jpeg",
       "metro": "twincities"
     },
     {
@@ -590,6 +566,30 @@
       "metro": "twincities"
     },
     {
+      "id": "SGW-289272205",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "5PC Makita Cordless Brushless Drill/Drivers Tools W/ Battery Chargers Powered on",
+      "platform": "ShopGoodwill MN",
+      "location": "Brooklyn Park, MN (Local Pickup)",
+      "deadline": "2027-01-06 19:15",
+      "deadlineLabel": "Jan 6 \u00b7 7:15 PM CST",
+      "closingToday": false,
+      "bid": 65.66,
+      "maxBid": 82.07,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 144.45,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill MN match 'makita' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289272205",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-30/0d9c6e39-50c6-490e-9be7-b0f035bff61feypl_1230t1.jpeg",
+      "metro": "twincities"
+    },
+    {
       "id": "BID2-174988",
       "mode": "Auction",
       "status": "Watching",
@@ -666,6 +666,44 @@
       "lockedGemsCount": 9
     },
     {
+      "id": "AUCT-175700",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Multiple Restaurants Equipment & Furnishings",
+      "platform": "AuctionMasters",
+      "location": "Maple Grove, MN",
+      "deadline": "2027-01-05 10:00",
+      "deadlineLabel": "Jan 5 \u00b7 10:00 AM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "715 lots \u00b7 local MN catalog",
+      "note": "3 worth-chasing lots found inside (15% BP)",
+      "url": "https://bid.auctionmasters.com/ui/auctions/175700",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTM5LzE3My8yMzMvMjg1L29yaWdpbmFsLzIwMjYxMjMwXzA2MjkwOC5qcGciLCJ2IjoxNzk4NjM0MDc5LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=e96eea6d8409bb38e463b88d21316a68019c4e4b77e8240b42b43c0bb2037506",
+      "metro": "twincities",
+      "gems": [
+        {
+          "lot": "99",
+          "name": "Servware Electric Griddle, Toastmaster Panini Grill",
+          "bid": 1.0,
+          "tag": "gaming / cards",
+          "estResale": 68,
+          "score": 81,
+          "url": "https://bid.auctionmasters.com/ui/auctions/175700/27684059",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTM5LzE3My8yNzEvMzczL29yaWdpbmFsLzk5XzAuanBnIiwidiI6MTc5ODY1OTU5NCwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=edf3527879e3378e77935d178f2c2e52e917dd190dbae6595759653dea5a8ab3"
+        }
+      ],
+      "lockedGemsCount": 2
+    },
+    {
       "id": "AUCT-175693",
       "mode": "Auction",
       "status": "Watching",
@@ -691,14 +729,14 @@
       "metro": "twincities",
       "gems": [
         {
-          "lot": "603",
-          "name": "Milwaukee Magnum Core Drill with Stand on Wheels, Cat. #4035, 120V",
-          "bid": 50.0,
+          "lot": "648",
+          "name": "Assorted Milwaukee M18 and M12 Tools, 2 Batteries, 2 Chargers",
+          "bid": 56.0,
           "tag": "milwaukee m18",
-          "estResale": 100,
+          "estResale": 125,
           "score": 87,
-          "url": "https://bid.auctionmasters.com/ui/auctions/175693/27617677",
-          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTM5LzE3Mi84ODgvNTUwL29yaWdpbmFsLzYwM18wLmpwZyIsInYiOjE3OTc5NTc0MDYsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=7eeedb945c72587979d3daca4064ae661a036d29d0a1991370f6d3be4644478e"
+          "url": "https://bid.auctionmasters.com/ui/auctions/175693/27617723",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTM5LzE3Mi84ODgvNzUzL29yaWdpbmFsLzY0OF8wLmpwZyIsInYiOjE3OTc5NTc0MjQsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=fe296105e655423b2213769299a65e389d15f07160870f4be4e7c7ce10292acc"
         }
       ],
       "lockedGemsCount": 9
@@ -919,7 +957,7 @@
         {
           "lot": "452",
           "name": "(13) Various 1/64 Scale 1990s Nascar Diecast Cars",
-          "bid": 26.0,
+          "bid": 28.0,
           "tag": "gaming / cards",
           "estResale": 68,
           "score": 87,

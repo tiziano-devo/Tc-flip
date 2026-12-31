@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 12:43 UTC",
-  "count": 20,
+  "updated_at": "2026-12-31 16:40 UTC",
+  "count": 18,
   "sources_summary": {
     "GovDeals": 2,
     "Public Surplus": 2,
     "GSA Auctions": 2,
-    "ShopGoodwill IL": 14
+    "ShopGoodwill IL": 12
   },
   "health": {
     "status": "ok",
-    "total_deals": 20
+    "total_deals": 18
   },
   "trending_queries": [
     {
@@ -19,14 +19,14 @@
       "reason": "12 active MN lots in today's feed"
     },
     {
-      "q": "kitchen/home pro",
+      "q": "sony audio/cam",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "sony audio/cam",
+      "q": "kitchen/home pro",
       "tag": "live",
-      "reason": "3 active MN lots in today's feed"
+      "reason": "4 active MN lots in today's feed"
     },
     {
       "q": "dewalt 20v",
@@ -248,30 +248,6 @@
       "metro": "chicago"
     },
     {
-      "id": "SGW-288899109",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Sony Alpha APS-C A6000 Digital Camera",
-      "platform": "ShopGoodwill IL",
-      "location": "Chicagoland / Northern IL (Pickup & Ship)",
-      "deadline": "2026-12-31 21:16",
-      "deadlineLabel": "Dec 31 \u00b7 9:16 PM CST",
-      "closingToday": true,
-      "bid": 181.0,
-      "maxBid": 226.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 398.2,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'sony alpha' (27 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288899109",
-      "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-11/50b4d92a-a182-4670-a512-7eed4597c010terd_1211t1.jpeg",
-      "metro": "chicago"
-    },
-    {
       "id": "SGW-289148400",
       "mode": "Auction",
       "status": "Watching",
@@ -281,7 +257,7 @@
       "deadline": "2027-01-05 20:47",
       "deadlineLabel": "Jan 5 \u00b7 8:47 PM CST",
       "closingToday": false,
-      "bid": 15.0,
+      "bid": 21.0,
       "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
@@ -290,33 +266,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'nintendo' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'nintendo' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289148400",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-29/e092cdf3-e37a-41a0-9e35-0f0a37a977dfhadw_1229t1.jpeg",
-      "metro": "chicago"
-    },
-    {
-      "id": "SGW-289044706",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Vtg GameCube Donkey Kong Jungle Beat +1080 Avalanche+Defender+Harry Potter Games",
-      "platform": "ShopGoodwill IL",
-      "location": "Chicagoland / Northern IL (Pickup & Ship)",
-      "deadline": "2027-01-04 21:57",
-      "deadlineLabel": "Jan 4 \u00b7 9:57 PM CST",
-      "closingToday": false,
-      "bid": 36.0,
-      "maxBid": 56.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 125.0,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'gamecube' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289044706",
-      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3d53f184-b69b-4039-b093-49c91f079806isto_1228t1.jpeg",
       "metro": "chicago"
     },
     {
@@ -425,7 +377,7 @@
       "deadline": "2027-01-04 20:21",
       "deadlineLabel": "Jan 4 \u00b7 8:21 PM CST",
       "closingToday": false,
-      "bid": 12.0,
+      "bid": 13.0,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -434,7 +386,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'patagonia' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'patagonia' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289018845",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/35f0b4a1-e0d7-4397-aa3b-4af5f135d23eylac_1228t1.jpeg",
       "metro": "chicago"

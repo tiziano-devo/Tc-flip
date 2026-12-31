@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 12:43 UTC",
+  "updated_at": "2026-12-31 16:40 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 2,
@@ -20,14 +20,14 @@
       "reason": "12 active MN lots in today's feed"
     },
     {
-      "q": "kitchen/home pro",
+      "q": "sony audio/cam",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "sony audio/cam",
+      "q": "kitchen/home pro",
       "tag": "live",
-      "reason": "3 active MN lots in today's feed"
+      "reason": "4 active MN lots in today's feed"
     },
     {
       "q": "dewalt 20v",
@@ -273,6 +273,30 @@
       "metro": "milwaukee"
     },
     {
+      "id": "SGW-289415742",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Sony Alpha 200 10.2 megapixel Digital SLR Camera",
+      "platform": "ShopGoodwill WI",
+      "location": "Wisconsin Goodwill (Pickup & Ship)",
+      "deadline": "2027-01-07 20:02",
+      "deadlineLabel": "Jan 7 \u00b7 8:02 PM CST",
+      "closingToday": false,
+      "bid": 12.99,
+      "maxBid": 81.0,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 180.0,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill WI match 'sony alpha' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289415742",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-31/5ac6067b-aff3-4b8c-8707-18bfe1dc530flley_1231t1.jpeg",
+      "metro": "milwaukee"
+    },
+    {
       "id": "SGW-289029044",
       "mode": "Auction",
       "status": "Watching",
@@ -306,16 +330,16 @@
       "deadline": "2026-12-31 22:50",
       "deadlineLabel": "Dec 31 \u00b7 10:50 PM CST",
       "closingToday": true,
-      "bid": 49.0,
-      "maxBid": 61.25,
+      "bid": 72.27,
+      "maxBid": 90.34,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 107.8,
+      "resale": 158.99,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'nintendo' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'nintendo' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288691726",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/5efe4f90-6cb7-4225-9bd4-e26c8d7689e7lley_1224t1.jpeg",
       "metro": "milwaukee"
@@ -330,7 +354,7 @@
       "deadline": "2026-12-31 22:37",
       "deadlineLabel": "Dec 31 \u00b7 10:37 PM CST",
       "closingToday": true,
-      "bid": 28.41,
+      "bid": 33.0,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -339,7 +363,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'gamecube' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'gamecube' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288666074",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/98af0f5b-406d-485d-8c0e-e13b47a10f27lley_1224t1.jpeg",
       "metro": "milwaukee"
@@ -402,16 +426,16 @@
       "deadline": "2026-12-31 21:49",
       "deadlineLabel": "Dec 31 \u00b7 9:49 PM CST",
       "closingToday": true,
-      "bid": 49.0,
-      "maxBid": 61.25,
+      "bid": 66.99,
+      "maxBid": 83.74,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 107.8,
+      "resale": 147.38,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'pyrex' (11 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'pyrex' (16 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288676034",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/4232fac6-7dd6-4a0d-949a-82b6681ff8c6rger_1224t1.jpeg",
       "metro": "milwaukee"
@@ -438,30 +462,6 @@
       "note": "ShopGoodwill WI match 'le creuset' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288838141",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-01/87844d7a-fd2d-4c24-a1ed-29bfa0093335eger_1201t1.jpeg",
-      "metro": "milwaukee"
-    },
-    {
-      "id": "SGW-289291769",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "KitchenAid Stand Mixer Artisan 7 Piece Bundle Bowl Whisk Dough Hook- REPAIR",
-      "platform": "ShopGoodwill WI",
-      "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2027-01-06 21:50",
-      "deadlineLabel": "Jan 6 \u00b7 9:50 PM CST",
-      "closingToday": false,
-      "bid": 19.99,
-      "maxBid": 56.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 125.0,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'kitchenaid' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289291769",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-30/a6df922b-3873-45d9-bb18-93f23d60ff93wski_1230t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -553,14 +553,14 @@
       "metro": "milwaukee",
       "gems": [
         {
-          "lot": "6620",
-          "name": "Milwaukee Right Angle Drills (PR1)",
-          "bid": 6.0,
+          "lot": "6627",
+          "name": "Milwaukee Custom Coated Fastback Knives and Wallet Knives (PR11)",
+          "bid": 53.0,
           "tag": "milwaukee m18",
-          "estResale": 68,
-          "score": 81,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/169274/27600724",
-          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi84MDQvODAyL29yaWdpbmFsLzY2MjBfMC5qcGciLCJ2IjoxNzk3ODcyNzM3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=c558709a2182e8d8a6c7db8d55ef2dc60756b46cb7cc31d038835bae6bed2be3"
+          "estResale": 106,
+          "score": 87,
+          "url": "https://bid.hansenauctiongroup.com/ui/auctions/169274/27600788",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi84MDQvODM2L29yaWdpbmFsLzY2MjdfMC5qcGciLCJ2IjoxNzk3ODcyNzQwLCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=4d5fa768ec697456f546c943ddf69737f985510663dbe149ecb2071bb81d6111"
         }
       ],
       "lockedGemsCount": 9
@@ -667,14 +667,14 @@
       "metro": "milwaukee",
       "gems": [
         {
-          "lot": "702",
-          "name": "2025 Panini National Treasures #SS-MIL Jackson Chourio & Robin Yount",
-          "bid": 90.41,
+          "lot": "716",
+          "name": "2026 Topps Holiday #HE-19 Jacob Misiorowski",
+          "bid": 205.0,
           "tag": "gaming / cards",
-          "estResale": 181,
+          "estResale": 410,
           "score": 87,
-          "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174507/27340119",
-          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3MS8xNzkvMTkzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTEzMC0xNDgyMy0xNHhqejcuanBnIiwidiI6MTc5NjA3NzU0NSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=5fc830c6166315c90914fb82d6552d799dd729d694e2ba01c9a61c8052b215e1"
+          "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174507/27340133",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3MS8xODEvOTMxL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTEzMC02MC13ajltMmkuanBnIiwidiI6MTc5NjA3ODkzMywiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=a7310c7e3bac2593c58a4723c3020bcc8b5f84c2cccd8e636289c008ac8013f1"
         }
       ],
       "lockedGemsCount": 9
