@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 00:36 UTC",
+  "updated_at": "2026-12-31 04:46 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 2,
@@ -25,11 +25,6 @@
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "nintendo switch",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
       "q": "sony audio/cam",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
@@ -40,17 +35,22 @@
       "reason": "3 active MN lots in today's feed"
     },
     {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
       "q": "business laptop",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "thermal camera",
+      "q": "nintendo switch",
       "tag": "live",
-      "reason": "1 active MN lot in today's feed"
+      "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "thermal camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
     }
@@ -273,16 +273,16 @@
       "metro": "milwaukee"
     },
     {
-      "id": "SGW-289029044",
+      "id": "SGW-289027596",
       "mode": "Auction",
       "status": "Watching",
-      "name": "New In Box STILL SEALED Shure Dynamic Cardioid Vocal Microphone PG48- XLR",
+      "name": "NIB Shure Microphone Model #PG48-XLR",
       "platform": "ShopGoodwill WI",
       "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2027-01-04 20:10",
-      "deadlineLabel": "Jan 4 \u00b7 8:10 PM CST",
+      "deadline": "2027-01-04 20:11",
+      "deadlineLabel": "Jan 4 \u00b7 8:11 PM CST",
       "closingToday": false,
-      "bid": 12.99,
+      "bid": 15.0,
       "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
@@ -291,9 +291,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'shure' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289029044",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/72d88a91-844b-48a3-b360-b4bd4102843eados_1228t1.jpeg",
+      "note": "ShopGoodwill WI match 'shure' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289027596",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/8d192167-03eb-43e0-8875-89fc8b17b917ados_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -369,51 +369,51 @@
       "metro": "milwaukee"
     },
     {
-      "id": "SGW-288544020",
+      "id": "SGW-288668722",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Sealed LEGO Harry Potter : Hagrid's Hut: An Unexpected Visit (76428)",
+      "name": "5pc SEALED LEGO Sets: Marvel Sonic Minecraft Ninjago Technic",
       "platform": "ShopGoodwill WI",
       "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2026-12-30 22:12",
-      "deadlineLabel": "Dec 30 \u00b7 10:12 PM CST",
-      "closingToday": true,
-      "bid": 33.0,
-      "maxBid": 41.25,
+      "deadline": "2026-12-31 22:37",
+      "deadlineLabel": "Dec 31 \u00b7 10:37 PM CST",
+      "closingToday": false,
+      "bid": 12.99,
+      "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 72.6,
+      "resale": 68.0,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'lego' (8 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288544020",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/261fa4ef-1a61-4263-bdad-5e18c40f565crowe_1223t1.jpeg",
+      "note": "ShopGoodwill WI match 'lego' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288668722",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/c999fe1c-16a2-4cf7-b94a-639ca66c65d4wski_1224t1.jpeg",
       "metro": "milwaukee"
     },
     {
-      "id": "SGW-288535170",
+      "id": "SGW-288676034",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Vintage PYREX \"Butterfly Gold\" Mixing Bowl Set #401 #402 #403",
+      "name": "Hot Air Balloon Pyrex Turquoise Glass Mixing Bowl 444",
       "platform": "ShopGoodwill WI",
       "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2026-12-30 22:36",
-      "deadlineLabel": "Dec 30 \u00b7 10:36 PM CST",
-      "closingToday": true,
-      "bid": 70.0,
-      "maxBid": 87.5,
+      "deadline": "2026-12-31 21:49",
+      "deadlineLabel": "Dec 31 \u00b7 9:49 PM CST",
+      "closingToday": false,
+      "bid": 41.0,
+      "maxBid": 51.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 154.0,
+      "resale": 90.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'pyrex' (12 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288535170",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/052f126c-85b2-4548-b5f6-e548c7a589bcados_1223t1.jpeg",
+      "note": "ShopGoodwill WI match 'pyrex' (10 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288676034",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/4232fac6-7dd6-4a0d-949a-82b6681ff8c6rger_1224t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -435,33 +435,33 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'le creuset' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'le creuset' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288838141",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-01/87844d7a-fd2d-4c24-a1ed-29bfa0093335eger_1201t1.jpeg",
       "metro": "milwaukee"
     },
     {
-      "id": "SGW-288566872",
+      "id": "SGW-289291769",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Kitchenaid Red Metal Professional 5 Plus Lift Stand Mixer & Attachments",
+      "name": "KitchenAid Stand Mixer Artisan 7 Piece Bundle Bowl Whisk Dough Hook- REPAIR",
       "platform": "ShopGoodwill WI",
       "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2026-12-30 21:32",
-      "deadlineLabel": "Dec 30 \u00b7 9:32 PM CST",
-      "closingToday": true,
-      "bid": 86.0,
-      "maxBid": 107.5,
+      "deadline": "2027-01-06 21:50",
+      "deadlineLabel": "Jan 6 \u00b7 9:50 PM CST",
+      "closingToday": false,
+      "bid": 19.99,
+      "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 189.2,
+      "resale": 125.0,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'kitchenaid' (9 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288566872",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-23/c285743c-77ae-489b-8902-1a1050c2134eados_1223t1.jpeg",
+      "note": "ShopGoodwill WI match 'kitchenaid' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289291769",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-30/a6df922b-3873-45d9-bb18-93f23d60ff93wski_1230t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -492,9 +492,9 @@
         {
           "lot": "7528",
           "name": "(5) Konus Konusvue 10x50 W.A. Binoculars",
-          "bid": 47.0,
+          "bid": 53.0,
           "tag": "camera / optics",
-          "estResale": 94,
+          "estResale": 106,
           "score": 87,
           "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722/27545045",
           "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi83MDIvMTA1L29yaWdpbmFsLzc1MjhfMC5KUEciLCJ2IjoxNzk3NjE4MjY0LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=9b534467aee06b59d3c4200f51235c8dea220a8cd66c86888362ac00ec49e6a1"
@@ -669,9 +669,9 @@
         {
           "lot": "702",
           "name": "2025 Panini National Treasures #SS-MIL Jackson Chourio & Robin Yount",
-          "bid": 77.5,
+          "bid": 90.41,
           "tag": "gaming / cards",
-          "estResale": 155,
+          "estResale": 181,
           "score": 87,
           "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174507/27340119",
           "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3MS8xNzkvMTkzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTEzMC0xNDgyMy0xNHhqejcuanBnIiwidiI6MTc5NjA3NzU0NSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=5fc830c6166315c90914fb82d6552d799dd729d694e2ba01c9a61c8052b215e1"

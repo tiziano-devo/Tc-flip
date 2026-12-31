@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 00:36 UTC",
+  "updated_at": "2026-12-31 04:46 UTC",
   "count": 27,
   "sources_summary": {
     "GovDeals": 6,
@@ -24,11 +24,6 @@
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "nintendo switch",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
-    },
-    {
       "q": "sony audio/cam",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
@@ -39,7 +34,17 @@
       "reason": "3 active MN lots in today's feed"
     },
     {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
       "q": "business laptop",
+      "tag": "live",
+      "reason": "2 active MN lots in today's feed"
+    },
+    {
+      "q": "nintendo switch",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
@@ -47,38 +52,9 @@
       "q": "thermal camera",
       "tag": "live",
       "reason": "1 active MN lot in today's feed"
-    },
-    {
-      "q": "dji drone",
-      "tag": "live",
-      "reason": "1 active MN lot in today's feed"
     }
   ],
   "deals": [
-    {
-      "id": "GOV-5FF9017E",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "AmScope SM Stereo Zoom Microscope",
-      "platform": "GovDeals",
-      "location": "Iowa City, IA",
-      "deadline": "2027-01-07 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 97.0,
-      "maxBid": 121.25,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 194.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (18 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/amscope-sm-stereo-zoom-microscope-iowa-govdeals-45908-7484",
-      "image": "https://files.lqdt1.com/photos/7484/7484_45908_51f50b46-bf20-48f9-9607-1119eec5d1fd.jpg?cb=261222135521",
-      "metro": "desmoines"
-    },
     {
       "id": "GOV-F6C6B0F8",
       "mode": "Auction",
@@ -101,30 +77,6 @@
       "note": "Auto-fetched from GovDeals (13 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/50-vinyl-records-iowa-govdeals-25095-3124",
       "image": "https://files.lqdt1.com/photos/3124/3124_25095_0fba7b5f-f020-4faa-ac69-8287599ebe53.jpg?cb=261229083416",
-      "metro": "desmoines"
-    },
-    {
-      "id": "GOV-6D65EDB2",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Smithfield Bench Top Sheetmetal Bender",
-      "platform": "GovDeals",
-      "location": "Iowa City, IA",
-      "deadline": "2027-01-07 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 85.0,
-      "maxBid": 106.25,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 170.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (13 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/smithfield-bench-top-sheetmetal-bender-iowa-govdeals-45907-7484",
-      "image": "https://files.lqdt1.com/photos/7484/7484_45907_78defb23-3909-4996-b954-b0adddaac775.jpg?cb=261222125532",
       "metro": "desmoines"
     },
     {
@@ -197,6 +149,54 @@
       "note": "Auto-fetched from GovDeals (11 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/hydraulic-extraction-tools-iowa-govdeals-726-4653",
       "image": "https://files.lqdt1.com/photos/4653/4653_726_e4b34387-dcda-43ef-aeb0-2137fed29a88.jpg?cb=261214145549",
+      "metro": "desmoines"
+    },
+    {
+      "id": "GOV-299F0401",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Cappuccino maker",
+      "platform": "GovDeals",
+      "location": "Marshalltown, IA",
+      "deadline": "2027-01-07 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 35.0,
+      "maxBid": 43.75,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 70.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (11 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/cappuccino-maker-iowa-govdeals-25089-3124",
+      "image": "https://files.lqdt1.com/photos/3124/3124_25089_27353a33-0621-41f3-9311-3a976e9fbabc.jpg?cb=261221113940",
+      "metro": "desmoines"
+    },
+    {
+      "id": "GOV-4E0E33BA",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Timing light and Hammer set",
+      "platform": "GovDeals",
+      "location": "Marion, IA",
+      "deadline": "2027-01-07 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 30.0,
+      "maxBid": 37.5,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 60.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (10 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/timing-light-and-hammer-set-iowa-govdeals-706-10563",
+      "image": "https://files.lqdt1.com/photos/10563/10563_706_741e2ad1-9b57-466e-8a9f-cb9e35a3a3ea.jpg?cb=261230090430",
       "metro": "desmoines"
     },
     {
@@ -464,30 +464,6 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288848635",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Sony Alpha NEX-5N 16.1 megapixel Mount Digital Camera w/ Accessories",
-      "platform": "ShopGoodwill IA",
-      "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-30 20:15",
-      "deadlineLabel": "Dec 30 \u00b7 8:15 PM CST",
-      "closingToday": true,
-      "bid": 113.0,
-      "maxBid": 141.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 248.6,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'sony alpha' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288848635",
-      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-10/e38d5bd0-5c11-4f21-a350-aa2ac59c2215tten_1210t1.jpeg",
-      "metro": "desmoines"
-    },
-    {
       "id": "SGW-289182641",
       "mode": "Auction",
       "status": "Watching",
@@ -560,15 +536,15 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288825887",
+      "id": "SGW-289379046",
       "mode": "Auction",
       "status": "Watching",
       "name": "IOB Vintage 1980s Pyrex Bake-A-Round Model 990 Baking Tube & Oven Proof Rack",
       "platform": "ShopGoodwill IA",
       "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-30 22:20",
-      "deadlineLabel": "Dec 30 \u00b7 10:20 PM CST",
-      "closingToday": true,
+      "deadline": "2027-01-04 21:29",
+      "deadlineLabel": "Jan 4 \u00b7 9:29 PM CST",
+      "closingToday": false,
       "bid": 17.99,
       "maxBid": 30.6,
       "bp": 0.0,
@@ -579,7 +555,7 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IA match 'pyrex' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288825887",
+      "url": "https://shopgoodwill.com/item/289379046",
       "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-15/24cba853-2183-42cc-b05f-11f5b2132ffeirth_1215t1.jpeg",
       "metro": "desmoines"
     },
@@ -689,7 +665,7 @@
       "deadline": "2027-01-03 20:07",
       "deadlineLabel": "Jan 3 \u00b7 8:07 PM CST",
       "closingToday": false,
-      "bid": 23.0,
+      "bid": 27.14,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -698,9 +674,33 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'turntable' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IA match 'turntable' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289167174",
       "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/f3f864c4-0404-4ef0-82ad-465efffb3abdhols_1229t1.jpeg",
+      "metro": "desmoines"
+    },
+    {
+      "id": "SGW-289012982",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Breville One-Touch BTM800XL Tea Maker Electric Glass Kettle - Powers On",
+      "platform": "ShopGoodwill IA",
+      "location": "Johnston / Des Moines, IA (Local Pickup)",
+      "deadline": "2027-01-02 21:48",
+      "deadlineLabel": "Jan 2 \u00b7 9:48 PM CST",
+      "closingToday": false,
+      "bid": 39.0,
+      "maxBid": 56.25,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 125.0,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IA match 'breville' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289012982",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-28/70ce672d-70cb-4534-8fa7-c31a0f712830irth_1228t1.jpeg",
       "metro": "desmoines"
     }
   ],
