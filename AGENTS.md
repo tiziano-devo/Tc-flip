@@ -12,6 +12,7 @@ Read `memory-bank/` before making changes, and keep it synced after shipping:
 - `memory-bank/progress.md` — shipped history & backlog
 
 ## Core Guardrails
+0. **Mandatory Git Sync & Never Force-Push `main`:** Before reading or editing files in a new session, run `git fetch origin && git status -sb` and fast-forward `main` (`git pull --ff-only origin main`). If local `main` ever diverged from `origin/main`, STOP and ask the user before pushing — **NEVER run `git push --force` on `main`**.
 1. **Live site:** `https://sunflip.app/` (GitHub Pages via `CNAME`). Keep `index.html` single-file, `tailwind.css` minified, `sw.js` synced, and `scraper.py` polite (`robots.txt`, no extra per-image `HEAD` requests, 15s ShopGoodwill timeout).
 2. **Sunflower palette only:** Dark `#1E140B` + `./seed-spiral.svg`, espresso `#26190E`, warm ivory `.glass-panel`. **Zero `emerald-*`** anywhere; avoid `blue-*`/`purple-*`/`slate-*` in UI cards/chips.
 3. **Responsive & Plain-English UX:** Zero horizontal overflow at `360×800`, `390×844`, and `1440×900`. Plain-English labels, zero fake/sample deals or Studio defaults, progressive disclosure on mobile.
