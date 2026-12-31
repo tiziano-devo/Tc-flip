@@ -42,7 +42,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./tailwind.css?v=5.8.1" />
+  <link rel="stylesheet" href="./tailwind.css?v=5.9" />
   <script src="./sunflip-config.js"></script>
 
   <!-- PostHog Analytics + eBay Partner Network Referral Links -->
@@ -309,7 +309,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.8.1</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.9</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -1008,304 +1008,394 @@
 
     <!-- RESELL WORKBENCH & LOCAL SCANNERS PANEL -->
     <section id="panelLocal" class="hidden space-y-4">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="lg:col-span-6 space-y-4 min-w-0">
-      <!-- Realized Flip Ledger, 9–5 Exit Goal & Backup -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-stone-900">Resell Ledger &amp; 9–5 Exit Goal</h2>
-            <p class="text-[11px] text-stone-600">Realized profit from closed flips, inventory velocity, and monthly income progress.</p>
+      <!-- Mobile Mode Switcher (desktop shows Business strip on top + Sell & Find side-by-side) -->
+      <div id="resellModeBar" role="tablist" aria-label="Resell modes" class="lg:hidden sticky top-2 z-20 rounded-2xl p-1 grid grid-cols-3 gap-1 border border-amber-400/35 shadow-lg" style="background: rgba(36, 24, 14, 0.96); backdrop-filter: blur(10px);">
+        <button id="resellModeSellBtn" type="button" role="tab" data-resell-mode="sell" aria-selected="false" aria-pressed="false" class="py-2 px-2 rounded-xl text-xs font-semibold transition whitespace-nowrap inline-flex items-center justify-center gap-1 text-amber-100/90 hover:text-amber-50">
+          <span>Sell</span>
+          <span id="resellSellCountBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] leading-none font-extrabold bg-amber-400 text-amber-950 tabular-nums">0</span>
+        </button>
+        <button id="resellModeFindBtn" type="button" role="tab" data-resell-mode="find" aria-selected="true" aria-pressed="true" class="py-2 px-2 rounded-xl text-xs font-bold transition whitespace-nowrap inline-flex items-center justify-center gap-1 bg-amber-400 text-amber-950 shadow-sm">
+          <span>Find</span>
+        </button>
+        <button id="resellModeBizBtn" type="button" role="tab" data-resell-mode="business" aria-selected="false" aria-pressed="false" class="py-2 px-2 rounded-xl text-xs font-semibold transition whitespace-nowrap inline-flex items-center justify-center gap-1 text-amber-100/90 hover:text-amber-50">
+          <span>Business</span>
+        </button>
+      </div>
+
+      <!-- Pane 3: Business Summary & Collapsible Ledger / Mileage / Stats -->
+      <div id="resellBizPane" class="hidden lg:block">
+        <div class="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="text-sm font-bold text-stone-900">Business Summary</h2>
+              <button id="bizToggleBtn" type="button" aria-expanded="false" aria-controls="bizDetailsWrap" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">
+                <span id="bizToggleLabel">Details ▾</span>
+              </button>
+            </div>
+            <details id="bizDataMenu" class="relative">
+              <summary class="list-none cursor-pointer px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap select-none">Data ▾</summary>
+              <div class="absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-amber-300 shadow-xl p-1.5 z-30 flex flex-col gap-1">
+                <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+                <button id="importJsonBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-50 transition whitespace-nowrap">Import JSON</button>
+                <button id="exportCsvBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-50 transition whitespace-nowrap">Export CSV</button>
+                <button id="exportJsonBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Backup JSON</button>
+              </div>
+            </details>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-            <button id="importJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Import JSON</button>
-            <button id="exportCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Export CSV</button>
-            <button id="exportJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Backup JSON</button>
+
+          <div id="bizSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums cursor-pointer" title="Tap to expand or collapse business details">
+            <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/90">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Goal</p>
+              <p id="bizStripGoal" class="font-display text-lg font-bold text-amber-950">0%</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-lime-50/80 border border-lime-200">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Profit Banked</p>
+              <p id="bizStripBanked" class="font-display text-lg font-bold text-lime-700">+$0</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/90">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-800">Profit Waiting</p>
+              <p id="bizStripPipeline" class="font-display text-lg font-bold text-amber-700">+$0</p>
+            </div>
+            <div class="rounded-xl p-2.5 bg-amber-50/80 border border-amber-200/90">
+              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Tax Set-Aside</p>
+              <p id="bizStripTax" class="font-display text-lg font-bold text-amber-950">$0</p>
+            </div>
+          </div>
+
+          <div id="bizDetailsWrap" class="hidden pt-3 border-t border-amber-200/80 space-y-2.5">
+            <!-- Fold 1: Monthly Goal & Flip Ledger -->
+            <details id="bizFoldLedger" open class="rounded-xl border border-amber-200/90 bg-amber-50/40 p-3 space-y-3">
+              <summary class="cursor-pointer select-none text-xs font-bold text-stone-900 flex items-center justify-between gap-2">
+                <span>Monthly Goal &amp; Flip Ledger</span>
+                <span class="text-[10px] font-semibold text-amber-900">Tap to toggle</span>
+              </summary>
+              <div class="space-y-3 pt-2">
+                <!-- 9–5 Monthly Net Goal Progress Bar -->
+                <div class="rounded-xl p-3 bg-amber-50/90 border border-amber-300/80 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-bold uppercase tracking-wide text-amber-950">Monthly Net Goal</span>
+                      <div class="inline-flex items-center rounded-lg border border-amber-300 bg-white px-2 py-0.5">
+                        <span class="text-xs font-bold text-amber-900">$</span>
+                        <input id="monthlyGoalInput" type="number" min="100" step="250" value="5000" aria-label="Monthly Net Income Goal" class="w-16 text-xs font-bold text-stone-900 tabular-nums focus:outline-none bg-transparent pl-0.5" />
+                      </div>
+                    </div>
+                    <p id="goalProgressLabel" class="text-xs font-bold text-amber-950 tabular-nums">$0 / $5,000 (0%)</p>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-amber-200/70 overflow-hidden">
+                    <div id="goalProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #F59E0B 0%, #65A30D 100%);"></div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-stone-700 tabular-nums">
+                    <span id="goalVelocityMeta">Avg $65/flip est · ~77 flips to goal</span>
+                    <span id="goalActionSummary" class="font-semibold text-amber-900">0 unlisted · 0 need action</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 tabular-nums">
+                  <div class="rounded-xl p-2.5 bg-white/80 border border-amber-200/80">
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Inventory</p>
+                    <p id="ledgerInvCount" class="font-display text-lg font-bold text-stone-900">0 lots</p>
+                    <p id="ledgerInvCost" class="text-[10px] text-stone-600">$0 invested</p>
+                  </div>
+                  <div class="rounded-xl p-2.5 bg-white/80 border border-amber-200/80">
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-amber-800">Pipeline Net</p>
+                    <p id="ledgerPipelineProfit" class="font-display text-lg font-bold text-amber-700">$0</p>
+                    <p class="text-[10px] text-stone-600">Bought + Listed</p>
+                  </div>
+                  <div class="rounded-xl p-2.5 bg-lime-50/80 border border-lime-200">
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Realized (All)</p>
+                    <p id="ledgerSoldProfit" class="font-display text-lg font-bold text-lime-700">$0</p>
+                    <p id="ledgerSoldCount" class="text-[10px] text-stone-600">0 sold flips</p>
+                  </div>
+                </div>
+
+                <!-- Cash & Tax Shield Strip (Sourcing Float Guard + 25% Tax Reserve) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
+                  <div class="rounded-xl p-2.5 bg-white/80 border border-amber-200/80 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Sourcing Float Cap</p>
+                      <p id="floatStatusOut" class="text-[11px] font-bold text-lime-700">$3,000 safe to spend</p>
+                    </div>
+                    <div class="inline-flex items-center rounded-lg border border-amber-300 bg-white px-2 py-1 shrink-0">
+                      <span class="text-xs font-bold text-amber-900">$</span>
+                      <input id="floatCapInput" type="number" min="250" step="250" value="3000" aria-label="Max Sourcing Float Budget" class="w-16 text-xs font-bold text-stone-900 focus:outline-none bg-transparent pl-0.5" />
+                    </div>
+                  </div>
+                  <div class="rounded-xl p-2.5 bg-white/80 border border-amber-200/80 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Tax Reserve (25% Est.)</p>
+                      <p id="taxReserveSub" class="text-[10px] text-stone-600">Park for quarterly federal &amp; state taxes</p>
+                    </div>
+                    <p id="taxReserveOut" class="font-display text-base font-bold text-amber-950">$0</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Fold 2: Mileage & Supplies Tax Log (Schedule C) -->
+            <details id="bizFoldMileage" class="rounded-xl border border-amber-200/90 bg-amber-50/40 p-3 space-y-3">
+              <summary class="cursor-pointer select-none text-xs font-bold text-stone-900 flex flex-wrap items-center justify-between gap-2">
+                <span>Mileage &amp; Supplies (Schedule C)</span>
+                <span id="expMtdTotal" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap tabular-nums">$0.00 MTD</span>
+              </summary>
+              <div class="space-y-3 pt-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[11px] text-stone-600">Log pickup trips at <strong>$0.70/mi</strong> IRS rate &amp; packing supplies — auto-deducted from your monthly goal.</p>
+                  <button id="exportExpCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Tax CSV</button>
+                </div>
+
+                <!-- Dynamic Metro Pickup Route Presets -->
+                <div id="expPresetsContainer" class="flex flex-wrap items-center gap-1.5"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <select id="expTypeSelect" class="sm:col-span-4 px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="Mileage">Mileage ($0.70/mi)</option>
+                    <option value="Supplies">Supplies / Boxes ($)</option>
+                    <option value="Overhead">Tools / Fees ($)</option>
+                  </select>
+                  <input id="expAmountInput" type="number" min="0" step="0.5" placeholder="Miles (e.g. 20)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <input id="expNoteInput" type="text" placeholder="Note (e.g. Tape, pickup trip)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button id="addExpenseBtn" type="button" class="sm:col-span-2 px-3 py-2 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm whitespace-nowrap">Log</button>
+                </div>
+
+                <div id="expenseListContainer" class="space-y-1.5"></div>
+              </div>
+            </details>
+
+            <!-- Fold 3: Source & Profit Stats -->
+            <details id="bizFoldAnalytics" class="rounded-xl border border-amber-200/90 bg-amber-50/40 p-3 space-y-3">
+              <summary class="cursor-pointer select-none text-xs font-bold text-stone-900 flex flex-wrap items-center justify-between gap-2">
+                <span>Source &amp; Profit Stats</span>
+                <div class="flex flex-wrap items-center gap-1.5 tabular-nums">
+                  <span id="avgDaysToSellBadge" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap">Avg Turn: —</span>
+                  <span id="channelSplitBadge" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-lime-100 text-lime-900 border border-lime-300 whitespace-nowrap">eBay 0% · Local 0%</span>
+                </div>
+              </summary>
+              <div class="space-y-2 pt-2">
+                <p class="text-[11px] text-stone-600">See which local sources pay you the most and turn fastest.</p>
+                <div id="sourceAnalyticsContainer" class="space-y-1.5 tabular-nums"></div>
+              </div>
+            </details>
           </div>
         </div>
+      </div>
 
-        <!-- 9–5 Monthly Net Goal Progress Bar -->
-        <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wide text-amber-950">Monthly Net Goal</span>
-              <div class="inline-flex items-center rounded-lg border border-amber-300 bg-white px-2 py-0.5">
-                <span class="text-xs font-bold text-amber-900">$</span>
-                <input id="monthlyGoalInput" type="number" min="100" step="250" value="5000" aria-label="Monthly Net Income Goal" class="w-16 text-xs font-bold text-stone-900 tabular-nums focus:outline-none bg-transparent pl-0.5" />
+      <!-- Main 2-Column Grid (desktop shows Sell left + Find right; mobile shows active mode) -->
+      <div id="resellMainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Pane 1: Sell (Ready to List Queue + 3-Step Reselling Studio) -->
+        <div id="resellSellPane" class="hidden lg:block lg:col-span-6 space-y-4 min-w-0">
+          <!-- Ready to List Queue -->
+          <div id="readyToListCard" class="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-stone-900">Ready to List</h2>
+              <span id="readyToListCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap tabular-nums">0 items</span>
+            </div>
+            <div id="readyToListContainer" class="space-y-2"></div>
+            <button id="readyQueueToggleBtn" type="button" class="hidden w-full py-1.5 rounded-xl text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">Show all ▾</button>
+          </div>
+
+          <!-- Reselling Listing & Offer Studio -->
+          <div id="resellStudioCard" class="rounded-2xl p-4 sm:p-5 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
+            <div>
+              <h2 class="text-sm font-bold text-amber-300">Reselling Studio</h2>
+              <p class="text-[11px] text-amber-100/70">Draft a listing, compare net profit, and mark it listed.</p>
+            </div>
+
+            <!-- Linked Inventory Item Bar -->
+            <div id="studioLinkedBar" class="hidden flex items-center justify-between gap-2 rounded-xl bg-stone-950/60 border border-amber-400/25 p-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div id="studioLinkedThumb" class="hidden gem-thumb rounded-lg border border-amber-400/30 bg-stone-900"></div>
+                <div class="min-w-0">
+                  <p id="studioLinkedTitle" class="text-xs font-bold text-amber-50 truncate"></p>
+                  <span id="studioLinkedStatus" class="inline-block text-[10px] font-semibold text-amber-300"></span>
+                </div>
+              </div>
+              <button id="studioClearDealBtn" type="button" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition whitespace-nowrap shrink-0">Clear</button>
+            </div>
+
+            <!-- Step 1: Item & Price -->
+            <div class="space-y-2">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300/90">1. Item &amp; price</p>
+              <input id="promptItem" type="text" value="" placeholder="What are you selling? (e.g. Bose Wave Radio)" class="w-full px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-amber-100/40 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label id="promptOfferLabel" for="promptOffer" class="block text-[10px] font-semibold text-amber-200/80 mb-0.5">What you paid ($)</label>
+                  <input id="promptOffer" type="number" min="0" step="5" value="" placeholder="e.g. 40" class="w-full px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-amber-100/40 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+                <div>
+                  <label id="promptAskLabel" for="promptAsk" class="block text-[10px] font-semibold text-amber-200/80 mb-0.5">Your list price ($)</label>
+                  <input id="promptAsk" type="number" min="0" step="5" value="" placeholder="e.g. 140" class="w-full px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-amber-100/40 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
               </div>
             </div>
-            <p id="goalProgressLabel" class="text-xs font-bold text-amber-950 tabular-nums">$0 / $5,000 (0%)</p>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-amber-200/70 overflow-hidden">
-            <div id="goalProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #F59E0B 0%, #65A30D 100%);"></div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-stone-700 tabular-nums">
-            <span id="goalVelocityMeta">Avg $65/flip est · ~77 flips to goal</span>
-            <span id="goalActionSummary" class="font-semibold text-amber-900">0 unlisted · 0 stale</span>
-          </div>
-        </div>
 
-        <div class="grid grid-cols-3 gap-2 tabular-nums">
-          <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
-            <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Inventory</p>
-            <p id="ledgerInvCount" class="font-display text-lg font-bold text-stone-900">0 lots</p>
-            <p id="ledgerInvCost" class="text-[10px] text-stone-600">$0 invested</p>
-          </div>
-          <div class="rounded-xl p-2.5 bg-amber-50/70 border border-amber-200/80">
-            <p class="text-[10px] font-bold uppercase tracking-wide text-amber-800">Pipeline Net</p>
-            <p id="ledgerPipelineProfit" class="font-display text-lg font-bold text-amber-700">$0</p>
-            <p class="text-[10px] text-stone-600">Bought + Listed</p>
-          </div>
-          <div class="rounded-xl p-2.5 bg-lime-50/80 border border-lime-200">
-            <p class="text-[10px] font-bold uppercase tracking-wide text-lime-800">Realized (All)</p>
-            <p id="ledgerSoldProfit" class="font-display text-lg font-bold text-lime-700">$0</p>
-            <p id="ledgerSoldCount" class="text-[10px] text-stone-600">0 sold flips</p>
-          </div>
-        </div>
+            <!-- Step 2: Where to sell -->
+            <div class="space-y-2">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300/90">2. Where to sell</p>
+              <div class="grid grid-cols-3 bg-white/10 p-0.5 rounded-xl text-[11px] font-semibold gap-0.5">
+                <button id="promptModeEbay" type="button" class="px-2 py-1.5 rounded-lg bg-amber-400 text-amber-950 font-bold transition whitespace-nowrap">eBay</button>
+                <button id="promptModeSell" type="button" class="px-2 py-1.5 rounded-lg text-amber-100/80 hover:text-amber-50 transition whitespace-nowrap">Facebook</button>
+                <button id="promptModeBuy" type="button" class="px-2 py-1.5 rounded-lg text-amber-100/80 hover:text-amber-50 transition whitespace-nowrap">Buyer offer</button>
+              </div>
 
-        <!-- Cash & Tax Shield Strip (Sourcing Float Guard + 25% Tax Reserve) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 tabular-nums">
-          <div class="rounded-xl p-2.5 bg-amber-50/60 border border-amber-200/80 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Sourcing Float Cap</p>
-              <p id="floatStatusOut" class="text-[11px] font-bold text-lime-700">$3,000 safe to spend</p>
+              <!-- eBay Shipping Tier Presets (shown only in eBay mode) -->
+              <div id="studioShipRow" class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                <span class="font-semibold uppercase tracking-wider text-amber-200/80">Shipping:</span>
+                <div class="flex flex-wrap items-center gap-1">
+                  <button type="button" data-ship="6" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$6 Poly</button>
+                  <button type="button" data-ship="12" class="studio-ship-btn px-2 py-0.5 rounded-md font-bold bg-amber-400 text-amber-950 transition">$12 Box</button>
+                  <button type="button" data-ship="20" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$20 Heavy</button>
+                  <button type="button" data-ship="0" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$0 Buyer Pays</button>
+                </div>
+              </div>
+
+              <details id="studioMoreOptions" class="rounded-xl bg-stone-950/40 border border-amber-500/20 px-3 py-2">
+                <summary class="text-[11px] font-semibold text-amber-200 cursor-pointer select-none">More options (tone &amp; pickup note)</summary>
+                <div class="grid grid-cols-1 gap-2 mt-2">
+                  <select id="promptStyle" class="w-full px-3 py-2 text-xs font-semibold rounded-lg bg-stone-900/80 border border-amber-500/25 text-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
+                  <input id="promptWindow" type="text" value="" placeholder="Pickup area or condition note (optional)" class="w-full px-3 py-2 text-xs rounded-lg bg-stone-900/80 border border-amber-500/25 text-amber-50 placeholder-amber-100/40 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+              </details>
             </div>
-            <div class="inline-flex items-center rounded-lg border border-amber-300 bg-white px-2 py-1 shrink-0">
-              <span class="text-xs font-bold text-amber-900">$</span>
-              <input id="floatCapInput" type="number" min="250" step="250" value="3000" aria-label="Max Sourcing Float Budget" class="w-16 text-xs font-bold text-stone-900 focus:outline-none bg-transparent pl-0.5" />
-            </div>
-          </div>
-          <div class="rounded-xl p-2.5 bg-amber-50/60 border border-amber-200/80 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-wide text-amber-900">Tax Reserve (25% Est.)</p>
-              <p class="text-[10px] text-stone-600">Park for quarterly IRS/MN</p>
-            </div>
-            <p id="taxReserveOut" class="font-display text-base font-bold text-amber-950">$0</p>
-          </div>
-        </div>
-      </div>
 
-      <!-- Mileage & Supplies Tax Log (Schedule C) -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-stone-900">Mileage &amp; Supplies (Schedule C)</h2>
-            <p class="text-[11px] text-stone-600">Log pickup trips at <strong>$0.70/mi</strong> IRS rate &amp; packing supplies — auto-deducted from your monthly goal.</p>
-          </div>
-          <div class="flex items-center gap-1.5 tabular-nums">
-            <span id="expMtdTotal" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap">$0.00 MTD</span>
-            <button id="exportExpCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Tax CSV</button>
-          </div>
-        </div>
+            <!-- Step 3: Net compare & Copy -->
+            <div class="space-y-2">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300/90">3. Compare &amp; copy</p>
+              <div id="resellCompareStrip" class="grid grid-cols-3 gap-2 rounded-xl bg-stone-950/60 border border-amber-400/20 p-2.5 text-center tabular-nums">
+                <div>
+                  <p id="resellEbayShipLabel" class="text-[9px] uppercase tracking-wider text-amber-200/70">eBay Net (13.25%+$12)</p>
+                  <p id="resellEbayNet" class="text-xs sm:text-sm font-bold text-amber-300">—</p>
+                </div>
+                <div>
+                  <p class="text-[9px] uppercase tracking-wider text-amber-200/70">FB Cash Net (0%)</p>
+                  <p id="resellFbNet" class="text-xs sm:text-sm font-bold text-lime-400">—</p>
+                </div>
+                <div>
+                  <p class="text-[9px] uppercase tracking-wider text-amber-200/70">eBay Break-Even</p>
+                  <p id="resellBreakEven" class="text-xs sm:text-sm font-bold text-amber-100">—</p>
+                </div>
+              </div>
 
-        <!-- 1-Tap Twin Cities Pickup Route Presets -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-stone-500">1-Tap Trip:</span>
-          <button type="button" data-miles="24" data-note="Brooklyn Park ShopGoodwill RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ Brooklyn Park (24 mi)</button>
-          <button type="button" data-miles="16" data-note="St. Paul Goodwill Bins RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ St. Paul Bins (16 mi)</button>
-          <button type="button" data-miles="14" data-note="UMN ReUse Pickup RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ UMN ReUse (14 mi)</button>
-          <button type="button" data-miles="28" data-note="Plymouth / Maple Grove Pickup RT" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ Plymouth / MG (28 mi)</button>
-        </div>
+              <textarea id="promptOutput" rows="5" readonly placeholder="Tap an item above or type a title &amp; price to draft your listing." class="w-full px-3 py-2.5 text-xs leading-relaxed rounded-xl bg-stone-950/80 border border-amber-500/30 text-amber-50 placeholder-amber-100/40 focus:outline-none"></textarea>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <select id="expTypeSelect" class="sm:col-span-4 px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-            <option value="Mileage">Mileage ($0.70/mi)</option>
-            <option value="Supplies">Supplies / Boxes ($)</option>
-            <option value="Overhead">Tools / Fees ($)</option>
-          </select>
-          <input id="expAmountInput" type="number" min="0" step="0.5" placeholder="Miles (e.g. 20)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <input id="expNoteInput" type="text" placeholder="Note (e.g. Tape, K-BID pickup)" class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <button id="addExpenseBtn" type="button" class="sm:col-span-2 px-3 py-2 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-amber-950 transition shadow-sm whitespace-nowrap">Log</button>
-        </div>
-
-        <div id="expenseListContainer" class="space-y-1.5"></div>
-      </div>
-
-      <!-- Profit Analytics: What Actually Makes You Money -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-stone-900">Source &amp; Velocity Analytics</h2>
-            <p class="text-[11px] text-stone-600">Double down on your highest-net Twin Cities sources and fastest-turning flips.</p>
-          </div>
-          <div class="flex items-center gap-1.5 tabular-nums">
-            <span id="avgDaysToSellBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap">Avg Turn: —</span>
-            <span id="channelSplitBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-100 text-lime-900 border border-lime-300 whitespace-nowrap">eBay 0% · Local 0%</span>
-          </div>
-        </div>
-        <div id="sourceAnalyticsContainer" class="space-y-1.5 tabular-nums"></div>
-      </div>
-        </div>
-        <div class="lg:col-span-6 space-y-4 min-w-0">
-
-      <!-- Reselling Listing & Offer Studio -->
-      <div class="rounded-2xl p-4 sm:p-5 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-amber-300">Reselling Studio</h2>
-            <p class="text-[11px] text-slate-400">eBay SEO listings, FB cash listings &amp; buyer offers with instant channel net compare.</p>
-          </div>
-          <div class="inline-flex bg-white/10 p-0.5 rounded-lg text-[11px] font-semibold">
-            <button id="promptModeBuy" type="button" class="px-2 py-1 rounded-md bg-amber-400 text-amber-950 font-bold">Buyer</button>
-            <button id="promptModeSell" type="button" class="px-2 py-1 rounded-md text-slate-200">FB Sell</button>
-            <button id="promptModeEbay" type="button" class="px-2 py-1 rounded-md text-slate-200">eBay</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <select id="promptStyle" class="sm:col-span-2 px-3 py-2 text-xs font-semibold rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
-          <input id="promptItem" type="text" placeholder="Item (e.g., Sonos Amp G1)" value="Sonos Amp" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <input id="promptWindow" type="text" placeholder="Pickup area / condition note" value="today after 5 PM near Saint Paul" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <input id="promptAsk" type="number" min="0" step="5" value="250" placeholder="List / Asking Price ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          <input id="promptOffer" type="number" min="0" step="5" value="120" placeholder="Your Cost / Offer ($)" class="px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
-        </div>
-
-        <!-- eBay Shipping Tier Presets -->
-        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
-          <span class="font-semibold uppercase tracking-wider text-amber-200/80">eBay Shipping Tier:</span>
-          <div class="flex flex-wrap items-center gap-1">
-            <button type="button" data-ship="6" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$6 Poly</button>
-            <button type="button" data-ship="12" class="studio-ship-btn px-2 py-0.5 rounded-md font-bold bg-amber-400 text-amber-950 transition">$12 Box</button>
-            <button type="button" data-ship="20" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$20 Heavy</button>
-            <button type="button" data-ship="0" class="studio-ship-btn px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 transition">$0 Buyer Pays</button>
-          </div>
-        </div>
-
-        <!-- Live Channel Net Comparison Strip -->
-        <div id="resellCompareStrip" class="grid grid-cols-3 gap-2 rounded-xl bg-stone-950/60 border border-amber-400/20 p-2.5 text-center tabular-nums">
-          <div>
-            <p id="resellEbayShipLabel" class="text-[9px] uppercase tracking-wider text-slate-400">eBay Net (13.25%+$12)</p>
-            <p id="resellEbayNet" class="text-xs sm:text-sm font-bold text-amber-300">+$85</p>
-          </div>
-          <div>
-            <p class="text-[9px] uppercase tracking-wider text-slate-400">FB Cash Net (0%)</p>
-            <p id="resellFbNet" class="text-xs sm:text-sm font-bold text-lime-400">+$130</p>
-          </div>
-          <div>
-            <p class="text-[9px] uppercase tracking-wider text-slate-400">eBay Break-Even</p>
-            <p id="resellBreakEven" class="text-xs sm:text-sm font-bold text-amber-100">$153</p>
-          </div>
-        </div>
-
-        <textarea id="promptOutput" rows="5" readonly class="w-full px-3 py-2.5 text-xs leading-relaxed rounded-xl bg-stone-950/80 border border-amber-500/30 text-amber-50 focus:outline-none"></textarea>
-
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p id="promptMetaText" class="text-[10px] text-slate-400">Edits update live — tap copy and paste into eBay or FB Marketplace.</p>
-          <button id="copyPromptBtn" type="button" class="px-4 py-2 rounded-lg btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-bold transition whitespace-nowrap">
-            Copy Copy/Message
-          </button>
-        </div>
-      </div>
-
-      <!-- Max Price Control + Search Launchers -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">Twin Cities Local Scanners</h2>
-            <p class="text-[11px] text-slate-500">One-tap searches for Goodwill MN (Brooklyn Park), Craigslist, and FB Marketplace.</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <label for="localMaxPrice" class="text-[11px] font-semibold text-slate-600">Max $</label>
-            <input id="localMaxPrice" type="number" min="10" max="5000" step="25" value="450" class="w-20 px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        </div>
-
-        <!-- Instant Multi-Site Search Bar -->
-        <div class="rounded-xl bg-amber-50/70 border border-amber-200/90 p-2.5 space-y-2">
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="quickLocalSearchInput" type="text" placeholder="Quick search any item across all Twin Cities sites (e.g. bose wave)..." class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <div class="grid grid-cols-4 gap-1 shrink-0">
-              <a id="quickSgwBtn" href="https://shopgoodwill.com/categories/listing?st=bose+wave&s=106&lp=1&hp=450&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition">Goodwill ↗</a>
-              <a id="quickClBtn" href="https://minneapolis.craigslist.org/search/sss?query=bose+wave&max_price=450&sort=date" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition">CL ↗</a>
-              <a id="quickFbBtn" href="https://www.facebook.com/marketplace/minneapolis/search/?query=bose+wave&maxPrice=450&sortBy=creation_time_descend" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 whitespace-nowrap transition">FB ↗</a>
-              <a id="quickEbayBtn" href="https://www.ebay.com/sch/i.html?_nkw=bose+wave&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[10px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 whitespace-nowrap transition" title="Check real eBay sold prices">eBay Sold ↗</a>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p id="promptMetaText" class="text-[10px] text-amber-100/70">Pick an item above or type a title to draft your listing.</p>
+                <div class="flex items-center gap-1.5 ml-auto">
+                  <button id="markListedStudioBtn" type="button" class="hidden px-3 py-2 rounded-lg text-xs font-bold bg-lime-600 hover:bg-lime-500 text-white transition whitespace-nowrap">Mark Listed</button>
+                  <button id="copyPromptBtn" type="button" class="px-4 py-2 rounded-lg btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-bold transition whitespace-nowrap">Copy listing</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="space-y-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="trendStatusText" class="text-[11px] font-medium text-slate-600">Trends: seasonal + core defaults</span>
-            <div class="flex items-center gap-1.5">
-              <input id="customKeywordInput" type="text" placeholder="Pin keyword..." class="w-32 sm:w-44 px-2 py-1 text-[11px] rounded-lg border border-amber-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              <button id="addKeywordBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-950 hover:bg-amber-900 text-amber-50 text-[11px] font-semibold whitespace-nowrap transition">+ Pin</button>
-              <button id="resetKeywordsBtn" type="button" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-[11px] font-semibold transition">Reset</button>
+        <!-- Pane 2: Find (Unified Local Scanner + Found something? Quick Add) -->
+        <div id="resellFindPane" class="lg:col-span-6 space-y-4 min-w-0">
+          <!-- Local Finds Scanner -->
+          <div id="localScannersCard" class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 id="localScannersTitle" class="text-sm font-bold text-stone-900">Twin Cities Local Finds</h2>
+                <p class="text-[11px] text-stone-600">Type once, open anywhere. Tap a trend to load it.</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label for="localMaxPrice" class="text-[11px] font-semibold text-stone-700">Max $</label>
+                <input id="localMaxPrice" type="number" min="10" max="5000" step="25" value="450" class="w-20 px-2.5 py-1 text-xs font-semibold rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+
+            <!-- Instant Multi-Site Search Bar -->
+            <div class="rounded-xl bg-amber-50/75 border border-amber-200/90 p-2.5 space-y-2">
+              <input id="quickLocalSearchInput" type="text" placeholder="Search Twin Cities deals (e.g. bose wave, fluke)..." class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <a id="quickSgwBtn" href="https://shopgoodwill.com/categories/listing?st=bose+wave&s=106&lp=1&hp=450&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-2 rounded-lg text-[11px] font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition">Goodwill ↗</a>
+                <a id="quickClBtn" href="https://minneapolis.craigslist.org/search/sss?query=bose+wave&max_price=450&sort=date" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-2 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition">Craigslist ↗</a>
+                <a id="quickFbBtn" href="https://www.facebook.com/marketplace/minneapolis/search/?query=bose+wave&maxPrice=450&sortBy=creation_time_descend" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-2 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 whitespace-nowrap transition">Facebook ↗</a>
+                <a id="quickEbayBtn" href="https://www.ebay.com/sch/i.html?_nkw=bose+wave&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-2 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 whitespace-nowrap transition" title="Check real eBay sold prices">eBay Sold ↗</a>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <p id="sgwSubNote" class="text-[10px] text-stone-600 min-w-0">0% BP · $2.99 handling · select Local Pick Up in Brooklyn Park to skip shipping.</p>
+                <a id="sgwAllLink" href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
+              </div>
+            </div>
+
+            <!-- Single Trending Chips Row -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-wide text-stone-700">Trending ideas</p>
+                <span id="trendStatusText" class="text-[10px] font-medium text-stone-600">Trends: seasonal + core defaults</span>
+              </div>
+              <div id="trendingChipsPrimary" class="flex flex-wrap gap-1.5"></div>
+              <div id="selectedTrendActions" class="hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-amber-200/70 text-[10px]"></div>
+            </div>
+
+            <!-- Collapsed More Ideas & Custom Pins -->
+            <details id="localMoreIdeasFold" class="rounded-xl bg-amber-50/50 border border-amber-200/80 px-3 py-2 space-y-2.5">
+              <summary class="text-[11px] font-bold text-amber-950 cursor-pointer select-none flex items-center justify-between gap-2">
+                <span>More ideas &amp; custom pins</span>
+                <span id="localMoreIdeasCount" class="text-[10px] font-semibold text-stone-600">▾</span>
+              </summary>
+              <div class="space-y-2.5 pt-2">
+                <div id="trendFilterBar" class="flex flex-wrap items-center gap-1">
+                  <button type="button" data-trend-filter="all" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50">All</button>
+                  <button type="button" data-trend-filter="live" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-lime-100 text-lime-900 hover:bg-lime-200">Live</button>
+                  <button type="button" data-trend-filter="core" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50">Evergreen</button>
+                  <button type="button" data-trend-filter="seasonal" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200">Seasonal</button>
+                  <button type="button" data-trend-filter="pinned" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-200 text-amber-950 hover:bg-amber-300">Pinned</button>
+                </div>
+                <div id="trendingChipsMore" class="flex flex-wrap gap-1.5"></div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-amber-200/70">
+                  <input id="customKeywordInput" type="text" placeholder="Pin keyword..." class="flex-1 min-w-[120px] px-2.5 py-1.5 text-[11px] rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button id="addKeywordBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-950 hover:bg-amber-900 text-amber-50 text-[11px] font-semibold whitespace-nowrap transition">+ Pin</button>
+                  <button id="resetKeywordsBtn" type="button" class="px-2 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-stone-700 border border-amber-300 text-[11px] font-semibold transition">Reset</button>
+                </div>
+                <div id="pinnedManageRow" class="hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-amber-200/70 text-[10px] text-stone-600"></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Found Something? (Merged Quick Add + Price Check) -->
+          <div id="localQuickAddCard" class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-stone-900">Found something?</h2>
+              <span id="localQuickVerdict" class="text-[11px] font-bold text-lime-700 tabular-nums">Net: —</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex gap-1.5">
+                <input id="localFindTitle" type="text" placeholder="Item title (e.g., CyberPower UPS)" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <a id="localEbayCheckBtn" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-2 rounded-lg text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap shrink-0">eBay Sold ↗</a>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="localFindAsk" class="block text-[10px] font-semibold text-stone-600 mb-0.5">Asking / Offer ($)</label>
+                  <input id="localFindAsk" type="number" min="0" step="1" placeholder="60" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <div>
+                  <label for="localFindResale" class="block text-[10px] font-semibold text-stone-600 mb-0.5">Est. Resale ($)</label>
+                  <input id="localFindResale" type="number" min="0" step="1" placeholder="160" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select id="localFindPlatform" class="px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="FB Marketplace" selected>Facebook Marketplace</option>
+                  <option value="Craigslist">Craigslist</option>
+                  <option id="localFindSgwOption" value="ShopGoodwill MN">ShopGoodwill MN</option>
+                </select>
+                <input id="localFindLoc" type="text" placeholder="City / area (e.g., Roseville, MN)" class="px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <details id="localFindExtrasFold" class="rounded-xl bg-amber-50/50 border border-amber-200/80 px-3 py-2">
+                <summary class="text-[11px] font-semibold text-amber-900 cursor-pointer select-none">Add listing URL or notes (optional)</summary>
+                <div class="mt-2 space-y-2">
+                  <input id="localFindUrl" type="url" placeholder="Listing URL (https://...)" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <input id="localFindNote" type="text" placeholder="Condition / test notes (optional)" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+              </details>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-0.5">
+              <button id="localPriceCheckBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap">Price Check</button>
+              <button id="saveLocalFindBtn" type="button" class="flex-1 px-4 py-2 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-bold transition shadow-sm whitespace-nowrap">Save to Watch</button>
             </div>
           </div>
-          <div id="trendFilterBar" class="flex flex-wrap items-center gap-1">
-            <button type="button" data-trend-filter="all" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50">All</button>
-            <button type="button" data-trend-filter="live" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-lime-100 text-lime-800 hover:bg-lime-200">Live MN</button>
-            <button type="button" data-trend-filter="core" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Evergreen</button>
-            <button type="button" data-trend-filter="seasonal" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200">Seasonal</button>
-            <button type="button" data-trend-filter="pinned" class="trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 text-purple-800 hover:bg-purple-200">Pinned</button>
-          </div>
-          <div id="pinnedManageRow" class="hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 text-[10px] text-slate-500"></div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p id="sgwSectionTitle" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">ShopGoodwill MN (Brooklyn Park Pickup · Seller #106)</p>
-            <a id="sgwAllLink" href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
-          </div>
-          <div id="sgwChipsContainer" class="flex flex-wrap gap-1.5"></div>
-          <p id="sgwSubNote" class="text-[10px] text-slate-500">0% BP · $2.99 handling · select <strong>Local Pick Up</strong> in Brooklyn Park to skip shipping.</p>
-        </div>
-
-        <div class="pt-3 border-t border-slate-100 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p id="clSectionTitle" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Craigslist Minneapolis (0% BP · 0% Tax)</p>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Email Alerts</span>
-          </div>
-          <div id="clChipsContainer" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-100 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p id="fbSectionTitle" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Facebook Marketplace (Twin Cities)</p>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">Use Native Push</span>
-          </div>
-          <div id="fbChipsContainer" class="flex flex-wrap gap-1.5"></div>
-        </div>
-      </div>
-
-      <!-- Quick Add Local / Goodwill Find -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-900">+ Quick Add Local / Goodwill Find</h2>
-          <span id="localQuickVerdict" class="text-[11px] font-bold text-lime-700 tabular-nums">Net: —</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="localFindTitle" type="text" placeholder="Item title (e.g., CyberPower CP1500PFCLCD UPS)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <select id="localFindPlatform" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-            <option value="FB Marketplace" selected>FB Marketplace</option>
-            <option value="Craigslist">Craigslist</option>
-            <option value="ShopGoodwill MN">ShopGoodwill MN</option>
-          </select>
-          <input id="localFindLoc" type="text" placeholder="City / area (e.g., Roseville, MN)" class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <div>
-            <label for="localFindAsk" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Asking / Offer Price ($)</label>
-            <input id="localFindAsk" type="number" min="0" step="1" placeholder="60" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="localFindResale" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Est. Resale ($)</label>
-            <input id="localFindResale" type="number" min="0" step="1" placeholder="160" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <input id="localFindUrl" type="url" placeholder="Listing URL (https://...)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <input id="localFindNote" type="text" placeholder="Condition / test notes (optional)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-        </div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button id="localPriceCheckBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap">
-            Price Check
-          </button>
-          <a id="localEbayCheckBtn" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition">
-            eBay Sold (_sop=15) ↗
-          </a>
-          <button id="saveLocalFindBtn" type="button" class="flex-1 px-4 py-2 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-semibold transition shadow-sm">
-            Save to Watchlist
-          </button>
-        </div>
-      </div>
         </div>
       </div>
     </section>
@@ -1659,6 +1749,10 @@
         key: 'twincities',
         name: 'Twin Cities, MN',
         shortName: 'Twin Cities',
+        state: 'MN',
+        stateName: 'Minnesota',
+        defaultCity: 'Roseville, MN',
+        sgwPickupLoc: 'Brooklyn Park, MN (Local Pickup)',
         taxRate: 0.08,
         taxLabel: 'MN Tax 8%',
         clSub: 'minneapolis',
@@ -1672,12 +1766,22 @@
         sgwSubNote: '0% BP · $2.99 handling · select Local Pick Up in Brooklyn Park to skip shipping.',
         estateTitle: 'Twin Cities Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/MN/Minneapolis-St-Paul',
-        estateCities: 'Edina · Minnetonka · St. Paul · Roseville'
+        estateCities: 'Edina · Minnetonka · St. Paul · Roseville',
+        tripPresets: [
+          { label: 'Brooklyn Park', miles: 24, note: 'Brooklyn Park ShopGoodwill RT' },
+          { label: 'St. Paul Bins', miles: 16, note: 'St. Paul Goodwill Bins RT' },
+          { label: 'UMN ReUse', miles: 14, note: 'UMN ReUse Pickup RT' },
+          { label: 'Plymouth / MG', miles: 28, note: 'Plymouth / Maple Grove Pickup RT' }
+        ]
       },
       chicago: {
         key: 'chicago',
         name: 'Chicago, IL',
         shortName: 'Chicago',
+        state: 'IL',
+        stateName: 'Illinois',
+        defaultCity: 'Evanston, IL',
+        sgwPickupLoc: 'Northern Illinois Goodwill',
         taxRate: 0.1025,
         taxLabel: 'IL Tax 10.25%',
         clSub: 'chicago',
@@ -1691,12 +1795,22 @@
         sgwSubNote: '0% BP · ~$3 handling · Northern Illinois Goodwill pickup or parcel shipping.',
         estateTitle: 'Chicago Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/IL/Chicago',
-        estateCities: 'Evanston · Oak Park · Naperville · Schaumburg'
+        estateCities: 'Evanston · Oak Park · Naperville · Schaumburg',
+        tripPresets: [
+          { label: 'Romeoville Bins', miles: 32, note: 'Romeoville Goodwill Outlet RT' },
+          { label: 'Sturtevant Bins', miles: 54, note: 'Sturtevant Goodwill Outlet RT' },
+          { label: 'North Suburbs', miles: 22, note: 'Chicago North Suburbs Pickup RT' },
+          { label: 'West Suburbs', miles: 26, note: 'Chicago West Suburbs Pickup RT' }
+        ]
       },
       milwaukee: {
         key: 'milwaukee',
         name: 'Milwaukee, WI',
         shortName: 'Milwaukee',
+        state: 'WI',
+        stateName: 'Wisconsin',
+        defaultCity: 'Wauwatosa, WI',
+        sgwPickupLoc: 'Milwaukee, WI Goodwill',
         taxRate: 0.079,
         taxLabel: 'WI Tax 7.9%',
         clSub: 'milwaukee',
@@ -1710,12 +1824,22 @@
         sgwSubNote: '0% BP · ~$3 handling · Wisconsin Goodwill pickup or Midwest parcel shipping.',
         estateTitle: 'Milwaukee Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/WI/Milwaukee',
-        estateCities: 'Wauwatosa · Brookfield · West Allis · Waukesha'
+        estateCities: 'Wauwatosa · Brookfield · West Allis · Waukesha',
+        tripPresets: [
+          { label: 'Sturtevant Bins', miles: 28, note: 'Sturtevant Goodwill Outlet RT' },
+          { label: 'Waukesha Run', miles: 24, note: 'Waukesha Pickup Run RT' },
+          { label: 'North Shore', miles: 18, note: 'Milwaukee North Shore Pickup RT' },
+          { label: 'West Allis', miles: 14, note: 'West Allis Pickup Run RT' }
+        ]
       },
       desmoines: {
         key: 'desmoines',
         name: 'Des Moines, IA',
         shortName: 'Des Moines',
+        state: 'IA',
+        stateName: 'Iowa',
+        defaultCity: 'West Des Moines, IA',
+        sgwPickupLoc: 'Johnston, IA (5355 NW 86th St)',
         taxRate: 0.07,
         taxLabel: 'IA Tax 7%',
         clSub: 'desmoines',
@@ -1729,12 +1853,22 @@
         sgwSubNote: '0% BP · select Local Pick Up at 5355 NW 86th St, Johnston IA to skip shipping.',
         estateTitle: 'Des Moines Estate & Garage Sales',
         estateUrl: 'https://www.estatesales.net/IA/Des-Moines',
-        estateCities: 'West Des Moines · Ankeny · Urbandale · Ames'
+        estateCities: 'West Des Moines · Ankeny · Urbandale · Ames',
+        tripPresets: [
+          { label: 'Johnston Goodwill', miles: 16, note: 'Johnston ShopGoodwill Pickup RT' },
+          { label: 'Des Moines Bins', miles: 14, note: 'Des Moines Goodwill Outlet RT' },
+          { label: 'Ankeny Run', miles: 22, note: 'Ankeny Pickup Run RT' },
+          { label: 'Ames Run', miles: 64, note: 'Ames Pickup Run RT' }
+        ]
       },
       duluth: {
         key: 'duluth',
         name: 'Duluth, MN',
         shortName: 'Duluth',
+        state: 'MN',
+        stateName: 'Minnesota',
+        defaultCity: 'Hermantown, MN',
+        sgwPickupLoc: 'Duluth, MN / GESMN',
         taxRate: 0.08875,
         taxLabel: 'Duluth 8.9%',
         clSub: 'duluth',
@@ -1748,7 +1882,13 @@
         sgwSubNote: '0% BP · GESMN ships statewide or pickup on Twin Cities runs.',
         estateTitle: 'Duluth / Northland Estate Sales',
         estateUrl: 'https://www.estatesales.net/MN/Duluth',
-        estateCities: 'Duluth · Superior · Hermantown · Cloquet'
+        estateCities: 'Duluth · Superior · Hermantown · Cloquet',
+        tripPresets: [
+          { label: 'Hermantown Run', miles: 14, note: 'Hermantown Pickup Run RT' },
+          { label: 'Superior, WI', miles: 16, note: 'Superior WI Pickup Run RT' },
+          { label: 'Cloquet Run', miles: 38, note: 'Cloquet Pickup Run RT' },
+          { label: 'Twin Cities Run', miles: 300, note: 'Duluth to Twin Cities Sourcing RT' }
+        ]
       }
     };
     let activeMetro = (() => {
@@ -2235,7 +2375,7 @@
       const container = el('expenseListContainer');
       if (!container) return;
       if (!expenses.length) {
-        container.innerHTML = '<p class="text-[11px] text-stone-500">No trips or supplies logged yet — tap a Twin Cities pickup preset above to log mileage.</p>';
+        container.innerHTML = '<p class="text-[11px] text-stone-500">No trips or supplies logged yet — tap a pickup preset above to log mileage.</p>';
         return;
       }
       container.innerHTML = expenses.slice(0, 6).map((e) => {
@@ -2338,6 +2478,19 @@
       const taxReserve = Math.round(taxableNet * 0.25);
       if (el('taxReserveOut')) {
         el('taxReserveOut').textContent = `$${taxReserve.toLocaleString()}`;
+      }
+      if (el('bizStripGoal')) {
+        el('bizStripGoal').textContent = `${pct.toFixed(0)}%`;
+      }
+      if (el('bizStripBanked')) {
+        el('bizStripBanked').textContent = `${soldProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(soldProfit)).toLocaleString()}`;
+        el('bizStripBanked').className = `font-display text-lg font-bold ${soldProfit >= 0 ? 'text-lime-700' : 'text-rose-700'}`;
+      }
+      if (el('bizStripPipeline')) {
+        el('bizStripPipeline').textContent = `${pipeProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(pipeProfit)).toLocaleString()}`;
+      }
+      if (el('bizStripTax')) {
+        el('bizStripTax').textContent = `$${taxReserve.toLocaleString()}`;
       }
 
       renderProfitAnalytics(sold, inv);
@@ -2494,7 +2647,7 @@
       const dataset = sold.length ? sold : inv;
       const isRealized = sold.length > 0;
       if (!dataset.length) {
-        box.innerHTML = '<p class="text-[11px] text-stone-500">Mark lots as <strong>Bought</strong>, <strong>Listed</strong>, or <strong>Sold</strong> to see which Twin Cities sources pay you the most per flip.</p>';
+        box.innerHTML = '<p class="text-[11px] text-stone-500">Mark lots as <strong>Bought</strong>, <strong>Listed</strong>, or <strong>Sold</strong> to see which local sources pay you the most per flip.</p>';
         return;
       }
 
@@ -2650,6 +2803,7 @@
         el('mobileFiltersDot').classList.toggle('hidden', !hasHiddenActive);
       }
       updateResellLedger();
+      if (typeof renderReadyToListQueue === 'function') renderReadyToListQueue();
 
       const container = el('dealListContainer');
       if (!filtered.length) {
@@ -3078,13 +3232,11 @@
         btn.addEventListener('click', () => {
           const item = deals.find((x) => String(x.id) === btn.dataset.sellId);
           if (!item) return;
-          const m = dealMetrics(item);
-          el('promptItem').value = cleanSearchTerm(item.name) || item.name;
-          el('promptAsk').value = Math.round(Number(item.resale) || 0);
-          el('promptOffer').value = Math.round(m.landed || Number(item.bid) || 0);
-          promptMode = 'ebay';
-          populatePromptStyles();
+          if (typeof loadDealIntoStudio === 'function') loadDealIntoStudio(item);
+          if (typeof setResellMode === 'function') setResellMode('sell', false);
           switchTab('local');
+          const studioCard = el('resellStudioCard');
+          if (studioCard) studioCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
           showToast('Loaded into Reselling Studio');
         });
       });
@@ -3269,6 +3421,12 @@
         el(panels[k]).classList.toggle('hidden', !isAct);
       });
       el('lookupCard').classList.toggle('hidden', (tab === 'list' || tab === 'local') && !priceCheckOpen);
+      if (tab === 'local' && typeof syncResellModeUI === 'function') {
+        if (typeof activeResellMode !== 'undefined' && !activeResellMode && typeof getDefaultResellMode === 'function') {
+          activeResellMode = getDefaultResellMode();
+        }
+        syncResellModeUI();
+      }
       if (prevTab !== tab) phCapture('tab_switched', { tab });
     }
 
@@ -3827,7 +3985,8 @@
         CORE_LOCAL_KW.forEach(add);
         const m = new Date().getMonth() + 1;
         const mName = new Date().toLocaleString('en-US', { month: 'short' });
-        (SEASONAL_BY_MONTH[m] || SEASONAL_BY_MONTH[12]).forEach((kw) => add({ q: kw, tag: 'seasonal', reason: `${mName} Twin Cities seasonal pick` }));
+        const mc = currentMetroConfig();
+        (SEASONAL_BY_MONTH[m] || SEASONAL_BY_MONTH[12]).forEach((kw) => add({ q: kw, tag: 'seasonal', reason: `${mName} ${mc.shortName} seasonal pick` }));
       }
       return out.slice(0, 16);
     }
@@ -3839,22 +3998,74 @@
       return `https://shopgoodwill.com/categories/listing?st=${q}${sellerParam}&lp=1&hp=${maxP}&col=1&p=1&ps=40&desc=false&ss=0&UseBuyerPrefs=true&sus=false&cln=1&layout=grid`;
     }
 
+    function renderSelectedTrendActions(term) {
+      const bar = el('selectedTrendActions');
+      if (!bar) return;
+      const clean = String(term || '').trim();
+      if (!clean) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      const mc = currentMetroConfig();
+      const maxP = Math.max(10, parseInt(el('localMaxPrice').value, 10) || 450);
+      const q = encodeURIComponent(clean);
+      const sgwUrl = buildSgwSearchUrl(q, maxP, mc);
+      const clUrl = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
+      const fbUrl = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
+      const ebayUrl = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <span class="font-semibold text-stone-700 mr-0.5">Open &ldquo;${escapeHtml(clean)}&rdquo;:</span>
+        <a href="${sgwUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition">Goodwill ↗</a>
+        <a href="${clUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition">CL ↗</a>
+        <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 whitespace-nowrap transition">FB ↗</a>
+        <a href="${ebayUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 whitespace-nowrap transition">eBay Sold ↗</a>
+      `;
+    }
+
+    function syncActiveTrendChipStyles() {
+      const cur = (el('quickLocalSearchInput') ? el('quickLocalSearchInput').value : '').trim().toLowerCase();
+      document.querySelectorAll('.local-trend-chip').forEach((btn) => {
+        const isAct = Boolean(cur) && String(btn.dataset.trendQ || '').toLowerCase() === cur;
+        btn.className = isAct
+          ? 'local-trend-chip px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 border border-amber-950 transition'
+          : 'local-trend-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition';
+        btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    }
+
     function updateQuickLocalLinks() {
       const mc = currentMetroConfig();
-      const raw = (el('quickLocalSearchInput') ? el('quickLocalSearchInput').value : '').trim() || 'bose wave';
+      const typed = (el('quickLocalSearchInput') ? el('quickLocalSearchInput').value : '').trim();
+      const raw = typed || 'bose wave';
       const maxP = Math.max(10, parseInt(el('localMaxPrice').value, 10) || 450);
       const q = encodeURIComponent(raw);
       if (el('quickSgwBtn')) el('quickSgwBtn').href = buildSgwSearchUrl(q, maxP, mc);
       if (el('quickClBtn')) el('quickClBtn').href = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
       if (el('quickFbBtn')) el('quickFbBtn').href = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
       if (el('quickEbayBtn')) el('quickEbayBtn').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
+      renderSelectedTrendActions(typed);
+      syncActiveTrendChipStyles();
     }
 
     function tagBadgeHtml(tag) {
       if (tag === 'live') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-lime-100 text-lime-800">LIVE</span>';
-      if (tag === 'seasonal') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-amber-100 text-amber-800">SEASON</span>';
-      if (tag === 'pinned') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-purple-100 text-purple-800">PIN</span>';
+      if (tag === 'seasonal') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-amber-100 text-amber-900">SEASON</span>';
+      if (tag === 'pinned') return '<span class="ml-1 text-[9px] font-bold px-1 rounded bg-amber-950 text-amber-200">PIN</span>';
       return '';
+    }
+
+    function bindTrendChipClicks(container) {
+      if (!container) return;
+      container.querySelectorAll('.local-trend-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const term = btn.dataset.trendQ || '';
+          if (el('quickLocalSearchInput')) el('quickLocalSearchInput').value = term;
+          updateQuickLocalLinks();
+          showToast(`Loaded "${term}"`);
+        });
+      });
     }
 
     function renderLocalLaunchers(updatedStamp) {
@@ -3863,7 +4074,6 @@
       }
       const mc = currentMetroConfig();
       updateQuickLocalLinks();
-      const maxP = Math.max(10, parseInt(el('localMaxPrice').value, 10) || 450);
       const allQueries = getActiveQueries();
       const queries = activeTrendFilter === 'all'
         ? allQueries
@@ -3873,10 +4083,10 @@
       if (statusEl) {
         if (liveTrendQueries && trendUpdatedLabel) {
           const liveCount = allQueries.filter((x) => x.tag === 'live').length;
-          statusEl.textContent = `Trends live (${trendUpdatedLabel}) · ${liveCount} live MN signals`;
+          statusEl.textContent = `${liveCount} live ${mc.state} signals`;
         } else {
           const mName = new Date().toLocaleString('en-US', { month: 'short' });
-          statusEl.textContent = `Trends: ${mName} seasonal + core defaults`;
+          statusEl.textContent = `${mName} seasonal + core`;
         }
       }
 
@@ -3886,7 +4096,7 @@
         if (pinned.length) {
           pinRow.classList.remove('hidden');
           pinRow.innerHTML = '<span>Pinned:</span>' + pinned.map((kw) =>
-            `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-semibold">${escapeHtml(kw)}<button type="button" data-unpin="${escapeHtml(kw)}" class="unpin-btn hover:text-rose-700 font-bold" title="Remove pin">×</button></span>`
+            `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-semibold">${escapeHtml(kw)}<button type="button" data-unpin="${escapeHtml(kw)}" class="unpin-btn hover:text-rose-700 font-bold" title="Remove pin">×</button></span>`
           ).join('');
           pinRow.querySelectorAll('.unpin-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -3902,27 +4112,32 @@
         }
       }
 
-      const emptyChip = '<span class="text-[11px] text-slate-400">No keywords in this filter yet.</span>';
+      const emptyChip = '<span class="text-[11px] text-stone-500">No keywords in this filter yet.</span>';
+      const chipHtml = (item) =>
+        `<button type="button" data-trend-q="${escapeHtml(item.q)}" title="${escapeHtml(item.reason)}" aria-pressed="false" class="local-trend-chip px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)}</button>`;
 
-      if (el('sgwChipsContainer')) {
-        el('sgwChipsContainer').innerHTML = queries.length ? queries.map((item) => {
-          const q = encodeURIComponent(item.q);
-          const url = buildSgwSearchUrl(q, maxP, mc);
-          return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
-        }).join('') : emptyChip;
+      const primary = queries.slice(0, 8);
+      const overflow = queries.slice(8);
+
+      const primaryEl = el('trendingChipsPrimary');
+      if (primaryEl) {
+        primaryEl.innerHTML = primary.length ? primary.map(chipHtml).join('') : emptyChip;
+        bindTrendChipClicks(primaryEl);
       }
 
-      el('clChipsContainer').innerHTML = queries.length ? queries.map((item) => {
-        const q = encodeURIComponent(item.q);
-        const url = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-amber-50 text-stone-800 hover:text-amber-900 border border-amber-200/70 hover:border-amber-400 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
-      }).join('') : emptyChip;
+      const moreEl = el('trendingChipsMore');
+      if (moreEl) {
+        moreEl.innerHTML = overflow.length
+          ? overflow.map(chipHtml).join('')
+          : '<span class="text-[11px] text-stone-500">Pin your own searches below to keep them handy.</span>';
+        bindTrendChipClicks(moreEl);
+      }
 
-      el('fbChipsContainer').innerHTML = queries.length ? queries.map((item) => {
-        const q = encodeURIComponent(item.q);
-        const url = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.reason)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-50/70 hover:bg-blue-100 text-blue-900 border border-blue-200 transition">${escapeHtml(item.q)}${tagBadgeHtml(item.tag)} ↗</a>`;
-      }).join('') : emptyChip;
+      if (el('localMoreIdeasCount')) {
+        el('localMoreIdeasCount').textContent = overflow.length ? `+${overflow.length} more ▾` : 'Pin keywords ▾';
+      }
+
+      syncActiveTrendChipStyles();
     }
     el('localMaxPrice').addEventListener('input', () => renderLocalLaunchers());
     if (el('quickLocalSearchInput')) el('quickLocalSearchInput').addEventListener('input', updateQuickLocalLinks);
@@ -3933,7 +4148,7 @@
           const isAct = b.dataset.trendFilter === activeTrendFilter;
           b.className = isAct
             ? 'trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-50'
-            : 'trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+            : 'trend-filter-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white text-stone-700 border border-amber-200 hover:bg-amber-50';
         });
         renderLocalLaunchers();
       });
@@ -3987,23 +4202,25 @@
         showToast('Enter an item title first');
         return;
       }
+      const mc = currentMetroConfig();
       const platform = el('localFindPlatform').value;
-      const isSgw = platform === 'ShopGoodwill MN';
+      const isSgw = /^ShopGoodwill/i.test(platform);
       const ask = Math.max(0, parseFloat(el('localFindAsk').value) || 0);
       const resale = Math.max(0, parseFloat(el('localFindResale').value) || Math.round(ask * 2));
-      const loc = (el('localFindLoc').value || '').trim() || (isSgw ? 'Brooklyn Park, MN (Local Pickup)' : 'Twin Cities, MN');
+      const loc = (el('localFindLoc').value || '').trim() || (isSgw ? mc.sgwPickupLoc : mc.name);
       const url = safeHttpUrl(el('localFindUrl').value);
       const note = (el('localFindNote').value || '').trim();
 
       deals.unshift({
         id: (platform === 'Craigslist' ? 'CL-' : (isSgw ? 'SGW-' : 'FB-')) + Date.now(),
         mode: isSgw ? 'Auction' : 'Local',
+        metro: activeMetro,
         status: 'Watching',
         name: title,
         platform,
         location: loc,
         deadline: futureDateStr(7),
-        deadlineLabel: isSgw ? 'Brooklyn Park pickup' : 'Cash / local pickup',
+        deadlineLabel: isSgw ? `${mc.shortName} Goodwill pickup` : 'Cash / local pickup',
         closingToday: false,
         bid: ask,
         maxBid: ask,
@@ -4014,17 +4231,21 @@
         sellFeePct: 13.25,
         outbound: 15,
         size: 'Car trunk friendly',
-        note: note || (isSgw ? 'ShopGoodwill MN (0% BP, $2.99 handling)' : `Private-party ${platform} (0% BP, 0% tax)`),
+        note: note || (isSgw ? `${platform} (0% BP, ~$3 handling)` : `Private-party ${platform} (0% BP, 0% tax)`),
         url
       });
       persistDeals();
       renderDealList();
       phCapture('deal_saved', { mode: isSgw ? 'Auction' : 'Local', platform });
       el('localFindTitle').value = '';
+      el('localFindAsk').value = '';
+      el('localFindResale').value = '';
+      el('localFindLoc').value = '';
       el('localFindUrl').value = '';
       el('localFindNote').value = '';
+      updateLocalQuickCalc();
       switchTab('list');
-      showToast(`Saved ${platform} find to Watchlist`);
+      showToast(`Saved ${platform} find to Watch`);
     });
 
     // Close Flip / Actual Sale Modal
@@ -4281,11 +4502,23 @@
         el('expNoteInput').value = '';
       });
     }
-    document.querySelectorAll('.exp-preset-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    function renderTripPresets() {
+      const box = el('expPresetsContainer');
+      if (!box) return;
+      const mc = currentMetroConfig();
+      const presets = Array.isArray(mc.tripPresets) ? mc.tripPresets : [];
+      box.innerHTML = '<span class="text-[10px] font-bold uppercase tracking-wider text-stone-600">1-Tap Trip:</span>' +
+        presets.map((p) =>
+          `<button type="button" data-miles="${escapeHtml(p.miles)}" data-note="${escapeHtml(p.note)}" class="exp-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">+ ${escapeHtml(p.label)} (${escapeHtml(p.miles)} mi)</button>`
+        ).join('');
+    }
+    if (el('expPresetsContainer')) {
+      el('expPresetsContainer').addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('.exp-preset-btn') : null;
+        if (!btn) return;
         addExpenseEntry('Mileage', btn.dataset.miles, btn.dataset.note);
       });
-    });
+    }
     if (el('exportExpCsvBtn')) {
       el('exportExpCsvBtn').addEventListener('click', () => {
         const stamp = new Date().toISOString().slice(0, 10);
@@ -4316,8 +4549,94 @@
       showToast('Ledger CSV downloaded');
     });
 
-    // Reselling Studio (Buyer Offer / FB Listing / eBay SEO Listing + Channel Net Compare)
-    let promptMode = 'buy';
+    // Resell Tab Mode Switcher (Sell / Find / Business) & Business Summary Collapse
+    const RESELL_MODE_KEY = 'sunflip_resell_mode_v1';
+    let activeResellMode = null;
+    let bizDetailsExpanded = false;
+
+    function getDefaultResellMode() {
+      try {
+        const saved = localStorage.getItem(RESELL_MODE_KEY);
+        if (saved && ['sell', 'find', 'business'].includes(saved)) return saved;
+      } catch (e) {}
+      return deals.some((d) => d.status === 'Bought') ? 'sell' : 'find';
+    }
+
+    function setBusinessExpanded(open) {
+      bizDetailsExpanded = Boolean(open);
+      if (el('bizDetailsWrap')) el('bizDetailsWrap').classList.toggle('hidden', !bizDetailsExpanded);
+      if (el('bizToggleBtn')) el('bizToggleBtn').setAttribute('aria-expanded', bizDetailsExpanded ? 'true' : 'false');
+      if (el('bizToggleLabel')) el('bizToggleLabel').textContent = bizDetailsExpanded ? 'Hide details ▴' : 'Details ▾';
+    }
+
+    function syncResellModeUI() {
+      const mode = activeResellMode && ['sell', 'find', 'business'].includes(activeResellMode)
+        ? activeResellMode
+        : getDefaultResellMode();
+      activeResellMode = mode;
+
+      const btnMap = {
+        sell: el('resellModeSellBtn'),
+        find: el('resellModeFindBtn'),
+        business: el('resellModeBizBtn')
+      };
+      Object.keys(btnMap).forEach((k) => {
+        const b = btnMap[k];
+        if (!b) return;
+        const isAct = k === mode;
+        b.setAttribute('aria-selected', String(isAct));
+        b.setAttribute('aria-pressed', String(isAct));
+        b.className = isAct
+          ? 'py-2 px-2 rounded-xl text-xs font-bold transition whitespace-nowrap inline-flex items-center justify-center gap-1 bg-amber-400 text-amber-950 shadow-sm'
+          : 'py-2 px-2 rounded-xl text-xs font-semibold transition whitespace-nowrap inline-flex items-center justify-center gap-1 text-amber-100/90 hover:text-amber-50';
+      });
+
+      if (el('resellBizPane')) {
+        el('resellBizPane').className = mode === 'business' ? 'block' : 'hidden lg:block';
+      }
+      if (el('resellSellPane')) {
+        el('resellSellPane').className = mode === 'sell'
+          ? 'lg:col-span-6 space-y-4 min-w-0'
+          : 'hidden lg:block lg:col-span-6 space-y-4 min-w-0';
+      }
+      if (el('resellFindPane')) {
+        el('resellFindPane').className = mode === 'find'
+          ? 'lg:col-span-6 space-y-4 min-w-0'
+          : 'hidden lg:block lg:col-span-6 space-y-4 min-w-0';
+      }
+    }
+
+    function setResellMode(mode, persist = true) {
+      if (!['sell', 'find', 'business'].includes(mode)) return;
+      activeResellMode = mode;
+      if (persist) {
+        try { localStorage.setItem(RESELL_MODE_KEY, mode); } catch (e) {}
+      }
+      syncResellModeUI();
+    }
+
+    if (el('resellModeSellBtn')) el('resellModeSellBtn').addEventListener('click', () => setResellMode('sell'));
+    if (el('resellModeFindBtn')) el('resellModeFindBtn').addEventListener('click', () => setResellMode('find'));
+    if (el('resellModeBizBtn')) el('resellModeBizBtn').addEventListener('click', () => setResellMode('business'));
+    if (el('bizToggleBtn')) el('bizToggleBtn').addEventListener('click', () => setBusinessExpanded(!bizDetailsExpanded));
+    if (el('bizSummaryStrip')) {
+      el('bizSummaryStrip').addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('#bizDataMenu')) return;
+        setBusinessExpanded(!bizDetailsExpanded);
+      });
+    }
+    ['importJsonBtn', 'exportCsvBtn', 'exportJsonBtn'].forEach((id) => {
+      if (el(id)) {
+        el(id).addEventListener('click', () => {
+          if (el('bizDataMenu')) el('bizDataMenu').open = false;
+        });
+      }
+    });
+
+    // Ready to List Queue & Reselling Studio (eBay SEO / FB Listing / Buyer Offer + Channel Net Compare)
+    let activeStudioDealId = null;
+    let readyQueueShowAll = false;
+    let promptMode = 'ebay';
     const BUY_STYLES = [
       { id: 'cash', label: 'Fast Cash Pickup (same-day close)' },
       { id: 'lowball', label: 'Respectful Lower Offer' },
@@ -4335,27 +4654,222 @@
       { id: 'parts', label: 'eBay Untested / For Parts (Clear Disclosure)' }
     ];
 
+    function syncStudioLinkedBar() {
+      const bar = el('studioLinkedBar');
+      const markBtn = el('markListedStudioBtn');
+      const item = activeStudioDealId ? deals.find((x) => String(x.id) === String(activeStudioDealId)) : null;
+      if (!item) {
+        if (bar) bar.classList.add('hidden');
+        if (markBtn) markBtn.classList.add('hidden');
+        return;
+      }
+      if (bar) bar.classList.remove('hidden');
+      const thumbEl = el('studioLinkedThumb');
+      const imgUrl = safeHttpUrl(item.image);
+      if (thumbEl) {
+        if (imgUrl) {
+          thumbEl.classList.remove('hidden');
+          thumbEl.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" />`;
+        } else {
+          thumbEl.classList.add('hidden');
+          thumbEl.innerHTML = '';
+        }
+      }
+      if (el('studioLinkedTitle')) el('studioLinkedTitle').textContent = item.name || 'Linked item';
+      if (el('studioLinkedStatus')) {
+        el('studioLinkedStatus').textContent = `${item.status} · ${item.platform || 'Local'}`;
+      }
+      if (markBtn) {
+        markBtn.classList.remove('hidden');
+        if (item.status === 'Listed') {
+          markBtn.textContent = 'Listed ✓';
+          markBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-amber-900/80 text-amber-200 border border-amber-400/30 transition whitespace-nowrap';
+        } else {
+          markBtn.textContent = 'Mark Listed';
+          markBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-lime-600 hover:bg-lime-500 text-white transition whitespace-nowrap';
+        }
+      }
+    }
+
+    function loadDealIntoStudio(item) {
+      if (!item) return;
+      activeStudioDealId = item.id;
+      const m = dealMetrics(item);
+      if (el('promptItem')) el('promptItem').value = cleanSearchTerm(item.name) || item.name || '';
+      const askVal = Math.round(Number(item.resale) || 0);
+      const costVal = Math.round(m.landed || Number(item.bid) || 0);
+      if (el('promptAsk')) el('promptAsk').value = askVal > 0 ? String(askVal) : '';
+      if (el('promptOffer')) el('promptOffer').value = costVal > 0 ? String(costVal) : '';
+      if (promptMode !== 'sell') promptMode = 'ebay';
+      populatePromptStyles();
+      syncStudioLinkedBar();
+      renderReadyToListQueue();
+    }
+
+    function renderReadyToListQueue() {
+      const container = el('readyToListContainer');
+      const countEl = el('readyToListCount');
+      const badgeEl = el('resellSellCountBadge');
+      const toggleBtn = el('readyQueueToggleBtn');
+      const bought = deals.filter((d) => d.status === 'Bought');
+      const listed = deals.filter((d) => d.status === 'Listed');
+      const queue = [...bought, ...listed];
+
+      if (badgeEl) {
+        badgeEl.textContent = String(bought.length);
+        badgeEl.classList.toggle('hidden', bought.length === 0);
+      }
+      if (countEl) {
+        if (bought.length > 0) {
+          countEl.textContent = `${bought.length} to list`;
+        } else if (queue.length > 0) {
+          countEl.textContent = `${queue.length} active`;
+        } else {
+          countEl.textContent = '0 items';
+        }
+      }
+      if (!container) return;
+
+      if (!queue.length) {
+        container.innerHTML = '<p class="text-xs text-stone-600">Nothing to list yet. Mark a deal <strong>Bought</strong> in Watch, or type an item below.</p>';
+        if (toggleBtn) toggleBtn.classList.add('hidden');
+        return;
+      }
+
+      const visible = readyQueueShowAll ? queue : queue.slice(0, 3);
+      container.innerHTML = visible.map((d) => {
+        const m = dealMetrics(d);
+        const isSel = activeStudioDealId !== null && String(d.id) === String(activeStudioDealId);
+        const imgUrl = safeHttpUrl(d.image);
+        const thumbHtml = imgUrl
+          ? `<div class="gem-thumb rounded-lg border border-amber-200 bg-amber-50 shrink-0"><img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" /></div>`
+          : `<div class="gem-thumb rounded-lg border border-amber-200 bg-amber-100 flex items-center justify-center text-amber-900 font-bold text-sm shrink-0">📦</div>`;
+        const statusCls = d.status === 'Bought'
+          ? 'bg-amber-400 text-amber-950'
+          : 'bg-lime-100 text-lime-900 border border-lime-300';
+        const paidTxt = m.landed > 0 ? `$${Math.round(m.landed)}` : `$${Math.round(Number(d.bid) || 0)}`;
+        const askTxt = Number(d.resale) > 0 ? `$${Math.round(Number(d.resale))}` : '—';
+        return `
+          <button type="button" data-queue-id="${escapeHtml(d.id)}" class="ready-queue-btn w-full text-left flex items-center gap-2.5 p-2 rounded-xl border transition ${isSel ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-400/50' : 'bg-white/90 border-amber-200/90 hover:bg-amber-50/70'}">
+            ${thumbHtml}
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <p class="text-xs font-bold text-stone-900 truncate">${escapeHtml(d.name || 'Untitled lot')}</p>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] tabular-nums">
+                <span class="px-1.5 py-0.5 rounded-full font-bold ${statusCls}">${escapeHtml(d.status)}</span>
+                <span class="font-semibold text-stone-700">Paid ${paidTxt} → Ask ${askTxt}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.ready-queue-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = deals.find((x) => String(x.id) === btn.dataset.queueId);
+          if (!item) return;
+          loadDealIntoStudio(item);
+          const studioCard = el('resellStudioCard');
+          if (studioCard && window.innerWidth < 1024) {
+            studioCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          showToast('Loaded into Studio');
+        });
+      });
+
+      if (toggleBtn) {
+        if (queue.length > 3) {
+          toggleBtn.classList.remove('hidden');
+          toggleBtn.textContent = readyQueueShowAll ? 'Show fewer ▴' : `Show all ${queue.length} ▾`;
+        } else {
+          toggleBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    if (el('readyQueueToggleBtn')) {
+      el('readyQueueToggleBtn').addEventListener('click', () => {
+        readyQueueShowAll = !readyQueueShowAll;
+        renderReadyToListQueue();
+      });
+    }
+    if (el('studioClearDealBtn')) {
+      el('studioClearDealBtn').addEventListener('click', () => {
+        activeStudioDealId = null;
+        if (el('promptItem')) el('promptItem').value = '';
+        if (el('promptAsk')) el('promptAsk').value = '';
+        if (el('promptOffer')) el('promptOffer').value = '';
+        syncStudioLinkedBar();
+        renderReadyToListQueue();
+        generateResalePrompt();
+      });
+    }
+    if (el('markListedStudioBtn')) {
+      el('markListedStudioBtn').addEventListener('click', () => {
+        const item = activeStudioDealId ? deals.find((x) => String(x.id) === String(activeStudioDealId)) : null;
+        if (!item) return;
+        item.status = 'Listed';
+        item.listedAt = item.listedAt || todayIsoDate();
+        const askVal = parseFloat(el('promptAsk').value);
+        if (Number.isFinite(askVal) && askVal > 0) item.resale = Math.round(askVal);
+        persistDeals();
+        renderDealList();
+        syncStudioLinkedBar();
+        showToast('Marked Listed in Watch!');
+      });
+    }
+
     function populatePromptStyles() {
       const list = promptMode === 'buy' ? BUY_STYLES : (promptMode === 'ebay' ? EBAY_STYLES : SELL_STYLES);
       el('promptStyle').innerHTML = list.map((s) => `<option value="${s.id}">${s.label}</option>`).join('');
-      const actCls = 'px-2 py-1 rounded-md bg-amber-400 text-amber-950 font-bold';
-      const inactCls = 'px-2 py-1 rounded-md text-slate-200 hover:text-white';
+      const actCls = 'px-2 py-1.5 rounded-lg bg-amber-400 text-amber-950 font-bold transition whitespace-nowrap';
+      const inactCls = 'px-2 py-1.5 rounded-lg text-amber-100/80 hover:text-amber-50 transition whitespace-nowrap';
       el('promptModeBuy').className = promptMode === 'buy' ? actCls : inactCls;
       el('promptModeSell').className = promptMode === 'sell' ? actCls : inactCls;
       el('promptModeEbay').className = promptMode === 'ebay' ? actCls : inactCls;
-      el('promptAsk').placeholder = promptMode === 'buy' ? 'Asking Price ($)' : 'List Price ($)';
-      el('promptOffer').placeholder = promptMode === 'buy' ? 'Your Offer ($)' : 'Your Landed Cost ($)';
+      if (el('studioShipRow')) {
+        el('studioShipRow').classList.toggle('hidden', promptMode !== 'ebay');
+      }
+      if (el('promptOfferLabel')) {
+        el('promptOfferLabel').textContent = promptMode === 'buy' ? 'Your offer ($)' : 'What you paid ($)';
+      }
+      if (el('promptAskLabel')) {
+        el('promptAskLabel').textContent = promptMode === 'buy' ? 'Asking price ($)' : 'Your list price ($)';
+      }
+      if (el('copyPromptBtn')) {
+        el('copyPromptBtn').textContent = promptMode === 'buy' ? 'Copy message' : 'Copy listing';
+      }
       generateResalePrompt();
     }
 
     let studioShipCost = 12;
 
     function generateResalePrompt() {
+      const mc = currentMetroConfig();
       const style = el('promptStyle').value;
-      const item = (el('promptItem').value || 'this item').trim();
-      const win = (el('promptWindow').value || 'today near Saint Paul').trim();
+      const item = (el('promptItem').value || '').trim();
       const ask = Math.max(0, parseFloat(el('promptAsk').value) || 0);
       const offer = Math.max(0, parseFloat(el('promptOffer').value) || 0);
+
+      if (el('resellEbayShipLabel')) {
+        el('resellEbayShipLabel').textContent = `eBay Net (13.25%+$${studioShipCost})`;
+      }
+
+      if (!item) {
+        if (el('resellEbayNet')) {
+          el('resellEbayNet').textContent = '—';
+          el('resellEbayNet').className = 'text-xs sm:text-sm font-bold text-amber-300';
+        }
+        if (el('resellFbNet')) {
+          el('resellFbNet').textContent = '—';
+          el('resellFbNet').className = 'text-xs sm:text-sm font-bold text-lime-400';
+        }
+        if (el('resellBreakEven')) el('resellBreakEven').textContent = '—';
+        if (el('promptOutput')) el('promptOutput').value = '';
+        if (el('promptMetaText')) el('promptMetaText').textContent = 'Pick an item above or type a title to draft your listing.';
+        return;
+      }
+
+      const win = (el('promptWindow').value || `today near ${mc.shortName}`).trim();
       const askStr = ask > 0 ? `$${ask}` : 'your asking price';
       const offStr = offer > 0 ? `$${offer}` : 'a fair cash offer';
 
@@ -4365,9 +4879,6 @@
       const ebayNet = listPrice - costBasis - (listPrice * 0.1325 + studioShipCost);
       const fbNet = listPrice - costBasis;
       const breakEven = costBasis > 0 ? Math.ceil((costBasis + studioShipCost) / (1 - 0.1325)) : 0;
-      if (el('resellEbayShipLabel')) {
-        el('resellEbayShipLabel').textContent = `eBay Net (13.25%+$${studioShipCost})`;
-      }
       if (el('resellEbayNet')) {
         el('resellEbayNet').textContent = listPrice > 0 ? `${ebayNet >= 0 ? '+' : '-'}$${Math.round(Math.abs(ebayNet))}` : '—';
         el('resellEbayNet').className = `text-xs sm:text-sm font-bold ${ebayNet >= 0 ? 'text-amber-300' : 'text-rose-400'}`;
@@ -4426,7 +4937,7 @@ DESCRIPTION:
 ${condLine}
 - Notes: ${win}
 - Includes: Only what is pictured — no extra accessories unless shown.
-- Shipping: Packed securely and shipped within 1 business day via USPS/UPS from Minnesota.
+- Shipping: Packed securely and shipped within 1 business day via USPS/UPS from ${mc.stateName}.
 - Returns: Returns accepted for full refund upon return; no partial refunds.`;
         el('promptMetaText').textContent = `eBay SEO title: ${seoTitle.length}/80 chars · includes no-partial-refund policy.`;
       }
@@ -4439,6 +4950,10 @@ ${condLine}
     ['promptStyle', 'promptItem', 'promptWindow', 'promptAsk', 'promptOffer'].forEach((id) => el(id).addEventListener('input', generateResalePrompt));
     el('copyPromptBtn').addEventListener('click', async () => {
       const txt = el('promptOutput').value;
+      if (!txt.trim()) {
+        showToast('Enter an item first');
+        return;
+      }
       try {
         await navigator.clipboard.writeText(txt);
         showToast('Copied to clipboard!');
@@ -4486,7 +5001,11 @@ ${condLine}
       });
     }
     if (el('hustleGoalBtn')) {
-      el('hustleGoalBtn').addEventListener('click', () => switchTab('local'));
+      el('hustleGoalBtn').addEventListener('click', () => {
+        setResellMode('business', false);
+        setBusinessExpanded(true);
+        switchTab('local');
+      });
     }
 
     if (el('floatCapInput')) {
@@ -4631,7 +5150,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.8.1\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.9\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -5000,15 +5519,22 @@ ${condLine}
       if (el('estateSalesCities')) el('estateSalesCities').textContent = mc.estateCities;
       if (el('clGarageSalesLink')) el('clGarageSalesLink').href = `https://${mc.clSub}.craigslist.org/search/gms`;
 
-      // Update Resell tab Local Scanners headings
-      if (el('sgwSectionTitle')) el('sgwSectionTitle').textContent = mc.sgwTitle;
+      // Update Resell tab Local Finds headings, platform option & trip presets
+      if (el('localScannersTitle')) el('localScannersTitle').textContent = `${mc.shortName} Local Finds`;
+      if (el('quickLocalSearchInput')) el('quickLocalSearchInput').placeholder = `Search ${mc.shortName} deals (e.g. bose wave, fluke)...`;
       if (el('sgwAllLink')) {
         el('sgwAllLink').href = mc.sgwAllUrl;
         el('sgwAllLink').textContent = mc.sgwAllLabel;
       }
       if (el('sgwSubNote')) el('sgwSubNote').textContent = mc.sgwSubNote;
-      if (el('clSectionTitle')) el('clSectionTitle').textContent = mc.clLabel;
-      if (el('fbSectionTitle')) el('fbSectionTitle').textContent = mc.fbLabel;
+      if (el('localFindSgwOption')) {
+        el('localFindSgwOption').value = `ShopGoodwill ${mc.state}`;
+        el('localFindSgwOption').textContent = `ShopGoodwill ${mc.state}`;
+      }
+      if (el('localFindLoc')) el('localFindLoc').placeholder = `City / area (e.g., ${mc.defaultCity})`;
+      if (el('taxReserveSub')) el('taxReserveSub').textContent = `Park for quarterly IRS & ${mc.state} taxes`;
+      if (typeof renderTripPresets === 'function') renderTripPresets();
+      if (typeof generateResalePrompt === 'function') generateResalePrompt();
 
       document.querySelectorAll('.zone-toggle-btn').forEach((btn) => {
         const isSel = btn.dataset.zone === activeZone;
@@ -6232,10 +6758,14 @@ ${condLine}
     syncAccountUI();
     renderBoloChips();
     renderExpenses();
+    renderTripPresets();
     renderDealList();
     renderLocalLaunchers();
     updateLocalQuickCalc();
     populatePromptStyles();
+    renderReadyToListQueue();
+    syncStudioLinkedBar();
+    syncResellModeUI();
     applyLaunchParams();
     initCloudAuth();
     if ('serviceWorker' in navigator) {
@@ -6243,8 +6773,8 @@ ${condLine}
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('sunflip_sw_reloaded_v61')) return;
-          sessionStorage.setItem('sunflip_sw_reloaded_v61', '1');
+          if (sessionStorage.getItem('sunflip_sw_reloaded_v62')) return;
+          sessionStorage.setItem('sunflip_sw_reloaded_v62', '1');
         } catch (_) {}
         window.location.reload();
       });
