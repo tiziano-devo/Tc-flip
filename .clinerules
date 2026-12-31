@@ -1,0 +1,25 @@
+# Cline Rules — SunFlip (`tiziano-devo/Tc-flip`)
+
+## Memory Bank Workflow
+I am Cline, working on **SunFlip** (`https://sunflip.app/`). My memory resets between sessions, so I MUST rely on the Memory Bank inside `memory-bank/`.
+
+1. **Before starting any task:** Read all 6 core files in `memory-bank/`:
+   - `memory-bank/projectbrief.md`
+   - `memory-bank/productContext.md`
+   - `memory-bank/systemPatterns.md`
+   - `memory-bank/techContext.md`
+   - `memory-bank/activeContext.md`
+   - `memory-bank/progress.md`
+2. **After completing any meaningful change:** Update `memory-bank/activeContext.md`, `memory-bank/progress.md`, and (when versions/features ship) `CHANGELOG.md` and `README.md`.
+
+## Non-Negotiable SunFlip Guardrails
+1. **Single-file app & live domain:** Production runs on GitHub Pages at `https://sunflip.app/` (`CNAME`). Core files are `index.html`, `tailwind.css`, `sw.js`, `sunflip-config.js`, `scraper.py`, `tests/test_scraper.py`, and `.github/workflows/refresh.yml`.
+2. **Sunflower Theme Only:** Dark `#1E140B` Fibonacci seed-spiral backdrop (`./seed-spiral.svg`), espresso `#26190E` hero shell, warm ivory `.glass-panel` / `.kpi-card` surfaces, `Space Grotesk` + `Inter` with `.tabular-nums`. **ZERO `emerald-*` classes** anywhere in `index.html`; avoid off-palette `blue-*`, `purple-*`, or cool `slate-*` in UI cards/chips/tags (use `amber-*`, `stone-*`, `lime-*`, `rose-*`).
+3. **Mobile-first & Plain-English UX:** Verify `0` horizontal overflow at `360×800` (Android), `390×844` (iOS), and `1440×900` (desktop). Keep action pills `whitespace-nowrap`, use 2-row `flex-col` gem rows, hide overwhelming controls behind progressive disclosure on mobile, use plain-English labels (no raw `"comp"`/`"STR"` jargon), and never ship fake/sample deals or fake Studio defaults (no `"Sonos Amp"`).
+4. **Mandatory eBay Sold URLs & Safe State:** Every eBay Sold link MUST include `LH_Sold=1&LH_Complete=1&_sop=15` (lowest price + shipping first). Only the explicit `eBay Active` comparison link omits `LH_Sold=1`/`LH_Complete=1`. Never wipe user `localStorage` keys (`tc_flip_scout_deals_v3`, `tc_flip_scout_pinned_kw_v1`, `tc_flip_scout_expenses_v1`, `tc_flip_scout_bolo_v1`, `tc_flip_scout_float_v1`, `tc_flip_scout_metro_v1`, `sunflip_resell_mode_v1`).
+5. **Build, Cache-Bust & Validate Every Release:** Whenever `index.html` markup/classes/JS change:
+   - Rebuild CSS: `npx --yes tailwindcss@3.4.17 --content ./index.html -o ./tailwind.css --minify`
+   - Bump `./tailwind.css?v=<ver>` in both `index.html` and `sw.js`, `CACHE_NAME` in `sw.js`, and `sunflip_sw_reloaded_v<N>` in `index.html`.
+   - Keep inline `.deal-thumb`/`.gem-thumb` size locks and `.hidden`/`.flex` display overrides intact.
+   - Run `node --check sw.js`, inline JS/JSON-LD/ID/tag-balance checks, and `python3 -m unittest discover -s tests -v`.
+6. **Delivery Workflow:** Feature branch → commit (use single quotes if message contains `$`) → PR → `gh pr merge <N> --merge --delete-branch` → pull `main` (rebasing cleanly if `refresh.yml` committed feed updates) → wait for GitHub Pages `built` → verify live on `https://sunflip.app/`.
