@@ -1,9 +1,12 @@
 # Active Context — SunFlip (`v5.9.1`)
 
-**Last Updated:** 2026-12-30
-**Current Production Commit (prior to this docs sync):** `a203bb3` ([PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40))
+**Last Updated:** 2026-12-31
+**Current Production Commit (prior to this guardrail PR):** `8a82976` ([PR #41](https://github.com/tiziano-devo/Tc-flip/pull/41) / [PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40))
 **Live URL:** `https://sunflip.app/`
 **SW Cache:** `sunflip-v63` · **Tailwind Asset:** `./tailwind.css?v=5.9.1` · **SW Reload Key:** `sunflip_sw_reloaded_v63`
+
+## Canonical Baseline (`v5.9.1`)
+`v5.9.1` — the single-file `index.html` app + `tailwind.css?v=5.9.1` + `sw.js` (`sunflip-v63`) + `scraper.py` (with **no** separate `js/*.js` or `desktop.css` files) — is the **authoritative `main` baseline**, restored over an older Dec 28 local force-push (`64ad3cb`). All new work (including Cline sessions) MUST start from a fresh `git fetch origin && git checkout main && git pull --ff-only origin main` (never force-push `main`).
 
 ## Recent Shipped Releases (v5.6 → v5.9.1)
 - **v5.9.1 ([PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40)):** Fixed `.deal-thumb`/`.gem-thumb` CSS display overrides (`.hidden`/`.flex` now win, removing empty dark 48×48 box when linked deal has no photo), auto-synced & cleared deleted Studio linked deals inside `renderDealList()`, disabled `Listed ✓` button (`Sold`/`Passed` hide it), added `transientResellMode` + unpinned `getDefaultResellMode()` re-evaluation + `?mode=` deep-link, closed `Data ▾` (`#bizDataMenu`) on outside click / `Escape`, and made `#buildRouteBtn` metro-aware (`ShopGoodwill IA` + `ShopGoodwill MN`, metro filter, state suffix).
