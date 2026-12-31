@@ -1,5 +1,10 @@
 # Changelog — SunFlip (formerly Twin Cities Flip Scout)
 
+## 2026-12-31 — v5.9.2 (Placeholder-Only Price Check & Clear/Close Polish)
+- **No Fake Auto-Fill:** Cleared the old default `"Lot of 10 NEW HP 508X LaserJet Toner"` value from `#itemNameInput` in favor of a gray example placeholder (`"e.g., Bose Wave Radio, Fluke 87V, HP 508X Toner"`) and removed the `'surplus electronics'` fallback in `#localPriceCheckBtn`. Price-checking from any deal card or catalog gem still auto-fills that item's title.
+- **Clear & Close Controls:** Added `#clearItemNameBtn` (`×`), `#closeLookupCardBtn` (`Close ×`, hidden on Auction/Thrift tabs), hid `#cleanQueryRow` when empty, guarded empty lookup link clicks and `Drop Last Word`, and moved `#clearPhotoBtn` under the photo box so snapped photos remain removable even with an empty title.
+- **Palette & Cache Bump:** Swapped `#lookupCard` `slate-*` classes for sunflower `amber-*`/`stone-*` tokens, bumped `tailwind.css?v=5.9.2`, `sw.js` → `sunflip-v64`, `sunflip_sw_reloaded_v64`.
+
 ## 2026-12-30 — v5.9.1 (Resell Polish Follow-Ups & Auto-Synced Studio)
 - **Thumbnail CSS Override Fix:** Added `.deal-thumb.hidden/.gem-thumb.hidden` and `.deal-thumb.flex/.gem-thumb.flex` display overrides so photo-less linked deals in Studio no longer show an empty `48×48` box and fallback box icons center cleanly.
 - **Auto-Sync Studio Linked Bar:** `renderDealList()` now invokes `syncStudioLinkedBar()`, automatically clearing Studio inputs and hiding `#studioLinkedBar` if a linked deal is deleted, hiding `Mark Listed` on `Sold`/`Passed` deals, and disabling it as `Listed ✓` once listed.
