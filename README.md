@@ -1,31 +1,47 @@
-# SunFlip v5.5 — Auction X-Ray & Reseller OS
+# SunFlip v5.9.1 — Auction X-Ray & Reseller OS
 
-Mobile-first Android, iPhone & Web reselling SaaS PWA powered by **GitHub Actions** (4-hour 5-metro auction & Catalog Gem X-Ray sweeps + per-user BOLO push alerts), **Supabase** (Auth, cross-device Cloud Sync, RLS-gated Pro feeds), **Stripe** (Pro checkout & Customer Portal), and **GitHub Pages**.
+Mobile-first Android, iPhone & Desktop reselling SaaS PWA powered by **GitHub Actions** (4-hour 5-metro auction & Catalog Gem X-Ray sweeps + per-user BOLO push alerts), **Supabase** (Auth, cross-device Cloud Sync, RLS-gated Pro feeds), **Stripe** (Pro checkout & Customer Portal), and **GitHub Pages**.
 
 **Live App:** https://sunflip.app/
 
-## Live Minnesota & Twin Cities Sources (12 Feeds)
-- **Government & Municipal Surplus:** GovDeals MN (12.5% BP · USPS 10% · Getac 13.5%), MNBid MN (0% BP), Public Surplus MN (7% BP), GSA Auctions MN (0% BP), Municibid MN (9% BP), Purple Wave MN (10% BP, non-vehicle only).
-- **ShopGoodwill MN (Local Pickup):** Goodwill-Easter Seals Minnesota (`sellerId=106`, Brooklyn Park pickup, 0% BP, $2.99 handling) via live BuyerAPI.
-- **Twin Cities Local Auctions:** K-BID Minnesota (Twin Cities metro priority, 10% BP), UMN ReUse Program (Minneapolis, 10% BP), AuctionMasters MN (15% BP), Bid-2-Buy MN (15% BP).
-- **Local Classifieds:** Craigslist Minneapolis & FB Marketplace one-tap launchers driven by live MN market signals + seasonal trends.
+## Five Live Midwest Metros (`METRO_CONFIGS`)
+- **Twin Cities, MN** (`twincities` · 8% tax · ShopGoodwill MN `#106` Brooklyn Park pickup · Craigslist/FB `minneapolis`)
+- **Chicago, IL** (`chicago` · 10.25% tax · ShopGoodwill IL `#135` · Craigslist/FB `chicago`)
+- **Milwaukee, WI** (`milwaukee` · 7.9% tax · ShopGoodwill WI `#134` · Craigslist/FB `milwaukee`)
+- **Des Moines, IA** (`desmoines` · 7% tax · ShopGoodwill IA `#102` Johnston pickup · Craigslist/FB `desmoines`)
+- **Duluth, MN** (`duluth` · 8.875% tax · ShopGoodwill MN `#106` GESMN · Craigslist/FB `duluth`)
 
-## Key Features
-- **9–5 Exit Goal Scoreboard & Realized P&L (v3.6):** Editable Monthly Net Goal, MTD progress bar, Close Flip modal capturing actual sold price/channel/fees/shipping/Bin SKU, and non-destructive JSON Backup/Import + CSV export.
-- **7 / 14 / 30-Day Sell-Velocity Loop & Inline Bin/SKU (v3.6–v3.7):** Automatic `UNLISTED 2d+`, `7d · SEND OFFERS`, `14d · DROP 10%`, and `30d+ · SELL SIMILAR` badges, dedicated **Reprice / List** filter, and 1-tap `Reprice ↻` timer reset + inline Bin/SKU tags.
-- **Installable Offline PWA & Schedule C Mileage Log (v3.7):** `manifest.json`, `icon.svg`, and `sw.js` for home-screen install and offline thrift-basement use, plus 1-tap Twin Cities pickup mileage presets ($0.70/mi IRS rate), supplies logging, and Tax CSV export.
-- **Global Price Check & Reselling Studio (v3.4–v3.5):** One-tap eBay Sold (`_sop=15`), eBay Active, PriceCharting, and Google Shopping links, Sell-Through Rate (STR) calculator, and eBay 80-char SEO / FB Cash / Buyer Offer templates.
-- **Instant Phone Alerts & Offline CI Tests (v3.8):** Optional `ntfy.sh` / Discord push alerts for new high-signal MN drops or auctions closing within 6 hours, plus `tests/test_scraper.py` running in GitHub Actions.
+Sources include GovDeals (standard, USPS, Getac), MNBid, Public Surplus, GSA Auctions, Municibid, Purple Wave (non-vehicle only), ShopGoodwill BuyerAPI, K-BID, UMN ReUse, AuctionMasters, Bid-2-Buy, and 5+ MN BidWrangler houses.
+
+## Key Features (through v5.9.1)
+- **Catalog Gem X-Ray & Real Item Thumbnails (v5.6–v5.8.1):** Extracts hidden high-margin lots and real item thumbnails inline with zero extra HTTP requests, 2-row `flex-col` gem rows for `360px` Android screens, inline thumbnail size locks, and pre-filled Google Lens image URLs.
+- **Live-Only & Mobile Discovery Mode (v5.7):** Removed all fake/sample deals and fake Studio defaults; dense filters tuck away on mobile so live flips take center stage.
+- **Reworked 3-Mode Resell & Local Finds Tab (v5.9–v5.9.1):**
+  - **Sell:** Thumbnail-backed **Ready to List** queue (`Bought` + `Listed` deals) wired into a 3-step Reselling Studio (eBay / Facebook / Buyer offer), eBay shipping tiers shown only in eBay mode, live net compare, `Copy listing`, 1-tap `Mark Listed`, and auto-sync/clear when deals change or get deleted in Watch.
+  - **Find:** Single metro-aware search bar (`Goodwill`, `Craigslist`, `Facebook`, `eBay Sold`), top-8 trending chips with inline quick-open links, collapsed `More ideas & custom pins` fold, and merged **Found something?** quick-add/price-check card.
+  - **Business:** Collapsed 4-KPI summary strip (`Goal`, `Profit Banked`, `Profit Waiting`, `Tax Set-Aside`), expandable Ledger / Schedule C Mileage & Supplies (`$0.70/mi`, metro-aware pickup presets) / Source Stats folds, and a `Data ▾` menu (Import JSON, Export CSV, Backup JSON) that closes on outside click / `Escape`.
+  - **Desktop (`>=1024px`):** Business strip spans full width on top while Sell and Find render side-by-side.
+- **Offline PWA & Anti-Cache-Skew Service Worker (`sw.js` `sunflip-v63`):** Uses `cache: 'reload'` on install, network-first HTML navigations, network-first feeds with cache fallback, and a one-shot `controllerchange` reload guard.
+- **Supabase Cloud Sync, Stripe Pro & BOLO Push Alerts (v5.2–v5.5):** Cross-device Watchlist/settings sync, RLS-gated `{metro}_pro` feeds, Stripe Monthly (`$15`) / Annual (`$119`) checkout + Customer Portal, Flip Win Card sharing, and optional `ntfy.sh` / Discord drop & closing-soon alerts.
+- **Metro-Aware Pickup Routes & Deep-Links:** Google Maps `#buildRouteBtn` filters by active metro (`ShopGoodwill MN`/`IA` mapped), and `applyLaunchParams()` supports `?tab=list|local|auction|thrift&mode=sell|find|business&pricecheck=1`.
 
 ## Optional: Enable Free Phone Push Alerts (2 Minutes)
 1. Install the free **ntfy** app (iOS / Android) and subscribe to a private topic name (e.g. `tc-flip-yourname-9482`), or create a Discord channel webhook.
 2. In your GitHub repo go to **Settings → Secrets and variables → Actions → New repository secret**:
-   - Add `NTFY_TOPIC` = your topic name (e.g. `tc-flip-yourname-9482`)
-   - And/or `DISCORD_WEBHOOK_URL` = your Discord webhook URL
-3. On every twice-daily refresh (or manual **Actions → Refresh TC Flip Scout Deals → Run workflow**), you'll get a push alert whenever a brand-new high-signal MN lot drops or an auction closes in under 6 hours.
+   - Add `NTFY_TOPIC` and/or `DISCORD_WEBHOOK_URL`
+   - *(Optional Pro backend)* `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`
+3. Every 4 hours UTC (or manual **Actions → Refresh TC Flip Scout Deals → Run workflow**), GitHub Actions runs tests, refreshes all 5 metro feeds, validates JSON, and commits any changes.
 
-## Local Testing
+## Local Validation
 ```bash
+npx --yes tailwindcss@3.4.17 --content ./index.html -o ./tailwind.css --minify
+node --check sw.js
+python3 -m py_compile scraper.py
 python3 -m unittest discover -s tests -v
-python3 scraper.py
 ```
+
+## AI Agent Memory & Rules
+Project context, design guardrails, and architecture live in:
+- [`AGENTS.md`](./AGENTS.md) — shared agent instructions
+- [`.clinerules`](./.clinerules) — Cline Memory Bank rules
+- [`memory-bank/`](./memory-bank/) — `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, `activeContext.md`, `progress.md`

@@ -1,4 +1,38 @@
-# Changelog — Twin Cities Flip Scout
+# Changelog — SunFlip (formerly Twin Cities Flip Scout)
+
+## 2026-12-30 — v5.9.1 (Resell Polish Follow-Ups & Auto-Synced Studio)
+- **Thumbnail CSS Override Fix:** Added `.deal-thumb.hidden/.gem-thumb.hidden` and `.deal-thumb.flex/.gem-thumb.flex` display overrides so photo-less linked deals in Studio no longer show an empty `48×48` box and fallback box icons center cleanly.
+- **Auto-Sync Studio Linked Bar:** `renderDealList()` now invokes `syncStudioLinkedBar()`, automatically clearing Studio inputs and hiding `#studioLinkedBar` if a linked deal is deleted, hiding `Mark Listed` on `Sold`/`Passed` deals, and disabling it as `Listed ✓` once listed.
+- **Smart Mode & Deep-Links:** Added `transientResellMode` so programmatic jumps and `?mode=sell|find|business` win without overwriting pinned preferences, while unpinned users re-evaluate `getDefaultResellMode()` on entering `Resell`.
+- **UX & Metro Routes:** Closed `#bizDataMenu` (`Data ▾`) on outside click or `Escape`, and made `#buildRouteBtn` metro-aware (`ShopGoodwill IA` + `ShopGoodwill MN`, metro filter, state suffix, metro toast copy).
+- **Cache Bump:** `tailwind.css?v=5.9.1`, `sw.js` → `sunflip-v63`, `sunflip_sw_reloaded_v63`.
+
+## 2026-12-30 — v5.9 (Resell & Local Scanner Rework)
+- **3-Mode Resell Workbench (`#panelLocal`):** Added sticky mobile pill switcher (**Sell** / **Find** / **Business**); desktop (`>=1024px`) displays the collapsed Business strip full-width on top and **Sell** + **Find** side-by-side.
+- **Sell Mode:** Added thumbnail-backed **Ready to List** queue (`Bought` + `Listed` deals), removed fake `"Sonos Amp"` defaults, rebuilt Reselling Studio as a 3-step flow (`Item & price` → `Where to sell` → `Compare & copy`), hid shipping tiers outside eBay mode, fixed `"Copy Copy/Message"` → `Copy listing`, and added 1-tap `Mark Listed`.
+- **Find Mode:** Replaced 3 walls of 16 chips with a unified metro-aware search bar (`Goodwill`, `Craigslist`, `Facebook`, `eBay Sold`), a single top-8 trending row with inline quick-open links, a collapsed `More ideas & custom pins` fold, and a merged **Found something?** quick-add/price-check card.
+- **Business Mode & Theme Cleanup:** Added collapsed 4-KPI strip (`Goal`, `Profit Banked`, `Profit Waiting`, `Tax Set-Aside`), folded Ledger / Mileage / Source Stats, tucked Import/Export/Backup into `Data ▾`, added metro-aware `tripPresets` across all 5 `METRO_CONFIGS` entries, and removed off-palette `blue-*`/`purple-*`/`slate-*` classes inside `#panelLocal`.
+- **Cache Bump:** `tailwind.css?v=5.9`, `sw.js` → `sunflip-v62`, `sunflip_sw_reloaded_v62`.
+
+## 2026-12-30 — v5.8.1 (Mobile Gem Layout & SW Anti-Cache-Skew)
+- Switched gem rows to a 2-row `flex-col` layout to prevent 1-letter-per-line title wrapping at `360px`, kept `Show all ▾` `whitespace-nowrap`, and locked `.deal-thumb`/`.gem-thumb` dimensions inline.
+- Upgraded `sw.js` (`sunflip-v61`) with `cache: 'reload'` on install, network-first HTML navigations, `?v=` cache-busting, and a one-shot `controllerchange` reload guard.
+
+## 2026-12-30 — v5.8 (Zero-Extra-Request Real Item Thumbnails)
+- Extracted real item thumbnails inline across all 5 metros (`normalize_image_url`, `extract_bidwrangler_image`, 0 extra HTTP requests; 100% photo coverage on initial sweep).
+- Rendered thumbnails on deal cards and gem rows, and pre-filled the Google Lens image URL input.
+
+## 2026-12-30 — v5.7 (Live-Only Feeds & Mobile Discovery Mode)
+- Removed fake/sample `DEFAULT_DEALS` entirely so visitors always see live data or an honest offline message.
+- Added Mobile Discovery Mode to hide overwhelming secondary filters and tools on narrow phone screens.
+
+## 2026-12-29 — v5.6 (Desktop Widescreen Layout & More Gems)
+- Added widescreen `1440px` layout improvements, weighted ROI fixes, and expanded Catalog Gem X-Ray appeal scoring and junk rejections.
+
+## 2026-12-25 to 2026-12-27 — v5.1–v5.5 (SunFlip Rebrand, Cloud Sync, Stripe Pro & 5 Metros)
+- Rebranded to **SunFlip** with 3C sunflower logo, dark Fibonacci seed-spiral backdrop, and custom domain **`https://sunflip.app/`**.
+- Added **Supabase** Auth, cross-device Cloud Sync, RLS-gated `{metro}_pro` feeds, **Stripe** Monthly (`$15`) / Annual (`$119`) checkout & Customer Portal, iOS/Android cross-platform polish, 5 Midwest metros (`twincities`, `chicago`, `milwaukee`, `desmoines`, `duluth`), per-user BOLO push alerts, and shareable Flip Win Cards.
+- Moved feed refreshes to every 4 hours UTC (`0 */4 * * *`) in `.github/workflows/refresh.yml` and simplified user-facing jargon (`comp`/`STR` labels).
 
 ## 2026-12-22 — v3.8 (Instant Phone Alerts, Offline CI Tests & Docs Refresh)
 - **Instant Phone Alerts (`scraper.py` + `refresh.yml`):** Added `find_alertable_deals()` and `send_alerts()` supporting optional `NTFY_TOPIC` and `DISCORD_WEBHOOK_URL` GitHub Actions secrets for brand-new high-signal MN drops and auctions closing within 6 hours.
