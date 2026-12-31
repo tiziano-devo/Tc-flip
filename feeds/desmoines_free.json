@@ -1,12 +1,12 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 16:40 UTC",
+  "updated_at": "2026-12-31 20:29 UTC",
   "count": 26,
   "sources_summary": {
     "GovDeals": 5,
-    "Public Surplus": 4,
+    "Public Surplus": 3,
     "GSA Auctions": 6,
-    "ShopGoodwill IA": 11
+    "ShopGoodwill IA": 12
   },
   "health": {
     "status": "ok",
@@ -29,14 +29,14 @@
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "dewalt 20v",
+      "q": "dji drone",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "dewalt 20v",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
@@ -44,14 +44,14 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "nintendo switch",
+      "q": "canon camera",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "thermal camera",
+      "q": "nintendo switch",
       "tag": "live",
-      "reason": "1 active MN lot in today's feed"
+      "reason": "2 active MN lots in today's feed"
     }
   ],
   "deals": [
@@ -77,6 +77,30 @@
       "note": "Auto-fetched from GovDeals (16 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/sharp-80-aquos-board-interactive-touchscreen-display-pn-l803c-iowa-govdeals-45981-7484",
       "image": "https://files.lqdt1.com/photos/7484/7484_45981_faaf8156-3abc-40ed-85b6-26a3b5f30dc9.jpg?cb=261229123146",
+      "metro": "desmoines"
+    },
+    {
+      "id": "GOV-1BE7F25E",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Dell Precision 5820 TOWER X-Series Core i7-9800X 3.80 GHz",
+      "platform": "GovDeals",
+      "location": "Iowa City, IA",
+      "deadline": "2027-01-07 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 435.0,
+      "maxBid": 543.75,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 870.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (15 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/dell-precision-5820-tower-x-series-core-i7-9800x-380-ghz-iowa-govdeals-46000-7484",
+      "image": "https://files.lqdt1.com/photos/7484/7484_46000_1f73a2f6-fe98-4873-9e22-04a60c1df739.jpg?cb=261230152918",
       "metro": "desmoines"
     },
     {
@@ -152,30 +176,6 @@
       "metro": "desmoines"
     },
     {
-      "id": "GOV-BD5BB5E9",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Meat Grinder",
-      "platform": "GovDeals",
-      "location": "Marshalltown, IA",
-      "deadline": "2027-01-07 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 160.0,
-      "maxBid": 200.0,
-      "bp": 12.5,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 320.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from GovDeals (12 bids) \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/meat-grinder-iowa-govdeals-25090-3124",
-      "image": "https://files.lqdt1.com/photos/3124/3124_25090_c8e9c300-c942-4954-aff1-a0eb789541e3.jpg?cb=261221130106",
-      "metro": "desmoines"
-    },
-    {
       "id": "PUB-7E294EA6",
       "mode": "Auction",
       "status": "Watching",
@@ -245,30 +245,6 @@
       "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/bunn-svap-airpot-lot-6147-iowa-publicsurplus-4151137",
       "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151137&thumb=m",
-      "metro": "desmoines"
-    },
-    {
-      "id": "PUB-8CD1BFDF",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "8-Bon Chef Pans Lot # 6139",
-      "platform": "Public Surplus",
-      "location": "IA",
-      "deadline": "2027-01-07 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 13.0,
-      "maxBid": 18.9,
-      "bp": 7.0,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 45.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/8-bon-chef-pans-lot-6139-iowa-publicsurplus-4150873",
-      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150873&thumb=m",
       "metro": "desmoines"
     },
     {
@@ -488,27 +464,27 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288911146",
+      "id": "SGW-289036017",
       "mode": "Auction",
       "status": "Watching",
-      "name": "NEW, Sealed Mercenaries 2 World in Flames Video Game for Sony PlayStation 3 PS3",
+      "name": "Sony PS4 Slim PlayStation 4 Console Bundle with Games & Controllers- Works",
       "platform": "ShopGoodwill IA",
       "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-31 22:21",
-      "deadlineLabel": "Dec 31 \u00b7 10:21 PM CST",
-      "closingToday": true,
-      "bid": 19.99,
-      "maxBid": 30.6,
+      "deadline": "2027-01-02 22:45",
+      "deadlineLabel": "Jan 2 \u00b7 10:45 PM CST",
+      "closingToday": false,
+      "bid": 41.0,
+      "maxBid": 51.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 68.0,
+      "resale": 90.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'playstation' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288911146",
-      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-21/ddf2065e-b6bd-44da-8728-6bd027885d55irth_1221t1.jpeg",
+      "note": "ShopGoodwill IA match 'playstation' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289036017",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-28/4d403ee5-d3d2-4df3-a551-b0f8004414b5hols_1228t1.jpeg",
       "metro": "desmoines"
     },
     {
@@ -581,6 +557,30 @@
       "note": "ShopGoodwill IA match 'kitchenaid' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289153293",
       "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/87c5cdc6-bb74-48b5-b840-f8f0226c2b87tten_1229t1.jpeg",
+      "metro": "desmoines"
+    },
+    {
+      "id": "SGW-289162005",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Kansas City Royals Signed Baseball Jarrod Dyson In Clear Storage Cube",
+      "platform": "ShopGoodwill IA",
+      "location": "Johnston / Des Moines, IA (Local Pickup)",
+      "deadline": "2027-01-03 22:44",
+      "deadlineLabel": "Jan 3 \u00b7 10:44 PM CST",
+      "closingToday": false,
+      "bid": 19.99,
+      "maxBid": 56.25,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 125.0,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IA match 'dyson' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289162005",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/129eac6e-45a4-484a-be10-b4420b4e688ehols_1229t1.jpeg",
       "metro": "desmoines"
     },
     {

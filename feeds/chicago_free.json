@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 16:40 UTC",
-  "count": 18,
+  "updated_at": "2026-12-31 20:29 UTC",
+  "count": 21,
   "sources_summary": {
     "GovDeals": 2,
-    "Public Surplus": 2,
+    "Public Surplus": 3,
     "GSA Auctions": 2,
-    "ShopGoodwill IL": 12
+    "ShopGoodwill IL": 14
   },
   "health": {
     "status": "ok",
-    "total_deals": 18
+    "total_deals": 21
   },
   "trending_queries": [
     {
@@ -29,14 +29,14 @@
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "dewalt 20v",
+      "q": "dji drone",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "dewalt 20v",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
@@ -44,14 +44,14 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "nintendo switch",
+      "q": "canon camera",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "thermal camera",
+      "q": "nintendo switch",
       "tag": "live",
-      "reason": "1 active MN lot in today's feed"
+      "reason": "2 active MN lots in today's feed"
     }
   ],
   "deals": [
@@ -152,6 +152,30 @@
       "metro": "chicago"
     },
     {
+      "id": "PUB-E0AABCAF",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Ubiquiti UniFi G3 Dome",
+      "platform": "Public Surplus",
+      "location": "Bellwood, IL",
+      "deadline": "2027-01-07 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 35.0,
+      "maxBid": 52.5,
+      "bp": 7.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 125.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/ubiquiti-unifi-g3-dome-illinois-publicsurplus-4150427",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150427&thumb=m",
+      "metro": "chicago"
+    },
+    {
       "id": "GSA-E804C3D3",
       "mode": "Auction",
       "status": "Watching",
@@ -161,16 +185,16 @@
       "deadline": "2027-01-07 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 25.0,
-      "maxBid": 31.25,
+      "bid": 65.0,
+      "maxBid": 81.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 50.0,
+      "resale": 130.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
-      "note": "Auto-fetched from GSA Auctions (1 bid) \u2014 check _sop=15 eBay comps before bidding",
+      "note": "Auto-fetched from GSA Auctions (2 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/motorized-gurney-illinois-gsa-1-1-qsc-i-27-085-048",
       "image": "https://govauctions.app/images/gsa/thumb/1-1-QSC-I-27-085-048.jpg",
       "metro": "chicago"
@@ -248,6 +272,30 @@
       "metro": "chicago"
     },
     {
+      "id": "SGW-288899109",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Sony Alpha APS-C A6000 Digital Camera",
+      "platform": "ShopGoodwill IL",
+      "location": "Chicagoland / Northern IL (Pickup & Ship)",
+      "deadline": "2026-12-31 21:16",
+      "deadlineLabel": "Dec 31 \u00b7 9:16 PM CST",
+      "closingToday": true,
+      "bid": 201.0,
+      "maxBid": 251.25,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 442.2,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IL match 'sony alpha' (28 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288899109",
+      "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-11/50b4d92a-a182-4670-a512-7eed4597c010terd_1211t1.jpeg",
+      "metro": "chicago"
+    },
+    {
       "id": "SGW-289148400",
       "mode": "Auction",
       "status": "Watching",
@@ -272,6 +320,30 @@
       "metro": "chicago"
     },
     {
+      "id": "SGW-289044706",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Vtg GameCube Donkey Kong Jungle Beat +1080 Avalanche+Defender+Harry Potter Games",
+      "platform": "ShopGoodwill IL",
+      "location": "Chicagoland / Northern IL (Pickup & Ship)",
+      "deadline": "2027-01-04 21:57",
+      "deadlineLabel": "Jan 4 \u00b7 9:57 PM CST",
+      "closingToday": false,
+      "bid": 36.0,
+      "maxBid": 56.25,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 2.99,
+      "resale": 125.0,
+      "sellFeePct": 13.25,
+      "outbound": 15,
+      "size": "Car trunk friendly",
+      "note": "ShopGoodwill IL match 'gamecube' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289044706",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3d53f184-b69b-4039-b093-49c91f079806isto_1228t1.jpeg",
+      "metro": "chicago"
+    },
+    {
       "id": "SGW-289319761",
       "mode": "Auction",
       "status": "Watching",
@@ -281,16 +353,16 @@
       "deadline": "2027-01-04 21:45",
       "deadlineLabel": "Jan 4 \u00b7 9:45 PM CST",
       "closingToday": false,
-      "bid": 73.0,
-      "maxBid": 91.25,
+      "bid": 101.0,
+      "maxBid": 126.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 160.6,
+      "resale": 222.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'playstation' (18 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'playstation' (22 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289319761",
       "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-30/48d804b9-71c5-4b34-bae0-0e3b93354ef8terd_1230t1.jpeg",
       "metro": "chicago"

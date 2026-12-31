@@ -1,17 +1,17 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 16:40 UTC",
-  "count": 23,
+  "updated_at": "2026-12-31 20:29 UTC",
+  "count": 25,
   "sources_summary": {
-    "GovDeals": 2,
+    "GovDeals": 3,
     "Public Surplus": 3,
     "ShopGoodwill WI": 12,
     "Hansen Auctions WI": 4,
-    "WI Estate Solutions": 2
+    "WI Estate Solutions": 3
   },
   "health": {
     "status": "ok",
-    "total_deals": 23
+    "total_deals": 25
   },
   "trending_queries": [
     {
@@ -30,14 +30,14 @@
       "reason": "4 active MN lots in today's feed"
     },
     {
-      "q": "dewalt 20v",
+      "q": "dji drone",
       "tag": "live",
       "reason": "3 active MN lots in today's feed"
     },
     {
-      "q": "dji drone",
+      "q": "dewalt 20v",
       "tag": "live",
-      "reason": "2 active MN lots in today's feed"
+      "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "business laptop",
@@ -45,14 +45,14 @@
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "nintendo switch",
+      "q": "canon camera",
       "tag": "live",
       "reason": "2 active MN lots in today's feed"
     },
     {
-      "q": "thermal camera",
+      "q": "nintendo switch",
       "tag": "live",
-      "reason": "1 active MN lot in today's feed"
+      "reason": "2 active MN lots in today's feed"
     }
   ],
   "deals": [
@@ -102,6 +102,30 @@
       "note": "Auto-fetched from GovDeals (9 bids) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/milwaukee-brushless-vacuum-wisconsin-govdeals-199-11621",
       "image": "https://files.lqdt1.com/photos/11621/11621_199_a2032703-d9bd-4a0d-9cee-7c0204a5ee68.jpg?cb=261215151331",
+      "metro": "milwaukee"
+    },
+    {
+      "id": "GOV-7ACFF500",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "14 Lawn Boy push mowers in various condition",
+      "platform": "GovDeals",
+      "location": "Manitowoc, WI",
+      "deadline": "2027-01-07 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 25.0,
+      "maxBid": 31.25,
+      "bp": 12.5,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 50.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from GovDeals (2 bids) \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/14-lawn-boy-push-mowers-in-various-condition-wisconsin-govdeals-400-8705",
+      "image": "https://files.lqdt1.com/photos/8705/8705_400_780acf0e-941a-4b19-80b7-a4be7595fb02.jpg?cb=261223105744",
       "metro": "milwaukee"
     },
     {
@@ -243,7 +267,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'garmin' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'garmin' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288691373",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/a114f427-85b2-4310-9f48-1a762015cf0alley_1224t1.jpeg",
       "metro": "milwaukee"
@@ -293,7 +317,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill WI match 'sony alpha' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289415742",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-31/5ac6067b-aff3-4b8c-8707-18bfe1dc530flley_1231t1.jpeg",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-31/913c7cdc-6587-4a14-b3e2-06870157e6d4lley_1231t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -306,7 +330,7 @@
       "deadline": "2027-01-04 20:10",
       "deadlineLabel": "Jan 4 \u00b7 8:10 PM CST",
       "closingToday": false,
-      "bid": 16.0,
+      "bid": 17.0,
       "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
@@ -315,7 +339,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'shure' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'shure' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289029044",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/72d88a91-844b-48a3-b360-b4bd4102843eados_1228t1.jpeg",
       "metro": "milwaukee"
@@ -330,16 +354,16 @@
       "deadline": "2026-12-31 22:50",
       "deadlineLabel": "Dec 31 \u00b7 10:50 PM CST",
       "closingToday": true,
-      "bid": 72.27,
-      "maxBid": 90.34,
+      "bid": 81.0,
+      "maxBid": 101.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 158.99,
+      "resale": 178.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'nintendo' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'nintendo' (8 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288691726",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/5efe4f90-6cb7-4225-9bd4-e26c8d7689e7lley_1224t1.jpeg",
       "metro": "milwaukee"
@@ -435,7 +459,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'pyrex' (16 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'pyrex' (17 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288676034",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/4232fac6-7dd6-4a0d-949a-82b6681ff8c6rger_1224t1.jpeg",
       "metro": "milwaukee"
@@ -593,7 +617,7 @@
         {
           "lot": "5597",
           "name": "Walter SpinPlus Low Speed Benchtop Centrifuge",
-          "bid": 7.0,
+          "bid": 9.0,
           "tag": "lab / scientific",
           "estResale": 68,
           "score": 81,
@@ -678,6 +702,31 @@
         }
       ],
       "lockedGemsCount": 9
+    },
+    {
+      "id": "WIES-174508",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "#26118-Coin & Currency Online Auction",
+      "platform": "WI Estate Solutions",
+      "location": "Weston, WI",
+      "deadline": "2027-01-07 19:00",
+      "deadlineLabel": "Jan 7 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 0.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "968 lots \u00b7 local WI catalog",
+      "note": "Open catalog (968 lots, 0% BP) to browse & price-check individual lots",
+      "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174508",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3My8xNDAvNzk5L29yaWdpbmFsL2dvbGQuanBnIiwidiI6MTc5ODQ5MjQzMiwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=56731103fedf6ad615160220b277dbd826cdfa4fd4d17fb4e4d416b968e43530",
+      "metro": "milwaukee"
     }
   ],
   "metro": "milwaukee"
