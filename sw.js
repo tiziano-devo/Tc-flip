@@ -1,8 +1,8 @@
-const CACHE_NAME = 'sunflip-v61';
+const CACHE_NAME = 'sunflip-v62';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './tailwind.css?v=5.8.1',
+  './tailwind.css?v=5.9',
   './sunflip-config.js',
   './manifest.json',
   './seed-spiral.svg',
