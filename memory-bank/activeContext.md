@@ -1,14 +1,14 @@
-# Active Context — SunFlip (`v5.9.1`)
+# Active Context — SunFlip (`v5.9.2`)
 
 **Last Updated:** 2026-12-31
-**Current Production Commit (prior to this guardrail PR):** `8a82976` ([PR #41](https://github.com/tiziano-devo/Tc-flip/pull/41) / [PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40))
 **Live URL:** `https://sunflip.app/`
-**SW Cache:** `sunflip-v63` · **Tailwind Asset:** `./tailwind.css?v=5.9.1` · **SW Reload Key:** `sunflip_sw_reloaded_v63`
+**SW Cache:** `sunflip-v64` · **Tailwind Asset:** `./tailwind.css?v=5.9.2` · **SW Reload Key:** `sunflip_sw_reloaded_v64`
 
-## Canonical Baseline (`v5.9.1`)
-`v5.9.1` — the single-file `index.html` app + `tailwind.css?v=5.9.1` + `sw.js` (`sunflip-v63`) + `scraper.py` (with **no** separate `js/*.js` or `desktop.css` files) — is the **authoritative `main` baseline**, restored over an older Dec 28 local force-push (`64ad3cb`). All new work (including Cline sessions) MUST start from a fresh `git fetch origin && git checkout main && git pull --ff-only origin main` (never force-push `main`).
+## Canonical Baseline (`v5.9.2`)
+`v5.9.2` — the single-file `index.html` app + `tailwind.css?v=5.9.2` + `sw.js` (`sunflip-v64`) + `scraper.py` (with **no** separate `js/*.js` or `desktop.css` files) — is the **authoritative `main` baseline**, restored over an older Dec 28 local force-push (`64ad3cb`). All new work (including Cline sessions) MUST start from a fresh `git fetch origin && git checkout main && git pull --ff-only origin main` (never force-push `main`).
 
-## Recent Shipped Releases (v5.6 → v5.9.1)
+## Recent Shipped Releases (v5.6 → v5.9.2)
+- **v5.9.2:** Made Price Check (`#lookupCard`) placeholder-only (`value=""`, gray example placeholder) unless opened from a listing (`Check Price` / `Load`), added `#clearItemNameBtn` (`×`) and `#closeLookupCardBtn` (`Close ×`), hid `#cleanQueryRow` when empty, guarded empty lookup link clicks and `Drop Last Word`, removed fake `'surplus electronics'` fallback in `#localPriceCheckBtn`, moved `#clearPhotoBtn` under the photo box, and cleaned up `#lookupCard` `slate-*` classes to sunflower tokens.
 - **v5.9.1 ([PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40)):** Fixed `.deal-thumb`/`.gem-thumb` CSS display overrides (`.hidden`/`.flex` now win, removing empty dark 48×48 box when linked deal has no photo), auto-synced & cleared deleted Studio linked deals inside `renderDealList()`, disabled `Listed ✓` button (`Sold`/`Passed` hide it), added `transientResellMode` + unpinned `getDefaultResellMode()` re-evaluation + `?mode=` deep-link, closed `Data ▾` (`#bizDataMenu`) on outside click / `Escape`, and made `#buildRouteBtn` metro-aware (`ShopGoodwill IA` + `ShopGoodwill MN`, metro filter, state suffix).
 - **v5.9 ([PR #39](https://github.com/tiziano-devo/Tc-flip/pull/39)):** Reworked `#panelLocal` (Resell tab) into 3 mobile modes (`Sell`, `Find`, `Business`) with desktop side-by-side (`Business` strip on top, `Sell` left, `Find` right). Added thumbnail-backed **Ready to List** queue, 3-step empty-default Studio (`Copy listing` typo fix, `Mark Listed`, shipping tiers only in eBay mode), unified local search bar + top-8 trending row with inline quick-open links + collapsed `More ideas & custom pins`, merged `Found something?` card, collapsed 4-KPI Business strip + `Data ▾` menu, metro-aware `tripPresets` across all 5 metros, and full sunflower palette cleanup inside `#panelLocal`.
 - **v5.8.1 ([PR #38](https://github.com/tiziano-devo/Tc-flip/pull/38)):** Fixed 360px gem row 1-letter-per-line wrapping with 2-row `flex-col` layout, locked thumbnail sizes inline, switched `sw.js` to `cache: 'reload'` + network-first HTML + one-shot `controllerchange` reload.

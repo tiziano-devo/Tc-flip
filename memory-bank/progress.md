@@ -11,7 +11,8 @@
 - [x] **v5.8.1 ([PR #38](https://github.com/tiziano-devo/Tc-flip/pull/38))** — 2-row `flex-col` gem layout for 360px Android, inline thumb size locks, SW `cache: 'reload'` + network-first HTML + one-shot reload.
 - [x] **v5.9 ([PR #39](https://github.com/tiziano-devo/Tc-flip/pull/39))** — Resell & Local Scanner rework (`Sell` / `Find` / `Business` modes, Ready to List queue, empty-default 3-step Studio, unified search + top-8 trends, merged `Found something?`, collapsed Business strip + `Data ▾` menu, metro-aware `tripPresets`, sunflower palette cleanup).
 - [x] **v5.9.1 ([PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40))** — `.deal-thumb`/`.gem-thumb` `.hidden`/`.flex` CSS overrides, Studio linked bar auto-sync & deleted-deal auto-clear, `Listed ✓` disabled state, `transientResellMode` + smart default re-evaluation + `?mode=` deep-link, `Data ▾` outside-click/`Escape` close, metro-aware `#buildRouteBtn`.
-- [x] **Brain Sync (v5.9.1)** — Updated 5 Antigravity skills, added `.clinerules`, `AGENTS.md`, `memory-bank/`, and refreshed `README.md` + `CHANGELOG.md`.
+- [x] **Brain Sync (v5.9.1)** — Updated 5 Antigravity skills, added `.clinerules`, `AGENTS.md`, `memory-bank/`, and refreshed `README.md` + `CHANGELOG.md` ([PR #41](https://github.com/tiziano-devo/Tc-flip/pull/41), [PR #42](https://github.com/tiziano-devo/Tc-flip/pull/42)).
+- [x] **v5.9.2** — Made Price Check (`#lookupCard`) placeholder-only unless opened from a listing, added `×` Clear and `Close ×` buttons, hid `#cleanQueryRow` when empty, guarded empty lookup clicks & `Drop Last Word`, removed fake `'surplus electronics'` fallback, and applied sunflower palette inside `#lookupCard`.
 
 ## Verification Status (as of v5.9.1)
 - **Offline Scraper Unit Tests:** `19/19` passing (`tests/test_scraper.py`).

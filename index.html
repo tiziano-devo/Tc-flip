@@ -42,7 +42,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./tailwind.css?v=5.9.1" />
+  <link rel="stylesheet" href="./tailwind.css?v=5.9.2" />
   <script src="./sunflip-config.js"></script>
 
   <!-- PostHog Analytics + eBay Partner Network Referral Links -->
@@ -317,7 +317,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.9.1</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.9.2</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -446,41 +446,49 @@
         <button id="clearCompTargetBtn" type="button" class="text-[11px] font-bold underline shrink-0">Detach</button>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-        <label for="photoInput" class="relative w-full sm:w-24 h-20 sm:h-24 rounded-xl border-2 border-dashed border-amber-300/80 bg-amber-50/50 hover:bg-amber-50 transition flex flex-col items-center justify-center cursor-pointer overflow-hidden shrink-0">
-          <img id="photoPreview" alt="Scanned item preview" class="hidden w-full h-full object-cover" />
-          <div id="photoPlaceholder" class="flex flex-col items-center justify-center text-amber-900/70 px-2 text-center">
-            <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
-              <circle cx="12" cy="13" r="3.5" />
-            </svg>
-            <span class="text-[11px] font-medium">Snap photo</span>
-          </div>
-          <input id="photoInput" type="file" accept="image/*" capture="environment" class="sr-only" />
-        </label>
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-start">
+        <div class="flex flex-col items-stretch sm:items-center gap-1 shrink-0">
+          <label for="photoInput" class="relative w-full sm:w-24 h-20 sm:h-24 rounded-xl border-2 border-dashed border-amber-300/80 bg-amber-50/50 hover:bg-amber-50 transition flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+            <img id="photoPreview" alt="Scanned item preview" class="hidden w-full h-full object-cover" />
+            <div id="photoPlaceholder" class="flex flex-col items-center justify-center text-amber-900/70 px-2 text-center">
+              <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+              <span class="text-[11px] font-medium">Snap photo</span>
+            </div>
+            <input id="photoInput" type="file" accept="image/*" capture="environment" class="sr-only" />
+          </label>
+          <button id="clearPhotoBtn" type="button" class="hidden text-center text-[11px] font-medium text-rose-700 hover:underline">Remove photo</button>
+        </div>
 
         <div class="flex-1 min-w-0 space-y-2">
           <div>
-            <label for="itemNameInput" class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Price Check / Item Name</label>
-            <input id="itemNameInput" type="text" value="Lot of 10 NEW HP 508X LaserJet Toner" placeholder="e.g., Sonos Play 5 or Fluke 87V" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="itemNameInput" class="block text-[11px] font-semibold uppercase tracking-wide text-stone-600">Price Check / Item Name</label>
+              <button id="closeLookupCardBtn" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold text-stone-600 hover:text-amber-950 hover:bg-amber-100 transition whitespace-nowrap" title="Close Price Check">Close ×</button>
+            </div>
+            <div class="relative">
+              <input id="itemNameInput" type="text" value="" placeholder="e.g., Bose Wave Radio, Fluke 87V, HP 508X Toner" class="w-full pl-3 pr-8 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="clearItemNameBtn" type="button" aria-label="Clear item name" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold leading-none flex items-center justify-center transition" title="Clear">×</button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] text-slate-500">Clean search:</span>
-            <span id="cleanQueryPill" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-950 border border-amber-200/80 text-[11px] font-medium truncate max-w-full">HP 508X LaserJet Toner</span>
+          <div id="cleanQueryRow" class="hidden flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] text-stone-600">Clean search:</span>
+            <span id="cleanQueryPill" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-950 border border-amber-200/80 text-[11px] font-medium truncate max-w-full"></span>
             <button id="trimQueryBtn" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition whitespace-nowrap" title="Remove last word for a broader eBay search">Drop Last Word</button>
-            <button id="clearPhotoBtn" type="button" class="hidden ml-auto text-[11px] font-medium text-rose-600 hover:underline">Remove photo</button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-            <a id="ebaySoldLink" href="https://www.ebay.com/sch/i.html?_nkw=HP+508X+LaserJet+Toner&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-950 text-amber-50 hover:bg-amber-900 transition">
+            <a id="ebaySoldLink" data-empty="1" aria-disabled="true" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-950 text-amber-50 hover:bg-amber-900 opacity-60 transition">
               eBay Sold ↗
             </a>
-            <a id="ebayActiveLink" href="https://www.ebay.com/sch/i.html?_nkw=HP+508X+LaserJet+Toner&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-400 text-amber-950 hover:bg-amber-300 transition">
+            <a id="ebayActiveLink" data-empty="1" aria-disabled="true" href="https://www.ebay.com/sch/i.html?_nkw=electronics&_sop=15" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-400 text-amber-950 hover:bg-amber-300 opacity-60 transition">
               eBay Active ↗
             </a>
-            <a id="priceChartLink" href="https://www.pricecharting.com/search-products?q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-100/80 text-amber-950 border border-amber-300 hover:bg-amber-100 transition">
+            <a id="priceChartLink" data-empty="1" aria-disabled="true" href="https://www.pricecharting.com/search-products?q=electronics" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-100/80 text-amber-950 border border-amber-300 hover:bg-amber-100 opacity-60 transition">
               PriceCharting ↗
             </a>
-            <a id="googleShopLink" href="https://www.google.com/search?tbm=shop&q=HP+508X+LaserJet+Toner" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
+            <a id="googleShopLink" data-empty="1" aria-disabled="true" href="https://www.google.com/search?tbm=shop&q=electronics" target="_blank" rel="noopener noreferrer" class="text-center px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 opacity-60 transition">
               Google Shop ↗
             </a>
           </div>
@@ -488,19 +496,19 @@
       </div>
 
       <!-- Sold Price Median + Buyer Demand (Sold vs For Sale) Calculator -->
-      <div class="pt-2.5 border-t border-slate-100 space-y-2">
+      <div class="pt-2.5 border-t border-amber-200/80 space-y-2">
         <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-          <input id="compsInput" type="text" placeholder="Type recent sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
+          <input id="compsInput" type="text" placeholder="Type recent sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
           <div class="flex items-center gap-1.5">
-            <input id="strSoldInput" type="number" min="0" step="1" placeholder="Sold #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white tabular-nums" title="How many sold on eBay in the last 90 days" />
-            <span class="text-[11px] text-slate-400">÷</span>
-            <input id="strActiveInput" type="number" min="0" step="1" placeholder="For Sale #" class="w-20 sm:w-24 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white tabular-nums" title="How many are currently listed for sale on eBay" />
-            <span id="strBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 tabular-nums whitespace-nowrap" title="Buyer Demand = Sold ÷ Currently For Sale (50% or higher sells fast)">Demand: —</span>
+            <input id="strSoldInput" type="number" min="0" step="1" placeholder="Sold #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white tabular-nums" title="How many sold on eBay in the last 90 days" />
+            <span class="text-[11px] text-stone-500">÷</span>
+            <input id="strActiveInput" type="number" min="0" step="1" placeholder="For Sale #" class="w-20 sm:w-24 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white tabular-nums" title="How many are currently listed for sale on eBay" />
+            <span id="strBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-stone-600 border border-amber-200 tabular-nums whitespace-nowrap" title="Buyer Demand = Sold ÷ Currently For Sale (50% or higher sells fast)">Demand: —</span>
           </div>
         </div>
-        <p class="text-[10px] text-stone-500">Optional: enter eBay's <strong>Sold #</strong> and <strong>For Sale #</strong> counts to check buyer demand (50%+ means it sells fast).</p>
+        <p class="text-[10px] text-stone-600">Optional: enter eBay's <strong>Sold #</strong> and <strong>For Sale #</strong> counts to check buyer demand (50%+ means it sells fast).</p>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="compsResult" class="text-xs font-semibold text-slate-700 tabular-nums">Median: —</span>
+          <span id="compsResult" class="text-xs font-semibold text-stone-800 tabular-nums">Median: —</span>
           <div class="flex items-center gap-1.5">
             <button id="openLensBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">
               Lens / Share
@@ -514,7 +522,7 @@
           <input id="lensImageUrlInput" type="url" placeholder="Paste auction image URL for direct Lens lookup..." class="flex-1 px-2.5 py-1 text-[11px] rounded-lg border border-lime-200 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
           <button id="launchLensUrlBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lime-700 text-white hover:bg-lime-800 whitespace-nowrap">Open Lens ↗</button>
         </div>
-        <p id="lensHintText" class="hidden text-[10px] text-slate-500">Paste an <strong>image URL</strong> above, or use your phone's Share sheet to send the snapped photo straight to Google Lens.</p>
+        <p id="lensHintText" class="hidden text-[10px] text-stone-600">Paste an <strong>image URL</strong> above, or use your phone's Share sheet to send the snapped photo straight to Google Lens.</p>
       </div>
     </section>
 
@@ -2146,13 +2154,24 @@
     }
 
     function updateSearchLinks() {
-      const clean = cleanSearchTerm(el('itemNameInput').value);
-      const q = encodeURIComponent(clean);
-      el('cleanQueryPill').textContent = clean;
-      el('ebaySoldLink').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
+      const raw = (el('itemNameInput') ? el('itemNameInput').value : '').trim();
+      const hasItem = raw.length > 0;
+      if (el('clearItemNameBtn')) el('clearItemNameBtn').classList.toggle('hidden', !hasItem);
+      if (el('cleanQueryRow')) el('cleanQueryRow').classList.toggle('hidden', !hasItem);
+      const clean = hasItem ? cleanSearchTerm(raw) : '';
+      if (el('cleanQueryPill')) el('cleanQueryPill').textContent = clean;
+      const q = encodeURIComponent(clean || 'electronics');
+      if (el('ebaySoldLink')) el('ebaySoldLink').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
       if (el('ebayActiveLink')) el('ebayActiveLink').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&_sop=15`;
-      el('priceChartLink').href = `https://www.pricecharting.com/search-products?q=${q}`;
+      if (el('priceChartLink')) el('priceChartLink').href = `https://www.pricecharting.com/search-products?q=${q}`;
       if (el('googleShopLink')) el('googleShopLink').href = `https://www.google.com/search?tbm=shop&q=${q}`;
+      ['ebaySoldLink', 'ebayActiveLink', 'priceChartLink', 'googleShopLink'].forEach((id) => {
+        const link = el(id);
+        if (!link) return;
+        link.dataset.empty = hasItem ? '0' : '1';
+        link.classList.toggle('opacity-60', !hasItem);
+        link.setAttribute('aria-disabled', hasItem ? 'false' : 'true');
+      });
     }
 
     function updateStrBadge() {
@@ -2162,7 +2181,7 @@
       if (!badge) return;
       if (!Number.isFinite(sold) || !Number.isFinite(act) || act <= 0 || sold < 0) {
         badge.textContent = 'Demand: —';
-        badge.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 tabular-nums whitespace-nowrap';
+        badge.className = 'px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-stone-600 border border-amber-200 tabular-nums whitespace-nowrap';
         return;
       }
       const str = (sold / act) * 100;
@@ -3430,6 +3449,7 @@
         el(panels[k]).classList.toggle('hidden', !isAct);
       });
       el('lookupCard').classList.toggle('hidden', (tab === 'list' || tab === 'local') && !priceCheckOpen);
+      if (el('closeLookupCardBtn')) el('closeLookupCardBtn').classList.toggle('hidden', tab === 'auction' || tab === 'thrift');
       if (tab === 'local' && typeof syncResellModeUI === 'function') {
         if (typeof transientResellMode !== 'undefined' && transientResellMode) {
           activeResellMode = transientResellMode;
@@ -3493,8 +3513,36 @@
     });
 
     el('itemNameInput').addEventListener('input', updateSearchLinks);
+    if (el('clearItemNameBtn')) {
+      el('clearItemNameBtn').addEventListener('click', () => {
+        el('itemNameInput').value = '';
+        updateSearchLinks();
+        el('itemNameInput').focus();
+      });
+    }
+    if (el('closeLookupCardBtn')) {
+      el('closeLookupCardBtn').addEventListener('click', () => {
+        priceCheckOpen = false;
+        el('lookupCard').classList.add('hidden');
+      });
+    }
+    ['ebaySoldLink', 'ebayActiveLink', 'priceChartLink', 'googleShopLink'].forEach((id) => {
+      if (!el(id)) return;
+      el(id).addEventListener('click', (e) => {
+        if (el(id).dataset.empty === '1') {
+          e.preventDefault();
+          if (el('itemNameInput')) el('itemNameInput').focus();
+          showToast('Type an item name first');
+        }
+      });
+    });
     if (el('trimQueryBtn')) {
       el('trimQueryBtn').addEventListener('click', () => {
+        if (!(el('itemNameInput').value || '').trim()) {
+          showToast('Type an item name first');
+          el('itemNameInput').focus();
+          return;
+        }
         const cur = cleanSearchTerm(el('itemNameInput').value);
         const parts = cur.split(/\s+/).filter(Boolean);
         if (parts.length <= 2) {
@@ -3588,7 +3636,7 @@
     if (el('localPriceCheckBtn')) {
       el('localPriceCheckBtn').addEventListener('click', () => {
         const title = (el('localFindTitle') ? el('localFindTitle').value : '').trim();
-        el('itemNameInput').value = title ? cleanSearchTerm(title) : 'surplus electronics';
+        el('itemNameInput').value = title ? cleanSearchTerm(title) : '';
         el('compsInput').value = '';
         el('compsResult').textContent = 'Median: —';
         updateSearchLinks();
@@ -3596,6 +3644,7 @@
         priceCheckOpen = true;
         el('lookupCard').classList.remove('hidden');
         el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!title) el('itemNameInput').focus();
         phCapture('price_check_opened', { source: 'local_find' });
         showToast('Price-checking local find');
       });
@@ -5201,7 +5250,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.9.1\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.9.2\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -6828,8 +6877,8 @@ ${condLine}
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('sunflip_sw_reloaded_v63')) return;
-          sessionStorage.setItem('sunflip_sw_reloaded_v63', '1');
+          if (sessionStorage.getItem('sunflip_sw_reloaded_v64')) return;
+          sessionStorage.setItem('sunflip_sw_reloaded_v64', '1');
         } catch (_) {}
         window.location.reload();
       });
