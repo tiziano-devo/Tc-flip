@@ -42,7 +42,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./tailwind.css?v=5.9" />
+  <link rel="stylesheet" href="./tailwind.css?v=5.9.1" />
   <script src="./sunflip-config.js"></script>
 
   <!-- PostHog Analytics + eBay Partner Network Referral Links -->
@@ -193,6 +193,14 @@
       overflow: hidden;
       display: block;
     }
+    .deal-thumb.flex,
+    .gem-thumb.flex {
+      display: flex;
+    }
+    .deal-thumb.hidden,
+    .gem-thumb.hidden {
+      display: none;
+    }
     .deal-thumb img,
     .gem-thumb img {
       width: 100%;
@@ -309,7 +317,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.9</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.9.1</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -2804,6 +2812,7 @@
       }
       updateResellLedger();
       if (typeof renderReadyToListQueue === 'function') renderReadyToListQueue();
+      if (typeof syncStudioLinkedBar === 'function') syncStudioLinkedBar();
 
       const container = el('dealListContainer');
       if (!filtered.length) {
@@ -3422,8 +3431,15 @@
       });
       el('lookupCard').classList.toggle('hidden', (tab === 'list' || tab === 'local') && !priceCheckOpen);
       if (tab === 'local' && typeof syncResellModeUI === 'function') {
-        if (typeof activeResellMode !== 'undefined' && !activeResellMode && typeof getDefaultResellMode === 'function') {
-          activeResellMode = getDefaultResellMode();
+        if (typeof transientResellMode !== 'undefined' && transientResellMode) {
+          activeResellMode = transientResellMode;
+          transientResellMode = null;
+        } else {
+          let savedMode = null;
+          try { savedMode = localStorage.getItem(RESELL_MODE_KEY); } catch (e) {}
+          if (!savedMode && typeof getDefaultResellMode === 'function') {
+            activeResellMode = getDefaultResellMode();
+          }
         }
         syncResellModeUI();
       }
@@ -3669,26 +3685,29 @@
 
     if (el('buildRouteBtn')) {
       el('buildRouteBtn').addEventListener('click', () => {
+        const mc = currentMetroConfig();
         const now = new Date();
-        const bought = deals.filter((d) => d.status === 'Bought');
-        const pool = bought.length ? bought : deals.filter((d) => (d.status === 'Watching' || d.status === 'Bid Placed') && !isLotExpired(d, now));
+        const bought = deals.filter((d) => d.status === 'Bought' && isDealInActiveMetroView(d));
+        const pool = bought.length ? bought : deals.filter((d) => (d.status === 'Watching' || d.status === 'Bid Placed') && !isLotExpired(d, now) && isDealInActiveMetroView(d));
+        const stateRe = new RegExp(`\\b(${mc.state}|${mc.stateName})\\b`, 'i');
         const cleanLoc = (d) => {
           if (d.platform === 'ShopGoodwill MN') return '10501 Winnetka Ave N, Brooklyn Park, MN';
+          if (d.platform === 'ShopGoodwill IA') return '5355 NW 86th St, Johnston, IA';
           if (d.platform === 'UMN ReUse') return '883 29th Ave SE, Minneapolis, MN';
           const raw = String(d.location || '').replace(/\([^)]*\)/g, '').trim();
           if (!raw || /verify|ship|trunk|poly/i.test(raw)) return '';
-          return /mn\b|minnesota/i.test(raw) ? raw : `${raw}, MN`;
+          return stateRe.test(raw) ? raw : `${raw}, ${mc.state}`;
         };
         const stops = Array.from(new Set(pool.map(cleanLoc).filter(Boolean))).slice(0, 8);
         if (!stops.length) {
-          showToast('No local MN pickup addresses found yet');
+          showToast(`No local ${mc.state} pickup addresses found yet`);
           return;
         }
         const dest = encodeURIComponent(stops[stops.length - 1]);
         const waypoints = stops.length > 1 ? '&waypoints=' + encodeURIComponent(stops.slice(0, -1).join('|')) : '';
         const url = `https://www.google.com/maps/dir/?api=1&destination=${dest}${waypoints}`;
         window.open(url, '_blank', 'noopener,noreferrer');
-        showToast(`Opened ${stops.length}-stop Twin Cities pickup route`);
+        showToast(`Opened ${stops.length}-stop ${mc.shortName} pickup route`);
       });
     }
     document.querySelectorAll('.filter-chip').forEach((chip) => {
@@ -4552,6 +4571,7 @@
     // Resell Tab Mode Switcher (Sell / Find / Business) & Business Summary Collapse
     const RESELL_MODE_KEY = 'sunflip_resell_mode_v1';
     let activeResellMode = null;
+    let transientResellMode = null;
     let bizDetailsExpanded = false;
 
     function getDefaultResellMode() {
@@ -4610,7 +4630,10 @@
       if (!['sell', 'find', 'business'].includes(mode)) return;
       activeResellMode = mode;
       if (persist) {
+        transientResellMode = null;
         try { localStorage.setItem(RESELL_MODE_KEY, mode); } catch (e) {}
+      } else {
+        transientResellMode = mode;
       }
       syncResellModeUI();
     }
@@ -4630,6 +4653,17 @@
         el(id).addEventListener('click', () => {
           if (el('bizDataMenu')) el('bizDataMenu').open = false;
         });
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const menu = el('bizDataMenu');
+      if (!menu || !menu.open) return;
+      if (e.target && e.target.closest && e.target.closest('#bizDataMenu')) return;
+      menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && el('bizDataMenu') && el('bizDataMenu').open) {
+        el('bizDataMenu').open = false;
       }
     });
 
@@ -4657,10 +4691,21 @@
     function syncStudioLinkedBar() {
       const bar = el('studioLinkedBar');
       const markBtn = el('markListedStudioBtn');
-      const item = activeStudioDealId ? deals.find((x) => String(x.id) === String(activeStudioDealId)) : null;
+      const hadLinkedId = activeStudioDealId !== null;
+      const item = hadLinkedId ? deals.find((x) => String(x.id) === String(activeStudioDealId)) : null;
       if (!item) {
         if (bar) bar.classList.add('hidden');
-        if (markBtn) markBtn.classList.add('hidden');
+        if (markBtn) {
+          markBtn.classList.add('hidden');
+          markBtn.disabled = false;
+        }
+        if (hadLinkedId) {
+          activeStudioDealId = null;
+          if (el('promptItem')) el('promptItem').value = '';
+          if (el('promptAsk')) el('promptAsk').value = '';
+          if (el('promptOffer')) el('promptOffer').value = '';
+          generateResalePrompt();
+        }
         return;
       }
       if (bar) bar.classList.remove('hidden');
@@ -4680,11 +4725,17 @@
         el('studioLinkedStatus').textContent = `${item.status} · ${item.platform || 'Local'}`;
       }
       if (markBtn) {
-        markBtn.classList.remove('hidden');
-        if (item.status === 'Listed') {
+        if (item.status === 'Sold' || item.status === 'Passed') {
+          markBtn.classList.add('hidden');
+          markBtn.disabled = true;
+        } else if (item.status === 'Listed') {
+          markBtn.classList.remove('hidden');
+          markBtn.disabled = true;
           markBtn.textContent = 'Listed ✓';
-          markBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-amber-900/80 text-amber-200 border border-amber-400/30 transition whitespace-nowrap';
+          markBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-amber-900/80 text-amber-200 border border-amber-400/30 cursor-default opacity-90 transition whitespace-nowrap';
         } else {
+          markBtn.classList.remove('hidden');
+          markBtn.disabled = false;
           markBtn.textContent = 'Mark Listed';
           markBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-lime-600 hover:bg-lime-500 text-white transition whitespace-nowrap';
         }
@@ -4806,7 +4857,7 @@
     if (el('markListedStudioBtn')) {
       el('markListedStudioBtn').addEventListener('click', () => {
         const item = activeStudioDealId ? deals.find((x) => String(x.id) === String(activeStudioDealId)) : null;
-        if (!item) return;
+        if (!item || item.status === 'Listed' || item.status === 'Sold' || item.status === 'Passed') return;
         item.status = 'Listed';
         item.listedAt = item.listedAt || todayIsoDate();
         const askVal = parseFloat(el('promptAsk').value);
@@ -5150,7 +5201,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.9\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.9.1\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -5593,6 +5644,10 @@ ${condLine}
       try {
         const params = new URLSearchParams(window.location.search);
         const tab = params.get('tab');
+        const mode = params.get('mode');
+        if (mode && ['sell', 'find', 'business'].includes(mode) && typeof setResellMode === 'function') {
+          setResellMode(mode, false);
+        }
         if (tab && ['list', 'local', 'auction', 'thrift'].includes(tab)) {
           switchTab(tab);
         }
@@ -6773,8 +6828,8 @@ ${condLine}
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('sunflip_sw_reloaded_v62')) return;
-          sessionStorage.setItem('sunflip_sw_reloaded_v62', '1');
+          if (sessionStorage.getItem('sunflip_sw_reloaded_v63')) return;
+          sessionStorage.setItem('sunflip_sw_reloaded_v63', '1');
         } catch (_) {}
         window.location.reload();
       });
