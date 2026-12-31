@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 08:44 UTC",
-  "count": 26,
+  "updated_at": "2026-12-31 12:43 UTC",
+  "count": 27,
   "sources_summary": {
     "GovDeals": 5,
-    "Public Surplus": 3,
+    "Public Surplus": 4,
     "GSA Auctions": 6,
     "ShopGoodwill IA": 12
   },
   "health": {
     "status": "ok",
-    "total_deals": 26
+    "total_deals": 27
   },
   "trending_queries": [
     {
@@ -245,6 +245,30 @@
       "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/bunn-svap-airpot-lot-6147-iowa-publicsurplus-4151137",
       "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4151137&thumb=m",
+      "metro": "desmoines"
+    },
+    {
+      "id": "PUB-8CD1BFDF",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "8-Bon Chef Pans Lot # 6139",
+      "platform": "Public Surplus",
+      "location": "IA",
+      "deadline": "2027-01-07 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 13.0,
+      "maxBid": 18.9,
+      "bp": 7.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 45.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/8-bon-chef-pans-lot-6139-iowa-publicsurplus-4150873",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150873&thumb=m",
       "metro": "desmoines"
     },
     {

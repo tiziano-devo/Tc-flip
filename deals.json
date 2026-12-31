@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 08:44 UTC",
+  "updated_at": "2026-12-31 12:43 UTC",
   "count": 31,
   "sources_summary": {
     "GovDeals": 5,
@@ -344,7 +344,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'gamecube' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'gamecube' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289140742",
       "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/adbdc6f8-a9c3-4682-a850-8941ba7e58d4niew_1229t1.jpeg",
       "metro": "twincities"

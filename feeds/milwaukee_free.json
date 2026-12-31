@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 08:44 UTC",
+  "updated_at": "2026-12-31 12:43 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 2,
@@ -330,7 +330,7 @@
       "deadline": "2026-12-31 22:37",
       "deadlineLabel": "Dec 31 \u00b7 10:37 PM CST",
       "closingToday": true,
-      "bid": 21.0,
+      "bid": 28.41,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -339,7 +339,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'gamecube' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'gamecube' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288666074",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-24/98af0f5b-406d-485d-8c0e-e13b47a10f27lley_1224t1.jpeg",
       "metro": "milwaukee"

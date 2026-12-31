@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2026-12-31 08:44 UTC",
-  "count": 21,
+  "updated_at": "2026-12-31 12:43 UTC",
+  "count": 20,
   "sources_summary": {
     "GovDeals": 2,
-    "Public Surplus": 3,
+    "Public Surplus": 2,
     "GSA Auctions": 2,
     "ShopGoodwill IL": 14
   },
   "health": {
     "status": "ok",
-    "total_deals": 21
+    "total_deals": 20
   },
   "trending_queries": [
     {
@@ -149,30 +149,6 @@
       "note": "Auto-fetched from Public Surplus (1 bid) \u2014 check _sop=15 eBay comps before bidding",
       "url": "https://govauctions.app/auction/shure-audio-master-1200-illinois-publicsurplus-4148061",
       "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4148061&thumb=m",
-      "metro": "chicago"
-    },
-    {
-      "id": "PUB-EFB374F3",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Aruba AP-135",
-      "platform": "Public Surplus",
-      "location": "Bellwood, IL",
-      "deadline": "2027-01-07 23:59",
-      "deadlineLabel": "Verify close on listing",
-      "closingToday": false,
-      "bid": 150.0,
-      "maxBid": 187.5,
-      "bp": 7.0,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 300.0,
-      "sellFeePct": 13.25,
-      "outbound": 20,
-      "size": "Verify trunk fit",
-      "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/aruba-ap-135-illinois-publicsurplus-4150479",
-      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150479&thumb=m",
       "metro": "chicago"
     },
     {
