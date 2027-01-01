@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 08:43 UTC",
+  "updated_at": "2027-01-01 12:41 UTC",
   "count": 20,
   "sources_summary": {
     "GovDeals": 2,
@@ -329,16 +329,16 @@
       "deadline": "2027-01-04 21:45",
       "deadlineLabel": "Jan 4 \u00b7 9:45 PM CST",
       "closingToday": false,
-      "bid": 144.0,
-      "maxBid": 180.0,
+      "bid": 146.0,
+      "maxBid": 182.5,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 316.8,
+      "resale": 321.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'playstation' (26 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'playstation' (27 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289319761",
       "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-30/48d804b9-71c5-4b34-bae0-0e3b93354ef8terd_1230t1.jpeg",
       "metro": "chicago"
