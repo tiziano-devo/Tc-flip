@@ -42,7 +42,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./tailwind.css?v=5.9.2" />
+  <link rel="stylesheet" href="./tailwind.css?v=6.0" />
   <script src="./sunflip-config.js"></script>
 
   <!-- PostHog Analytics + eBay Partner Network Referral Links -->
@@ -317,7 +317,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v5.9.2</span>
+              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v6.0</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -439,7 +439,7 @@
       </div>
     </section>
 
-    <!-- Quick Price Check & Buyer Demand Lookup Card (always on Auction/Thrift, toggleable from any tab) -->
+    <!-- Quick Price Check & Buyer Demand Lookup Card (toggleable on demand from any tab) -->
     <section id="lookupCard" class="hidden glass-panel rounded-2xl p-4 mb-4 space-y-3">
       <div id="compTargetBanner" class="hidden flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-amber-100/80 border border-amber-300 text-[11px] text-amber-950">
         <span id="compTargetText" class="truncate font-semibold">Checking lot</span>
@@ -496,34 +496,40 @@
       </div>
 
       <!-- Sold Price Median + Buyer Demand (Sold vs For Sale) Calculator -->
-      <div class="pt-2.5 border-t border-amber-200/80 space-y-2">
-        <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-          <input id="compsInput" type="text" placeholder="Type recent sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
-          <div class="flex items-center gap-1.5">
-            <input id="strSoldInput" type="number" min="0" step="1" placeholder="Sold #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white tabular-nums" title="How many sold on eBay in the last 90 days" />
-            <span class="text-[11px] text-stone-500">÷</span>
-            <input id="strActiveInput" type="number" min="0" step="1" placeholder="For Sale #" class="w-20 sm:w-24 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white tabular-nums" title="How many are currently listed for sale on eBay" />
-            <span id="strBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-stone-600 border border-amber-200 tabular-nums whitespace-nowrap" title="Buyer Demand = Sold ÷ Currently For Sale (50% or higher sells fast)">Demand: —</span>
+      <details id="lookupExtrasFold" class="pt-2 border-t border-amber-200/80">
+        <summary class="list-none cursor-pointer flex items-center justify-between gap-2 text-[11px] font-semibold text-amber-950 hover:text-amber-800 select-none">
+          <span>Median Calc, Demand &amp; Lens</span>
+          <span class="text-[10px] text-stone-500">Expand ▾</span>
+        </summary>
+        <div class="pt-2.5 space-y-2">
+          <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+            <input id="compsInput" type="text" placeholder="Type recent sold prices (e.g. 125, 140, 160)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
+            <div class="flex items-center gap-1.5">
+              <input id="strSoldInput" type="number" min="0" step="1" placeholder="Sold #" class="w-16 sm:w-20 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white tabular-nums" title="How many sold on eBay in the last 90 days" />
+              <span class="text-[11px] text-stone-500">÷</span>
+              <input id="strActiveInput" type="number" min="0" step="1" placeholder="For Sale #" class="w-20 sm:w-24 px-2 py-1.5 text-xs rounded-lg border border-amber-300 bg-amber-50/60 focus:bg-white tabular-nums" title="How many are currently listed for sale on eBay" />
+              <span id="strBadge" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-stone-600 border border-amber-200 tabular-nums whitespace-nowrap" title="Buyer Demand = Sold ÷ Currently For Sale (50% or higher sells fast)">Demand: —</span>
+            </div>
           </div>
-        </div>
-        <p class="text-[10px] text-stone-600">Optional: enter eBay's <strong>Sold #</strong> and <strong>For Sale #</strong> counts to check buyer demand (50%+ means it sells fast).</p>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="compsResult" class="text-xs font-semibold text-stone-800 tabular-nums">Median: —</span>
-          <div class="flex items-center gap-1.5">
-            <button id="openLensBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">
-              Lens / Share
-            </button>
-            <button id="applyCompBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap">
-              Use as Resale
-            </button>
+          <p class="text-[10px] text-stone-600">Optional: enter eBay's <strong>Sold #</strong> and <strong>For Sale #</strong> counts to check buyer demand (50%+ means it sells fast).</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="compsResult" class="text-xs font-semibold text-stone-800 tabular-nums">Median: —</span>
+            <div class="flex items-center gap-1.5">
+              <button id="openLensBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition whitespace-nowrap">
+                Lens / Share
+              </button>
+              <button id="applyCompBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-lime-700 text-white hover:bg-lime-800 transition whitespace-nowrap">
+                Use as Resale
+              </button>
+            </div>
           </div>
+          <div id="lensUrlRow" class="hidden flex gap-1.5 pt-1">
+            <input id="lensImageUrlInput" type="url" placeholder="Paste auction image URL for direct Lens lookup..." class="flex-1 px-2.5 py-1 text-[11px] rounded-lg border border-lime-200 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="launchLensUrlBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lime-700 text-white hover:bg-lime-800 whitespace-nowrap">Open Lens ↗</button>
+          </div>
+          <p id="lensHintText" class="hidden text-[10px] text-stone-600">Paste an <strong>image URL</strong> above, or use your phone's Share sheet to send the snapped photo straight to Google Lens.</p>
         </div>
-        <div id="lensUrlRow" class="hidden flex gap-1.5 pt-1">
-          <input id="lensImageUrlInput" type="url" placeholder="Paste auction image URL for direct Lens lookup..." class="flex-1 px-2.5 py-1 text-[11px] rounded-lg border border-lime-200 bg-amber-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <button id="launchLensUrlBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lime-700 text-white hover:bg-lime-800 whitespace-nowrap">Open Lens ↗</button>
-        </div>
-        <p id="lensHintText" class="hidden text-[10px] text-stone-600">Paste an <strong>image URL</strong> above, or use your phone's Share sheet to send the snapped photo straight to Google Lens.</p>
-      </div>
+      </details>
     </section>
 
     <!-- MY WATCHLIST / ON-SITE TRACKER PANEL -->
@@ -553,8 +559,8 @@
       <!-- Summary Strip (Tablet & Desktop) -->
       <div class="hidden sm:grid sm:grid-cols-4 gap-2.5 tabular-nums">
         <div class="kpi-card rounded-2xl p-3.5 border-t-4 border-t-amber-950">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Tracked Lots</p>
-          <p id="statTotalLots" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-stone-500">Tracked Lots</p>
+          <p id="statTotalLots" class="font-display text-2xl font-bold text-stone-900 mt-0.5">0</p>
         </div>
         <div class="kpi-card rounded-2xl p-3.5 border-t-4 border-t-lime-600">
           <p class="text-[10px] font-bold uppercase tracking-wider text-lime-700">Active Profit</p>
@@ -562,7 +568,7 @@
         </div>
         <div class="kpi-card rounded-2xl p-3.5 border-t-4 border-t-amber-400">
           <p class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Avg ROI</p>
-          <p id="statAvgRoi" class="font-display text-2xl font-bold text-slate-900 mt-0.5">0%</p>
+          <p id="statAvgRoi" class="font-display text-2xl font-bold text-stone-900 mt-0.5">0%</p>
         </div>
         <div class="kpi-card rounded-2xl p-3.5 border-t-4 border-t-orange-600">
           <p class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Closing Today</p>
@@ -574,47 +580,50 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-start">
         <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-4 space-y-3 min-w-0">
       <div class="glass-panel rounded-2xl p-3 sm:p-3.5 space-y-2.5">
+        <!-- Always-visible Quick Search (mobile & desktop) -->
+        <div class="relative">
+          <input id="listSearchInput" type="text" placeholder="Search items, brands, lot #, or city..." class="w-full min-w-0 pl-3 pr-8 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="clearListSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold leading-none flex items-center justify-center transition" title="Clear">×</button>
+        </div>
+
         <!-- Always-visible High-Intent Discovery Chips -->
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-filter="All" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 whitespace-nowrap">All</button>
           <button type="button" data-filter="Gems" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap">💎 Gems <span id="gemsCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-400 text-amber-950 font-bold">0</span></button>
           <button type="button" data-filter="Closing" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Closing Today <span id="closingChipBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/90 text-amber-950 font-bold">0</span></button>
-          <button type="button" data-filter="Under50" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Under $50</button>
+          <button type="button" data-filter="Under50" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Under $50</button>
           <button id="mobileFiltersToggleBtn" type="button" aria-expanded="false" class="lg:hidden ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">Filters <span id="mobileFiltersDot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-600"></span><span id="mobileFiltersChevron">▾</span></button>
         </div>
 
         <!-- Collapsible Filters & Pipeline Drawer (hidden by default on mobile, always open on desktop) -->
         <div id="advancedFiltersBody" class="hidden lg:block space-y-3 pt-2.5 border-t border-amber-200/60">
-          <div class="flex flex-col gap-2">
-            <input id="listSearchInput" type="text" placeholder="Filter by item, lot #, bin, or city..." class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="listPlatformSelect" class="flex-1 min-w-[115px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <option value="All">All Sources</option>
-              </select>
-              <select id="listSortSelect" class="flex-1 min-w-[125px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <option value="score" selected>Sort: Best Flips &amp; Gems</option>
-                <option value="deadline">Sort: Deadline</option>
-                <option value="roi">Sort: Highest ROI</option>
-                <option value="profit">Sort: Highest Profit</option>
-              </select>
-              <button id="buildRouteBtn" type="button" class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 whitespace-nowrap transition" title="Open multi-stop Google Maps route for Twin Cities pickups">
-                Route ↗
-              </button>
-              <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition btn-glow" title="Fetch latest deals.json">
-                Sync Feed
-              </button>
-            </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="listPlatformSelect" class="flex-1 min-w-[115px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="All">All Sources</option>
+            </select>
+            <select id="listSortSelect" class="flex-1 min-w-[125px] px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="score" selected>Sort: Best Flips &amp; Gems</option>
+              <option value="deadline">Sort: Deadline</option>
+              <option value="roi">Sort: Highest ROI</option>
+              <option value="profit">Sort: Highest Profit</option>
+            </select>
+            <button id="buildRouteBtn" type="button" class="px-2.5 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 whitespace-nowrap transition" title="Open multi-stop Google Maps route for local pickups">
+              Route ↗
+            </button>
+            <button id="syncFeedBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition btn-glow" title="Fetch latest deals.json">
+              Sync Feed
+            </button>
           </div>
 
           <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900">My Pipeline:</span>
             <div class="flex flex-wrap gap-1.5" id="statusFilterChips">
-              <button type="button" data-filter="Watching" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Watching</button>
-              <button type="button" data-filter="Bid Placed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Bid Placed</button>
-              <button type="button" data-filter="Bought" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Bought</button>
-              <button type="button" data-filter="Listed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Listed</button>
-              <button type="button" data-filter="Sold" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Sold</button>
-              <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap">Passed</button>
+              <button type="button" data-filter="Watching" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Watching</button>
+              <button type="button" data-filter="Bid Placed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Bid Placed</button>
+              <button type="button" data-filter="Bought" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Bought</button>
+              <button type="button" data-filter="Listed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Listed</button>
+              <button type="button" data-filter="Sold" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Sold</button>
+              <button type="button" data-filter="Passed" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Passed</button>
               <button type="button" data-filter="Action" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 whitespace-nowrap">Reprice / List <span id="actionCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-rose-200 text-rose-950 font-bold">0</span></button>
               <button type="button" data-filter="Expired" class="filter-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 whitespace-nowrap">Recently Expired <span id="expiredCountBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[9px] leading-none rounded-full bg-amber-200/80 text-amber-950 font-bold">0</span></button>
             </div>
@@ -687,337 +696,421 @@
     <section id="panelAuction" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div class="lg:col-span-5 lg:sticky lg:top-4 min-w-0">
-      <div id="auctionVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span id="auctionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-lime-700 text-white">STRONG FLIP</span>
-              <span id="auctionSizeFlag" class="text-xs font-medium text-slate-600">Car trunk friendly</span>
+          <div id="auctionVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-amber-50/90 border-amber-200">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span id="auctionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-950 text-amber-50">READY</span>
+                  <span id="auctionSizeFlag" class="text-xs font-medium text-stone-600">Car trunk friendly</span>
+                </div>
+                <p class="text-xs text-stone-600 font-medium">Stop Bidding At (Target Max Bid)</p>
+                <p id="auctionMaxBidOut" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 tabular-nums">—</p>
+              </div>
+              <div class="text-right tabular-nums space-y-1">
+                <div>
+                  <p class="text-[11px] text-stone-500 font-medium">Net Profit at Current Bid</p>
+                  <p id="auctionNetProfitOut" class="text-xl font-bold text-stone-700">—</p>
+                </div>
+                <p id="auctionRoiOut" class="text-xs font-semibold text-stone-600">Enter bid &amp; sold price · 12.5% BP</p>
+              </div>
             </div>
-            <p class="text-xs text-slate-600 font-medium">Stop Bidding At (Target Max Bid)</p>
-            <p id="auctionMaxBidOut" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">$857.00</p>
-          </div>
-          <div class="text-right tabular-nums space-y-1">
-            <div>
-              <p class="text-[11px] text-slate-500 font-medium">Net Profit at Current Bid</p>
-              <p id="auctionNetProfitOut" class="text-xl font-bold text-lime-700">+$966.24</p>
+            <div class="mt-3 pt-3 border-t border-black/10 grid grid-cols-3 gap-2 text-center tabular-nums">
+              <div>
+                <p class="text-[10px] uppercase tracking-wide text-stone-500 font-semibold">Landed Now</p>
+                <p id="auctionLandedNowOut" class="text-sm font-bold text-stone-900">—</p>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wide text-stone-500 font-semibold">Selling Fees</p>
+                <p id="auctionSellFeesOut" class="text-sm font-bold text-stone-900">—</p>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wide text-stone-500 font-semibold">Bid Cushion</p>
+                <p id="auctionCushionOut" class="text-sm font-bold text-stone-700">—</p>
+              </div>
             </div>
-            <p id="auctionRoiOut" class="text-xs font-semibold text-slate-700">451.9% ROI · 10% BP</p>
           </div>
-        </div>
-        <div class="mt-3 pt-3 border-t border-black/10 grid grid-cols-3 gap-2 text-center tabular-nums">
-          <div>
-            <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Landed Now</p>
-            <p id="auctionLandedNowOut" class="text-sm font-bold text-slate-900">$213.84</p>
-          </div>
-          <div>
-            <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Selling Fees</p>
-            <p id="auctionSellFeesOut" class="text-sm font-bold text-slate-900">$220.50</p>
-          </div>
-          <div>
-            <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Bid Cushion</p>
-            <p id="auctionCushionOut" class="text-sm font-bold text-lime-700">+$677.00</p>
-          </div>
-        </div>
-      </div>
         </div>
         <div class="lg:col-span-7 min-w-0">
-
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-          <button type="button" data-bp="12.5" data-plat="GovDeals" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">GovDeals<br /><span class="font-normal text-[10px]">12.5% BP</span></button>
-          <button type="button" data-bp="10" data-plat="GovDeals USPS" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-950 bg-amber-950 text-amber-50">USPS<br /><span class="font-normal text-[10px]">10% BP</span></button>
-          <button type="button" data-bp="0" data-plat="MNBid" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">MNBid<br /><span class="font-normal text-[10px]">0% BP</span></button>
-          <button type="button" data-bp="7" data-plat="Public Surplus" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">Pub. Surplus<br /><span class="font-normal text-[10px]">~7% BP</span></button>
-          <button type="button" data-bp="10" data-plat="K-BID" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">K-BID<br /><span class="font-normal text-[10px]">10% BP</span></button>
-          <button type="button" data-bp="13.5" data-plat="Getac / Comm" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800">Getac / Comm<br /><span class="font-normal text-[10px]">13.5% BP</span></button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="aucCurrentBid" class="block text-xs font-medium text-slate-600 mb-1">Current Bid ($)</label>
-            <input id="aucCurrentBid" type="number" min="0" step="1" value="180" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="aucResale" class="block text-xs font-medium text-slate-600 mb-1">Est. Sold Price ($)</label>
-            <input id="aucResale" type="number" min="0" step="5" value="1400" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="aucBp" class="block text-xs font-medium text-slate-600 mb-1">Buyer's Prem. (%)</label>
-            <input id="aucBp" type="number" min="0" max="30" step="0.5" value="10" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="aucInbound" class="block text-xs font-medium text-slate-600 mb-1">Gas / Inbound Ship ($)</label>
-            <input id="aucInbound" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="aucSellFeePct" class="block text-xs font-medium text-slate-600 mb-1">Selling Fee (%)</label>
-            <select id="aucSellFeePct" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="13.25" selected>eBay (~13.25%)</option>
-              <option value="10">Mercari (~10%)</option>
-              <option value="5">FB Shipped (5%)</option>
-              <option value="0">Local Cash / FB (0%)</option>
-            </select>
-          </div>
-          <div>
-            <label for="aucOutbound" class="block text-xs font-medium text-slate-600 mb-1">Outbound Ship/Prep ($)</label>
-            <input id="aucOutbound" type="number" min="0" step="1" value="35" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        </div>
-
-        <!-- Multi-Unit Lot Splitter (Bulk Lot Risk-Adjusted Calculator) -->
-        <div class="rounded-xl p-3 bg-amber-50/80 border border-amber-300/80 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-amber-950">Multi-Unit Lot Splitter</p>
-              <p class="text-[10px] text-stone-600">Auto-prices bulk surplus lots with DOA/parts safety margin &amp; break-even units.</p>
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+            <!-- Built-in Item Title + eBay Sold Lookup + Clear -->
+            <div class="flex items-center gap-1.5">
+              <input id="aucTitleInput" type="text" placeholder="Item name (optional, e.g. Fluke 87V)" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <a id="aucEbaySoldLink" data-empty="1" aria-disabled="true" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-2 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 opacity-60 transition whitespace-nowrap">
+                eBay Sold ↗
+              </a>
+              <button id="clearAuctionBtn" type="button" class="shrink-0 px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">
+                Clear
+              </button>
             </div>
-            <button id="lotSplitterToggle" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">
-              Split Lot
-            </button>
-          </div>
-          <div id="lotSplitterBody" class="hidden space-y-2.5 pt-2 border-t border-amber-200/80">
-            <div class="grid grid-cols-3 gap-2">
+
+            <!-- 6 Real-World Auction Platform Presets -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <button type="button" data-bp="12.5" data-inbound="0" data-plat="GovDeals" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-950 bg-amber-950 text-amber-50">GovDeals<br /><span class="font-normal text-[10px]">12.5% BP</span></button>
+              <button type="button" data-bp="10" data-inbound="0" data-plat="K-BID" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800 hover:bg-amber-100">K-BID<br /><span class="font-normal text-[10px]">10% BP</span></button>
+              <button type="button" data-bp="15" data-inbound="0" data-plat="Local / Estate" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800 hover:bg-amber-100">Local / Estate<br /><span class="font-normal text-[10px]">15% BP</span></button>
+              <button type="button" data-bp="0" data-inbound="2.99" data-plat="ShopGoodwill" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800 hover:bg-amber-100">ShopGoodwill<br /><span class="font-normal text-[10px]">0% + $2.99</span></button>
+              <button type="button" data-bp="0" data-inbound="0" data-plat="MNBid" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800 hover:bg-amber-100">MNBid<br /><span class="font-normal text-[10px]">0% BP</span></button>
+              <button type="button" data-bp="7" data-inbound="0" data-plat="Public Surplus" class="plat-btn px-2 py-2 rounded-lg text-xs font-semibold border transition border-amber-200 bg-amber-50/60 text-stone-800 hover:bg-amber-100">Pub. Surplus<br /><span class="font-normal text-[10px]">7% BP</span></button>
+            </div>
+
+            <!-- Core Inputs -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div>
-                <label for="splitQtyInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Qty in Lot</label>
-                <input id="splitQtyInput" type="number" min="2" step="1" value="5" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <label for="aucCurrentBid" class="block text-xs font-medium text-stone-600 mb-1">Current Bid ($)</label>
+                <input id="aucCurrentBid" type="number" min="0" step="1" value="" placeholder="e.g. 50" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
               </div>
               <div>
-                <label for="splitWorkPctInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Working %</label>
-                <input id="splitWorkPctInput" type="number" min="10" max="100" step="5" value="75" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <label for="aucResale" class="block text-xs font-medium text-stone-600 mb-1">Est. Sold Price ($)</label>
+                <input id="aucResale" type="number" min="0" step="5" value="" placeholder="e.g. 180" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
               </div>
-              <div>
-                <label for="splitUnitResaleInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Resale / Unit ($)</label>
-                <input id="splitUnitResaleInput" type="number" min="1" step="5" value="350" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <div class="col-span-2 sm:col-span-1">
+                <label for="aucSellFeePct" class="block text-xs font-medium text-stone-600 mb-1">Selling Channel</label>
+                <select id="aucSellFeePct" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="13.25" selected>eBay (~13.25%)</option>
+                  <option value="10">Mercari (~10%)</option>
+                  <option value="5">FB Shipped (5%)</option>
+                  <option value="0">Local Cash / FB (0%)</option>
+                </select>
               </div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums">
-              <span id="splitSummaryOut" class="font-semibold text-stone-700">Risk-adjusted resale: $1,422</span>
-              <span id="splitBreakEvenOut" class="px-2 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 font-bold">Sell 1 of 5 to break even</span>
+
+            <!-- Progressive Disclosure: Fees, ROI, Size, Deadline & Multi-Unit Splitter -->
+            <details id="aucMoreOptionsFold" class="rounded-xl border border-amber-200/90 bg-amber-50/40 px-3 py-2.5">
+              <summary class="list-none cursor-pointer flex items-center justify-between gap-2 text-xs font-bold text-amber-950 select-none">
+                <span>Fees, ROI, Size &amp; Lot Splitter</span>
+                <span id="aucOptionsSummary" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80 text-[10px] font-semibold tabular-nums whitespace-nowrap">12.5% BP · $20 ship · 30% ROI</span>
+              </summary>
+              <div class="pt-3 mt-2 border-t border-amber-200/70 space-y-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="aucBp" class="block text-xs font-medium text-stone-600 mb-1">Buyer's Prem. (%)</label>
+                    <input id="aucBp" type="number" min="0" max="30" step="0.5" value="12.5" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                  <div>
+                    <label for="aucInbound" class="block text-xs font-medium text-stone-600 mb-1">Gas / Inbound Ship ($)</label>
+                    <input id="aucInbound" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label for="aucOutbound" class="block text-xs font-medium text-stone-600 mb-1">Outbound Ship/Prep ($)</label>
+                    <input id="aucOutbound" type="number" min="0" step="1" value="20" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                </div>
+
+                <!-- Multi-Unit Lot Splitter (Bulk Lot Risk-Adjusted Calculator) -->
+                <div class="rounded-xl p-3 bg-amber-50/90 border border-amber-300/80 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <p class="text-xs font-bold text-amber-950">Multi-Unit Lot Splitter</p>
+                      <p class="text-[10px] text-stone-600">Auto-prices bulk surplus lots with DOA/parts safety margin &amp; break-even units.</p>
+                    </div>
+                    <button id="lotSplitterToggle" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">
+                      Split Lot
+                    </button>
+                  </div>
+                  <div id="lotSplitterBody" class="hidden space-y-2.5 pt-2 border-t border-amber-200/80">
+                    <div class="grid grid-cols-3 gap-2">
+                      <div>
+                        <label for="splitQtyInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Qty in Lot</label>
+                        <input id="splitQtyInput" type="number" min="2" step="1" value="5" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                      <div>
+                        <label for="splitWorkPctInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Working %</label>
+                        <input id="splitWorkPctInput" type="number" min="10" max="100" step="5" value="75" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                      <div>
+                        <label for="splitUnitResaleInput" class="block text-[10px] font-semibold text-stone-700 mb-0.5">Resale / Unit ($)</label>
+                        <input id="splitUnitResaleInput" type="number" min="1" step="5" value="350" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums">
+                      <span id="splitSummaryOut" class="font-semibold text-stone-700">Risk-adjusted resale: $1,422</span>
+                      <span id="splitBreakEvenOut" class="px-2 py-0.5 rounded-full bg-lime-100 text-lime-900 border border-lime-300 font-bold">Sell 1 of 5 to break even</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
+                      <label for="aucTargetRoi">Target Min ROI</label>
+                      <span id="aucTargetRoiLabel" class="font-bold text-stone-900 tabular-nums">30%</span>
+                    </div>
+                    <input id="aucTargetRoi" type="range" min="10" max="150" step="5" value="30" class="w-full accent-amber-500" />
+                  </div>
+                  <div>
+                    <label for="aucSizeCheck" class="block text-xs font-medium text-stone-600 mb-1">Trunk / Storage Fit</label>
+                    <select id="aucSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="Small parcel (shelf/box)">Small parcel (shelf / box)</option>
+                      <option value="Car trunk friendly" selected>Car trunk friendly</option>
+                      <option value="Too bulky (skip)">Too bulky (needs truck/storage)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="aucDeadline" class="block text-xs font-medium text-stone-600 mb-1">Deadline (optional)</label>
+                    <input id="aucDeadline" type="text" placeholder="e.g., Fri 7:00 PM" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="saveAuctionBtn" type="button" class="px-3 py-2.5 rounded-xl bg-amber-950 hover:bg-amber-900 text-amber-50 text-sm font-semibold transition shadow-sm whitespace-nowrap">
+                Save to Watch
+              </button>
+              <button id="saveAuctionBoughtBtn" type="button" class="px-3 py-2.5 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-bold transition shadow-sm whitespace-nowrap">
+                Won / Bought ✓
+              </button>
             </div>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-              <label for="aucTargetRoi">Target Min ROI</label>
-              <span id="aucTargetRoiLabel" class="font-bold text-slate-900 tabular-nums">30%</span>
-            </div>
-            <input id="aucTargetRoi" type="range" min="10" max="150" step="5" value="30" class="w-full accent-amber-500" />
-          </div>
-          <div>
-            <label for="aucSizeCheck" class="block text-xs font-medium text-slate-600 mb-1">Trunk / Storage Fit</label>
-            <select id="aucSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="Small parcel (shelf/box)">Small parcel (shelf / box)</option>
-              <option value="Car trunk friendly" selected>Car trunk friendly</option>
-              <option value="Too bulky (skip)">Too bulky (needs truck/storage)</option>
-            </select>
-          </div>
-          <div>
-            <label for="aucDeadline" class="block text-xs font-medium text-slate-600 mb-1">Deadline (optional)</label>
-            <input id="aucDeadline" type="text" placeholder="e.g., Dec 18 11:48 AM" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button id="saveAuctionBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-semibold transition shadow-sm">
-            Add to My Watchlist
-          </button>
-        </div>
-      </div>
         </div>
       </div>
     </section>
 
     <!-- LOCAL THRIFT SCOUT PANEL -->
     <section id="panelThrift" class="hidden space-y-4">
+      <!-- Mobile 3-Mode Switcher (desktop shows Check Item left, Cart Split right, Spots & Guide below) -->
+      <div id="thriftModeBar" role="tablist" aria-label="Thrift modes" class="lg:hidden sticky top-2 z-20 rounded-2xl p-1 grid grid-cols-3 gap-1 border border-amber-400/35 shadow-lg" style="background: rgba(36, 24, 14, 0.96); backdrop-filter: blur(10px);">
+        <button id="thriftModeCheckBtn" type="button" role="tab" data-thrift-mode="check" aria-selected="true" aria-pressed="true" class="py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition whitespace-nowrap bg-amber-400 text-amber-950 shadow-sm">Check Item</button>
+        <button id="thriftModeCartBtn" type="button" role="tab" data-thrift-mode="cart" aria-selected="false" aria-pressed="false" class="py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap text-amber-100/90 hover:text-amber-50">Cart Split</button>
+        <button id="thriftModeSpotsBtn" type="button" role="tab" data-thrift-mode="spots" aria-selected="false" aria-pressed="false" class="py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap text-amber-100/90 hover:text-amber-50">Spots &amp; Guide</button>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="lg:col-span-5 lg:sticky lg:top-4 space-y-4 min-w-0">
-      <div id="thriftVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-lime-50 border-lime-200">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span id="thriftBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-lime-700 text-white">BUY IT</span>
-              <span id="thriftSpotTag" class="text-xs font-medium text-slate-600">UMN ReUse Program</span>
+        <!-- Pane 1: Check Item (Verdict + Quick Calculator) -->
+        <div id="thriftCheckPane" class="lg:col-span-7 lg:block space-y-4 min-w-0">
+          <div id="thriftVerdictCard" class="rounded-2xl p-4 sm:p-5 border transition bg-amber-50/90 border-amber-200">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span id="thriftBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-950 text-amber-50">READY</span>
+                  <span id="thriftSpotTag" class="text-xs font-medium text-stone-600">St. Paul Goodwill Bins</span>
+                </div>
+                <p class="text-xs text-stone-600 font-medium">Estimated Net Profit</p>
+                <p id="thriftNetOut" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 tabular-nums">—</p>
+              </div>
+              <div class="text-right tabular-nums space-y-1">
+                <div>
+                  <p class="text-[11px] text-stone-500 font-medium">Max Pay (for 100%+ ROI)</p>
+                  <p id="thriftMaxPayOut" class="text-xl font-bold text-stone-900">—</p>
+                </div>
+                <p id="thriftRoiOut" class="text-xs font-semibold text-stone-600">Enter price &amp; sold estimate</p>
+              </div>
             </div>
-            <p class="text-xs text-slate-600 font-medium">Estimated Net Profit</p>
-            <p id="thriftNetOut" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-lime-700 tabular-nums">+$56.40</p>
+            <div class="mt-3 pt-3 border-t border-black/10 grid grid-cols-3 gap-2 text-center tabular-nums">
+              <div>
+                <p class="text-[10px] uppercase tracking-wide text-stone-500 font-semibold">Cost + Tax</p>
+                <p id="thriftCostOut" class="text-sm font-bold text-stone-900">—</p>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wide text-stone-500 font-semibold">Fees + Ship</p>
+                <p id="thriftFeesOut" class="text-sm font-bold text-stone-900">—</p>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wide text-stone-500 font-semibold">Demand</p>
+                <p id="thriftStrOut" class="text-sm font-bold text-stone-700">Fast</p>
+              </div>
+            </div>
           </div>
-          <div class="text-right tabular-nums space-y-1">
+
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <!-- Built-in Item Title + eBay Sold Lookup + Clear -->
+            <div class="flex items-center gap-1.5">
+              <input id="thriftTitleInput" type="text" placeholder="Item name (optional, e.g. Bose Wave Radio)" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <a id="thriftEbaySoldLink" data-empty="1" aria-disabled="true" href="https://www.ebay.com/sch/i.html?_nkw=electronics&LH_Sold=1&LH_Complete=1&_sop=15" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-2 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 opacity-60 transition whitespace-nowrap">
+                eBay Sold ↗
+              </a>
+              <button id="clearThriftBtn" type="button" class="shrink-0 px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">
+                Clear
+              </button>
+            </div>
+
+            <!-- Flat Tag ($) vs Bins Per-Pound Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-amber-900">Pricing Mode</span>
+              <div class="inline-flex rounded-xl p-0.5 bg-amber-100/90 border border-amber-300">
+                <button id="thriftPricingFlatBtn" type="button" aria-pressed="true" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap">Flat Tag $</button>
+                <button id="thriftPricingLbBtn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-200/70 transition whitespace-nowrap">Bins Per-lb</button>
+              </div>
+            </div>
+
+            <!-- Optional Bins Per-Pound Row -->
+            <div id="thriftBinsRow" class="hidden rounded-xl p-3 bg-amber-50/90 border border-amber-300/80 space-y-2">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="thriftWeightLbInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Weight (lb)</label>
+                  <input id="thriftWeightLbInput" type="number" min="0" step="0.1" value="" placeholder="e.g. 2.5" class="w-full px-3 py-1.5 text-sm rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <div>
+                  <label for="thriftRatePerLbInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Rate ($/lb)</label>
+                  <input id="thriftRatePerLbInput" type="number" min="0" step="0.01" value="1.99" class="w-full px-3 py-1.5 text-sm rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="text-stone-600 font-medium">Quick rates:</span>
+                <button type="button" data-rate="1.79" class="bins-rate-btn px-2 py-0.5 rounded-full font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 tabular-nums transition">$1.79/lb</button>
+                <button type="button" data-rate="1.99" class="bins-rate-btn px-2 py-0.5 rounded-full font-bold bg-amber-950 text-amber-50 border border-amber-950 tabular-nums transition">$1.99/lb</button>
+                <button type="button" data-rate="2.29" class="bins-rate-btn px-2 py-0.5 rounded-full font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 tabular-nums transition">$2.29/lb</button>
+              </div>
+            </div>
+
+            <!-- Core Inputs -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="thriftBuyPrice" class="block text-xs font-medium text-stone-600 mb-1">Shelf / Bin Price ($)</label>
+                <input id="thriftBuyPrice" type="number" min="0" step="0.01" value="" placeholder="e.g. 8" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="thriftResale" class="block text-xs font-medium text-stone-600 mb-1">Est. Sold Price ($)</label>
+                <input id="thriftResale" type="number" min="0" step="1" value="" placeholder="e.g. 65" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="thriftChannel" class="block text-xs font-medium text-stone-600 mb-1">Selling Channel</label>
+                <select id="thriftChannel" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="13.25" selected>eBay (~13.25%)</option>
+                  <option value="10">Mercari (~10%)</option>
+                  <option value="0">FB Marketplace (0%)</option>
+                  <option value="20">Poshmark (20%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Progressive Disclosure: Ship, Spot, Speed, Size & Note -->
+            <details id="thriftMoreOptionsFold" class="rounded-xl border border-amber-200/90 bg-amber-50/40 px-3 py-2.5">
+              <summary class="list-none cursor-pointer flex items-center justify-between gap-2 text-xs font-bold text-amber-950 select-none">
+                <span>Ship, Spot, Speed &amp; Notes</span>
+                <span id="thriftOptionsSummary" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80 text-[10px] font-semibold tabular-nums whitespace-nowrap">$8 ship · Fast</span>
+              </summary>
+              <div class="pt-3 mt-2 border-t border-amber-200/70 space-y-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="thriftShip" class="block text-xs font-medium text-stone-600 mb-1">Ship / Parts / Prep ($)</label>
+                    <input id="thriftShip" type="number" min="0" step="1" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                  <div>
+                    <label for="thriftSpot" class="block text-xs font-medium text-stone-600 mb-1">Sourcing Spot</label>
+                    <select id="thriftSpot" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="St. Paul Goodwill Bins" selected>St. Paul Goodwill Bins</option>
+                      <option value="UMN ReUse Program">UMN ReUse Program</option>
+                      <option value="Twin Cities Estate Sale">Twin Cities Estate Sale</option>
+                      <option value="Local Thrift / Goodwill">Local Thrift / Goodwill</option>
+                      <option value="Garage Sale">Garage Sale</option>
+                    </select>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label for="thriftSpeed" class="block text-xs font-medium text-stone-600 mb-1">How fast it sells</label>
+                    <select id="thriftSpeed" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="Fast" selected>Fast (50%+ sold)</option>
+                      <option value="Medium">Medium (25–50%)</option>
+                      <option value="Slow">Slow (&lt;25%)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="thriftSizeCheck" class="block text-xs font-medium text-stone-600 mb-1">Size / Trunk Check</label>
+                    <select id="thriftSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="Poly mailer / small box" selected>Poly mailer / small box</option>
+                      <option value="Car trunk friendly">Car trunk friendly</option>
+                      <option value="Too bulky (skip)">Too bulky (skip)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="thriftCondition" class="block text-xs font-medium text-stone-600 mb-1">Condition Note</label>
+                    <input id="thriftCondition" type="text" placeholder="e.g., Untested, needs 12V brick" class="w-full px-3 py-2 text-sm rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="saveThriftBtn" type="button" class="px-3 py-2.5 rounded-xl bg-amber-950 hover:bg-amber-900 text-amber-50 text-sm font-semibold transition shadow-sm whitespace-nowrap">
+                Save to Watch
+              </button>
+              <button id="saveThriftBoughtBtn" type="button" class="px-3 py-2.5 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-bold transition shadow-sm whitespace-nowrap">
+                Bought It ✓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 2: Goodwill Bins / Estate Cart Split (Batch Haul Logger) -->
+        <div id="thriftCartPane" class="hidden lg:block lg:col-span-5 space-y-4 min-w-0">
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-stone-900">Bins &amp; Estate Cart Split</h2>
+                <p id="cartSplitSubNote" class="text-[11px] text-stone-600">Paid one lump sum at the Twin Cities Bins or an estate sale? Split cost &amp; send straight to <strong>Ready to List</strong>.</p>
+              </div>
+              <span id="cartSplitPreview" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 tabular-nums whitespace-nowrap">Enter cart $</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="cartTotalInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Total Cart Paid ($)</label>
+                <input id="cartTotalInput" type="number" min="1" step="0.5" value="" placeholder="e.g. 28" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="cartDefaultResaleInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Est. Resale / Item ($)</label>
+                <input id="cartDefaultResaleInput" type="number" min="5" step="5" value="45" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div class="col-span-2">
+                <label for="cartSpotSelect" class="block text-[11px] font-semibold text-stone-700 mb-1">Sourcing Spot</label>
+                <select id="cartSpotSelect" class="w-full px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="St. Paul Goodwill Bins" selected>St. Paul Goodwill Bins</option>
+                  <option value="UMN ReUse Program">UMN ReUse Program</option>
+                  <option value="Twin Cities Estate Sale">Twin Cities Estate Sale</option>
+                  <option value="Local Thrift / Goodwill">Local Thrift / Goodwill</option>
+                  <option value="Garage Sale">Garage Sale</option>
+                </select>
+              </div>
+            </div>
             <div>
-              <p class="text-[11px] text-slate-500 font-medium">Max Pay (for 100%+ ROI)</p>
-              <p id="thriftMaxPayOut" class="text-xl font-bold text-slate-900">$28.50</p>
+              <label for="cartItemsInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Items in Cart (comma-separated)</label>
+              <textarea id="cartItemsInput" rows="3" placeholder="e.g., Bose Wave Radio, Nikon Coolpix, Pyrex Bowl, Fluke Meter" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
             </div>
-            <p id="thriftRoiOut" class="text-xs font-semibold text-slate-700">653% ROI · $8.64 all-in</p>
-          </div>
-        </div>
-        <div class="mt-3 pt-3 border-t border-black/10 grid grid-cols-3 gap-2 text-center tabular-nums">
-          <div>
-            <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Cost + Tax</p>
-            <p id="thriftCostOut" class="text-sm font-bold text-slate-900">$8.64</p>
-          </div>
-          <div>
-            <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Fees + Ship</p>
-            <p id="thriftFeesOut" class="text-sm font-bold text-slate-900">$19.26</p>
-          </div>
-          <div>
-            <p class="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">Sell-Through</p>
-            <p id="thriftStrOut" class="text-sm font-bold text-lime-700">Fast</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 25-Min In-Store Thrift Check -->
-      <div class="rounded-2xl p-4 shadow-lg space-y-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-amber-300">25-Min Thrift Check</h2>
-            <p class="text-[11px] text-slate-400">Tap boxes as you walk aisles &middot; Buy only when Demand &ge; 50% (sells fast) &amp; Net Profit &ge; $25.</p>
-          </div>
-          <button id="resetThriftChecksBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition">Reset</button>
-        </div>
-        <div id="thriftChecklistBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs">
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Glass showcase (cameras, meters, GPS)</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Electronics/IT (Cisco, Sonos, UPS)</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Sealed OEM toner &amp; Zebra gear</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Small tools &amp; lab accessories</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Battery tray / seals / glass clean</span></label>
-          <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Tested power-on &amp; cords accounted</span></label>
-        </div>
-      </div>
-        </div>
-        <div class="lg:col-span-7 space-y-4 min-w-0">
-
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="thriftBuyPrice" class="block text-xs font-medium text-slate-600 mb-1">Shelf / Bin Price ($)</label>
-            <input id="thriftBuyPrice" type="number" min="0" step="0.5" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="thriftResale" class="block text-xs font-medium text-slate-600 mb-1">Est. Sold Price ($)</label>
-            <input id="thriftResale" type="number" min="0" step="1" value="85" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="thriftChannel" class="block text-xs font-medium text-slate-600 mb-1">Selling Channel</label>
-            <select id="thriftChannel" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="13.25" selected>eBay (~13.25%)</option>
-              <option value="10">Mercari (~10%)</option>
-              <option value="0">FB Marketplace (0%)</option>
-              <option value="20">Poshmark (20%)</option>
-            </select>
-          </div>
-          <div>
-            <label for="thriftShip" class="block text-xs font-medium text-slate-600 mb-1">Ship / Parts / Prep ($)</label>
-            <input id="thriftShip" type="number" min="0" step="1" value="8" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="thriftSpot" class="block text-xs font-medium text-slate-600 mb-1">Sourcing Spot</label>
-            <select id="thriftSpot" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="St. Paul Goodwill Bins">St. Paul Goodwill Bins</option>
-              <option value="UMN ReUse Program" selected>UMN ReUse Program</option>
-              <option value="K-BID Small Lot">K-BID Small Lot</option>
-              <option value="Local Estate / Thrift">Local Estate / Thrift</option>
-              <option value="FB Marketplace">FB Marketplace</option>
-            </select>
-          </div>
-          <div>
-            <label for="thriftSpeed" class="block text-xs font-medium text-slate-600 mb-1">Sell-Through Speed</label>
-            <select id="thriftSpeed" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="Fast" selected>Fast (50%+ sold)</option>
-              <option value="Medium">Medium (25–50%)</option>
-              <option value="Slow">Slow (&lt;25%)</option>
-            </select>
+            <button id="saveCartSplitBtn" type="button" class="w-full px-4 py-2.5 rounded-xl bg-amber-950 hover:bg-amber-900 text-amber-50 text-xs font-bold transition shadow-sm">
+              Split Cost &amp; Send to Ready to List →
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="thriftSizeCheck" class="block text-xs font-medium text-slate-600 mb-1">Size / Trunk Check</label>
-            <select id="thriftSizeCheck" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="Poly mailer / small box" selected>Poly mailer / small box</option>
-              <option value="Car trunk friendly">Car trunk friendly</option>
-              <option value="Too bulky (skip)">Too bulky (skip)</option>
-            </select>
+        <!-- Pane 3: Metro Spots & Collapsible 25-Min Thrift Check -->
+        <div id="thriftSpotsPane" class="hidden lg:block lg:col-span-12 space-y-4 min-w-0">
+          <!-- Dynamic Metro Hours & Verified Goodwill Outlet Spots -->
+          <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
+            <div id="metroThriftSpotsList" class="contents"></div>
+            <div class="bg-white/5 border border-amber-400/15 rounded-xl p-3">
+              <div class="flex items-center justify-between gap-1.5">
+                <p id="estateSalesTitle" class="font-semibold text-amber-300">Twin Cities Estate &amp; Garage Sales</p>
+                <a id="estateSalesLink" href="https://www.estatesales.net/MN/Minneapolis-St-Paul" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-amber-200 underline whitespace-nowrap">EstateSales ↗</a>
+              </div>
+              <p id="estateSalesCities" class="text-amber-50/90 mt-0.5">Edina · Minnetonka · St. Paul · Roseville</p>
+              <p class="mt-0.5 text-amber-100/70">Thu–Sat 8a–4p · <a id="clGarageSalesLink" href="https://minneapolis.craigslist.org/search/gms" target="_blank" rel="noopener noreferrer" class="text-amber-200/90 underline">CL Garage Sales ↗</a></p>
+            </div>
           </div>
-          <div>
-            <label for="thriftCondition" class="block text-xs font-medium text-slate-600 mb-1">Condition Note</label>
-            <input id="thriftCondition" type="text" placeholder="e.g., Untested, needs 12V brick" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        </div>
 
-        <button id="saveThriftBtn" type="button" class="w-full px-4 py-2.5 rounded-xl btn-glow bg-amber-400 hover:bg-amber-300 text-amber-950 text-sm font-semibold transition shadow-sm">
-          Add Find to My Watchlist
-        </button>
-      </div>
-
-      <!-- Goodwill Bins / Estate Cart Split (Batch Haul Logger) -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-stone-900">Bins &amp; Estate Cart Split</h2>
-            <p class="text-[11px] text-stone-600">Paid one lump sum at the St. Paul Bins or an estate sale? Split cost &amp; batch-save straight to <strong>Bought</strong>.</p>
-          </div>
-          <span id="cartSplitPreview" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300 tabular-nums whitespace-nowrap">$5.60/item</span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <div>
-            <label for="cartTotalInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Total Cart Paid ($)</label>
-            <input id="cartTotalInput" type="number" min="1" step="0.5" value="28" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-          <div>
-            <label for="cartSpotSelect" class="block text-[11px] font-semibold text-stone-700 mb-1">Sourcing Spot</label>
-            <select id="cartSpotSelect" class="w-full px-2.5 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="St. Paul Goodwill Bins" selected>St. Paul Goodwill Bins</option>
-              <option value="UMN ReUse Program">UMN ReUse Program</option>
-              <option value="Twin Cities Estate Sale">Twin Cities Estate Sale</option>
-              <option value="Local Garage Sale">Local Garage Sale</option>
-            </select>
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label for="cartDefaultResaleInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Est. Resale / Item ($)</label>
-            <input id="cartDefaultResaleInput" type="number" min="5" step="5" value="45" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white tabular-nums font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        </div>
-        <div>
-          <label for="cartItemsInput" class="block text-[11px] font-semibold text-stone-700 mb-1">Items in Cart (comma-separated)</label>
-          <input id="cartItemsInput" type="text" placeholder="e.g., Bose Wave Radio, Nikon Coolpix, Pyrex Bowl, Fluke Meter" class="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
-        </div>
-        <button id="saveCartSplitBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-amber-950 hover:bg-amber-900 text-amber-50 text-xs font-bold transition shadow-sm">
-          Split Cost &amp; Batch Save to Bought
-        </button>
-      </div>
-
-      <!-- Local Hours & Weekend Estate Sales Card -->
-      <div class="rounded-2xl p-4 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #3B2817 100%);">
-        <div class="bg-white/5 rounded-xl p-3">
-          <p class="font-semibold text-amber-300">UMN ReUse Program</p>
-          <p class="text-slate-200">883 29th Ave SE, Minneapolis</p>
-          <p class="mt-0.5 text-slate-400">Thu 8:30a–5p · Fri 8:30a–4p · Sat 10a–4p</p>
-        </div>
-        <div class="bg-white/5 rounded-xl p-3">
-          <p class="font-semibold text-amber-300">Goodwill Outlet (The Bins)</p>
-          <p class="text-slate-200">553 Fairview Ave N, Saint Paul</p>
-          <p class="mt-0.5 text-slate-400">Mon–Fri 8a–6p · Sat–Sun 10a–6p</p>
-        </div>
-        <div class="bg-white/5 rounded-xl p-3">
-          <div class="flex items-center justify-between gap-1">
-            <p class="font-semibold text-amber-300">ShopGoodwill MN Pickup</p>
-            <a href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline">Store ↗</a>
-          </div>
-          <p class="text-slate-200">10501 Winnetka Ave N, Brooklyn Park</p>
-          <p class="mt-0.5 text-slate-400">Mon–Thu 9a–7p · Fri–Sat 9a–3p (Appt req.)</p>
-        </div>
-        <div class="bg-white/5 rounded-xl p-3">
-          <div class="flex items-center justify-between gap-1">
-            <p id="estateSalesTitle" class="font-semibold text-amber-300">Twin Cities Estate &amp; Garage Sales</p>
-            <a id="estateSalesLink" href="https://www.estatesales.net/MN/Minneapolis-St-Paul" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline">EstateSales ↗</a>
-          </div>
-          <p id="estateSalesCities" class="text-slate-200">Edina · Minnetonka · St. Paul · Roseville</p>
-          <p class="mt-0.5 text-slate-400">Thu–Sat 8a–4p · <a id="clGarageSalesLink" href="https://minneapolis.craigslist.org/search/gms" target="_blank" rel="noopener noreferrer" class="text-amber-200/90 underline">CL Garage Sales ↗</a></p>
-        </div>
-      </div>
+          <!-- Collapsible 25-Min In-Store Thrift Check -->
+          <details id="thriftChecklistFold" class="rounded-2xl p-4 shadow-lg text-amber-50 border border-amber-400/25" style="background: linear-gradient(145deg, #24180E 0%, #332214 60%, #3E2A17 100%);">
+            <summary class="list-none cursor-pointer flex items-center justify-between gap-2 select-none">
+              <div>
+                <h2 class="text-sm font-bold text-amber-300">25-Min Thrift Check</h2>
+                <p class="text-[11px] text-amber-100/75">Tap boxes as you walk aisles · Buy when Demand ≥ 50% &amp; Profit ≥ $25.</p>
+              </div>
+              <span id="thriftCheckProgress" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35 text-[11px] font-bold tabular-nums whitespace-nowrap">0/6 checked</span>
+            </summary>
+            <div class="pt-3 mt-3 border-t border-amber-400/20 space-y-2.5">
+              <div id="thriftChecklistBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 text-xs">
+                <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Glass showcase (cameras, meters, GPS)</span></label>
+                <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Electronics/IT (Cisco, Sonos, UPS)</span></label>
+                <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Sealed OEM toner &amp; Zebra gear</span></label>
+                <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Small tools &amp; lab accessories</span></label>
+                <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Battery tray / seals / glass clean</span></label>
+                <label class="flex items-center gap-2 bg-amber-950/50 border border-amber-400/15 px-2.5 py-1.5 rounded-lg cursor-pointer"><input type="checkbox" class="thrift-chk accent-amber-400 rounded" /><span>Tested power-on &amp; cords accounted</span></label>
+              </div>
+              <div class="flex justify-end">
+                <button id="resetThriftChecksBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-amber-100 transition">Reset Checklist</button>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -1742,9 +1835,12 @@
     </div>
   </div>
 
+  <button id="backToTopBtn" type="button" aria-label="Back to top" class="hidden fixed bottom-5 right-4 z-40 px-3 py-2 rounded-full bg-amber-950/95 text-amber-50 border border-amber-400/35 shadow-lg text-xs font-bold hover:bg-amber-900 transition">↑ Top</button>
+
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-amber-950 text-amber-50 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
-    Updated
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 max-w-[calc(100vw-2rem)] px-4 py-2 rounded-full bg-amber-950 text-amber-50 text-xs font-semibold shadow-xl border border-amber-400/25 opacity-0 pointer-events-none transition-opacity duration-200 z-50 inline-flex items-center gap-2.5">
+    <span id="toastMsg" class="truncate">Updated</span>
+    <button id="toastActionBtn" type="button" class="hidden shrink-0 px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 hover:bg-amber-300 font-bold text-[11px] transition whitespace-nowrap"></button>
   </div>
 
   <script>
@@ -1788,7 +1884,13 @@
           { label: 'St. Paul Bins', miles: 16, note: 'St. Paul Goodwill Bins RT' },
           { label: 'UMN ReUse', miles: 14, note: 'UMN ReUse Pickup RT' },
           { label: 'Plymouth / MG', miles: 28, note: 'Plymouth / Maple Grove Pickup RT' }
-        ]
+        ],
+        thriftSpots: [
+          { name: 'Goodwill Outlet (The Bins)', address: '553 Fairview Ave N, Saint Paul, MN', hours: 'Mon–Fri 8a–6p · Sat–Sun 10a–6p', mapQuery: '553 Fairview Ave N, Saint Paul, MN' },
+          { name: 'UMN ReUse Program', address: '883 29th Ave SE, Minneapolis, MN', hours: 'Thu 8:30a–5p · Fri 8:30a–4p · Sat 10a–4p', mapQuery: '883 29th Ave SE, Minneapolis, MN' },
+          { name: 'ShopGoodwill MN Pickup', address: '10501 Winnetka Ave N, Brooklyn Park, MN', hours: 'Mon–Thu 9a–7p · Fri–Sat 9a–3p (Appt req.)', mapQuery: '10501 Winnetka Ave N, Brooklyn Park, MN', url: 'https://shopgoodwill.com/mn', urlLabel: 'Store ↗' }
+        ],
+        thriftSpotOptions: ['St. Paul Goodwill Bins', 'UMN ReUse Program', 'Twin Cities Estate Sale', 'Local Thrift / Goodwill', 'Garage Sale']
       },
       chicago: {
         key: 'chicago',
@@ -1817,7 +1919,13 @@
           { label: 'Sturtevant Bins', miles: 54, note: 'Sturtevant Goodwill Outlet RT' },
           { label: 'North Suburbs', miles: 22, note: 'Chicago North Suburbs Pickup RT' },
           { label: 'West Suburbs', miles: 26, note: 'Chicago West Suburbs Pickup RT' }
-        ]
+        ],
+        thriftSpots: [
+          { name: 'Romeoville Goodwill Outlet', address: '1343 Enterprise Dr, Romeoville, IL', hours: 'Mon–Sat 9a–8p · Sun 9a–7p (Per-lb Bins)', mapQuery: '1343 Enterprise Dr, Romeoville, IL' },
+          { name: 'Sturtevant Goodwill Outlet', address: '1630 Enterprise Dr, Sturtevant, WI', hours: 'Mon–Sat 9a–8p · Sun 9a–7p (North border run)', mapQuery: '1630 Enterprise Dr, Sturtevant, WI' },
+          { name: 'ShopGoodwill IL (Rockford)', address: 'Northern Illinois Goodwill Pickup / Ship', hours: '0% BP · Online auctions & regional pickup', mapQuery: 'Goodwill Rockford IL', url: 'https://shopgoodwill.com/rockford', urlLabel: 'Store ↗' }
+        ],
+        thriftSpotOptions: ['Romeoville Goodwill Bins', 'Sturtevant Goodwill Bins', 'Chicago Estate Sale', 'Local Thrift / Goodwill', 'Garage Sale']
       },
       milwaukee: {
         key: 'milwaukee',
@@ -1846,7 +1954,13 @@
           { label: 'Waukesha Run', miles: 24, note: 'Waukesha Pickup Run RT' },
           { label: 'North Shore', miles: 18, note: 'Milwaukee North Shore Pickup RT' },
           { label: 'West Allis', miles: 14, note: 'West Allis Pickup Run RT' }
-        ]
+        ],
+        thriftSpots: [
+          { name: 'Milwaukee Goodwill Outlet', address: '6055 N 91st St, Milwaukee, WI', hours: 'Mon–Sat 9a–7p · Sun 9a–5p (Per-lb Bins)', mapQuery: '6055 N 91st St, Milwaukee, WI' },
+          { name: 'Sturtevant Goodwill Outlet', address: '1630 Enterprise Dr, Sturtevant, WI', hours: 'Mon–Sat 9a–8p · Sun 9a–7p (I-94 South Bins)', mapQuery: '1630 Enterprise Dr, Sturtevant, WI' },
+          { name: 'ShopGoodwill WI', address: 'Goodwill SE Wisconsin', hours: '0% BP · Online auctions & Midwest ship', mapQuery: 'Goodwill Milwaukee WI', url: 'https://shopgoodwill.com/home', urlLabel: 'Store ↗' }
+        ],
+        thriftSpotOptions: ['Milwaukee Goodwill Bins', 'Sturtevant Goodwill Bins', 'Milwaukee Estate Sale', 'Local Thrift / Goodwill', 'Garage Sale']
       },
       desmoines: {
         key: 'desmoines',
@@ -1875,7 +1989,13 @@
           { label: 'Des Moines Bins', miles: 14, note: 'Des Moines Goodwill Outlet RT' },
           { label: 'Ankeny Run', miles: 22, note: 'Ankeny Pickup Run RT' },
           { label: 'Ames Run', miles: 64, note: 'Ames Pickup Run RT' }
-        ]
+        ],
+        thriftSpots: [
+          { name: 'Des Moines Goodwill Outlet', address: '6345 SE 14th St, Des Moines, IA', hours: 'Per-lb Outlet Bins · Southside Des Moines', mapQuery: '6345 SE 14th St, Des Moines, IA' },
+          { name: 'ShopGoodwill IA Pickup', address: '5355 NW 86th St, Johnston, IA', hours: '0% BP · Local pickup skips shipping', mapQuery: '5355 NW 86th St, Johnston, IA', url: 'https://shopgoodwill.com/desmoines', urlLabel: 'Store ↗' },
+          { name: 'Central Iowa Thrift Circuit', address: 'Des Moines · West Des Moines · Urbandale', hours: 'Hope Ministries Thrift & Many Hands Thrift', mapQuery: 'Hope Ministries Thrift Des Moines IA' }
+        ],
+        thriftSpotOptions: ['Des Moines Goodwill Bins', 'Johnston ShopGoodwill', 'Des Moines Estate Sale', 'Local Thrift / Goodwill', 'Garage Sale']
       },
       duluth: {
         key: 'duluth',
@@ -1904,7 +2024,13 @@
           { label: 'Superior, WI', miles: 16, note: 'Superior WI Pickup Run RT' },
           { label: 'Cloquet Run', miles: 38, note: 'Cloquet Pickup Run RT' },
           { label: 'Twin Cities Run', miles: 300, note: 'Duluth to Twin Cities Sourcing RT' }
-        ]
+        ],
+        thriftSpots: [
+          { name: 'Duluth Goodwill Outlet', address: '700 Garfield Ave, Duluth, MN', hours: 'Mon–Sat 10a–6p · Sun 11a–5p (Per-lb Bins)', mapQuery: '700 Garfield Ave, Duluth, MN' },
+          { name: 'True North Goodwill Retail', address: '4716 Lindgren Rd, Hermantown · 4609 Grand Ave', hours: 'Daily retail thrift & weekly tag sales', mapQuery: '4716 Lindgren Rd, Hermantown, MN' },
+          { name: 'ShopGoodwill MN (GESMN)', address: 'Statewide MN Ship / Twin Cities Pickup', hours: '0% BP · Regional MN auctions', mapQuery: 'Goodwill Duluth MN', url: 'https://shopgoodwill.com/mn', urlLabel: 'Store ↗' }
+        ],
+        thriftSpotOptions: ['Duluth Goodwill Bins', 'True North Goodwill', 'Duluth Estate Sale', 'Local Thrift / Goodwill', 'Garage Sale']
       }
     };
     let activeMetro = (() => {
@@ -1960,7 +2086,7 @@
       if (/\b(plymouth|eden prairie|minnetonka|burnsville|eagan|apple valley|lakeville|shakopee|savage|chanhassen|chaska|prior lake|wayzata|excelsior|st\.?\s*bonifacius|waconia)\b/.test(txt)) return 'westsouth';
       return 'other';
     }
-    let activePlatform = 'GovDeals USPS';
+    let activePlatform = 'GovDeals';
     let activeFilter = 'All';
     let activeTab = 'list';
     let deals = [];
@@ -1976,12 +2102,49 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
-    function showToast(msg) {
+    function hideToast() {
       const t = el('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0');
+      const actionBtn = el('toastActionBtn');
+      if (t) {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('pointer-events-auto');
+      }
+      if (actionBtn) {
+        actionBtn.classList.add('hidden');
+        actionBtn.onclick = null;
+      }
+    }
+
+    function showToast(msg, actionOpts) {
+      const t = el('toast');
+      if (!t) return;
+      const msgEl = el('toastMsg');
+      const actionBtn = el('toastActionBtn');
+      if (msgEl) msgEl.textContent = msg;
+      else t.textContent = msg;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2100);
+      if (actionOpts && actionOpts.label && typeof actionOpts.onClick === 'function' && actionBtn) {
+        actionBtn.textContent = actionOpts.label;
+        actionBtn.classList.remove('hidden');
+        t.classList.remove('pointer-events-none');
+        t.classList.add('pointer-events-auto');
+        actionBtn.onclick = () => {
+          clearTimeout(window.__toastTimer);
+          const fn = actionOpts.onClick;
+          hideToast();
+          fn();
+        };
+      } else {
+        if (actionBtn) {
+          actionBtn.classList.add('hidden');
+          actionBtn.onclick = null;
+        }
+        t.classList.add('pointer-events-none');
+        t.classList.remove('pointer-events-auto');
+      }
+      t.classList.remove('opacity-0');
+      const dur = (actionOpts && actionOpts.duration) ? actionOpts.duration : (actionOpts ? 4800 : 2200);
+      window.__toastTimer = setTimeout(hideToast, dur);
     }
 
     function taxRate() {
@@ -2205,6 +2368,7 @@
         banner.classList.remove('hidden');
         el('compTargetText').textContent = `Price-checking lot: ${lot.name}`;
         btn.textContent = 'Apply to Lot';
+        if (el('lookupExtrasFold')) el('lookupExtrasFold').open = true;
       } else {
         if (banner) banner.classList.add('hidden');
         if (btn) btn.textContent = 'Use as Resale';
@@ -2224,6 +2388,7 @@
         el('compTargetText').textContent = `Price-checking Lot #${gem.lot}: ${gem.name}`;
       }
       if (btn) btn.textContent = 'Apply & Track';
+      if (el('lookupExtrasFold')) el('lookupExtrasFold').open = true;
     }
 
     function setCompLocalTarget(title) {
@@ -2237,6 +2402,7 @@
         el('compTargetText').textContent = `Price-checking local find: ${title || 'New Local Find'}`;
       }
       if (btn) btn.textContent = 'Apply to Find';
+      if (el('lookupExtrasFold')) el('lookupExtrasFold').open = true;
     }
 
     function promoteCatalogGem(parent, gem, overrideResale) {
@@ -2260,6 +2426,7 @@
       const created = {
         id: gemId,
         mode: 'Auction',
+        metro: parent.metro || activeMetro,
         status: 'Watching',
         isCatalog: false,
         name: gem.name,
@@ -2826,7 +2993,7 @@
       }
       if (el('mobileFiltersDot')) {
         const isPipelineFilter = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed', 'Action', 'Expired'].includes(activeFilter);
-        const hasHiddenActive = Boolean(q) || platFilter !== 'All' || (activeMetro === 'twincities' && activeZone !== 'all') || isPipelineFilter;
+        const hasHiddenActive = platFilter !== 'All' || (activeMetro === 'twincities' && activeZone !== 'all') || isPipelineFilter;
         el('mobileFiltersDot').classList.toggle('hidden', !hasHiddenActive);
       }
       updateResellLedger();
@@ -2836,6 +3003,7 @@
       const container = el('dealListContainer');
       if (!filtered.length) {
         let emptyMsg;
+        const hasActiveFilter = Boolean(q || activeFilter !== 'All' || platFilter !== 'All' || activeZone !== 'all');
         if (isInitialFeedSyncing && !metroDeals.length) {
           emptyMsg = 'Scanning live local auctions &amp; Goodwill finds...';
         } else if (!metroDeals.length) {
@@ -2853,7 +3021,22 @@
         } else {
           emptyMsg = 'No matching active deals. Clear your filter, check <strong>Recently Expired</strong>, or add a find from <strong>Auction</strong> or <strong>Thrift</strong>.';
         }
-        container.innerHTML = `<div class="xl:col-span-2 glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}</div>`;
+        const resetBtnHtml = (metroDeals.length > 0 && hasActiveFilter)
+          ? '<div class="mt-3"><button type="button" class="reset-watch-filters-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition">Reset Filters</button></div>'
+          : '';
+        container.innerHTML = `<div class="xl:col-span-2 glass-panel rounded-2xl p-6 text-center text-xs text-stone-600">${emptyMsg}${resetBtnHtml}</div>`;
+        const resetBtn = container.querySelector('.reset-watch-filters-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            if (el('listSearchInput')) el('listSearchInput').value = '';
+            if (el('clearListSearchBtn')) el('clearListSearchBtn').classList.add('hidden');
+            if (el('listPlatformSelect')) el('listPlatformSelect').value = 'All';
+            activeZone = 'all';
+            syncMetroUI();
+            clickFilterChip('All');
+            showToast('Filters cleared');
+          });
+        }
         return;
       }
 
@@ -3276,17 +3459,22 @@
           el('itemNameInput').value = item.name;
           updateSearchLinks();
           if (item.mode === 'Thrift') {
+            if (el('thriftTitleInput')) el('thriftTitleInput').value = item.name || '';
+            if (typeof updateThriftEbayLink === 'function') updateThriftEbayLink();
             el('thriftBuyPrice').value = item.bid;
             el('thriftResale').value = item.resale;
             el('thriftShip').value = item.outbound || 8;
             calcThrift();
+            if (typeof setThriftMode === 'function') setThriftMode('check', false);
             switchTab('thrift');
           } else {
+            if (el('aucTitleInput')) el('aucTitleInput').value = item.name || '';
+            if (typeof updateAuctionEbayLink === 'function') updateAuctionEbayLink();
             el('aucCurrentBid').value = item.bid;
             el('aucResale').value = item.resale;
             el('aucBp').value = item.bp;
             el('aucInbound').value = item.inbound || 0;
-            el('aucOutbound').value = item.outbound || 25;
+            el('aucOutbound').value = item.outbound || 20;
             el('aucDeadline').value = item.deadlineLabel || '';
             activePlatform = item.platform;
             syncPlatformButtons();
@@ -3299,10 +3487,23 @@
 
       container.querySelectorAll('.del-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          const idx = deals.findIndex((x) => String(x.id) === btn.dataset.delId);
+          const removed = idx >= 0 ? deals[idx] : null;
           deals = deals.filter((x) => String(x.id) !== btn.dataset.delId);
           persistDeals();
           renderDealList();
-          showToast('Removed from watchlist');
+          showToast('Removed from watchlist', removed ? {
+            label: 'Undo',
+            duration: 5000,
+            onClick: () => {
+              if (!deals.some((x) => String(x.id) === String(removed.id))) {
+                deals.splice(Math.min(idx, deals.length), 0, removed);
+                persistDeals();
+                renderDealList();
+                showToast('Restored to watchlist');
+              }
+            }
+          } : null);
         });
       });
     }
@@ -3326,8 +3527,34 @@
       const targetRoi = Math.max(0, parseFloat(el('aucTargetRoi').value) || 0) / 100;
       const sizeText = el('aucSizeCheck').value;
       const tRate = taxRate();
+      const bpStr = (bpPct * 100).toFixed(1).replace(/\.0$/, '');
 
       el('aucTargetRoiLabel').textContent = `${Math.round(targetRoi * 100)}%`;
+      if (el('aucOptionsSummary')) {
+        el('aucOptionsSummary').textContent = `${bpStr}% BP · ${fmt(outbound).replace(/\.00$/, '')} ship · ${Math.round(targetRoi * 100)}% ROI`;
+      }
+      el('auctionSizeFlag').textContent = sizeText;
+
+      const bulky = sizeText.toLowerCase().includes('bulky');
+      const card = el('auctionVerdictCard');
+      const badge = el('auctionBadge');
+      const netEl = el('auctionNetProfitOut');
+      const cushEl = el('auctionCushionOut');
+
+      if (bid === 0 && resale === 0 && !bulky) {
+        el('auctionMaxBidOut').textContent = '—';
+        el('auctionNetProfitOut').textContent = '—';
+        el('auctionLandedNowOut').textContent = '—';
+        el('auctionSellFeesOut').textContent = '—';
+        el('auctionCushionOut').textContent = '—';
+        el('auctionRoiOut').textContent = `Enter bid & sold price · ${bpStr}% BP`;
+        card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-amber-50/90 border-amber-200';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-950 text-amber-50';
+        badge.textContent = 'READY';
+        netEl.className = 'text-xl font-bold text-stone-700';
+        cushEl.className = 'text-sm font-bold text-stone-700';
+        return { bid, maxBid: 0, resale, bp: bpPct * 100, inbound, sellFeePct: feePct * 100, outbound, sizeText };
+      }
 
       const mult = (1 + bpPct) * (1 + tRate);
       const landedNow = bid * mult + inbound;
@@ -3345,14 +3572,7 @@
       el('auctionLandedNowOut').textContent = fmt(landedNow);
       el('auctionSellFeesOut').textContent = fmt(sellFees);
       el('auctionCushionOut').textContent = (cushion >= 0 ? '+' : '') + fmt(cushion);
-      el('auctionRoiOut').textContent = `${roiNow.toFixed(1)}% ROI · ${(bpPct * 100).toFixed(1)}% BP`;
-      el('auctionSizeFlag').textContent = sizeText;
-
-      const bulky = sizeText.toLowerCase().includes('bulky');
-      const card = el('auctionVerdictCard');
-      const badge = el('auctionBadge');
-      const netEl = el('auctionNetProfitOut');
-      const cushEl = el('auctionCushionOut');
+      el('auctionRoiOut').textContent = `${roiNow.toFixed(1)}% ROI · ${bpStr}% BP`;
 
       if (bulky) {
         card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-rose-50 border-rose-200';
@@ -3387,10 +3607,36 @@
       const resale = Math.max(0, parseFloat(el('thriftResale').value) || 0);
       const feePct = Math.max(0, parseFloat(el('thriftChannel').value) || 0) / 100;
       const ship = Math.max(0, parseFloat(el('thriftShip').value) || 0);
-      const spot = el('thriftSpot').value;
+      const spot = el('thriftSpot').value || currentMetroConfig().thriftSpotOptions[0] || 'Local Thrift / Goodwill';
       const speed = el('thriftSpeed').value;
       const sizeText = el('thriftSizeCheck').value;
       const tRate = taxRate();
+
+      if (el('thriftOptionsSummary')) {
+        el('thriftOptionsSummary').textContent = `${fmt(ship).replace(/\.00$/, '')} ship · ${speed}`;
+      }
+      el('thriftSpotTag').textContent = spot;
+      el('thriftStrOut').textContent = speed;
+
+      const bulky = sizeText.toLowerCase().includes('bulky');
+      const card = el('thriftVerdictCard');
+      const badge = el('thriftBadge');
+      const netEl = el('thriftNetOut');
+      const strEl = el('thriftStrOut');
+
+      if (price === 0 && resale === 0 && !bulky) {
+        el('thriftNetOut').textContent = '—';
+        el('thriftCostOut').textContent = '—';
+        el('thriftFeesOut').textContent = '—';
+        el('thriftMaxPayOut').textContent = '—';
+        el('thriftRoiOut').textContent = 'Enter price & sold estimate';
+        card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-amber-50/90 border-amber-200';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-950 text-amber-50';
+        badge.textContent = 'READY';
+        netEl.className = 'text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 tabular-nums';
+        strEl.className = 'text-sm font-bold text-stone-700';
+        return { price, resale, feePct: feePct * 100, ship, spot, speed, sizeText };
+      }
 
       const cost = price * (1 + tRate);
       const fees = resale * feePct + ship;
@@ -3403,14 +3649,6 @@
       el('thriftFeesOut').textContent = fmt(fees);
       el('thriftMaxPayOut').textContent = fmt(maxPay);
       el('thriftRoiOut').textContent = `${roi >= 999 ? '999+' : roi.toFixed(0)}% ROI · ${fmt(cost)} all-in`;
-      el('thriftSpotTag').textContent = spot;
-      el('thriftStrOut').textContent = speed;
-
-      const bulky = sizeText.toLowerCase().includes('bulky');
-      const card = el('thriftVerdictCard');
-      const badge = el('thriftBadge');
-      const netEl = el('thriftNetOut');
-      const strEl = el('thriftStrOut');
 
       if (bulky || net <= 0) {
         card.className = 'rounded-2xl p-4 sm:p-5 border transition bg-rose-50 border-rose-200';
@@ -3444,12 +3682,13 @@
         const btn = el(tabs[k]);
         btn.setAttribute('aria-selected', String(isAct));
         btn.className = isAct
-          ? 'tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-sm'
-          : 'tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-200 hover:text-white hover:bg-white/10';
+          ? 'tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-white text-stone-900 shadow-sm'
+          : 'tab-btn py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-amber-100/90 hover:text-white hover:bg-white/10';
         el(panels[k]).classList.toggle('hidden', !isAct);
       });
-      el('lookupCard').classList.toggle('hidden', (tab === 'list' || tab === 'local') && !priceCheckOpen);
-      if (el('closeLookupCardBtn')) el('closeLookupCardBtn').classList.toggle('hidden', tab === 'auction' || tab === 'thrift');
+      el('lookupCard').classList.toggle('hidden', !priceCheckOpen);
+      if (el('priceCheckToggleBtn')) el('priceCheckToggleBtn').setAttribute('aria-expanded', String(priceCheckOpen));
+      if (tab === 'thrift' && typeof syncThriftModeUI === 'function') syncThriftModeUI();
       if (tab === 'local' && typeof syncResellModeUI === 'function') {
         if (typeof transientResellMode !== 'undefined' && transientResellMode) {
           activeResellMode = transientResellMode;
@@ -3472,14 +3711,9 @@
     el('tabThrift').addEventListener('click', () => switchTab('thrift'));
 
     el('priceCheckToggleBtn').addEventListener('click', () => {
-      if (activeTab === 'auction' || activeTab === 'thrift') {
-        el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        el('itemNameInput').focus();
-        phCapture('price_check_opened', { source: 'header' });
-        return;
-      }
       priceCheckOpen = !priceCheckOpen;
       el('lookupCard').classList.toggle('hidden', !priceCheckOpen);
+      el('priceCheckToggleBtn').setAttribute('aria-expanded', String(priceCheckOpen));
       if (priceCheckOpen) {
         el('lookupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
         el('itemNameInput').focus();
@@ -3524,6 +3758,7 @@
       el('closeLookupCardBtn').addEventListener('click', () => {
         priceCheckOpen = false;
         el('lookupCard').classList.add('hidden');
+        if (el('priceCheckToggleBtn')) el('priceCheckToggleBtn').setAttribute('aria-expanded', 'false');
       });
     }
     ['ebaySoldLink', 'ebayActiveLink', 'priceChartLink', 'googleShopLink'].forEach((id) => {
@@ -3677,10 +3912,137 @@
       btn.addEventListener('click', () => {
         activePlatform = btn.dataset.plat;
         el('aucBp').value = btn.dataset.bp;
+        if (btn.dataset.inbound !== undefined) el('aucInbound').value = btn.dataset.inbound;
         syncPlatformButtons();
         calcAuction();
       });
     });
+
+    function updateInlineEbayLink(inputId, linkId) {
+      const inputEl = el(inputId);
+      const linkEl = el(linkId);
+      if (!inputEl || !linkEl) return;
+      const raw = (inputEl.value || '').trim();
+      const hasItem = raw.length > 0;
+      const q = encodeURIComponent(hasItem ? cleanSearchTerm(raw) : 'electronics');
+      linkEl.href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
+      linkEl.dataset.empty = hasItem ? '0' : '1';
+      linkEl.classList.toggle('opacity-60', !hasItem);
+      linkEl.setAttribute('aria-disabled', hasItem ? 'false' : 'true');
+    }
+    const updateAuctionEbayLink = () => updateInlineEbayLink('aucTitleInput', 'aucEbaySoldLink');
+    const updateThriftEbayLink = () => updateInlineEbayLink('thriftTitleInput', 'thriftEbaySoldLink');
+
+    ['aucTitleInput', 'thriftTitleInput'].forEach((id) => {
+      if (el(id)) el(id).addEventListener('input', id === 'aucTitleInput' ? updateAuctionEbayLink : updateThriftEbayLink);
+    });
+    [['aucEbaySoldLink', 'aucTitleInput'], ['thriftEbaySoldLink', 'thriftTitleInput']].forEach(([linkId, inputId]) => {
+      const linkEl = el(linkId);
+      if (!linkEl) return;
+      linkEl.addEventListener('click', (e) => {
+        if (linkEl.dataset.empty === '1') {
+          e.preventDefault();
+          if (el(inputId)) el(inputId).focus();
+          showToast('Type an item name first');
+        }
+      });
+    });
+
+    if (el('clearAuctionBtn')) {
+      el('clearAuctionBtn').addEventListener('click', () => {
+        if (el('aucTitleInput')) el('aucTitleInput').value = '';
+        if (el('aucCurrentBid')) el('aucCurrentBid').value = '';
+        if (el('aucResale')) el('aucResale').value = '';
+        if (el('aucDeadline')) el('aucDeadline').value = '';
+        if (el('aucInbound')) el('aucInbound').value = '0';
+        lotSplitterOpen = false;
+        if (el('lotSplitterBody')) el('lotSplitterBody').classList.add('hidden');
+        if (el('lotSplitterToggle')) el('lotSplitterToggle').textContent = 'Split Lot';
+        updateAuctionEbayLink();
+        calcAuction();
+        showToast('Auction calculator cleared');
+      });
+    }
+
+    if (el('clearThriftBtn')) {
+      el('clearThriftBtn').addEventListener('click', () => {
+        if (el('thriftTitleInput')) el('thriftTitleInput').value = '';
+        if (el('thriftBuyPrice')) el('thriftBuyPrice').value = '';
+        if (el('thriftResale')) el('thriftResale').value = '';
+        if (el('thriftWeightLbInput')) el('thriftWeightLbInput').value = '';
+        if (el('thriftCondition')) el('thriftCondition').value = '';
+        updateThriftEbayLink();
+        calcThrift();
+        showToast('Thrift calculator cleared');
+      });
+    }
+
+    // Thrift Flat Tag vs Bins Per-Pound Pricing Mode
+    let thriftPricingMode = 'flat';
+    function setThriftPricingMode(mode) {
+      thriftPricingMode = mode === 'lb' ? 'lb' : 'flat';
+      const isLb = thriftPricingMode === 'lb';
+      if (el('thriftBinsRow')) el('thriftBinsRow').classList.toggle('hidden', !isLb);
+      if (el('thriftPricingFlatBtn')) {
+        el('thriftPricingFlatBtn').setAttribute('aria-pressed', String(!isLb));
+        el('thriftPricingFlatBtn').className = !isLb
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-200/70 transition whitespace-nowrap';
+      }
+      if (el('thriftPricingLbBtn')) {
+        el('thriftPricingLbBtn').setAttribute('aria-pressed', String(isLb));
+        el('thriftPricingLbBtn').className = isLb
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 transition whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-200/70 transition whitespace-nowrap';
+      }
+      if (isLb) {
+        syncBinsPriceFromWeight();
+        if (el('thriftWeightLbInput') && !el('thriftWeightLbInput').value) el('thriftWeightLbInput').focus();
+      }
+    }
+    function syncBinsPriceFromWeight() {
+      const w = parseFloat(el('thriftWeightLbInput') ? el('thriftWeightLbInput').value : '');
+      const r = parseFloat(el('thriftRatePerLbInput') ? el('thriftRatePerLbInput').value : '');
+      if (Number.isFinite(w) && w > 0 && Number.isFinite(r) && r >= 0 && el('thriftBuyPrice')) {
+        el('thriftBuyPrice').value = (w * r).toFixed(2);
+      }
+      calcThrift();
+    }
+    function syncBinsRatePills(activeRate) {
+      document.querySelectorAll('.bins-rate-btn').forEach((b) => {
+        const isAct = Math.abs(parseFloat(b.dataset.rate) - activeRate) < 0.005;
+        b.className = isAct
+          ? 'bins-rate-btn px-2 py-0.5 rounded-full font-bold bg-amber-950 text-amber-50 border border-amber-950 tabular-nums transition'
+          : 'bins-rate-btn px-2 py-0.5 rounded-full font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 tabular-nums transition';
+      });
+    }
+    if (el('thriftPricingFlatBtn')) el('thriftPricingFlatBtn').addEventListener('click', () => setThriftPricingMode('flat'));
+    if (el('thriftPricingLbBtn')) el('thriftPricingLbBtn').addEventListener('click', () => setThriftPricingMode('lb'));
+    if (el('thriftWeightLbInput')) el('thriftWeightLbInput').addEventListener('input', syncBinsPriceFromWeight);
+    if (el('thriftRatePerLbInput')) {
+      el('thriftRatePerLbInput').addEventListener('input', () => {
+        syncBinsRatePills(parseFloat(el('thriftRatePerLbInput').value) || 0);
+        syncBinsPriceFromWeight();
+      });
+    }
+    document.querySelectorAll('.bins-rate-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate) || 1.99;
+        if (el('thriftRatePerLbInput')) el('thriftRatePerLbInput').value = rate.toFixed(2);
+        syncBinsRatePills(rate);
+        syncBinsPriceFromWeight();
+      });
+    });
+
+    // Floating Back-to-Top button
+    if (el('backToTopBtn')) {
+      window.addEventListener('scroll', () => {
+        el('backToTopBtn').classList.toggle('hidden', window.scrollY < 520);
+      }, { passive: true });
+      el('backToTopBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     let lotSplitterOpen = false;
     function calcLotSplitter(syncResale) {
@@ -3728,7 +4090,28 @@
     ['thriftBuyPrice', 'thriftResale', 'thriftChannel', 'thriftShip', 'thriftSpot', 'thriftSpeed', 'thriftSizeCheck']
       .forEach((id) => el(id).addEventListener('input', calcThrift));
 
-    el('listSearchInput').addEventListener('input', renderDealList);
+    el('listSearchInput').addEventListener('input', () => {
+      if (el('clearListSearchBtn')) el('clearListSearchBtn').classList.toggle('hidden', !(el('listSearchInput').value || '').length);
+      renderDealList();
+    });
+    if (el('clearListSearchBtn')) {
+      el('clearListSearchBtn').addEventListener('click', () => {
+        el('listSearchInput').value = '';
+        el('clearListSearchBtn').classList.add('hidden');
+        renderDealList();
+        el('listSearchInput').focus();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (activeTab === 'list' && el('listSearchInput')) {
+        e.preventDefault();
+        el('listSearchInput').focus();
+        el('listSearchInput').select();
+      }
+    });
     el('listPlatformSelect').addEventListener('change', renderDealList);
     el('listSortSelect').addEventListener('change', renderDealList);
 
@@ -3805,7 +4188,7 @@
           } else {
             c.className = isAct
               ? 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950 text-amber-50 whitespace-nowrap'
-              : 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+              : 'filter-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-stone-700 border border-amber-200 hover:bg-amber-100 whitespace-nowrap';
           }
         });
         renderDealList();
@@ -3927,18 +4310,27 @@
     }
     el('syncFeedBtn').addEventListener('click', () => syncLiveFeed(true));
 
-    el('saveAuctionBtn').addEventListener('click', () => {
+    function saveAuctionDeal(status) {
       const r = calcAuction();
+      if (r.bid <= 0 && r.resale <= 0) {
+        showToast('Enter a bid or sold price first');
+        if (el('aucCurrentBid')) el('aucCurrentBid').focus();
+        return;
+      }
+      const mc = currentMetroConfig();
       const dl = (el('aucDeadline').value || '').trim();
-      deals.unshift({
+      const title = ((el('aucTitleInput') && el('aucTitleInput').value) || (el('itemNameInput') && el('itemNameInput').value) || 'Untitled Lot').trim();
+      const created = {
         id: 'AUC-' + Date.now(),
         mode: 'Auction',
-        status: 'Watching',
-        name: (el('itemNameInput').value || 'Untitled Lot').trim(),
+        metro: activeMetro,
+        status,
+        boughtAt: status === 'Bought' ? todayIsoDate() : undefined,
+        name: title,
         platform: activePlatform,
-        location: 'Twin Cities / Ship',
+        location: `${mc.shortName} / Ship`,
         deadline: futureDateStr(7).slice(0, 10),
-        deadlineLabel: dl || 'Custom deadline',
+        deadlineLabel: dl || (status === 'Bought' ? 'Won Auction' : 'Custom deadline'),
         closingToday: false,
         bid: r.bid,
         maxBid: r.maxBid,
@@ -3949,31 +4341,68 @@
         outbound: r.outbound,
         size: r.sizeText,
         note: `Max Bid ${fmt(r.maxBid)}`
-      });
+      };
+      deals.unshift(created);
       persistDeals();
       renderDealList();
-      phCapture('deal_saved', { mode: 'Auction', platform: activePlatform });
-      switchTab('list');
-      showToast('Added to My Watchlist');
-    });
+      phCapture('deal_saved', { mode: 'Auction', platform: activePlatform, status });
+      if (status === 'Bought') {
+        if (el('aucTitleInput')) el('aucTitleInput').value = '';
+        if (el('aucCurrentBid')) el('aucCurrentBid').value = '';
+        if (el('aucResale')) el('aucResale').value = '';
+        updateAuctionEbayLink();
+        calcAuction();
+        showToast('Saved to Bought!', {
+          label: 'List Now →',
+          duration: 5500,
+          onClick: () => {
+            if (typeof loadDealIntoStudio === 'function') loadDealIntoStudio(created);
+            if (typeof setResellMode === 'function') setResellMode('sell', false);
+            switchTab('local');
+          }
+        });
+      } else {
+        switchTab('list');
+        showToast('Saved to Watchlist');
+      }
+    }
+    el('saveAuctionBtn').addEventListener('click', () => saveAuctionDeal('Watching'));
+    if (el('saveAuctionBoughtBtn')) el('saveAuctionBoughtBtn').addEventListener('click', () => saveAuctionDeal('Bought'));
 
+    function updateThriftCheckProgress() {
+      const boxes = document.querySelectorAll('.thrift-chk');
+      const checked = Array.from(boxes).filter((c) => c.checked).length;
+      if (el('thriftCheckProgress')) el('thriftCheckProgress').textContent = `${checked}/${boxes.length} checked`;
+    }
+    document.querySelectorAll('.thrift-chk').forEach((c) => {
+      c.addEventListener('change', updateThriftCheckProgress);
+    });
     el('resetThriftChecksBtn').addEventListener('click', () => {
       document.querySelectorAll('.thrift-chk').forEach((c) => { c.checked = false; });
+      updateThriftCheckProgress();
       showToast('Thrift checklist reset');
     });
 
-    el('saveThriftBtn').addEventListener('click', () => {
+    function saveThriftDeal(status) {
       const r = calcThrift();
+      if (r.price <= 0 && r.resale <= 0) {
+        showToast('Enter a shelf/bin price or sold estimate first');
+        if (el('thriftBuyPrice')) el('thriftBuyPrice').focus();
+        return;
+      }
       const cond = (el('thriftCondition').value || '').trim();
-      deals.unshift({
+      const title = ((el('thriftTitleInput') && el('thriftTitleInput').value) || (el('itemNameInput') && el('itemNameInput').value) || 'Untitled Find').trim();
+      const created = {
         id: 'THR-' + Date.now(),
         mode: 'Thrift',
-        status: 'Watching',
-        name: (el('itemNameInput').value || 'Untitled Find').trim(),
+        metro: activeMetro,
+        status,
+        boughtAt: status === 'Bought' ? todayIsoDate() : undefined,
+        name: title,
         platform: r.spot,
-        location: r.sizeText,
+        location: r.spot,
         deadline: futureDateStr(14).slice(0, 10),
-        deadlineLabel: 'In-store find',
+        deadlineLabel: status === 'Bought' ? 'In-store haul' : 'In-store find',
         closingToday: false,
         bid: r.price,
         maxBid: r.price,
@@ -3984,13 +4413,92 @@
         outbound: r.ship,
         size: r.sizeText,
         note: `${r.speed} demand${cond ? ' · ' + cond : ''}`
-      });
+      };
+      deals.unshift(created);
       persistDeals();
       renderDealList();
-      phCapture('deal_saved', { mode: 'Thrift', platform: r.spot });
-      switchTab('list');
-      showToast('Added find to My Watchlist');
-    });
+      phCapture('deal_saved', { mode: 'Thrift', platform: r.spot, status });
+      if (status === 'Bought') {
+        if (el('thriftTitleInput')) el('thriftTitleInput').value = '';
+        if (el('thriftBuyPrice')) el('thriftBuyPrice').value = '';
+        if (el('thriftResale')) el('thriftResale').value = '';
+        if (el('thriftWeightLbInput')) el('thriftWeightLbInput').value = '';
+        updateThriftEbayLink();
+        calcThrift();
+        showToast('Saved to Bought!', {
+          label: 'List Now →',
+          duration: 5500,
+          onClick: () => {
+            if (typeof loadDealIntoStudio === 'function') loadDealIntoStudio(created);
+            if (typeof setResellMode === 'function') setResellMode('sell', false);
+            switchTab('local');
+          }
+        });
+      } else {
+        switchTab('list');
+        showToast('Saved to Watchlist');
+      }
+    }
+    el('saveThriftBtn').addEventListener('click', () => saveThriftDeal('Watching'));
+    if (el('saveThriftBoughtBtn')) el('saveThriftBoughtBtn').addEventListener('click', () => saveThriftDeal('Bought'));
+
+    // Thrift Tab 3-Mode Mobile Switcher (Check Item / Cart Split / Spots & Guide)
+    const THRIFT_MODE_KEY = 'sunflip_thrift_mode_v1';
+    let activeThriftMode = (() => {
+      try {
+        const saved = localStorage.getItem(THRIFT_MODE_KEY);
+        return saved && ['check', 'cart', 'spots'].includes(saved) ? saved : 'check';
+      } catch (e) {
+        return 'check';
+      }
+    })();
+
+    function syncThriftModeUI() {
+      const mode = ['check', 'cart', 'spots'].includes(activeThriftMode) ? activeThriftMode : 'check';
+      activeThriftMode = mode;
+      const btnMap = {
+        check: el('thriftModeCheckBtn'),
+        cart: el('thriftModeCartBtn'),
+        spots: el('thriftModeSpotsBtn')
+      };
+      Object.keys(btnMap).forEach((k) => {
+        const b = btnMap[k];
+        if (!b) return;
+        const isAct = k === mode;
+        b.setAttribute('aria-selected', String(isAct));
+        b.setAttribute('aria-pressed', String(isAct));
+        b.className = isAct
+          ? 'py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition whitespace-nowrap bg-amber-400 text-amber-950 shadow-sm'
+          : 'py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition whitespace-nowrap text-amber-100/90 hover:text-amber-50';
+      });
+      if (el('thriftCheckPane')) {
+        el('thriftCheckPane').className = mode === 'check'
+          ? 'lg:col-span-7 lg:block space-y-4 min-w-0'
+          : 'hidden lg:block lg:col-span-7 space-y-4 min-w-0';
+      }
+      if (el('thriftCartPane')) {
+        el('thriftCartPane').className = mode === 'cart'
+          ? 'lg:col-span-5 lg:block space-y-4 min-w-0'
+          : 'hidden lg:block lg:col-span-5 space-y-4 min-w-0';
+      }
+      if (el('thriftSpotsPane')) {
+        el('thriftSpotsPane').className = mode === 'spots'
+          ? 'lg:col-span-12 lg:block space-y-4 min-w-0'
+          : 'hidden lg:block lg:col-span-12 space-y-4 min-w-0';
+      }
+    }
+
+    function setThriftMode(mode, persist = true) {
+      if (!['check', 'cart', 'spots'].includes(mode)) return;
+      activeThriftMode = mode;
+      if (persist) {
+        try { localStorage.setItem(THRIFT_MODE_KEY, mode); } catch (e) {}
+      }
+      syncThriftModeUI();
+    }
+    if (el('thriftModeCheckBtn')) el('thriftModeCheckBtn').addEventListener('click', () => setThriftMode('check'));
+    if (el('thriftModeCartBtn')) el('thriftModeCartBtn').addEventListener('click', () => setThriftMode('cart'));
+    if (el('thriftModeSpotsBtn')) el('thriftModeSpotsBtn').addEventListener('click', () => setThriftMode('spots'));
 
 
     el('tabLocal').addEventListener('click', () => switchTab('local'));
@@ -5090,8 +5598,9 @@ ${condLine}
     }
     if (el('hustleUnlistedBtn')) {
       el('hustleUnlistedBtn').addEventListener('click', () => {
-        clickFilterChip('Bought');
-        showToast('Showing unlisted Bought inventory');
+        if (typeof setResellMode === 'function') setResellMode('sell', false);
+        switchTab('local');
+        showToast('Opened Ready to List queue');
       });
     }
     if (el('hustleActionBtn')) {
@@ -5160,6 +5669,10 @@ ${condLine}
       const badge = el('cartSplitPreview');
       if (!badge) return;
       const total = Math.max(0, parseFloat(el('cartTotalInput') ? el('cartTotalInput').value : '0') || 0);
+      if (total <= 0) {
+        badge.textContent = 'Enter cart $';
+        return;
+      }
       const items = parseCartItemsList();
       const count = items.length > 0 ? items.length : 5;
       const perItem = count > 0 ? total / count : 0;
@@ -5186,7 +5699,8 @@ ${condLine}
           el('cartItemsInput').focus();
           return;
         }
-        const spot = (el('cartSpotSelect') && el('cartSpotSelect').value) || 'St. Paul Goodwill Bins';
+        const mc = currentMetroConfig();
+        const spot = (el('cartSpotSelect') && el('cartSpotSelect').value) || mc.thriftSpotOptions[0] || 'Local Thrift / Goodwill';
         const defaultResale = Math.max(5, parseFloat(el('cartDefaultResaleInput').value) || 45);
         const perItem = Number((total / items.length).toFixed(2));
         const today = todayIsoDate();
@@ -5194,6 +5708,7 @@ ${condLine}
           deals.unshift({
             id: `cart-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
             mode: 'Thrift',
+            metro: activeMetro,
             status: 'Bought',
             boughtAt: today,
             name: rawName,
@@ -5217,11 +5732,12 @@ ${condLine}
         });
         persistDeals();
         el('cartItemsInput').value = '';
+        el('cartTotalInput').value = '';
         updateCartSplitPreview();
         renderDealList();
-        switchTab('list');
-        clickFilterChip('Bought');
-        showToast(`Saved ${items.length} cart items (${fmt(perItem)}/ea) to Bought!`);
+        if (typeof setResellMode === 'function') setResellMode('sell', false);
+        switchTab('local');
+        showToast(`Saved ${items.length} cart items (${fmt(perItem)}/ea) to Ready to List!`);
       });
     }
 
@@ -5250,7 +5766,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v5.9.2\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v6.0\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -5613,11 +6129,43 @@ ${condLine}
         if (el('mobileSt3Label')) el('mobileSt3Label').textContent = mc.taxLabel;
       }
 
-      // Update Thrift tab Estate & Garage Sales card
+      // Update Thrift tab Estate & Garage Sales card, verified spots & dropdowns
       if (el('estateSalesTitle')) el('estateSalesTitle').textContent = mc.estateTitle;
       if (el('estateSalesLink')) el('estateSalesLink').href = mc.estateUrl;
       if (el('estateSalesCities')) el('estateSalesCities').textContent = mc.estateCities;
       if (el('clGarageSalesLink')) el('clGarageSalesLink').href = `https://${mc.clSub}.craigslist.org/search/gms`;
+      if (el('cartSplitSubNote')) {
+        el('cartSplitSubNote').innerHTML = `Paid one lump sum at the ${escapeHtml(mc.shortName)} Bins or an estate sale? Split cost &amp; send straight to <strong>Ready to List</strong>.`;
+      }
+      if (el('metroThriftSpotsList') && Array.isArray(mc.thriftSpots)) {
+        el('metroThriftSpotsList').innerHTML = mc.thriftSpots.map((s) => {
+          const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery || s.address || s.name)}`;
+          const storeHref = safeHttpUrl(s.url);
+          const storeLink = storeHref
+            ? `<a href="${escapeHtml(storeHref)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline whitespace-nowrap">${escapeHtml(s.urlLabel || 'Store ↗')}</a>`
+            : '';
+          return `<div class="bg-white/5 border border-amber-400/15 rounded-xl p-3">
+            <div class="flex items-center justify-between gap-1.5">
+              <p class="font-semibold text-amber-300 truncate">${escapeHtml(s.name)}</p>
+              <div class="shrink-0 flex items-center gap-2">
+                ${storeLink}
+                <a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-amber-200 underline whitespace-nowrap">Map ↗</a>
+              </div>
+            </div>
+            <p class="text-amber-50/90 mt-0.5">${escapeHtml(s.address)}</p>
+            <p class="mt-0.5 text-amber-100/70">${escapeHtml(s.hours)}</p>
+          </div>`;
+        }).join('');
+      }
+      if (Array.isArray(mc.thriftSpotOptions) && mc.thriftSpotOptions.length) {
+        ['thriftSpot', 'cartSpotSelect'].forEach((selId) => {
+          const sel = el(selId);
+          if (!sel) return;
+          const prev = sel.value;
+          sel.innerHTML = mc.thriftSpotOptions.map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('');
+          sel.value = mc.thriftSpotOptions.includes(prev) ? prev : mc.thriftSpotOptions[0];
+        });
+      }
 
       // Update Resell tab Local Finds headings, platform option & trip presets
       if (el('localScannersTitle')) el('localScannersTitle').textContent = `${mc.shortName} Local Finds`;
@@ -6854,6 +7402,8 @@ ${condLine}
     syncMetroUI();
     syncBoloPushUI();
     updateSearchLinks();
+    updateAuctionEbayLink();
+    updateThriftEbayLink();
     calcAuction();
     calcThrift();
     updateCartSplitPreview();
@@ -6869,6 +7419,8 @@ ${condLine}
     populatePromptStyles();
     renderReadyToListQueue();
     syncStudioLinkedBar();
+    syncThriftModeUI();
+    updateThriftCheckProgress();
     syncResellModeUI();
     applyLaunchParams();
     initCloudAuth();
@@ -6877,8 +7429,8 @@ ${condLine}
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('sunflip_sw_reloaded_v64')) return;
-          sessionStorage.setItem('sunflip_sw_reloaded_v64', '1');
+          if (sessionStorage.getItem('sunflip_sw_reloaded_v65')) return;
+          sessionStorage.setItem('sunflip_sw_reloaded_v65', '1');
         } catch (_) {}
         window.location.reload();
       });

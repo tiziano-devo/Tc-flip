@@ -13,11 +13,12 @@
 - [x] **v5.9.1 ([PR #40](https://github.com/tiziano-devo/Tc-flip/pull/40))** — `.deal-thumb`/`.gem-thumb` `.hidden`/`.flex` CSS overrides, Studio linked bar auto-sync & deleted-deal auto-clear, `Listed ✓` disabled state, `transientResellMode` + smart default re-evaluation + `?mode=` deep-link, `Data ▾` outside-click/`Escape` close, metro-aware `#buildRouteBtn`.
 - [x] **Brain Sync (v5.9.1)** — Updated 5 Antigravity skills, added `.clinerules`, `AGENTS.md`, `memory-bank/`, and refreshed `README.md` + `CHANGELOG.md` ([PR #41](https://github.com/tiziano-devo/Tc-flip/pull/41), [PR #42](https://github.com/tiziano-devo/Tc-flip/pull/42)).
 - [x] **v5.9.2** — Made Price Check (`#lookupCard`) placeholder-only unless opened from a listing, added `×` Clear and `Close ×` buttons, hid `#cleanQueryRow` when empty, guarded empty lookup clicks & `Drop Last Word`, removed fake `'surplus electronics'` fallback, and applied sunflower palette inside `#lookupCard`.
+- [x] **v6.0** — Complete Usability Overhaul: actionable toast (`Undo` on Watch delete, `List Now →` on Bought), floating `↑ Top`, on-demand Price Check on all 4 tabs with folded extras, Watch mobile search + `/` shortcut + empty-state reset + sunflower palette, Auction empty-safe `READY` state + built-in `eBay Sold ↗` + 6 real-world presets + `Won / Bought ✓` + `activeMetro` fix, Thrift 3-mode mobile switcher + Bins Per-lb pricing + Cart Split → Ready to List + verified real Goodwill Outlet addresses for all 5 metros + collapsible aisle checklist.
 
-## Verification Status (as of v5.9.1)
+## Verification Status (as of v6.0)
 - **Offline Scraper Unit Tests:** `19/19` passing (`tests/test_scraper.py`).
-- **Frontend Validation:** Tailwind v3.4.17 minified build OK, `node --check sw.js` OK, JSON-LD & inline JS syntax OK, `0` duplicate IDs, `0` `emerald-*`, `0` `#panelLocal` `blue-*`/`purple-*`/`slate-*`, balanced `<section>`/`<div>`/`<details>`.
-- **Live Browser QA (`https://sunflip.app/`):** Verified `v5.9.1` with `0` console errors and `0` horizontal overflow at `360×800`, `390×844`, and `1440×900` (including no empty dark box on photo-less Studio linked bar, `Listed ✓` disabled state, auto-clear on deal deletion, and `Data ▾` outside-click close). *Minor note: automated browser runner could not call `localStorage.removeItem()` directly to re-test an unpinned cold start after clicking `Find`, though the `Sell 1` badge and unpinned JS path were verified.*
+- **Frontend Validation:** Tailwind v3.4.17 minified build OK, `node --check sw.js` OK, JSON-LD & inline JS syntax OK, `0` duplicate IDs, `0` `emerald-*`, `0` `slate-*` across `#lookupCard`/`#panelList`/`#panelAuction`/`#panelThrift`/`#panelLocal`, balanced `<section>`/`<div>`/`<details>`.
+- **Live Browser QA (`https://sunflip.app/`):** Verified `v6.0` on `360×800`, `390×844`, and `1440×900`.
 
 ## Known Backlog / Future Ideas
 - Expand regional estate / BidWrangler scrapers for Chicago, Milwaukee, and Des Moines.
