@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 12:41 UTC",
+  "updated_at": "2027-01-01 16:37 UTC",
   "count": 26,
   "sources_summary": {
     "GovDeals": 6,
@@ -19,6 +19,11 @@
       "reason": "12 active MN lots in today's feed"
     },
     {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "4 active MN lots in today's feed"
+    },
+    {
       "q": "sony audio/cam",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
@@ -27,11 +32,6 @@
       "q": "kitchen/home pro",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
-    },
-    {
-      "q": "dji drone",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "dewalt 20v",

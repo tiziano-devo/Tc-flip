@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 12:41 UTC",
+  "updated_at": "2027-01-01 16:37 UTC",
   "count": 27,
   "sources_summary": {
     "GovDeals": 6,
@@ -21,6 +21,11 @@
       "reason": "12 active MN lots in today's feed"
     },
     {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "4 active MN lots in today's feed"
+    },
+    {
       "q": "sony audio/cam",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
@@ -29,11 +34,6 @@
       "q": "kitchen/home pro",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
-    },
-    {
-      "q": "dji drone",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "dewalt 20v",
@@ -274,14 +274,14 @@
       "metro": "duluth"
     },
     {
-      "id": "SGW-289405580",
+      "id": "SGW-289404433",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Sonos Play:1 Wireless Smart Speakers Power on",
+      "name": "Sonos Play 3 Wireless Speaker Power on Rectangular Metal Grille",
       "platform": "ShopGoodwill MN",
       "location": "Minnesota Goodwill (Ship / MN Pickup)",
-      "deadline": "2027-01-07 20:55",
-      "deadlineLabel": "Jan 7 \u00b7 8:55 PM CST",
+      "deadline": "2027-01-07 20:19",
+      "deadlineLabel": "Jan 7 \u00b7 8:19 PM CST",
       "closingToday": false,
       "bid": 14.99,
       "maxBid": 56.25,
@@ -293,8 +293,8 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'sonos' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289405580",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/18bd086d-ab14-41e5-bbbb-994a61cb0e72ssac_1231t1.jpeg",
+      "url": "https://shopgoodwill.com/item/289404433",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/768b71da-cb64-4618-8cb3-e3590ecbb14fssac_1231t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -466,27 +466,27 @@
       "metro": "duluth"
     },
     {
-      "id": "SGW-289140250",
+      "id": "SGW-288791841",
       "mode": "Auction",
       "status": "Watching",
-      "name": "5 pcs Pyrex VTG Crazy Daisy Green Glass Nesting Mixing Bowls & Casserole Dishes",
+      "name": "Pyrex Vintage White & Brown Glass Early American Pattern Cinderella Mixing Bowl",
       "platform": "ShopGoodwill MN",
       "location": "Minnesota Goodwill (Ship / MN Pickup)",
-      "deadline": "2027-01-05 20:58",
-      "deadlineLabel": "Jan 5 \u00b7 8:58 PM CST",
-      "closingToday": false,
-      "bid": 37.25,
-      "maxBid": 46.56,
+      "deadline": "2027-01-01 19:00",
+      "deadlineLabel": "Jan 1 \u00b7 7:00 PM CST",
+      "closingToday": true,
+      "bid": 22.0,
+      "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 81.95,
+      "resale": 68.0,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'pyrex' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289140250",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/291531eb-c6db-4e96-b709-6fb664f35bd9acey_1229t1.jpeg",
+      "url": "https://shopgoodwill.com/item/288791841",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-08/8c089135-c6d3-4eb2-a009-c1b5e81882ecacey_1208t1.jpeg",
       "metro": "duluth"
     },
     {

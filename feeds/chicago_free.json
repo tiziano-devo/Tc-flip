@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 12:41 UTC",
+  "updated_at": "2027-01-01 16:37 UTC",
   "count": 20,
   "sources_summary": {
     "GovDeals": 2,
@@ -19,6 +19,11 @@
       "reason": "12 active MN lots in today's feed"
     },
     {
+      "q": "dji drone",
+      "tag": "live",
+      "reason": "4 active MN lots in today's feed"
+    },
+    {
       "q": "sony audio/cam",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
@@ -27,11 +32,6 @@
       "q": "kitchen/home pro",
       "tag": "live",
       "reason": "4 active MN lots in today's feed"
-    },
-    {
-      "q": "dji drone",
-      "tag": "live",
-      "reason": "3 active MN lots in today's feed"
     },
     {
       "q": "dewalt 20v",
@@ -281,16 +281,16 @@
       "deadline": "2027-01-05 20:47",
       "deadlineLabel": "Jan 5 \u00b7 8:47 PM CST",
       "closingToday": false,
-      "bid": 31.0,
-      "maxBid": 38.75,
+      "bid": 36.0,
+      "maxBid": 45.0,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 68.2,
+      "resale": 79.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'nintendo' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'nintendo' (8 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289148400",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-29/e092cdf3-e37a-41a0-9e35-0f0a37a977dfhadw_1229t1.jpeg",
       "metro": "chicago"
