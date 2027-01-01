@@ -1,5 +1,10 @@
 # Changelog — SunFlip (formerly Twin Cities Flip Scout)
 
+## 2027-01-01 — v6.0.1 (Live QA Polish)
+- Fixed half-up decimal rounding in Thrift Bins per-lb pricing (`2.5 × $1.99` now outputs `$4.98` instead of `$4.97`).
+- Tightened Auction platform preset button spacing on `360px` Android screens so `ShopGoodwill` renders completely unclipped.
+- Cache bump: `tailwind.css?v=6.0.1`, `sw.js` → `sunflip-v66`, `sunflip_sw_reloaded_v66`.
+
 ## 2027-01-01 — v6.0 (Complete Usability Overhaul)
 - **Global UX & On-Demand Price Check:** Upgraded `showToast(msg, actionOpts)` with interactive amber pill buttons (`Undo`, `List Now →`), added 1-tap `Undo` on Watch deletion, added floating `#backToTopBtn` (`↑ Top`), made `#lookupCard` toggleable cleanly across ALL 4 tabs with `#closeLookupCardBtn` always shown, folded Median/Demand/Lens helpers into `<details id="lookupExtrasFold">` (auto-opened when targeting a listing), and preserved `metro` when promoting catalog gems.
 - **Watch Tab Polish:** Moved `#listSearchInput` above the collapsible mobile filter drawer with inline `#clearListSearchBtn` (`×`) and desktop `/` keyboard shortcut, excluded search text from `#mobileFiltersDot`, added 1-tap `Reset Filters` on empty filtered views, made `#buildRouteBtn` tooltip metro-neutral, routed `#hustleUnlistedBtn` straight to `Resell → Sell` (`Ready to List`), and replaced remaining `slate-*` classes with sunflower `stone-*`/`amber-*`.
