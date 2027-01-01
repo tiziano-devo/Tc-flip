@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 04:50 UTC",
+  "updated_at": "2027-01-01 08:43 UTC",
   "count": 25,
   "sources_summary": {
     "GovDeals": 3,
@@ -417,14 +417,14 @@
       "metro": "milwaukee"
     },
     {
-      "id": "SGW-289039582",
+      "id": "SGW-289039899",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Lego Botanicals NIB Sunny Bouquet & Open Box Vase",
+      "name": "Sealed LEGO Disney/Friends: Simba, Jasmine, Aliya's Room, Beach 43243 41061+",
       "platform": "ShopGoodwill WI",
       "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2027-01-04 20:13",
-      "deadlineLabel": "Jan 4 \u00b7 8:13 PM CST",
+      "deadline": "2027-01-04 21:35",
+      "deadlineLabel": "Jan 4 \u00b7 9:35 PM CST",
       "closingToday": false,
       "bid": 12.99,
       "maxBid": 30.6,
@@ -435,9 +435,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'lego' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289039582",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/95762ce6-43e2-4c51-bdf0-87cb0e9b96caados_1228t1.jpeg",
+      "note": "ShopGoodwill WI match 'lego' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289039899",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/5ba26e5a-665c-4e47-88b7-b05ac4d672cewski_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {

@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 04:50 UTC",
+  "updated_at": "2027-01-01 08:43 UTC",
   "count": 27,
   "sources_summary": {
     "GovDeals": 6,
@@ -235,8 +235,8 @@
       "deadline": "2027-01-08 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 52.0,
-      "maxBid": 75.6,
+      "bid": 70.0,
+      "maxBid": 87.5,
       "bp": 7.0,
       "taxExempt": false,
       "inbound": 0,
@@ -259,7 +259,7 @@
       "deadline": "2027-01-08 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 11.0,
+      "bid": 16.0,
       "maxBid": 75.6,
       "bp": 7.0,
       "taxExempt": false,
@@ -514,14 +514,14 @@
       "metro": "duluth"
     },
     {
-      "id": "SGW-289302111",
+      "id": "SGW-289157909",
       "mode": "Auction",
       "status": "Watching",
-      "name": "SEALED KitchenAid Spiralizer Stand Mixer Attachment",
+      "name": "KitchenAid Shaved Ice Stand Mixer Attachment IOB",
       "platform": "ShopGoodwill MN",
       "location": "Minnesota Goodwill (Ship / MN Pickup)",
-      "deadline": "2027-01-06 21:22",
-      "deadlineLabel": "Jan 6 \u00b7 9:22 PM CST",
+      "deadline": "2027-01-05 21:03",
+      "deadlineLabel": "Jan 5 \u00b7 9:03 PM CST",
       "closingToday": false,
       "bid": 9.99,
       "maxBid": 56.25,
@@ -533,8 +533,8 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'kitchenaid' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289302111",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-30/cc87e1f2-5810-4d60-8521-cbd0be2ca6a7acey_1230t1.jpeg",
+      "url": "https://shopgoodwill.com/item/289157909",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-30/8c984d18-23b9-4d0a-b9e0-f12debd9be16acey_1230t1.jpeg",
       "metro": "duluth"
     },
     {
