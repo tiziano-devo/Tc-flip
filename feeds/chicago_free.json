@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 16:37 UTC",
-  "count": 20,
+  "updated_at": "2027-01-01 20:29 UTC",
+  "count": 21,
   "sources_summary": {
     "GovDeals": 2,
-    "Public Surplus": 3,
+    "Public Surplus": 4,
     "GSA Auctions": 2,
     "ShopGoodwill IL": 13
   },
   "health": {
     "status": "ok",
-    "total_deals": 20
+    "total_deals": 21
   },
   "trending_queries": [
     {
@@ -152,27 +152,51 @@
       "metro": "chicago"
     },
     {
-      "id": "PUB-41293572",
+      "id": "PUB-BF2CC9E8",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Epson soft Carrying Case",
+      "name": "Cisco Catalyst 2960 PoE-24",
       "platform": "Public Surplus",
       "location": "Bellwood, IL",
       "deadline": "2027-01-08 23:59",
       "deadlineLabel": "Verify close on listing",
       "closingToday": false,
-      "bid": 20.0,
-      "maxBid": 25.0,
+      "bid": 35.0,
+      "maxBid": 52.5,
       "bp": 7.0,
       "taxExempt": false,
       "inbound": 0,
-      "resale": 45.0,
+      "resale": 125.0,
       "sellFeePct": 13.25,
       "outbound": 20,
       "size": "Verify trunk fit",
       "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
-      "url": "https://govauctions.app/auction/epson-soft-carrying-case-illinois-publicsurplus-4150395",
-      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150395&thumb=m",
+      "url": "https://govauctions.app/auction/cisco-catalyst-2960-poe-24-illinois-publicsurplus-4150488",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150488&thumb=m",
+      "metro": "chicago"
+    },
+    {
+      "id": "PUB-EFB374F3",
+      "mode": "Auction",
+      "status": "Watching",
+      "name": "Aruba AP-135",
+      "platform": "Public Surplus",
+      "location": "Bellwood, IL",
+      "deadline": "2027-01-08 23:59",
+      "deadlineLabel": "Verify close on listing",
+      "closingToday": false,
+      "bid": 150.0,
+      "maxBid": 187.5,
+      "bp": 7.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 300.0,
+      "sellFeePct": 13.25,
+      "outbound": 20,
+      "size": "Verify trunk fit",
+      "note": "Auto-fetched from Public Surplus \u2014 check _sop=15 eBay comps before bidding",
+      "url": "https://govauctions.app/auction/aruba-ap-135-illinois-publicsurplus-4150479",
+      "image": "https://www.publicsurplus.com/sms/docviewer/mainaucdoc?auc=4150479&thumb=m",
       "metro": "chicago"
     },
     {
@@ -377,7 +401,7 @@
       "deadline": "2027-01-01 21:21",
       "deadlineLabel": "Jan 1 \u00b7 9:21 PM CST",
       "closingToday": true,
-      "bid": 13.99,
+      "bid": 15.0,
       "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
@@ -386,7 +410,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'pyrex' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'pyrex' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288838063",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-08/c89cd609-0ce7-43e1-a5a7-252b3394ec1eward_1208t1.jpeg",
       "metro": "chicago"

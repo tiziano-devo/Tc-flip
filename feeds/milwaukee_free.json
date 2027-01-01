@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 16:37 UTC",
+  "updated_at": "2027-01-01 20:29 UTC",
   "count": 25,
   "sources_summary": {
     "GovDeals": 3,
@@ -411,7 +411,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'playstation' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'playstation' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289144930",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-29/d63d66ca-071a-4545-be3f-ecc2c83f339blley_1229t1.jpeg",
       "metro": "milwaukee"
