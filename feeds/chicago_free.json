@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 00:39 UTC",
-  "count": 21,
+  "updated_at": "2027-01-01 04:50 UTC",
+  "count": 20,
   "sources_summary": {
     "GovDeals": 2,
     "Public Surplus": 3,
     "GSA Auctions": 2,
-    "ShopGoodwill IL": 14
+    "ShopGoodwill IL": 13
   },
   "health": {
     "status": "ok",
-    "total_deals": 21
+    "total_deals": 20
   },
   "trending_queries": [
     {
@@ -272,30 +272,6 @@
       "metro": "chicago"
     },
     {
-      "id": "SGW-288899109",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Sony Alpha APS-C A6000 Digital Camera",
-      "platform": "ShopGoodwill IL",
-      "location": "Chicagoland / Northern IL (Pickup & Ship)",
-      "deadline": "2026-12-31 21:16",
-      "deadlineLabel": "Dec 31 \u00b7 9:16 PM CST",
-      "closingToday": true,
-      "bid": 201.0,
-      "maxBid": 251.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 442.2,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'sony alpha' (28 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288899109",
-      "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-11/50b4d92a-a182-4670-a512-7eed4597c010terd_1211t1.jpeg",
-      "metro": "chicago"
-    },
-    {
       "id": "SGW-289148400",
       "mode": "Auction",
       "status": "Watching",
@@ -305,16 +281,16 @@
       "deadline": "2027-01-05 20:47",
       "deadlineLabel": "Jan 5 \u00b7 8:47 PM CST",
       "closingToday": false,
-      "bid": 21.0,
-      "maxBid": 30.6,
+      "bid": 31.0,
+      "maxBid": 38.75,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 68.0,
+      "resale": 68.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'nintendo' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'nintendo' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289148400",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-29/e092cdf3-e37a-41a0-9e35-0f0a37a977dfhadw_1229t1.jpeg",
       "metro": "chicago"
@@ -353,16 +329,16 @@
       "deadline": "2027-01-04 21:45",
       "deadlineLabel": "Jan 4 \u00b7 9:45 PM CST",
       "closingToday": false,
-      "bid": 111.0,
-      "maxBid": 138.75,
+      "bid": 144.0,
+      "maxBid": 180.0,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 244.2,
+      "resale": 316.8,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'playstation' (23 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'playstation' (26 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289319761",
       "image": "https://shopgoodwillimages.azureedge.net/production/132/Items/2026-12-30/48d804b9-71c5-4b34-bae0-0e3b93354ef8terd_1230t1.jpeg",
       "metro": "chicago"
@@ -536,15 +512,15 @@
       "metro": "chicago"
     },
     {
-      "id": "SGW-288687506",
+      "id": "SGW-289032752",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Hank Yeti Smoko Ceramic Christmas Tree Lights Figure Decor IOB (2023)",
+      "name": "Blue Yeti A00121 Professional USB Condenser Microphone",
       "platform": "ShopGoodwill IL",
       "location": "Chicagoland / Northern IL (Pickup & Ship)",
-      "deadline": "2026-12-31 21:01",
-      "deadlineLabel": "Dec 31 \u00b7 9:01 PM CST",
-      "closingToday": true,
+      "deadline": "2027-01-04 22:04",
+      "deadlineLabel": "Jan 4 \u00b7 10:04 PM CST",
+      "closingToday": false,
       "bid": 9.99,
       "maxBid": 30.6,
       "bp": 0.0,
@@ -555,8 +531,8 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'yeti' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288687506",
-      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3a3af6ae-87e3-4955-8f58-33fc48cb574fhadw_1228t1.jpeg",
+      "url": "https://shopgoodwill.com/item/289032752",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3cf52fe2-990a-475c-ba4f-cb0c117b832eward_1228t1.jpeg",
       "metro": "chicago"
     }
   ],

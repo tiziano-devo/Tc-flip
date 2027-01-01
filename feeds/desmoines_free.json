@@ -1,16 +1,16 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-01 00:39 UTC",
-  "count": 26,
+  "updated_at": "2027-01-01 04:50 UTC",
+  "count": 25,
   "sources_summary": {
     "GovDeals": 5,
     "Public Surplus": 3,
     "GSA Auctions": 6,
-    "ShopGoodwill IA": 12
+    "ShopGoodwill IA": 11
   },
   "health": {
     "status": "ok",
-    "total_deals": 26
+    "total_deals": 25
   },
   "trending_queries": [
     {
@@ -392,30 +392,6 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288925641",
-      "mode": "Auction",
-      "status": "Watching",
-      "name": "Sonos One SL Wireless Bluetooth Wifi Speaker White - Model S38-Powers On",
-      "platform": "ShopGoodwill IA",
-      "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-31 20:11",
-      "deadlineLabel": "Dec 31 \u00b7 8:11 PM CST",
-      "closingToday": true,
-      "bid": 61.0,
-      "maxBid": 76.25,
-      "bp": 0.0,
-      "taxExempt": false,
-      "inbound": 2.99,
-      "resale": 134.2,
-      "sellFeePct": 13.25,
-      "outbound": 15,
-      "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'sonos' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288925641",
-      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-11/c5ef78c9-8a5d-4be9-8bf8-a62dee6d7679irth_1211t1.jpeg",
-      "metro": "desmoines"
-    },
-    {
       "id": "SGW-289024551",
       "mode": "Auction",
       "status": "Watching",
@@ -449,8 +425,8 @@
       "deadline": "2027-01-03 20:32",
       "deadlineLabel": "Jan 3 \u00b7 8:32 PM CST",
       "closingToday": false,
-      "bid": 21.0,
-      "maxBid": 30.6,
+      "bid": 26.01,
+      "maxBid": 32.51,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
@@ -458,7 +434,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'nintendo' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IA match 'nintendo' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289182641",
       "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-29/a18fcafb-a9a7-4685-96e6-9eed8d7410f5hols_1229t1.jpeg",
       "metro": "desmoines"
@@ -584,16 +560,16 @@
       "metro": "desmoines"
     },
     {
-      "id": "SGW-288921233",
+      "id": "SGW-288958211",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Patagonia White Nano Puff Jacket with Company Embroidery Women's Size M",
+      "name": "NWT Patagonia Iowa State Classic Synchilla Full Zip Vest Grey Men's Size XL",
       "platform": "ShopGoodwill IA",
       "location": "Johnston / Des Moines, IA (Local Pickup)",
-      "deadline": "2026-12-31 22:12",
-      "deadlineLabel": "Dec 31 \u00b7 10:12 PM CST",
-      "closingToday": true,
-      "bid": 22.99,
+      "deadline": "2027-01-01 21:03",
+      "deadlineLabel": "Jan 1 \u00b7 9:03 PM CST",
+      "closingToday": false,
+      "bid": 27.0,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -602,9 +578,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IA match 'patagonia' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288921233",
-      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-14/2a5b367a-aa49-4c0c-83fd-63a7ee5ec637ndle_1214t1.jpeg",
+      "note": "ShopGoodwill IA match 'patagonia' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/288958211",
+      "image": "https://shopgoodwillimages.azureedge.net/production/102/Items/2026-12-24/d62ed203-30b3-43ae-ac8e-2b86ba8b1f9andle_1224t1.jpeg",
       "metro": "desmoines"
     },
     {
