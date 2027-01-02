@@ -65,8 +65,10 @@ Deno.serve(async (req) => {
       const session = event.data.object;
       const userId = session.client_reference_id || session.metadata?.user_id || null;
       const email = session.customer_details?.email || session.customer_email || null;
+      const cleanEmail = email ? String(email).trim().toLowerCase() : null;
       const customerId = typeof session.customer === 'string' ? session.customer : null;
       const subId = typeof session.subscription === 'string' ? session.subscription : null;
+      const nowIso = new Date().toISOString();
 
       if (userId) {
         await supabase
@@ -75,19 +77,54 @@ Deno.serve(async (req) => {
             plan: 'pro',
             stripe_customer_id: customerId,
             stripe_subscription_id: subId,
-            updated_at: new Date().toISOString(),
+            updated_at: nowIso,
           })
           .eq('id', userId);
-      } else if (email) {
-        await supabase
+      } else if (cleanEmail) {
+        const { data: existingProfile } = await supabase
           .from('profiles')
-          .update({
+          .select('id')
+          .ilike('email', cleanEmail)
+          .maybeSingle();
+
+        if (existingProfile?.id) {
+          await supabase
+            .from('profiles')
+            .update({
+              plan: 'pro',
+              stripe_customer_id: customerId,
+              stripe_subscription_id: subId,
+              updated_at: nowIso,
+            })
+            .eq('id', existingProfile.id);
+        } else {
+          // Guest checkout: persist entitlement first, then send 1-tap Pro activation invite email
+          await supabase.from('pending_pro_entitlements').upsert({
+            email: cleanEmail,
             plan: 'pro',
             stripe_customer_id: customerId,
             stripe_subscription_id: subId,
-            updated_at: new Date().toISOString(),
-          })
-          .ilike('email', String(email).trim());
+            updated_at: nowIso,
+          });
+          try {
+            const { data: invited } = await supabase.auth.admin.inviteUserByEmail(cleanEmail, {
+              redirectTo: 'https://sunflip.app/?upgraded=1',
+            });
+            if (invited?.user?.id) {
+              await supabase
+                .from('profiles')
+                .update({
+                  plan: 'pro',
+                  stripe_customer_id: customerId,
+                  stripe_subscription_id: subId,
+                  updated_at: nowIso,
+                })
+                .eq('id', invited.user.id);
+            }
+          } catch (inviteErr) {
+            console.warn('[stripe-webhook] inviteUserByEmail skipped:', inviteErr);
+          }
+        }
       }
     } else if (
       event.type === 'customer.subscription.updated' ||
@@ -100,6 +137,7 @@ Deno.serve(async (req) => {
         event.type === 'customer.subscription.deleted' || !activeStatuses.has(sub.status)
           ? 'free'
           : 'pro';
+      const nowIso = new Date().toISOString();
 
       if (customerId) {
         await supabase
@@ -107,7 +145,15 @@ Deno.serve(async (req) => {
           .update({
             plan: nextPlan,
             stripe_subscription_id: sub.id || null,
-            updated_at: new Date().toISOString(),
+            updated_at: nowIso,
+          })
+          .eq('stripe_customer_id', customerId);
+        await supabase
+          .from('pending_pro_entitlements')
+          .update({
+            plan: nextPlan,
+            stripe_subscription_id: sub.id || null,
+            updated_at: nowIso,
           })
           .eq('stripe_customer_id', customerId);
       }

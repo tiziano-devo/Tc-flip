@@ -1,5 +1,6 @@
 """Offline unit tests for Twin Cities Flip Scout scraper.py parsers, filters & alerts."""
 from datetime import datetime, timezone
+import json
 import os
 import unittest
 from unittest import mock
@@ -74,12 +75,25 @@ class TestScraperDomainRules(unittest.TestCase):
     def test_kbid_and_bidwrangler_close_rollover(self):
         kbid_dl, kbid_lbl = scraper.parse_kbid_close("Closes 01/04/2027 07:00 pm")
         self.assertEqual(kbid_dl, "2027-01-04 19:00")
-        self.assertIn("Jan 4", kbid_lbl)
+        self.assertEqual(kbid_lbl, "Jan 4 · 7:00 PM CST")
 
         now_dec = datetime(2026, 12, 28, 18, 0, tzinfo=timezone.utc)
         bw_dl, bw_lbl = scraper.parse_bidwrangler_close("Jan 3 @ 6:30pm CST (End)", now_dec)
         self.assertEqual(bw_dl, "2027-01-03 18:30")
-        self.assertIn("Jan 3", bw_lbl)
+        self.assertEqual(bw_lbl, "Jan 3 · 6:30 PM CST")
+
+        bw_sp_dl, bw_sp_lbl = scraper.parse_bidwrangler_close("Jan 3 @ 6:30 pm CDT (End)", now_dec)
+        self.assertEqual(bw_sp_dl, "2027-01-03 18:30")
+        self.assertEqual(bw_sp_lbl, "Jan 3 · 6:30 PM CDT")
+
+        self.assertEqual(
+            scraper.format_close_label(datetime(2027, 1, 5, 0, 5), "CST"),
+            "Jan 5 · 12:05 AM CST",
+        )
+        self.assertEqual(
+            scraper.format_close_label(datetime(2027, 1, 15, 12, 30), "CST"),
+            "Jan 15 · 12:30 PM CST",
+        )
 
     def test_mine_market_signals_and_alerts(self):
         titles = [
@@ -539,6 +553,194 @@ class TestScraperDomainRules(unittest.TestCase):
         ]
         gems = scraper.parse_bidwrangler_catalog_gems(bw_items, "bid.hansenauctiongroup.com", "175361", max_gems=10)
         self.assertEqual(gems[0].get("image"), "https://d123.cloudfront.net/lots/fluke-xs.png")
+
+    def test_extract_hibid_bp_and_parse_hibid_auctions(self):
+        self.assertEqual(scraper.extract_hibid_bp("7.25% sales tax, plus a 13% Buyer's premium."), 13.0)
+        self.assertEqual(scraper.extract_hibid_bp("Buyer’s Premium: 17.5%", 15.0), 17.5)
+        self.assertEqual(scraper.extract_hibid_bp("10% BP on all winning bids", 15.0), 10.0)
+        self.assertEqual(scraper.extract_hibid_bp("No premium mentioned here, 7.5% tax", 15.0), 15.0)
+
+        with mock.patch.object(scraper, "is_allowed_by_robots", return_value=True):
+            self.assertTrue(scraper._is_hibid_allowed("https://illinois.hibid.com/auctions?zip=60601&miles=60"))
+            self.assertTrue(scraper._is_hibid_allowed("https://hibid.com/catalog/805323"))
+            self.assertFalse(scraper._is_hibid_allowed("https://hibid.com/illinois/livecatalog/805323"))
+            self.assertFalse(scraper._is_hibid_allowed("https://hibid.com/auctioneer/12345"))
+
+        hibid_state = {
+            "hb.v2-search./v1/search/auction.0": {
+                "body": {
+                    "data": {
+                        "auctions": [
+                            {"id": "805323"},
+                            {"id": "805324"},
+                            {"id": "805325"},
+                            {"id": "805326"},
+                        ]
+                    }
+                }
+            },
+            "apollo.state": {
+                "Auction:805323": {
+                    "id": 805323,
+                    "eventName": "Chicagoland Estate & Tool Auction",
+                    "eventCity": "Romeoville",
+                    "eventState": "IL",
+                    "auctionState": {"auctionStatus": "OPEN_ABSENTEE", "openLotCount": 180},
+                    "description": "7.25% sales tax. Terms: plus a 13% Buyer's premium.",
+                    "bidCloseDateTime": "2027-01-10T18:00:00",
+                    "featuredPicture": {"hdThumbnailLocation": "https://cdn.hibid.com/img.axd?id=101"},
+                },
+                "Auction:805324": {
+                    "id": 805324,
+                    "eventName": "Closed Estate Auction",
+                    "eventState": "IL",
+                    "auctionState": {"auctionStatus": "CLOSED", "openLotCount": 50},
+                    "bidCloseDateTime": "2027-01-10T18:00:00",
+                },
+                "Auction:805325": {
+                    "id": 805325,
+                    "eventName": "Indiana Estate Auction",
+                    "eventState": "IN",
+                    "auctionState": {"auctionStatus": "OPEN_ABSENTEE", "openLotCount": 90},
+                    "bidCloseDateTime": "2027-01-10T18:00:00",
+                },
+                "Auction:805326": {
+                    "id": 805326,
+                    "eventName": "120 Acres Farmland Real Estate Auction",
+                    "eventState": "IL",
+                    "auctionState": {"auctionStatus": "OPEN_ABSENTEE", "openLotCount": 5},
+                    "bidCloseDateTime": "2027-01-10T18:00:00",
+                },
+            },
+        }
+        html_doc = f'<script id="hibid-state" type="application/json">{json.dumps(hibid_state)}</script>'
+        now_utc = datetime(2027, 1, 2, 12, 0, tzinfo=timezone.utc)
+        parsed = scraper.parse_hibid_auctions(
+            html_doc,
+            platform="HiBid Chicagoland",
+            default_bp=15.0,
+            now_utc=now_utc,
+            target_state="IL",
+            target_state_name="Illinois",
+            limit=5,
+        )
+        self.assertEqual(len(parsed), 1)
+        a = parsed[0]
+        self.assertEqual(a["id"], "HB-805323")
+        self.assertEqual(a["bp"], 13.0)
+        self.assertEqual(a["location"], "Romeoville, IL")
+        self.assertEqual(a["deadlineLabel"], "Jan 10 · 6:00 PM CST")
+        self.assertEqual(a["url"], "https://hibid.com/catalog/805323")
+        self.assertEqual(a["image"], "https://cdn.hibid.com/img.axd?id=101")
+
+    def test_parse_hibid_catalog_gems_ignores_placeholder_bidamount(self):
+        lots_state = {
+            "apollo.state": {
+                "Lot:1001": {
+                    "id": 1001,
+                    "lotNumber": "1",
+                    "lead": "Fluke 87V Multimeter",
+                    "bidAmount": 123.45,
+                    "lotState": {"__ref": "LotState:1"},
+                    "featuredPicture": {"thumbnailLocation": "https://cdn.hibid.com/img.axd?id=201"},
+                },
+                "LotState:1": {
+                    "highBid": 45.0,
+                    "minBid": 5.0,
+                    "bidCount": 6,
+                    "isClosed": False,
+                    "isArchived": False,
+                    "isHidden": False,
+                },
+                "Lot:1002": {
+                    "id": 1002,
+                    "lotNumber": "2",
+                    "lead": "Pokemon Base Set Booster Pack",
+                    "bidAmount": 123.45,
+                    "lotState": {
+                        "highBid": 0,
+                        "minBid": 12.0,
+                        "bidCount": 0,
+                        "isClosed": False,
+                        "isArchived": False,
+                        "isHidden": False,
+                    },
+                },
+                "Lot:1003": {
+                    "id": 1003,
+                    "lotNumber": "3",
+                    "lead": "Leather Sofa Couch",
+                    "bidAmount": 123.45,
+                    "lotState": {
+                        "highBid": 25.0,
+                        "minBid": 5.0,
+                        "bidCount": 1,
+                        "isClosed": False,
+                        "isArchived": False,
+                        "isHidden": False,
+                    },
+                },
+            }
+        }
+        html_doc = f'<script id="hibid-state" type="application/json">{json.dumps(lots_state)}</script>'
+        gems = scraper.parse_hibid_catalog_gems(html_doc, max_gems=10)
+        by_lot = {g["lot"]: g for g in gems}
+        self.assertEqual(set(by_lot.keys()), {"1", "2"})
+        self.assertEqual(by_lot["1"]["bid"], 45.0)
+        self.assertEqual(by_lot["1"]["url"], "https://hibid.com/lot/1001")
+        self.assertEqual(by_lot["1"]["image"], "https://cdn.hibid.com/img.axd?id=201")
+        self.assertEqual(by_lot["2"]["bid"], 12.0)
+        self.assertEqual(by_lot["2"]["url"], "https://hibid.com/lot/1002")
+        self.assertEqual(scraper.match_gem_tag("Pokémon Holo Card Lot"), "lego / pokemon")
+        self.assertIsNone(scraper.match_gem_tag("Signed Milwaukee Brewers Poster"))
+        self.assertEqual(scraper.match_gem_tag("Milwaukee M18 Fuel Impact Driver"), "milwaukee m18")
+
+    def test_regional_metro_specs_coverage(self):
+        for metro in ("chicago", "desmoines", "milwaukee"):
+            spec = scraper.REGIONAL_METRO_SPECS[metro]
+            self.assertTrue(spec.get("bidwrangler"), f"{metro} missing bidwrangler sources")
+            self.assertTrue(spec.get("hibid"), f"{metro} missing hibid sources")
+        all_bw_hosts = {
+            row[0]
+            for spec in scraper.REGIONAL_METRO_SPECS.values()
+            for row in (spec.get("bidwrangler") or [])
+        }
+        self.assertNotIn("bid.dreamdirt.com", all_bw_hosts)
+        self.assertNotIn("bid.baileyshonor.com", all_bw_hosts)
+
+        now_utc = datetime(2027, 1, 2, 12, 0, tzinfo=timezone.utc)
+        prev_payload = {
+            "deals": [
+                {
+                    "id": "HB-999",
+                    "mode": "Auction",
+                    "isCatalog": True,
+                    "name": "Chicagoland Estate & Tool Catalog",
+                    "platform": "HiBid Chicagoland",
+                    "deadline": "2027-01-10 18:00",
+                    "url": "https://hibid.com/catalog/999",
+                    "bp": 15.0,
+                    "gems": [{"lot": "1", "name": "Fluke 87V", "bid": 40.0}],
+                }
+            ]
+        }
+        with (
+            mock.patch.object(scraper, "fetch_source", return_value=[]),
+            mock.patch.object(scraper, "fetch_shopgoodwill_seller", return_value=[]),
+            mock.patch.object(scraper, "fetch_bidwrangler_api_auctions", return_value=[]),
+            mock.patch.object(scraper, "fetch_hibid_metro_auctions", return_value=[]),
+            mock.patch.object(scraper, "fetch_craigslist_rss", return_value=[]),
+        ):
+            payload, gems_count = scraper.build_regional_metro_payload(
+                "chicago",
+                scraper.REGIONAL_METRO_SPECS["chicago"],
+                now_utc,
+                [],
+                prev_payload=prev_payload,
+            )
+        self.assertEqual(payload["count"], 1)
+        self.assertEqual(payload["deals"][0]["id"], "HB-999")
+        self.assertEqual(gems_count, 1)
 
 
 if __name__ == "__main__":

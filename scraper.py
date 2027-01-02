@@ -17,6 +17,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
@@ -188,7 +189,7 @@ RESALE_SIGNAL_PATTERNS: List[Tuple[str, str]] = [
     (r"\boscilloscope|tektronix|rigol\b", "oscilloscope"),
     (r"\bmotorola\b", "motorola radio"),
     (r"\bmakita\b", "makita"),
-    (r"\bmilwaukee\b", "milwaukee m18"),
+    (r"\bmilwaukee\b(?!\s+(?:brewers|bucks|admirals|wi\b|wisconsin|ave|st\b|rd\b|county))", "milwaukee m18"),
     (r"\bdewalt\b", "dewalt 20v"),
     (r"\bsnap[\s-]?on|klein\s+tools\b", "snap-on tools"),
     (r"\bcanon\s+toner\b", "canon toner"),
@@ -615,6 +616,13 @@ def fetch_craigslist_rss(
     return items[:20]
 
 
+def format_close_label(dt: datetime, tz_str: str = "CST") -> str:
+    """Format close timestamp as 'Mon D · H:MM AM/PM TZ' cross-platform (avoids Unix-only %-d/%-I)."""
+    hour_12 = dt.hour % 12 or 12
+    ampm = "AM" if dt.hour < 12 else "PM"
+    return f"{dt.strftime('%b')} {dt.day} · {hour_12}:{dt.minute:02d} {ampm} {tz_str}"
+
+
 def parse_kbid_close(text: str) -> Tuple[Optional[str], str]:
     """Parse K-BID close timestamp 'MM/DD/YYYY HH:MM am/pm' into ('YYYY-MM-DD HH:MM', label)."""
     m = re.search(r"(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2}\s*[ap]m)", text, re.I)
@@ -622,7 +630,7 @@ def parse_kbid_close(text: str) -> Tuple[Optional[str], str]:
         return None, "Verify close on K-BID"
     try:
         dt = datetime.strptime(f"{m.group(1)} {m.group(2).upper()}", "%m/%d/%Y %I:%M %p")
-        label = dt.strftime("%b %-d · %-I:%M %p CST")
+        label = format_close_label(dt, "CST")
         return dt.strftime("%Y-%m-%d %H:%M"), label
     except ValueError:
         return None, "Verify close on K-BID"
@@ -638,15 +646,16 @@ def parse_bidwrangler_close(text: str, now_utc: datetime) -> Tuple[Optional[str]
     if not m:
         return None, "Verify close on listing"
     mon_str, day_str, time_str, tz_str = m.group(1), m.group(2), m.group(3), (m.group(4) or "CST").upper()
+    time_clean = re.sub(r"\s+", "", time_str.upper())
     year = now_utc.year
     try:
-        dt = datetime.strptime(f"{year} {mon_str} {day_str} {time_str.upper()}", "%Y %b %d %I:%M%p")
+        dt = datetime.strptime(f"{year} {mon_str} {day_str} {time_clean}", "%Y %b %d %I:%M%p")
     except ValueError:
         return None, "Verify close on listing"
     # Handle Dec -> Jan rollover when current month is late in year and close month is early
     if (now_utc.replace(tzinfo=None) - dt).days > 45:
         dt = dt.replace(year=year + 1)
-    label = dt.strftime(f"%b %-d · %-I:%M %p {tz_str}")
+    label = format_close_label(dt, tz_str)
     return dt.strftime("%Y-%m-%d %H:%M"), label
 
 
@@ -887,11 +896,14 @@ def _select_diverse_top_gems(candidates: List[Dict], max_gems: int, per_tag_cap:
 
 
 def match_gem_tag(title: str) -> Optional[str]:
+    raw = str(title or "")
+    folded = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode("ascii")
+    candidates = (raw, folded) if folded != raw else (raw,)
     for pattern, label in RESALE_SIGNAL_PATTERNS:
-        if re.search(pattern, title, re.I):
+        if any(re.search(pattern, c, re.I) for c in candidates):
             return label
     for pattern, label in EXTRA_GEM_PATTERNS:
-        if re.search(pattern, title, re.I):
+        if any(re.search(pattern, c, re.I) for c in candidates):
             return label
     return None
 
@@ -1162,7 +1174,7 @@ def fetch_bidwrangler_api_auctions(
                 if end_cst_naive < now_cst_naive:
                     continue
                 deadline_str = end_cst_naive.strftime("%Y-%m-%d %H:%M")
-                deadline_label = end_cst_naive.strftime("%b %-d · %-I:%M %p CST")
+                deadline_label = format_close_label(end_cst_naive, "CST")
             except (TypeError, ValueError, OSError):
                 deadline_str = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
                 deadline_label = str(a.get("formatted_scheduled_end_time") or "Verify close on site")
@@ -1205,6 +1217,333 @@ def fetch_bidwrangler_api_auctions(
             break
 
     return items
+
+
+def _resolve_apollo_ref(val: object, apollo_state: Dict) -> Optional[Dict]:
+    """Resolve an Apollo GraphQL dict or {'__ref': key} pointer against apollo_state."""
+    if isinstance(val, dict) and "__ref" in val:
+        target = apollo_state.get(str(val["__ref"]))
+        return target if isinstance(target, dict) else None
+    return val if isinstance(val, dict) else None
+
+
+def _extract_hibid_apollo_state(html_text: str) -> Tuple[Dict, Dict]:
+    """Extract (hibid_state_dict, apollo_state_dict) from SSR <script id='hibid-state'>."""
+    try:
+        soup = BeautifulSoup(html_text, "html.parser")
+        tag = soup.find("script", id="hibid-state")
+        if not tag or not tag.string:
+            return {}, {}
+        data = json.loads(tag.string)
+        if not isinstance(data, dict):
+            return {}, {}
+        ap = data.get("apollo.state")
+        return data, (ap if isinstance(ap, dict) else {})
+    except Exception:
+        return {}, {}
+
+
+def _is_hibid_allowed(url: str) -> bool:
+    """Enforce root hibid.com/robots.txt (including wildcard rules) across all subdomains."""
+    parsed = urlparse(url)
+    path_l = (parsed.path or "/").lower()
+    disallowed_segments = (
+        "/livecatalog/",
+        "/webcast/",
+        "/auctioneer/",
+        "/account/",
+        "/catalog/print/",
+        "/error/",
+        "/auctions/current/map/",
+        "/hibiddemo/",
+    )
+    if any(seg in path_l for seg in disallowed_segments):
+        return False
+    if "/auctions/past/" in path_l and ("q=" in (parsed.query or "").lower()):
+        return False
+    root_url = f"https://hibid.com{parsed.path or '/'}"
+    if parsed.query:
+        root_url = f"{root_url}?{parsed.query}"
+    return is_allowed_by_robots(root_url) and is_allowed_by_robots(url)
+
+
+def extract_hibid_bp(text: str, default_bp: float = 15.0) -> float:
+    """Extract buyer's premium percentage from HiBid notice/description text (0..28% only)."""
+    t = str(text or "")
+    patterns = (
+        r"(\d{1,2}(?:\.\d+)?)\s*%\s*(?:online\s+|internet\s+)?(?:buyer['’]?s?\s*premium|\bbp\b)",
+        r"(?:buyer['’]?s?\s*premium|\bbp\b)\s*(?:of|is|:|-)?\s*(\d{1,2}(?:\.\d+)?)\s*%",
+    )
+    for pat in patterns:
+        m = re.search(pat, t, re.I)
+        if m:
+            try:
+                val = float(m.group(1))
+                if 0.0 <= val <= 28.0:
+                    return round(val, 2)
+            except ValueError:
+                continue
+    return default_bp
+
+
+def parse_hibid_auctions(
+    html_text: str,
+    platform: str,
+    default_bp: float,
+    now_utc: datetime,
+    target_state: str = "IL",
+    target_state_name: str = "Illinois",
+    limit: int = 5,
+) -> List[Dict]:
+    """Parse active regional catalogs from a HiBid SSR auctions page."""
+    st_data, ap = _extract_hibid_apollo_state(html_text)
+    if not ap:
+        return []
+
+    ordered_keys: List[str] = []
+    seen_keys: Set[str] = set()
+    for k, v in st_data.items():
+        if not str(k).startswith("hb.v2-search./v1/search/auction") or not isinstance(v, dict):
+            continue
+        body = v.get("body") if isinstance(v.get("body"), dict) else v
+        data_node = body.get("data") if isinstance(body.get("data"), dict) else {}
+        for row in data_node.get("auctions") or []:
+            if not isinstance(row, dict):
+                continue
+            ak = f"Auction:{row.get('id')}"
+            if ak in ap and ak not in seen_keys:
+                ordered_keys.append(ak)
+                seen_keys.add(ak)
+    for k in ap:
+        if str(k).startswith("Auction:") and k not in seen_keys:
+            ordered_keys.append(k)
+            seen_keys.add(k)
+
+    now_cst_naive = (now_utc - timedelta(hours=6)).replace(tzinfo=None)
+    items: List[Dict] = []
+    for ak in ordered_keys:
+        a = ap.get(ak)
+        if not isinstance(a, dict):
+            continue
+        aid = str(a.get("id") or ak.split(":", 1)[-1]).strip()
+        if not aid:
+            continue
+        a_state = _resolve_apollo_ref(a.get("auctionState"), ap) or {}
+        if "OPEN" not in str(a_state.get("auctionStatus") or "").upper():
+            continue
+        try:
+            lot_count = int(a_state.get("openLotCount") or a.get("lotCount") or 0)
+        except (TypeError, ValueError):
+            lot_count = 0
+        if lot_count <= 0:
+            continue
+
+        ev_state = str(a.get("eventState") or "").strip().upper()
+        if ev_state and ev_state != target_state.upper():
+            continue
+
+        raw_name = str(a.get("eventName") or "").strip()
+        if not raw_name:
+            auc_obj = _resolve_apollo_ref(a.get("auctioneer"), ap) or {}
+            raw_name = str(auc_obj.get("name") or "").strip()
+        if not raw_name:
+            raw_name = str(a.get("description") or "").splitlines()[0] if a.get("description") else ""
+        title = " ".join(html_lib.unescape(raw_name).split())
+        if not title or len(title) < 5:
+            continue
+        if CATALOG_SKIP_KEYWORDS.search(title) or (lot_count < 15 and BULKY_KEYWORDS.search(title)):
+            continue
+
+        raw_close = str(a.get("bidCloseDateTime") or "").split(".")[0]
+        try:
+            end_dt = datetime.strptime(raw_close, "%Y-%m-%dT%H:%M:%S")
+            if end_dt < now_cst_naive:
+                continue
+            deadline_str = end_dt.strftime("%Y-%m-%d %H:%M")
+            deadline_label = format_close_label(end_dt, "CST")
+        except ValueError:
+            deadline_str = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d 23:59")
+            deadline_label = "Verify close on HiBid"
+
+        notice_text = " ".join(
+            str(a.get(f) or "") for f in ("biddingNotice", "auctionNotice", "description")
+        )
+        bp = extract_hibid_bp(notice_text, default_bp)
+        ev_city = str(a.get("eventCity") or "").strip()
+        loc_str = f"{ev_city}, {target_state.upper()}" if ev_city else target_state_name
+
+        fp = _resolve_apollo_ref(a.get("featuredPicture"), ap) or {}
+        raw_img = fp.get("hdThumbnailLocation") or fp.get("thumbnailLocation") or fp.get("fullSizeLocation") or ""
+        img_url = normalize_image_url(str(raw_img))
+
+        deal_obj = {
+            "id": f"HB-{aid}",
+            "mode": "Auction",
+            "status": "Watching",
+            "isCatalog": True,
+            "name": title[:95],
+            "platform": platform,
+            "location": loc_str[:70],
+            "deadline": deadline_str,
+            "deadlineLabel": deadline_label,
+            "closingToday": deadline_str[:10] == now_cst_naive.strftime("%Y-%m-%d"),
+            "bid": 0.0,
+            "maxBid": 0.0,
+            "bp": bp,
+            "taxExempt": False,
+            "inbound": 0,
+            "resale": 0,
+            "sellFeePct": 13.25,
+            "outbound": 0,
+            "size": f"{lot_count} lots · local {target_state.upper()} catalog",
+            "note": f"Open catalog ({lot_count} lots, {bp:g}% BP) to browse & price-check individual lots",
+            "url": f"https://hibid.com/catalog/{aid}",
+        }
+        if img_url:
+            deal_obj["image"] = img_url
+        items.append(deal_obj)
+        if len(items) >= limit:
+            break
+
+    return items
+
+
+def fetch_hibid_metro_auctions(
+    portal_host: str,
+    zip_code: str,
+    miles: int,
+    platform: str,
+    default_bp: float,
+    now_utc: datetime,
+    target_state: str,
+    target_state_name: str,
+    limit: int = 5,
+) -> List[Dict]:
+    """Fetch active regional catalogs from a HiBid state portal (enforces root hibid.com/robots.txt)."""
+    url = f"https://{portal_host}/auctions?zip={zip_code}&miles={miles}"
+    if not _is_hibid_allowed(url):
+        print(f"[robots] Skipping disallowed HiBid URL: {url}")
+        return []
+    try:
+        resp = polite_get(url, timeout=20, min_delay=2.0)
+        if resp is None:
+            return []
+        return parse_hibid_auctions(
+            resp.text,
+            platform=platform,
+            default_bp=default_bp,
+            now_utc=now_utc,
+            target_state=target_state,
+            target_state_name=target_state_name,
+            limit=limit,
+        )
+    except Exception as exc:
+        print(f"[warn] {platform} HiBid fetch failed: {exc}")
+        return []
+
+
+def parse_hibid_catalog_gems(html_text: str, max_gems: Optional[int] = 10) -> List[Dict]:
+    """Parse worth-chasing lots from a HiBid SSR catalog page (ignores placeholder Lot.bidAmount)."""
+    _, ap = _extract_hibid_apollo_state(html_text)
+    if not ap:
+        return []
+
+    gems: List[Dict] = []
+    seen_ids: Set[str] = set()
+    for k, it in ap.items():
+        if not str(k).startswith("Lot:") or not isinstance(it, dict):
+            continue
+        lot_id = str(it.get("id") or k.split(":", 1)[-1]).strip()
+        if not lot_id or lot_id in seen_ids:
+            continue
+
+        lead = " ".join(html_lib.unescape(str(it.get("lead") or "")).split())
+        desc = " ".join(html_lib.unescape(str(it.get("description") or "")).split())
+        clean_title = (lead if len(lead) >= 5 else desc)[:95]
+        if len(clean_title) < 5 or BULKY_KEYWORDS.search(clean_title):
+            continue
+
+        tag = match_gem_tag(f"{lead} {desc[:120]}")
+        if not tag:
+            continue
+
+        ls = _resolve_apollo_ref(it.get("lotState"), ap) or {}
+        if ls.get("isClosed") or ls.get("isArchived") or ls.get("isHidden"):
+            continue
+        try:
+            high_bid = float(ls.get("highBid") or 0.0)
+        except (TypeError, ValueError):
+            high_bid = 0.0
+        try:
+            min_bid = float(ls.get("minBid") or 0.0)
+        except (TypeError, ValueError):
+            min_bid = 0.0
+        # Never read Lot.bidAmount — HiBid populates it with a static placeholder (123.45).
+        bid = high_bid if high_bid > 0 else min_bid
+        if bid < 0 or bid >= MAX_BID_USD:
+            continue
+        try:
+            num_bids = int(ls.get("bidCount") or 0)
+        except (TypeError, ValueError):
+            num_bids = 0
+
+        seen_ids.add(lot_id)
+        lot_num = str(it.get("lotNumber") or lot_id)
+        fp = _resolve_apollo_ref(it.get("featuredPicture"), ap) or {}
+        raw_img = fp.get("hdThumbnailLocation") or fp.get("thumbnailLocation") or fp.get("fullSizeLocation") or ""
+        img_url = normalize_image_url(str(raw_img))
+
+        gem_obj = {
+            "lot": lot_num,
+            "name": clean_title,
+            "bid": round(bid, 2),
+            "tag": tag,
+            "estResale": round(estimate_resale_usd(clean_title, bid, is_sgw=False)),
+            "score": score_gem_appeal(clean_title, tag, bid, num_bids),
+            "url": f"https://hibid.com/lot/{lot_id}",
+        }
+        if img_url:
+            gem_obj["image"] = img_url
+        gems.append(gem_obj)
+
+    if max_gems is not None:
+        return _select_diverse_top_gems(gems, max_gems=max_gems, per_tag_cap=3)
+    return gems
+
+
+def scan_hibid_catalog_gems(
+    auction_url: str, max_pages: int = 2, max_gems: int = 10
+) -> List[Dict]:
+    """Scan up to max_pages (200 lots) of a HiBid catalog politely for high-appeal flip gems."""
+    m = re.match(
+        r"^https?://(?:[a-z0-9-]+\.)?hibid\.com/(?:[a-z-]+/)?catalog/(\d+)",
+        str(auction_url or ""),
+        re.I,
+    )
+    if not m:
+        return []
+    aid = m.group(1)
+    found: List[Dict] = []
+    seen_urls: Set[str] = set()
+    for page in range(1, max_pages + 1):
+        target = f"https://hibid.com/catalog/{aid}" if page == 1 else f"https://hibid.com/catalog/{aid}?apage={page}"
+        if not _is_hibid_allowed(target):
+            break
+        try:
+            resp = polite_get(target, timeout=18, min_delay=2.0)
+            if resp is None:
+                break
+        except Exception:
+            break
+        _, ap = _extract_hibid_apollo_state(resp.text)
+        lot_entries = sum(1 for k in ap if str(k).startswith("Lot:"))
+        for g in parse_hibid_catalog_gems(resp.text, max_gems=None):
+            if g["url"] not in seen_urls:
+                seen_urls.add(g["url"])
+                found.append(g)
+        if lot_entries < 80:
+            break
+    return _select_diverse_top_gems(found, max_gems=max_gems, per_tag_cap=3)
 
 
 def fetch_bidwrangler_auctions(
@@ -1429,7 +1768,7 @@ def fetch_shopgoodwill_seller(
                 if end_cst < now_cst_naive:
                     continue
                 deadline_str = end_cst.strftime("%Y-%m-%d %H:%M")
-                deadline_label = end_cst.strftime("%b %-d · %-I:%M %p CST")
+                deadline_label = format_close_label(end_cst, "CST")
             except ValueError:
                 deadline_str = (now_utc + timedelta(days=5)).strftime("%Y-%m-%d 23:59")
                 deadline_label = "Verify close on ShopGoodwill"
@@ -1791,7 +2130,12 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "sgw_limit": 14,
         "sgw_platform": "ShopGoodwill IL",
         "sgw_location": "Chicagoland / Northern IL (Pickup & Ship)",
-        "bidwrangler": [],
+        "bidwrangler": [
+            ("bid.powersauction.com", "Powers Auction IL", 15.0, 4),
+        ],
+        "hibid": [
+            ("illinois.hibid.com", "60601", 85, "HiBid Chicagoland", 15.0, 6),
+        ],
     },
     "milwaukee": {
         "label": "Milwaukee, WI",
@@ -1806,10 +2150,15 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "bidwrangler": [
             ("bid.hansenauctiongroup.com", "Hansen Auctions WI", 15.0, 5),
             ("bid.wisconsinestatesolutions.com", "WI Estate Solutions", 0.0, 4),
+            ("bid.abjsalesauctions.com", "ABJ Sales WI", 15.0, 4),
+            ("bid.powersauction.com", "Powers Auction WI", 15.0, 4),
             ("bid.jonesauctionservice.com", "Jones Auction WI", 10.0, 3),
             ("northcentralsalesauction.bidwrangler.com", "North Central WI", 10.0, 3),
             ("sellitnowstore.bidwrangler.com", "Sell It Now WI", 15.0, 3),
             ("bid.estateauctionsvc.com", "Estate Auction WI", 10.0, 3),
+        ],
+        "hibid": [
+            ("wisconsin.hibid.com", "53202", 65, "HiBid Milwaukee", 15.0, 5),
         ],
     },
     "desmoines": {
@@ -1823,7 +2172,11 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
         "sgw_platform": "ShopGoodwill IA",
         "sgw_location": "Johnston / Des Moines, IA (Local Pickup)",
         "bidwrangler": [
+            ("bid.powersauction.com", "Powers Auction IA", 15.0, 4),
             ("bid.everitttractors.com", "Everitt Auctions IA", 10.0, 3),
+        ],
+        "hibid": [
+            ("iowa.hibid.com", "50309", 85, "HiBid Des Moines", 15.0, 6),
         ],
     },
     "duluth": {
@@ -1842,6 +2195,7 @@ REGIONAL_METRO_SPECS: Dict[str, Dict] = {
             ("bid.bid-2-buy.com", "Bid-2-Buy MN", 15.0, 3),
             ("upnorthestateservices.bidwrangler.com", "Up North Estate MN", 10.0, 3),
         ],
+        "hibid": [],
     },
 }
 
@@ -1893,6 +2247,21 @@ def build_regional_metro_payload(
             )
         )
 
+    for hb_host, hb_zip, hb_miles, hb_plat, hb_bp, hb_lim in spec.get("hibid") or []:
+        raw_deals.extend(
+            fetch_hibid_metro_auctions(
+                hb_host,
+                zip_code=hb_zip,
+                miles=hb_miles,
+                platform=hb_plat,
+                default_bp=hb_bp,
+                now_utc=now_utc,
+                target_state=st_code,
+                target_state_name=st_name,
+                limit=hb_lim,
+            )
+        )
+
     cl_sub = spec.get("cl_sub")
     if cl_sub and base_trending:
         raw_deals.extend(
@@ -1923,22 +2292,53 @@ def build_regional_metro_payload(
             filtered_deals.append(d)
             continue
         u = str(d.get("url") or "")
+        gems: List[Dict] = []
         if "/auctions/detail/bw" in u or "/ui/auctions/" in u:
             gems = scan_bidwrangler_catalog_gems(u, max_pages=4, max_gems=10)
-            if gems:
-                d["gems"] = gems
-                if not d.get("image"):
-                    cover = next((g.get("image") for g in gems if g.get("image")), "")
-                    if cover:
-                        d["image"] = cover
-                d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:.0f}% BP)"
-                gems_count += len(gems)
+        elif "hibid.com/" in u and "/catalog/" in u:
+            gems = scan_hibid_catalog_gems(u, max_pages=2, max_gems=10)
+        if gems:
+            d["gems"] = gems
+            if not d.get("image"):
+                cover = next((g.get("image") for g in gems if g.get("image")), "")
+                if cover:
+                    d["image"] = cover
+            d["note"] = f"{len(gems)} worth-chasing lot{'s' if len(gems) != 1 else ''} found inside ({d['bp']:g}% BP)"
+            gems_count += len(gems)
         if d.get("gems") or is_appealing_empty_catalog(d.get("name", "")):
             filtered_deals.append(d)
     deduped = filtered_deals
 
-    if not deduped and isinstance(prev_payload, dict) and prev_payload.get("deals"):
-        deduped = [dict(x, metro=metro_key) for x in prev_payload["deals"] if isinstance(x, dict)]
+    # Per-source active fallback: preserve non-expired prior deals/gems when a regional source temporarily returns 0
+    now_cst_str = (now_utc - timedelta(hours=6)).strftime("%Y-%m-%d %H:%M")
+    if isinstance(prev_payload, dict) and prev_payload.get("deals"):
+        live_platforms = {d.get("platform") for d in deduped if d.get("platform")}
+        for prev_d in prev_payload["deals"]:
+            if not isinstance(prev_d, dict):
+                continue
+            plat = prev_d.get("platform")
+            if not plat or plat in live_platforms or plat == "Craigslist":
+                continue
+            pname = str(prev_d.get("name") or "")
+            if prev_d.get("isCatalog"):
+                if CATALOG_SKIP_KEYWORDS.search(pname):
+                    continue
+                if not prev_d.get("gems") and not is_appealing_empty_catalog(pname):
+                    continue
+            else:
+                if BULKY_KEYWORDS.search(pname):
+                    continue
+            dl = str(prev_d.get("deadline") or "")
+            if dl and dl >= now_cst_str:
+                u = prev_d.get("url", "")
+                if u and u in seen_urls:
+                    continue
+                if u:
+                    seen_urls.add(u)
+                prev_copy = dict(prev_d, metro=metro_key)
+                deduped.append(prev_copy)
+                if prev_copy.get("gems"):
+                    gems_count += len(prev_copy["gems"])
 
     summary = dict(Counter(d.get("platform", "Unknown") for d in deduped))
     payload = {

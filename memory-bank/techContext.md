@@ -2,7 +2,7 @@
 
 ## Runtime & Tooling
 - **Frontend:** Static HTML5 + Vanilla ES6 JS + Tailwind CSS v3.4.17 (pre-compiled minified `./tailwind.css`) + Google Fonts (`Space Grotesk`, `Inter`).
-- **Scraper:** Python 3.11+ (`requests`, `beautifulsoup4`), `unittest` offline suite (`tests/test_scraper.py` — 19 tests).
+- **Scraper:** Python 3.11+ (`requests`, `beautifulsoup4`), `unittest` offline suite (`tests/test_scraper.py` — 22 tests). Cross-platform close labels via `format_close_label()`. Regional metros (`chicago`, `desmoines`, `milwaukee`) combine BidWrangler `/api/auctions` + HiBid SSR `<script id="hibid-state">` (enforcing root `hibid.com/robots.txt`, reading `lotState.highBid` / `minBid` and ignoring placeholder `Lot.bidAmount: 123.45`).
 - **CI/CD:** GitHub Actions (`.github/workflows/refresh.yml`, cron `0 */4 * * *` + `workflow_dispatch`, `permissions: contents: write`) + GitHub Pages (`main` branch → `https://sunflip.app/`).
 - **Cloud & Payments:** Supabase (`zuyqqclhqeolovgddyse`), Stripe Monthly (`$15`) & Annual (`$119`) redirecting to `https://sunflip.app/?upgraded=1`, PostHog analytics, eBay Partner Network affiliate link tagging.
 - **Node/CLI Tools:** `node` (SW check + inline JS validation), `npx --yes tailwindcss@3.4.17`, `gh` CLI.
