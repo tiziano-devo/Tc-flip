@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 12:32 UTC",
+  "updated_at": "2027-01-02 16:27 UTC",
   "count": 23,
   "sources_summary": {
     "GovDeals": 3,
@@ -305,8 +305,8 @@
       "deadline": "2027-01-04 22:38",
       "deadlineLabel": "Jan 4 \u00b7 10:38 PM CST",
       "closingToday": false,
-      "bid": 26.0,
-      "maxBid": 56.25,
+      "bid": 50.99,
+      "maxBid": 63.74,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
@@ -314,7 +314,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'bose wave' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'bose wave' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289018973",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/5669dab3-eed5-4363-8366-71e8cc44d45fward_1228t1.jpeg",
       "metro": "chicago"
@@ -473,7 +473,7 @@
       "deadline": "2027-01-05 20:37",
       "deadlineLabel": "Jan 5 \u00b7 8:37 PM CST",
       "closingToday": false,
-      "bid": 9.99,
+      "bid": 22.25,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -482,7 +482,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill IL match 'le creuset' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill IL match 'le creuset' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289148336",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-29/98f0b229-58dc-4390-9d9e-a39e43963adfriah_1229t1.jpeg",
       "metro": "chicago"

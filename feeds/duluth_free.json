@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 12:32 UTC",
+  "updated_at": "2027-01-02 16:27 UTC",
   "count": 27,
   "sources_summary": {
     "GovDeals": 6,
@@ -307,7 +307,7 @@
       "deadline": "2027-01-07 20:28",
       "deadlineLabel": "Jan 7 \u00b7 8:28 PM CST",
       "closingToday": false,
-      "bid": 14.99,
+      "bid": 31.0,
       "maxBid": 56.25,
       "bp": 0.0,
       "taxExempt": false,
@@ -316,7 +316,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'bose wave' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'bose wave' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289413074",
       "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/766fce1f-24a8-42b2-a89d-06469574695eacey_1231t1.jpeg",
       "metro": "duluth"
@@ -438,7 +438,7 @@
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'playstation' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289437481",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/58521f9d-4827-45fa-adf2-2ca1ba12c31deypl_1231t1.jpeg",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2027-01-02/014b6656-b6ce-431f-a62e-007a66af9493eypl_0102t1.jpeg",
       "metro": "duluth"
     },
     {
@@ -451,7 +451,7 @@
       "deadline": "2027-01-05 19:50",
       "deadlineLabel": "Jan 5 \u00b7 7:50 PM CST",
       "closingToday": false,
-      "bid": 10.99,
+      "bid": 13.01,
       "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
@@ -460,7 +460,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill MN match 'lego' (2 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill MN match 'lego' (4 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289164845",
       "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-29/6efe0865-5000-47c5-bbb8-dc07f003d4acliaf_1229t1.jpeg",
       "metro": "duluth"
@@ -702,7 +702,7 @@
         {
           "lot": "1342",
           "name": "Cast Iron Farm Bell with Yoke and Pitcher Pump",
-          "bid": 14.0,
+          "bid": 18.0,
           "tag": "coins / vintage",
           "estResale": 68,
           "score": 87,
