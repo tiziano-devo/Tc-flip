@@ -317,7 +317,7 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'sony alpha' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'sony alpha' (0 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289415742",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-31/913c7cdc-6587-4a14-b3e2-06870157e6d4lley_1231t1.jpeg",
       "metro": "milwaukee"
@@ -476,16 +476,16 @@
       "deadline": "2027-01-07 21:06",
       "deadlineLabel": "Jan 7 \u00b7 9:06 PM CST",
       "closingToday": false,
-      "bid": 76.0,
-      "maxBid": 95.0,
+      "bid": 61.0,
+      "maxBid": 76.25,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 167.2,
+      "resale": 134.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'le creuset' (10 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'le creuset' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/289405736",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-31/fbd34bbd-5854-4550-a86f-c65bbac24645ench_1231t1.jpeg",
       "metro": "milwaukee"
@@ -518,9 +518,9 @@
         {
           "lot": "7528",
           "name": "(5) Konus Konusvue 10x50 W.A. Binoculars",
-          "bid": 63.0,
+          "bid": 53.0,
           "tag": "camera / optics",
-          "estResale": 126,
+          "estResale": 106,
           "score": 87,
           "url": "https://bid.hansenauctiongroup.com/ui/auctions/175722/27545045",
           "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3Mi83MDIvMTA1L29yaWdpbmFsLzc1MjhfMC5KUEciLCJ2IjoxNzk3NjE4MjY0LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=9b534467aee06b59d3c4200f51235c8dea220a8cd66c86888362ac00ec49e6a1"
@@ -628,44 +628,6 @@
         }
       ],
       "lockedGemsCount": 1
-    },
-    {
-      "id": "HANS-170044",
-      "mode": "Auction",
-      "status": "Watching",
-      "isCatalog": true,
-      "name": "Cold Steel Sportsman Auction - Oshkosh, WI",
-      "platform": "Hansen Auctions WI",
-      "location": "Oshkosh, WI",
-      "deadline": "2027-01-14 18:30",
-      "deadlineLabel": "Jan 14 \u00b7 6:30 PM CST",
-      "closingToday": false,
-      "bid": 0.0,
-      "maxBid": 0.0,
-      "bp": 15.0,
-      "taxExempt": false,
-      "inbound": 0,
-      "resale": 0,
-      "sellFeePct": 13.25,
-      "outbound": 0,
-      "size": "240 lots \u00b7 local WI catalog",
-      "note": "4 worth-chasing lots found inside (15% BP)",
-      "url": "https://bid.hansenauctiongroup.com/ui/auctions/170044",
-      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3My8zNDYvNTQxL29yaWdpbmFsLzEtMTVfT3Noa29zaC5qcGciLCJ2IjoxNzk4NzQzOTU3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=6014275d541a1df4733742cee11999a8b4d0f53daf4b0a4ef1f86c441890ffea",
-      "metro": "milwaukee",
-      "gems": [
-        {
-          "lot": "7529",
-          "name": "Vortex Triumph HD 10x42 Binoculars",
-          "bid": 1.0,
-          "tag": "camera / optics",
-          "estResale": 125,
-          "score": 81,
-          "url": "https://bid.hansenauctiongroup.com/ui/auctions/170044/27677505",
-          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjM2LzE3My8yMzYvNjQwL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIzMC0yNDg0NS1neWFjbTcuanBnIiwidiI6MTc5ODY0MTAyMiwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=708fa433fe7a4e992c04e8eb42eb12eea4f36faafce73b508e0e14d0a3e74a2c"
-        }
-      ],
-      "lockedGemsCount": 3
     },
     {
       "id": "WIES-174506",
