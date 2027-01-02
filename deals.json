@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 08:34 UTC",
+  "updated_at": "2027-01-02 12:32 UTC",
   "count": 34,
   "sources_summary": {
     "GovDeals": 7,
@@ -302,14 +302,14 @@
       "metro": "twincities"
     },
     {
-      "id": "SGW-289404433",
+      "id": "SGW-289405446",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Sonos Play 3 Wireless Speaker Power on Rectangular Metal Grille",
+      "name": "Sonos Play:5 (GEN 1) Wireless Home Speakers Power on",
       "platform": "ShopGoodwill MN",
       "location": "Brooklyn Park, MN (Local Pickup)",
-      "deadline": "2027-01-07 20:19",
-      "deadlineLabel": "Jan 7 \u00b7 8:19 PM CST",
+      "deadline": "2027-01-07 19:30",
+      "deadlineLabel": "Jan 7 \u00b7 7:30 PM CST",
       "closingToday": false,
       "bid": 14.99,
       "maxBid": 56.25,
@@ -321,8 +321,8 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill MN match 'sonos' (1 bid, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289404433",
-      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/768b71da-cb64-4618-8cb3-e3590ecbb14fssac_1231t1.jpeg",
+      "url": "https://shopgoodwill.com/item/289405446",
+      "image": "https://shopgoodwillimages.azureedge.net/production/106/Items/2026-12-31/100bf329-7671-4352-a13f-57003af55046ssac_1231t1.jpeg",
       "metro": "twincities"
     },
     {
