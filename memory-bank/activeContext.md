@@ -1,8 +1,8 @@
-# Active Context — SunFlip (`v6.0.1`)
+# Active Context — SunFlip (`v6.1.0`)
 
-**Last Updated:** 2027-01-01
+**Last Updated:** 2027-01-02
 **Live URL:** `https://sunflip.app/`
-**SW Cache:** `sunflip-v66` · **Tailwind Asset:** `./tailwind.css?v=6.0.1` · **SW Reload Key:** `sunflip_sw_reloaded_v66`
+**SW Cache:** `sunflip-v67` · **Tailwind Asset:** `./tailwind.css?v=6.1.0` · **SW Reload Key:** `sunflip_sw_reloaded_v67`
 
 ## Canonical Baseline (`v6.0.1`)
 `v6.0.1` — the single-file `index.html` app + `tailwind.css?v=6.0.1` + `sw.js` (`sunflip-v66`) + `scraper.py` (with **no** separate `js/*.js` or `desktop.css` files) — is the **authoritative `main` baseline**, built forward from the restored `v5.9.1`/`v5.9.2` baseline. All new work (including Cline sessions) MUST start from a fresh `git fetch origin && git checkout main && git pull --ff-only origin main` (never force-push `main`).
@@ -25,6 +25,11 @@
 - **Brain Sync:** Antigravity's 5 custom skills (`tc-flip-domain-rules`, `sunflower-theme-guard`, `pwa-mobile-web`, `web-scraping`, `github-actions-ci`) are synced to **v5.9.1** alongside this Cline Memory Bank.
 
 ## Next Potential Opportunities
-- Expand non-MN BidWrangler / regional estate catalog scrapers for Chicago, Milwaukee, and Des Moines (`feeds/*_free.json`).
 - Add direct photo/condition checklist or eBay draft export helper inside `Reselling Studio`.
 - Consider separating `index.html` modules only if single-file maintenance becomes painful (keep offline PWA caching & anti-cache-skew intact).
+
+## Unreleased Branch (`feat/v610-revenue-leaks-and-hibid`, pending PR)
+- Fixed all 4 revenue leaks in `v6.1.0`: Guest Stripe Checkout (`pending_pro_entitlements` + `inviteUserByEmail`), Chicago/Des Moines/Milwaukee HiBid + BidWrangler locked Pro gems (`26` / `31` / `70` locked), Flipwise paywall alignment (`25` free active inventory, Pro Cloud Sync & 1-click Schedule C Tax Packet CSV), and Buyer-Intent EPN links (`Buy Part / Charger ↗` `LH_BIN=1&_sop=15` + `eBay Ending Soon ↗` `LH_Auction=1&_sop=1`).
+- Fixed all 4 Unix-only `%-d` / `%-I` `strftime` calls in `scraper.py` via cross-platform `format_close_label(dt, tz_str="CST")` (`22/22` tests passing on Windows 11 & Linux).
+- Decluttered top `<header>` by removing the version pill and tax pill (`#st3ToggleBtn`); moved the ST3 Sales Tax toggle permanently into the Watch Filters drawer for both mobile & desktop via `toggleSt3TaxExempt()` and wired `st3Exempt` into `#mobileFiltersDot`.
+- Note: run `supabase/schema.sql` and redeploy `stripe-webhook` Edge Function after merging so guest checkout auto-activation is live on Supabase.

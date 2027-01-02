@@ -5,7 +5,7 @@
 - `tailwind.css`: Minified Tailwind CSS v3.4.17 compiled from `index.html` (`--content ./index.html -o ./tailwind.css --minify`), loaded with cache-bust query `./tailwind.css?v=5.9.1`.
 - `sw.js`: Offline-first Service Worker (`CACHE_NAME = 'sunflip-v63'`).
 - `sunflip-config.js`: Runtime config (PostHog, eBay Camp ID, Supabase URL/anon key, Stripe links).
-- `scraper.py` + `tests/test_scraper.py`: Python multi-metro scraper (GovDeals, MNBid, Public Surplus, GSA, Municibid, Purple Wave, ShopGoodwill BuyerAPI, K-BID, UMN ReUse, AuctionMasters, Bid-2-Buy, 5+ MN BidWrangler houses) + 19 offline unit tests.
+- `scraper.py` + `tests/test_scraper.py`: Python multi-metro scraper (GovDeals, MNBid, Public Surplus, GSA, Municibid, Purple Wave, ShopGoodwill BuyerAPI, K-BID, UMN ReUse, AuctionMasters, Bid-2-Buy, 5+ MN BidWrangler houses, regional IL/IA/WI BidWrangler + HiBid SSR portals & Gem X-Ray) + 22 offline unit tests.
 - `deals.json`, `deals_free.json`, `feeds/{metro}_free.json`: Generated static feeds committed every 4 hours by `.github/workflows/refresh.yml`.
 - `supabase/schema.sql`, `supabase/functions/stripe-webhook/index.ts`, `supabase/functions/create-portal-session/index.ts`: RLS policies, `{metro}_pro` feed storage, Stripe checkout/webhook sync, Customer Portal session creator.
 - `manifest.json`, `icon*.png`, `icon.svg`, `apple-touch-icon.png`, `seed-spiral.svg`, `og-preview.png`, `CNAME`, `robots.txt`, `sitemap.xml`: PWA assets & custom-domain SEO.

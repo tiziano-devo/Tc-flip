@@ -1,16 +1,17 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 16:27 UTC",
-  "count": 23,
+  "updated_at": "2027-01-02 12:23 UTC",
+  "count": 28,
   "sources_summary": {
     "GovDeals": 3,
     "Public Surplus": 5,
     "GSA Auctions": 2,
-    "ShopGoodwill IL": 13
+    "ShopGoodwill IL": 13,
+    "HiBid Chicagoland": 5
   },
   "health": {
     "status": "ok",
-    "total_deals": 23
+    "total_deals": 28
   },
   "trending_queries": [
     {
@@ -606,6 +607,196 @@
       "url": "https://shopgoodwill.com/item/289032752",
       "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-28/3cf52fe2-990a-475c-ba4f-cb0c117b832eward_1228t1.jpeg",
       "metro": "chicago"
+    },
+    {
+      "id": "HB-800901",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "1-3-2027 Online Auction Baseball, Football & Magic Cards",
+      "platform": "HiBid Chicagoland",
+      "location": "Kaneville, IL",
+      "deadline": "2027-01-03 18:00",
+      "deadlineLabel": "Jan 3 \u00b7 6:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 13.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "311 lots \u00b7 local IL catalog",
+      "note": "2 worth-chasing lots found inside (13% BP)",
+      "url": "https://hibid.com/catalog/800901",
+      "image": "https://cdn.hibid.com/img.axd?id=8477844456&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=SF9j5sgN4jqGqooLQ4fld8EAfWg29kw4&h=200&w=200",
+      "metro": "chicago",
+      "gems": [
+        {
+          "lot": "201",
+          "name": "Pair of Magic the Gathering Game Cards",
+          "bid": 8.0,
+          "tag": "gaming / cards",
+          "estResale": 68,
+          "score": 87,
+          "url": "https://hibid.com/lot/334861962",
+          "image": "https://cdn.hibid.com/img.axd?id=8477845606&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=wzSdbZsZe1xnLTsBTy0483Jf1FF0T9Vy&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 1
+    },
+    {
+      "id": "HB-805352",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Online Only Public Auction (Pink)",
+      "platform": "HiBid Chicagoland",
+      "location": "Belvidere, IL",
+      "deadline": "2027-01-03 20:00",
+      "deadlineLabel": "Jan 3 \u00b7 8:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "533 lots \u00b7 local IL catalog",
+      "note": "7 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/805352",
+      "image": "https://cdn.hibid.com/img.axd?id=8488144614&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=7%2bNe%2fWDnVWcUrKmJnqgzx1YI4tKHMQky&h=200&w=200",
+      "metro": "chicago",
+      "gems": [
+        {
+          "lot": "231",
+          "name": "Red line Hot wheels. Diecast cars, games pieces,",
+          "bid": 13.0,
+          "tag": "gaming / cards",
+          "estResale": 68,
+          "score": 97,
+          "url": "https://hibid.com/lot/337508926",
+          "image": "https://cdn.hibid.com/img.axd?id=8488133866&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=Be2qaq7RVud18T3GVYQ5krUsTceX%2blEi&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 6
+    },
+    {
+      "id": "HB-803742",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Trenga Encore",
+      "platform": "HiBid Chicagoland",
+      "location": "Union, IL",
+      "deadline": "2027-01-07 10:00",
+      "deadlineLabel": "Jan 7 \u00b7 10:00 AM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "343 lots \u00b7 local IL catalog",
+      "note": "10 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/803742",
+      "image": "https://cdn.hibid.com/img.axd?id=8484286212&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=vr5UsydGuCx%2bztnb4A%2b2ye7Qpp8ICXqE&h=200&w=200",
+      "metro": "chicago",
+      "gems": [
+        {
+          "lot": "3128",
+          "name": "Abraham Palatnik Acrylic Kinetic Bird Sculpture",
+          "bid": 40.0,
+          "tag": "audio / hi-fi",
+          "estResale": 80,
+          "score": 89,
+          "url": "https://hibid.com/lot/336598142",
+          "image": "https://cdn.hibid.com/img.axd?id=8484288762&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=YW92tHnECuKzfj7IznZQJJteUsnZ0aAE&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 9
+    },
+    {
+      "id": "HB-806725",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Large Variety Auction Furniture,Bedding,Baby,Decor,Toys,Tool",
+      "platform": "HiBid Chicagoland",
+      "location": "LaSalle, IL",
+      "deadline": "2027-01-07 18:00",
+      "deadlineLabel": "Jan 7 \u00b7 6:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 10.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "500 lots \u00b7 local IL catalog",
+      "note": "2 worth-chasing lots found inside (10% BP)",
+      "url": "https://hibid.com/catalog/806725",
+      "image": "https://cdn.hibid.com/img.axd?id=8417885495&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=eCxPYTFgYg5Fsgy5KqfFChtUIIVNG0Ce&h=200&w=200",
+      "metro": "chicago",
+      "gems": [
+        {
+          "lot": "149",
+          "name": "3 Disney & marvel quilt sets",
+          "bid": 2.5,
+          "tag": "gaming / cards",
+          "estResale": 45,
+          "score": 81,
+          "url": "https://hibid.com/lot/338222932",
+          "image": "https://cdn.hibid.com/img.axd?id=8487835393&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=Eid1Zl7EChW6EkPg6NcBANmo8Xdybz7D&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 1
+    },
+    {
+      "id": "HB-804618",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "New Year, New Tools: Bi-Weekly Liquidation Auction #59",
+      "platform": "HiBid Chicagoland",
+      "location": "Chicago, IL",
+      "deadline": "2027-01-07 18:00",
+      "deadlineLabel": "Jan 7 \u00b7 6:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "600 lots \u00b7 local IL catalog",
+      "note": "10 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/804618",
+      "image": "https://cdn.hibid.com/img.axd?id=8486053324&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=4VxqvmiPV1LqvKa25xDlnzkYQEICuPzQ&h=200&w=200",
+      "metro": "chicago",
+      "gems": [
+        {
+          "lot": "619",
+          "name": "Milwaukee Thunderbolt Black Oxide Drill Bits",
+          "bid": 15.0,
+          "tag": "milwaukee m18",
+          "estResale": 68,
+          "score": 97,
+          "url": "https://hibid.com/lot/337063304",
+          "image": "https://cdn.hibid.com/img.axd?id=8486054255&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=BKD2I19LVhW8F7vV904jG3GFPnvQ%2bvlQ&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 9
     }
   ],
   "metro": "chicago"

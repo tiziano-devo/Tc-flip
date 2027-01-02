@@ -42,7 +42,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="./tailwind.css?v=6.0.1" />
+  <link rel="stylesheet" href="./tailwind.css?v=6.1.0" />
   <script src="./sunflip-config.js"></script>
 
   <!-- PostHog Analytics + eBay Partner Network Referral Links -->
@@ -317,7 +317,6 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-white truncate">SunFlip</h1>
-              <span class="inline-flex shrink-0 items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/40">v6.0.1</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 pulse-live shrink-0"></span>
@@ -330,11 +329,6 @@
           <!-- Global Price Check Toggle -->
           <button id="priceCheckToggleBtn" type="button" class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition cursor-pointer bg-amber-400 border-amber-300 text-amber-950 hover:bg-amber-300 shadow-sm whitespace-nowrap">
             <span>Price Check</span>
-          </button>
-          <!-- ST3 Global Toggle (desktop/tablet; mobile lives inside Filters drawer) -->
-          <button id="st3ToggleBtn" type="button" class="hidden sm:inline-flex flex-1 sm:flex-none justify-center items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap">
-            <span id="st3Dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-            <span id="st3Label">MN Tax 8%</span>
           </button>
           <!-- Account / Cloud Sync Modal Trigger -->
           <button id="accountBtn" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-amber-300/35 text-amber-100 hover:bg-white/20 backdrop-blur-sm whitespace-nowrap" title="Account, Cloud Sync & Pro Plan">
@@ -629,8 +623,8 @@
             </div>
           </div>
 
-          <!-- Mobile Sales Tax / ST3 Toggle -->
-          <div class="sm:hidden flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px]">
+          <!-- Sales Tax / ST3 Toggle -->
+          <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px]">
             <span class="font-bold uppercase tracking-wider text-amber-900 text-[10px]">Sales Tax Calculation:</span>
             <button id="mobileSt3Btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-950 border border-amber-300 transition whitespace-nowrap"><span id="mobileSt3Label">MN Tax 8%</span></button>
           </div>
@@ -741,6 +735,10 @@
               <button id="clearAuctionBtn" type="button" class="shrink-0 px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition whitespace-nowrap">
                 Clear
               </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+              <span class="text-stone-600">Missing cord, remote or battery?</span>
+              <a id="aucEbayPartsLink" data-empty="1" aria-disabled="true" href="https://www.ebay.com/sch/i.html?_nkw=electronics+(charger,power,remote,battery,parts)&LH_BIN=1&_sop=15&customid=auc_parts_bin" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 opacity-60 transition whitespace-nowrap" title="Buy replacement OEM power supply, charger, remote, or battery on eBay Buy-It-Now (lowest price + shipping)">Buy Part / Charger ↗</a>
             </div>
 
             <!-- 6 Real-World Auction Platform Presets -->
@@ -1146,6 +1144,7 @@
               <div class="absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-amber-300 shadow-xl p-1.5 z-30 flex flex-col gap-1">
                 <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
                 <button id="importJsonBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-50 transition whitespace-nowrap">Import JSON</button>
+                <button id="exportTaxPacketBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-950 hover:bg-amber-200 transition whitespace-nowrap">Schedule C CSV</button>
                 <button id="exportCsvBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-950 hover:bg-amber-50 transition whitespace-nowrap">Export CSV</button>
                 <button id="exportJsonBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 transition whitespace-nowrap">Backup JSON</button>
               </div>
@@ -1336,6 +1335,10 @@
                   <input id="promptAsk" type="number" min="0" step="5" value="" placeholder="e.g. 140" class="w-full px-3 py-2 text-xs rounded-lg bg-stone-900/70 border border-amber-500/25 text-amber-50 placeholder-amber-100/40 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
                 </div>
               </div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5 text-[10px]">
+                <span class="text-amber-200/80">Missing cord, remote or battery?</span>
+                <a id="studioEbayPartsLink" data-empty="1" aria-disabled="true" href="https://www.ebay.com/sch/i.html?_nkw=electronics+(charger,power,remote,battery,parts)&LH_BIN=1&_sop=15&customid=studio_parts_bin" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-semibold bg-white/10 text-amber-100 hover:bg-white/20 opacity-60 transition whitespace-nowrap" title="Buy low-cost OEM replacement power adapter, remote, or part on eBay Buy-It-Now">Buy Part / Charger ↗</a>
+              </div>
             </div>
 
             <!-- Step 2: Where to sell -->
@@ -1424,7 +1427,10 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                 <p id="sgwSubNote" class="text-[10px] text-stone-600 min-w-0">0% BP · $2.99 handling · select Local Pick Up in Brooklyn Park to skip shipping.</p>
-                <a id="sgwAllLink" href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <a id="quickEbayEndingBtn" href="https://www.ebay.com/sch/i.html?_nkw=bose+wave&LH_Auction=1&_sop=1&_udhi=450&customid=find_ending_soon" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition" title="Snipe underpriced eBay auctions ending soonest">eBay Ending Soon ↗</a>
+                  <a id="sgwAllLink" href="https://shopgoodwill.com/mn" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 hover:bg-amber-300 whitespace-nowrap shrink-0">All GESMN ↗</a>
+                </div>
               </div>
             </div>
 
@@ -1553,21 +1559,21 @@
         <div class="rounded-xl p-3 bg-amber-50/70 border border-amber-200 space-y-1">
           <p class="font-bold text-stone-900">Free Plan</p>
           <ul class="space-y-1 text-stone-600 list-disc pl-4">
-            <li>Public auction feed</li>
-            <li>Max-bid &amp; thrift calculators</li>
-            <li>eBay sold-price &amp; demand check</li>
-            <li>1 preview find per auction catalog</li>
-            <li>1 saved brand to watch</li>
+            <li>Public 5-metro auction feed</li>
+            <li>Max-bid, thrift &amp; Bins cart calculators</li>
+            <li>Up to 25 active inventory items (local)</li>
+            <li>1 preview gem per catalog &amp; 1 BOLO brand</li>
+            <li>eBay sold comps, parts &amp; arbitrage links</li>
           </ul>
         </div>
         <div class="rounded-xl p-3 bg-amber-950 text-amber-50 border border-amber-400/40 space-y-1">
           <p class="font-bold text-amber-300">Pro Plan ($15/mo)</p>
           <ul class="space-y-1 text-amber-100/90 list-disc pl-4">
-            <li>Live 4-hour auction drops &amp; phone alerts</li>
             <li>Every hidden gem inside big catalogs</li>
-            <li>Unlimited watched brands &amp; Flip Score</li>
-            <li>Profit tracker, mileage &amp; tax export</li>
-            <li>Bulk-lot splitter &amp; cross-device sync</li>
+            <li>24/7 phone alerts &amp; unlimited BOLO brands</li>
+            <li>Unlimited inventory &amp; cross-device Cloud Sync</li>
+            <li>1-click CPA Schedule C Tax Packet &amp; CSVs</li>
+            <li>Live 4-hour Pro feed across all 5 metros</li>
           </ul>
         </div>
       </div>
@@ -2649,7 +2655,12 @@
       if (el('hustleActionBtn')) el('hustleActionBtn').textContent = `Reprice: ${staleCount}`;
       if (el('hustleGoalBtn')) el('hustleGoalBtn').textContent = `Goal: ${pct.toFixed(0)}%`;
 
-      if (el('ledgerInvCount')) el('ledgerInvCount').textContent = `${inv.length} lot${inv.length === 1 ? '' : 's'}`;
+      if (el('ledgerInvCount')) {
+        const proInv = typeof isEffectivePro === 'function' ? isEffectivePro() : !freePreviewMode;
+        el('ledgerInvCount').textContent = proInv
+          ? `${inv.length} lot${inv.length === 1 ? '' : 's'}`
+          : `${inv.length}/${FREE_ACTIVE_INVENTORY_LIMIT} lots`;
+      }
       if (el('ledgerInvCost')) el('ledgerInvCost').textContent = `$${Math.round(invCost).toLocaleString()} invested`;
       if (el('ledgerPipelineProfit')) el('ledgerPipelineProfit').textContent = `${pipeProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(pipeProfit)).toLocaleString()}`;
       if (el('ledgerSoldProfit')) el('ledgerSoldProfit').textContent = `${soldProfit >= 0 ? '+' : '-'}$${Math.round(Math.abs(soldProfit)).toLocaleString()}`;
@@ -2993,7 +3004,7 @@
       }
       if (el('mobileFiltersDot')) {
         const isPipelineFilter = ['Watching', 'Bid Placed', 'Bought', 'Listed', 'Sold', 'Passed', 'Action', 'Expired'].includes(activeFilter);
-        const hasHiddenActive = platFilter !== 'All' || (activeMetro === 'twincities' && activeZone !== 'all') || isPipelineFilter;
+        const hasHiddenActive = platFilter !== 'All' || (activeMetro === 'twincities' && activeZone !== 'all') || isPipelineFilter || st3Exempt;
         el('mobileFiltersDot').classList.toggle('hidden', !hasHiddenActive);
       }
       updateResellLedger();
@@ -3398,6 +3409,12 @@
             openSoldModal(item, prevStatus);
             return;
           }
+          if ((nextStatus === 'Bought' || nextStatus === 'Listed') && prevStatus !== 'Bought' && prevStatus !== 'Listed') {
+            if (!guardActiveInventoryCap(1)) {
+              sel.value = prevStatus;
+              return;
+            }
+          }
           item.status = nextStatus;
           if (nextStatus === 'Bought' && !item.boughtAt) item.boughtAt = todayIsoDate();
           if (nextStatus === 'Listed' && !item.listedAt) item.listedAt = todayIsoDate();
@@ -3726,15 +3743,10 @@
       showToast('Detached lot target');
     });
 
-    el('st3ToggleBtn').addEventListener('click', () => {
+    function toggleSt3TaxExempt() {
       st3Exempt = !st3Exempt;
       const mc = currentMetroConfig();
-      el('st3Dot').className = st3Exempt ? 'w-2 h-2 rounded-full bg-lime-500' : 'w-2 h-2 rounded-full bg-slate-400';
-      el('st3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : mc.taxLabel;
       if (el('mobileSt3Label')) el('mobileSt3Label').textContent = st3Exempt ? 'ST3 Exempt 0%' : mc.taxLabel;
-      el('st3ToggleBtn').className = st3Exempt
-        ? 'hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-lime-50 border-lime-300 text-lime-800 whitespace-nowrap'
-        : 'hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-white/10 border-white/20 text-white hover:bg-white/20 backdrop-blur-sm whitespace-nowrap';
       if (el('mobileSt3Btn')) {
         el('mobileSt3Btn').className = st3Exempt
           ? 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-lime-100 text-lime-900 border border-lime-300 transition whitespace-nowrap'
@@ -3744,7 +3756,7 @@
       calcThrift();
       renderDealList();
       showToast(st3Exempt ? 'Resale Cert / ST3 applied (0% tax)' : `${mc.taxLabel} restored`);
-    });
+    }
 
     el('itemNameInput').addEventListener('input', updateSearchLinks);
     if (el('clearItemNameBtn')) {
@@ -3918,6 +3930,12 @@
       });
     });
 
+    function buildEbayPartsBinUrl(rawTitle, customId) {
+      const base = cleanSearchTerm(rawTitle) || 'electronics';
+      const q = encodeURIComponent(`${base} (charger,power,remote,battery,parts)`);
+      return `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_BIN=1&_sop=15&customid=${encodeURIComponent(customId || 'sunflip_parts_bin')}`;
+    }
+
     function updateInlineEbayLink(inputId, linkId) {
       const inputEl = el(inputId);
       const linkEl = el(linkId);
@@ -3930,13 +3948,24 @@
       linkEl.classList.toggle('opacity-60', !hasItem);
       linkEl.setAttribute('aria-disabled', hasItem ? 'false' : 'true');
     }
-    const updateAuctionEbayLink = () => updateInlineEbayLink('aucTitleInput', 'aucEbaySoldLink');
+    const updateAuctionEbayLink = () => {
+      updateInlineEbayLink('aucTitleInput', 'aucEbaySoldLink');
+      const partsEl = el('aucEbayPartsLink');
+      if (partsEl) {
+        const raw = (el('aucTitleInput') ? el('aucTitleInput').value : '').trim();
+        const hasItem = raw.length > 0;
+        partsEl.href = buildEbayPartsBinUrl(raw, 'auc_parts_bin');
+        partsEl.dataset.empty = hasItem ? '0' : '1';
+        partsEl.classList.toggle('opacity-60', !hasItem);
+        partsEl.setAttribute('aria-disabled', hasItem ? 'false' : 'true');
+      }
+    };
     const updateThriftEbayLink = () => updateInlineEbayLink('thriftTitleInput', 'thriftEbaySoldLink');
 
     ['aucTitleInput', 'thriftTitleInput'].forEach((id) => {
       if (el(id)) el(id).addEventListener('input', id === 'aucTitleInput' ? updateAuctionEbayLink : updateThriftEbayLink);
     });
-    [['aucEbaySoldLink', 'aucTitleInput'], ['thriftEbaySoldLink', 'thriftTitleInput']].forEach(([linkId, inputId]) => {
+    [['aucEbaySoldLink', 'aucTitleInput'], ['aucEbayPartsLink', 'aucTitleInput'], ['thriftEbaySoldLink', 'thriftTitleInput']].forEach(([linkId, inputId]) => {
       const linkEl = el(linkId);
       if (!linkEl) return;
       linkEl.addEventListener('click', (e) => {
@@ -4311,6 +4340,7 @@
     el('syncFeedBtn').addEventListener('click', () => syncLiveFeed(true));
 
     function saveAuctionDeal(status) {
+      if (status === 'Bought' && !guardActiveInventoryCap(1)) return;
       const r = calcAuction();
       if (r.bid <= 0 && r.resale <= 0) {
         showToast('Enter a bid or sold price first');
@@ -4384,6 +4414,7 @@
     });
 
     function saveThriftDeal(status) {
+      if (status === 'Bought' && !guardActiveInventoryCap(1)) return;
       const r = calcThrift();
       if (r.price <= 0 && r.resale <= 0) {
         showToast('Enter a shelf/bin price or sold estimate first');
@@ -4590,12 +4621,14 @@
       const clUrl = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
       const fbUrl = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
       const ebayUrl = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
+      const ebayEndingUrl = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Auction=1&_sop=1&_udhi=${maxP}&customid=trend_ending_soon`;
       bar.classList.remove('hidden');
       bar.innerHTML = `
         <span class="font-semibold text-stone-700 mr-0.5">Open &ldquo;${escapeHtml(clean)}&rdquo;:</span>
         <a href="${sgwUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-400 text-amber-950 hover:bg-amber-300 whitespace-nowrap transition">Goodwill ↗</a>
         <a href="${clUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition">CL ↗</a>
         <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 whitespace-nowrap transition">FB ↗</a>
+        <a href="${ebayEndingUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-semibold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 whitespace-nowrap transition" title="Underpriced eBay auctions ending soonest">Ending Soon ↗</a>
         <a href="${ebayUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md font-bold bg-amber-950 text-amber-50 hover:bg-amber-900 whitespace-nowrap transition">eBay Sold ↗</a>
       `;
     }
@@ -4621,6 +4654,7 @@
       if (el('quickClBtn')) el('quickClBtn').href = `https://${mc.clSub}.craigslist.org/search/sss?query=${q}&max_price=${maxP}&sort=date`;
       if (el('quickFbBtn')) el('quickFbBtn').href = `https://www.facebook.com/marketplace/${mc.fbSlug}/search/?query=${q}&maxPrice=${maxP}&sortBy=creation_time_descend`;
       if (el('quickEbayBtn')) el('quickEbayBtn').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=15`;
+      if (el('quickEbayEndingBtn')) el('quickEbayEndingBtn').href = `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Auction=1&_sop=1&_udhi=${maxP}&customid=find_ending_soon`;
       renderSelectedTrendActions(typed);
       syncActiveTrendChipStyles();
     }
@@ -5095,8 +5129,76 @@
         addExpenseEntry('Mileage', btn.dataset.miles, btn.dataset.note);
       });
     }
+    function buildScheduleCTaxPacketCsv(dealRows, expenseRows, irsRate) {
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const soldRows = (dealRows || []).filter((d) => d && d.status === 'Sold');
+      let grossSales = 0;
+      let soldCogs = 0;
+      let totalFees = 0;
+      let netFlips = 0;
+      soldRows.forEach((d) => {
+        const m = dealMetrics(d);
+        grossSales += Number(d.soldPrice || d.resale || 0);
+        soldCogs += Number(m.landed || 0);
+        totalFees += Number(m.fees || 0);
+        netFlips += Number(m.net || 0);
+      });
+      const mileageDed = (expenseRows || [])
+        .filter((e) => e && e.type === 'Mileage')
+        .reduce((s, e) => s + Number(e.deduction || (Number(e.miles || 0) * irsRate)), 0);
+      const otherDed = (expenseRows || [])
+        .filter((e) => e && e.type !== 'Mileage')
+        .reduce((s, e) => s + Number(e.deduction || 0), 0);
+      const schedCNet = netFlips - mileageDed - otherDed;
+      const lines = [
+        'Section,Metric,Amount_USD',
+        ['Summary', 'Gross Sales Receipts', grossSales.toFixed(2)].map(esc).join(','),
+        ['Summary', 'Sold COGS (Landed Cost)', soldCogs.toFixed(2)].map(esc).join(','),
+        ['Summary', 'Platform & Shipping Fees', totalFees.toFixed(2)].map(esc).join(','),
+        ['Summary', `IRS Mileage Deduction ($${irsRate.toFixed(2)}/mi)`, mileageDed.toFixed(2)].map(esc).join(','),
+        ['Summary', 'Supplies & Overhead Deductions', otherDed.toFixed(2)].map(esc).join(','),
+        ['Summary', 'Net Schedule C Profit', schedCNet.toFixed(2)].map(esc).join(','),
+        '',
+        ['Section', 'id', 'soldAt', 'platform', 'soldChannel', 'name', 'sku', 'landed_usd', 'soldPrice_usd', 'fees_usd', 'net_usd'].join(',')
+      ];
+      soldRows.forEach((d) => {
+        const m = dealMetrics(d);
+        lines.push([
+          'SoldFlip', d.id, d.soldAt || '', d.platform || '', d.soldChannel || '', d.name || '', d.sku || '',
+          m.landed.toFixed(2), Number(d.soldPrice || d.resale || 0).toFixed(2), m.fees.toFixed(2), m.net.toFixed(2)
+        ].map(esc).join(','));
+      });
+      lines.push('');
+      lines.push(['Section', 'id', 'date', 'type', 'miles', 'rate', 'deduction_usd', 'note'].join(','));
+      (expenseRows || []).forEach((e) => {
+        lines.push([
+          'Expense', e.id, e.date || '', e.type || '', e.miles || 0, e.type === 'Mileage' ? irsRate : '',
+          Number(e.deduction || 0).toFixed(2), e.note || ''
+        ].map(esc).join(','));
+      });
+      return lines.join('\n');
+    }
+
+    if (el('exportTaxPacketBtn')) {
+      el('exportTaxPacketBtn').addEventListener('click', () => {
+        if (!isEffectivePro()) {
+          openProModal();
+          showToast('Unlock SunFlip Pro for 1-click CPA Schedule C & Ledger CSV exports!');
+          return;
+        }
+        const stamp = new Date().toISOString().slice(0, 10);
+        const csv = buildScheduleCTaxPacketCsv(deals, expenses, IRS_MILEAGE_RATE);
+        downloadTextFile(`sunflip-schedule-c-packet-${stamp}.csv`, csv, 'text/csv');
+        showToast('Schedule C Tax Packet CSV downloaded');
+      });
+    }
     if (el('exportExpCsvBtn')) {
       el('exportExpCsvBtn').addEventListener('click', () => {
+        if (!isEffectivePro()) {
+          openProModal();
+          showToast('Unlock SunFlip Pro for 1-click CPA Schedule C & Ledger CSV exports!');
+          return;
+        }
         const stamp = new Date().toISOString().slice(0, 10);
         const cols = ['id', 'date', 'type', 'miles', 'rate', 'deduction_usd', 'note'];
         const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -5109,6 +5211,11 @@
     }
 
     el('exportCsvBtn').addEventListener('click', () => {
+      if (!isEffectivePro()) {
+        openProModal();
+        showToast('Unlock SunFlip Pro for 1-click CPA Schedule C & Ledger CSV exports!');
+        return;
+      }
       const stamp = new Date().toISOString().slice(0, 10);
       const cols = ['id', 'status', 'sku', 'platform', 'name', 'location', 'boughtAt', 'listedAt', 'soldAt', 'soldChannel', 'bid', 'landed', 'resale', 'soldPrice', 'fees', 'net', 'roi', 'url'];
       const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -5205,7 +5312,7 @@
         setBusinessExpanded(!bizDetailsExpanded);
       });
     }
-    ['importJsonBtn', 'exportCsvBtn', 'exportJsonBtn'].forEach((id) => {
+    ['importJsonBtn', 'exportTaxPacketBtn', 'exportCsvBtn', 'exportJsonBtn'].forEach((id) => {
       if (el(id)) {
         el(id).addEventListener('click', () => {
           if (el('bizDataMenu')) el('bizDataMenu').open = false;
@@ -5461,6 +5568,14 @@
       if (el('resellEbayShipLabel')) {
         el('resellEbayShipLabel').textContent = `eBay Net (13.25%+$${studioShipCost})`;
       }
+      const studioPartsEl = el('studioEbayPartsLink');
+      if (studioPartsEl) {
+        const hasItem = Boolean(item);
+        studioPartsEl.href = buildEbayPartsBinUrl(item, 'studio_parts_bin');
+        studioPartsEl.dataset.empty = hasItem ? '0' : '1';
+        studioPartsEl.classList.toggle('opacity-60', !hasItem);
+        studioPartsEl.setAttribute('aria-disabled', hasItem ? 'false' : 'true');
+      }
 
       if (!item) {
         if (el('resellEbayNet')) {
@@ -5555,6 +5670,15 @@ ${condLine}
     el('promptModeBuy').addEventListener('click', () => { promptMode = 'buy'; populatePromptStyles(); });
     el('promptModeSell').addEventListener('click', () => { promptMode = 'sell'; populatePromptStyles(); });
     el('promptModeEbay').addEventListener('click', () => { promptMode = 'ebay'; populatePromptStyles(); });
+    if (el('studioEbayPartsLink')) {
+      el('studioEbayPartsLink').addEventListener('click', (e) => {
+        if (el('studioEbayPartsLink').dataset.empty === '1') {
+          e.preventDefault();
+          if (el('promptItem')) el('promptItem').focus();
+          showToast('Enter an item name first');
+        }
+      });
+    }
     ['promptStyle', 'promptItem', 'promptWindow', 'promptAsk', 'promptOffer'].forEach((id) => el(id).addEventListener('input', generateResalePrompt));
     el('copyPromptBtn').addEventListener('click', async () => {
       const txt = el('promptOutput').value;
@@ -5699,6 +5823,7 @@ ${condLine}
           el('cartItemsInput').focus();
           return;
         }
+        if (!guardActiveInventoryCap(items.length)) return;
         const mc = currentMetroConfig();
         const spot = (el('cartSpotSelect') && el('cartSpotSelect').value) || mc.thriftSpotOptions[0] || 'Local Thrift / Goodwill';
         const defaultResale = Math.max(5, parseFloat(el('cartDefaultResaleInput').value) || 45);
@@ -5766,7 +5891,7 @@ ${condLine}
           const cityText = latest.city || currentMetroConfig().name;
           const title = encodeURIComponent(`[City / Beta Request] ${cityText}`);
           const body = encodeURIComponent(
-            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v6.0.1\n\n(Note: private email kept off public GitHub issue for privacy.)`
+            `Requested Metro / City: ${cityText}\nSubmitted: ${latest.createdAt || todayIsoDate()}\nApp Version: v6.1.0\n\n(Note: private email kept off public GitHub issue for privacy.)`
           );
           ghLink.href = `https://github.com/tiziano-devo/Tc-flip/issues/new?title=${title}&body=${body}`;
         }
@@ -5794,6 +5919,7 @@ ${condLine}
         modalToggle.classList.toggle('hidden', !canUseOwnerPreview);
         modalToggle.textContent = freePreviewMode ? 'Back to Pro Mode' : 'Preview Free Tier';
       }
+      if (typeof syncProGateBadges === 'function') syncProGateBadges();
     }
 
     function setFreePreviewMode(enabled) {
@@ -6019,11 +6145,7 @@ ${condLine}
       });
     }
 
-    if (el('mobileSt3Btn')) {
-      el('mobileSt3Btn').addEventListener('click', () => {
-        if (el('st3ToggleBtn')) el('st3ToggleBtn').click();
-      });
-    }
+    if (el('mobileSt3Btn')) el('mobileSt3Btn').addEventListener('click', toggleSt3TaxExempt);
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -6124,9 +6246,8 @@ ${condLine}
       if (el('metroZoneRow')) {
         el('metroZoneRow').classList.toggle('hidden', !isTC);
       }
-      if (!st3Exempt) {
-        if (el('st3Label')) el('st3Label').textContent = mc.taxLabel;
-        if (el('mobileSt3Label')) el('mobileSt3Label').textContent = mc.taxLabel;
+      if (!st3Exempt && el('mobileSt3Label')) {
+        el('mobileSt3Label').textContent = mc.taxLabel;
       }
 
       // Update Thrift tab Estate & Garage Sales card, verified spots & dropdowns
@@ -6282,12 +6403,37 @@ ${condLine}
       );
     }
 
+    const FREE_ACTIVE_INVENTORY_LIMIT = 25;
+
     function isEffectivePro() {
       if (freePreviewMode) return false;
       if (!isCloudConfigured()) {
         return SF_CFG.ownerModeWhenUnconfigured !== false;
       }
       return cloudPlan === 'pro';
+    }
+
+    function countActiveInventoryDeals() {
+      return deals.filter((d) => d && (d.status === 'Bought' || d.status === 'Listed')).length;
+    }
+
+    function guardActiveInventoryCap(addingCount = 1) {
+      if (isEffectivePro()) return true;
+      const activeCount = countActiveInventoryDeals();
+      if (activeCount + addingCount > FREE_ACTIVE_INVENTORY_LIMIT) {
+        openProModal();
+        showToast(`Free plan tracks up to ${FREE_ACTIVE_INVENTORY_LIMIT} active inventory items (${activeCount}/${FREE_ACTIVE_INVENTORY_LIMIT}) — upgrade to Pro for unlimited!`);
+        return false;
+      }
+      return true;
+    }
+
+    function syncProGateBadges() {
+      const pro = isEffectivePro();
+      if (el('exportTaxPacketBtn')) el('exportTaxPacketBtn').textContent = pro ? 'Schedule C CSV' : 'Schedule C CSV 🔒';
+      if (el('exportExpCsvBtn')) el('exportExpCsvBtn').textContent = pro ? 'Tax CSV' : 'Tax CSV 🔒';
+      if (el('exportCsvBtn')) el('exportCsvBtn').textContent = pro ? 'Export CSV' : 'Export CSV 🔒';
+      if (typeof updateResellLedger === 'function') updateResellLedger();
     }
 
     function openAuthModal() {
@@ -6321,11 +6467,17 @@ ${condLine}
       if (el('authModePill')) {
         el('authModePill').textContent = !configured
           ? 'Local-First Mode'
-          : (cloudUser ? (pro ? 'SunFlip Pro · Cloud Sync' : 'Free Account · Cloud Sync') : 'Cloud Sync Ready');
+          : (cloudUser ? (pro ? 'SunFlip Pro · Cloud Sync' : 'Free Account · Local Mode') : 'Cloud Sync Ready');
       }
 
       if (cloudUser) {
         if (el('authUserEmail')) el('authUserEmail').textContent = cloudUser.email || 'Signed-in User';
+        if (el('authSyncMeta')) {
+          el('authSyncMeta').textContent = pro ? 'Cloud sync active' : 'Saved on this device · Pro unlocks Cloud Sync';
+        }
+        if (el('cloudSyncNowBtn')) {
+          el('cloudSyncNowBtn').textContent = pro ? 'Sync Cloud Now ↻' : 'Unlock Cloud Sync 🔒';
+        }
         if (el('authUserPlanPill')) {
           el('authUserPlanPill').textContent = pro ? 'Pro Member ✓' : 'Free Tier';
           el('authUserPlanPill').className = pro
@@ -6348,7 +6500,7 @@ ${condLine}
         } else if (cloudUser) {
           el('proPlanStatusBadge').textContent = `Signed in as ${cloudUser.email} (Free Tier)`;
         } else {
-          el('proPlanStatusBadge').textContent = 'Sign in to link your Pro subscription';
+          el('proPlanStatusBadge').textContent = 'Instant Apple Pay / Google Pay — No Sign-In Required First';
         }
       }
       if (el('manageSubBtn')) {
@@ -6357,7 +6509,7 @@ ${condLine}
       if (el('proStripeHint')) {
         const hasStripe = Boolean((SF_CFG.stripeCheckoutUrl || '').trim());
         el('proStripeHint').innerHTML = hasStripe
-          ? '1-click cancel anytime via Stripe Customer Portal. Instant Pro unlock after checkout.'
+          ? 'Checkout in 10 seconds — we email your 1-tap Pro activation link automatically. 1-click cancel anytime.'
           : (configured
             ? 'Founding Beta checkout opening soon — join the waitlist below for an instant Pro invite.'
             : '1-click cancel anytime via Stripe Customer Portal. Configure keys in <code>sunflip-config.js</code>.');
@@ -6430,6 +6582,15 @@ ${condLine}
 
     async function pullCloudState(notify) {
       if (!sbClient || !cloudUser) return;
+      if (!isEffectivePro()) {
+        if (el('authSyncMeta')) el('authSyncMeta').textContent = 'Saved on this device · Pro unlocks Cloud Sync';
+        if (notify) {
+          closeAuthModal();
+          openProModal();
+          showToast('Cross-device Cloud Sync is a SunFlip Pro feature');
+        }
+        return;
+      }
       isPullingCloud = true;
       try {
         const { data, error } = await sbClient
@@ -6494,6 +6655,15 @@ ${condLine}
 
     async function pushCloudState(notify) {
       if (!sbClient || !cloudUser || isPullingCloud) return;
+      if (!isEffectivePro()) {
+        if (el('authSyncMeta')) el('authSyncMeta').textContent = 'Saved on this device · Pro unlocks Cloud Sync';
+        if (notify) {
+          closeAuthModal();
+          openProModal();
+          showToast('Cross-device Cloud Sync is a SunFlip Pro feature');
+        }
+        return;
+      }
       try {
         // Only sync user-touched or non-catalog-default items + full expenses/bolos to keep payload lean
         const userDeals = deals.filter((d) => d && (d.status !== 'Watching' || d.sku || Number(d.resale) > 0 || d.note)).slice(0, 300);
@@ -6522,13 +6692,13 @@ ${condLine}
     }
 
     function scheduleCloudPush() {
-      if (!sbClient || !cloudUser || isPullingCloud) return;
+      if (!sbClient || !cloudUser || isPullingCloud || !isEffectivePro()) return;
       clearTimeout(cloudSyncTimer);
       cloudSyncTimer = setTimeout(() => pushCloudState(false), 1800);
     }
 
     function openStripeCheckout(planKey) {
-      phCapture('stripe_checkout_clicked', { plan: planKey || 'monthly' });
+      phCapture('stripe_checkout_clicked', { plan: planKey || 'monthly', guest: !cloudUser });
       const rawUrl = planKey === 'annual'
         ? (SF_CFG.stripeAnnualUrl || SF_CFG.stripeCheckoutUrl || '').trim()
         : (SF_CFG.stripeCheckoutUrl || '').trim();
@@ -6541,16 +6711,17 @@ ${condLine}
         if (el('betaEmailInput')) el('betaEmailInput').focus();
         return;
       }
-      if (isCloudConfigured() && !cloudUser) {
-        closeProModal();
-        openAuthModal();
-        showToast('Sign in first so Stripe links Pro to your account');
-        return;
-      }
       try {
         const u = new URL(rawUrl);
         if (cloudUser && cloudUser.id) u.searchParams.set('client_reference_id', cloudUser.id);
-        if (cloudUser && cloudUser.email) u.searchParams.set('prefilled_email', cloudUser.email);
+        if (cloudUser && cloudUser.email) {
+          u.searchParams.set('prefilled_email', cloudUser.email);
+        } else {
+          const guestEmail = ((el('authEmailInput') && el('authEmailInput').value) || (el('betaEmailInput') && el('betaEmailInput').value) || '').trim();
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
+            u.searchParams.set('prefilled_email', guestEmail);
+          }
+        }
         // On installed Home Screen apps or iPhone Safari, navigate in-session so Apple Pay (Face ID)
         // and the ?upgraded=1 redirect return directly into the signed-in app.
         if (isStandaloneApp() || detectDevicePlatform().isIos) {
@@ -6614,6 +6785,12 @@ ${condLine}
               }
             }, ms);
           });
+        } else if (pendingStripeUpgradeCheck && !cloudUser && isCloudConfigured()) {
+          openAuthModal();
+          if (el('authFeedbackText')) {
+            el('authFeedbackText').classList.remove('hidden');
+            el('authFeedbackText').textContent = 'Payment received! Check your email for your 1-tap Pro activation link, or enter your checkout email above to unlock Pro on this device.';
+          }
         }
         sbClient.auth.onAuthStateChange(async (event, session) => {
           if (event === 'INITIAL_SESSION') return;
@@ -7429,8 +7606,8 @@ ${condLine}
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('sunflip_sw_reloaded_v66')) return;
-          sessionStorage.setItem('sunflip_sw_reloaded_v66', '1');
+          if (sessionStorage.getItem('sunflip_sw_reloaded_v67')) return;
+          sessionStorage.setItem('sunflip_sw_reloaded_v67', '1');
         } catch (_) {}
         window.location.reload();
       });

@@ -1,17 +1,19 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 16:27 UTC",
-  "count": 26,
+  "updated_at": "2027-01-02 12:23 UTC",
+  "count": 30,
   "sources_summary": {
     "GovDeals": 3,
     "Public Surplus": 3,
     "ShopGoodwill WI": 12,
-    "Hansen Auctions WI": 5,
-    "WI Estate Solutions": 3
+    "Hansen Auctions WI": 4,
+    "WI Estate Solutions": 3,
+    "ABJ Sales WI": 1,
+    "HiBid Milwaukee": 4
   },
   "health": {
     "status": "ok",
-    "total_deals": 26
+    "total_deals": 30
   },
   "trending_queries": [
     {
@@ -765,6 +767,196 @@
       "url": "https://bid.wisconsinestatesolutions.com/ui/auctions/174508",
       "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiYXVjdGlvbl9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNTk1LzE3My8xNDAvNzk5L29yaWdpbmFsL2dvbGQuanBnIiwidiI6MTc5ODQ5MjQzMiwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=56731103fedf6ad615160220b277dbd826cdfa4fd4d17fb4e4d416b968e43530",
       "metro": "milwaukee"
+    },
+    {
+      "id": "ABJS-175409",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "January Auction",
+      "platform": "ABJ Sales WI",
+      "location": "Hixton, WI",
+      "deadline": "2027-01-03 19:00",
+      "deadlineLabel": "Jan 3 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "580 lots \u00b7 local WI catalog",
+      "note": "10 worth-chasing lots found inside (15% BP)",
+      "url": "https://bid.abjsalesauctions.com/ui/auctions/175409",
+      "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNzIwLzE3Mi8yMjcvODM1L29yaWdpbmFsL1VudGl0bGVkLmpwZyIsInYiOjE3Nzc1NzIwOTAsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=9728cf18438ed6febbb62a3e154d9fa0e8b84e2c6a9cd32ad5612a55ea0f0747",
+      "metro": "milwaukee",
+      "gems": [
+        {
+          "lot": "2058",
+          "name": "Greatbear Cast Iron 200 LB Anvil, New",
+          "bid": 120.0,
+          "tag": "coins / vintage",
+          "estResale": 240,
+          "score": 87,
+          "url": "https://bid.abjsalesauctions.com/ui/auctions/175409/27592105",
+          "image": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNzIwLzE3Mi83MjcvMTAxL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTIxOC0zMjQxMy1wMDc0cnUuanBnIiwidiI6MTc5NzYyNzY0OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=275ca5fed1ef429e79c0a65c0e8adddffef4555fba1738f3c0acecee9d3a5eac"
+        }
+      ],
+      "lockedGemsCount": 9
+    },
+    {
+      "id": "HB-806214",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Comics - Classics - Collectables - Online Only",
+      "platform": "HiBid Milwaukee",
+      "location": "Sussex, WI",
+      "deadline": "2027-01-03 19:30",
+      "deadlineLabel": "Jan 3 \u00b7 7:30 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "886 lots \u00b7 local WI catalog",
+      "note": "10 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/806214",
+      "image": "https://cdn.hibid.com/img.axd?id=8489813020&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=cIUZcThOWPC0NvRiDZTlFx%2bwJW1J60f5&h=200&w=200",
+      "metro": "milwaukee",
+      "gems": [
+        {
+          "lot": "135",
+          "name": "Atari 2600 Console Game Center Not Tested",
+          "bid": 11.0,
+          "tag": "gaming / cards",
+          "estResale": 68,
+          "score": 100,
+          "url": "https://hibid.com/lot/337905540",
+          "image": "https://cdn.hibid.com/img.axd?id=8489801065&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=cSzCkzL4FCt0FrUgs8xq1KxkoKn%2fLu9Z&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 9
+    },
+    {
+      "id": "HB-805921",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "AAA+SPORTS,GEMS,OPALS,JADE,MOISSANITE,JEWELRY&MORE",
+      "platform": "HiBid Milwaukee",
+      "location": "WAUBEKA, WI. 53021, WI",
+      "deadline": "2027-01-03 21:00",
+      "deadlineLabel": "Jan 3 \u00b7 9:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "1295 lots \u00b7 local WI catalog",
+      "note": "10 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/805921",
+      "image": "https://cdn.hibid.com/img.axd?id=8134868566&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=mR2tKE%2b9g4dsarTyvhfZ3YBGb7qu8%2fg4&h=200&w=200",
+      "metro": "milwaukee",
+      "gems": [
+        {
+          "lot": "1gn",
+          "name": "925 MYSTIC TOPAZ PENDANT NECKLACE W/ACCENTS",
+          "bid": 30.0,
+          "tag": "coins / vintage",
+          "estResale": 60,
+          "score": 89,
+          "url": "https://hibid.com/lot/337771722",
+          "image": "https://cdn.hibid.com/img.axd?id=8439772648&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=6M6i%2bIeUeVBbSHL9jFE6j%2fXzExIO9GqQ&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 9
+    },
+    {
+      "id": "HB-804962",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "Beer signs, marbles, antiques, & more. Big variety!",
+      "platform": "HiBid Milwaukee",
+      "location": "Burlington, WI",
+      "deadline": "2027-01-06 19:00",
+      "deadlineLabel": "Jan 6 \u00b7 7:00 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "631 lots \u00b7 local WI catalog",
+      "note": "10 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/804962",
+      "image": "https://cdn.hibid.com/img.axd?id=8483018090&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=WH21YjY58tB5KLz87TNaOHX0nTdnmk6R&h=200&w=200",
+      "metro": "milwaukee",
+      "gems": [
+        {
+          "lot": "152",
+          "name": "Adcom GFA-545 II High Current Power Amplifier",
+          "bid": 85.0,
+          "tag": "audio / hi-fi",
+          "estResale": 170,
+          "score": 97,
+          "url": "https://hibid.com/lot/337276207",
+          "image": "https://cdn.hibid.com/img.axd?id=8482199508&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=XyWMMrRKxJ%2fbbyhrAa4yL8eJk0OHzwa1&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 9
+    },
+    {
+      "id": "HB-806798",
+      "mode": "Auction",
+      "status": "Watching",
+      "isCatalog": true,
+      "name": "SDW Auction January 1 - January 6",
+      "platform": "HiBid Milwaukee",
+      "location": "Sheboygan, WI",
+      "deadline": "2027-01-06 19:30",
+      "deadlineLabel": "Jan 6 \u00b7 7:30 PM CST",
+      "closingToday": false,
+      "bid": 0.0,
+      "maxBid": 0.0,
+      "bp": 15.0,
+      "taxExempt": false,
+      "inbound": 0,
+      "resale": 0,
+      "sellFeePct": 13.25,
+      "outbound": 0,
+      "size": "60 lots \u00b7 local WI catalog",
+      "note": "5 worth-chasing lots found inside (15% BP)",
+      "url": "https://hibid.com/catalog/806798",
+      "image": "https://cdn.hibid.com/img.axd?id=8491323377&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=4p8zqtaI4hMpiqkGMQkZq%2fcbWqF%2fRXGA&h=200&w=200",
+      "metro": "milwaukee",
+      "gems": [
+        {
+          "lot": "201",
+          "name": "Barbie Ride-On Pink Jeep Wrangler Toy",
+          "bid": 20.0,
+          "tag": "gaming / cards",
+          "estResale": 68,
+          "score": 87,
+          "url": "https://hibid.com/lot/338263285",
+          "image": "https://cdn.hibid.com/img.axd?id=8491167507&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=npLAnb85zt8bAh%2fuMnh3eOOTTX0N7%2b0l&h=400&w=400"
+        }
+      ],
+      "lockedGemsCount": 4
     }
   ],
   "metro": "milwaukee"

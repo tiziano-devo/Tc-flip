@@ -15,9 +15,12 @@
 - [x] **v5.9.2** — Made Price Check (`#lookupCard`) placeholder-only unless opened from a listing, added `×` Clear and `Close ×` buttons, hid `#cleanQueryRow` when empty, guarded empty lookup clicks & `Drop Last Word`, removed fake `'surplus electronics'` fallback, and applied sunflower palette inside `#lookupCard`.
 - [x] **v6.0** — Complete Usability Overhaul: actionable toast (`Undo` on Watch delete, `List Now →` on Bought), floating `↑ Top`, on-demand Price Check on all 4 tabs with folded extras, Watch mobile search + `/` shortcut + empty-state reset + sunflower palette, Auction empty-safe `READY` state + built-in `eBay Sold ↗` + 6 real-world presets + `Won / Bought ✓` + `activeMetro` fix, Thrift 3-mode mobile switcher + Bins Per-lb pricing + Cart Split → Ready to List + verified real Goodwill Outlet addresses for all 5 metros + collapsible aisle checklist.
 
-## Verification Status (as of v6.0)
-- **Offline Scraper Unit Tests:** `19/19` passing (`tests/test_scraper.py`).
-- **Frontend Validation:** Tailwind v3.4.17 minified build OK, `node --check sw.js` OK, JSON-LD & inline JS syntax OK, `0` duplicate IDs, `0` `emerald-*`, `0` `slate-*` across `#lookupCard`/`#panelList`/`#panelAuction`/`#panelThrift`/`#panelLocal`, balanced `<section>`/`<div>`/`<details>`.
+- [x] **v6.0.1** — Bins half-up rounding fix & 360px Auction preset polish.
+- [x] **v6.1.0 (local branch `feat/v610-revenue-leaks-and-hibid`, pending PR)** — Fixed all 4 revenue leaks (Guest Stripe Checkout + `pending_pro_entitlements`, HiBid regional expansion yielding `26` Chicago / `31` Des Moines / `70` Milwaukee locked Pro gems, Flipwise 25-active-item + Cloud Sync + Schedule C CSV paywall alignment, Buyer-Intent EPN `LH_BIN` parts & `LH_Auction` ending-soon links) + Windows `format_close_label()` fix (`22/22` unit tests).
+
+## Verification Status (as of v6.1.0)
+- **Offline Scraper Unit Tests:** `22/22` passing (`tests/test_scraper.py`).
+- **Frontend Validation:** Static HTML/ID/palette/balance/JSON-LD/Tailwind-token checks OK (`0` dup IDs, `0` `emerald-*`, `0` `#panelLocal` bad palette, `0` missing compiled Tailwind tokens).
 - **Live Browser QA (`https://sunflip.app/`):** Verified `v6.0` on `360×800`, `390×844`, and `1440×900`.
 
 ## Known Backlog / Future Ideas
