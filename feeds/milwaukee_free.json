@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 04:38 UTC",
+  "updated_at": "2027-01-02 08:34 UTC",
   "count": 25,
   "sources_summary": {
     "GovDeals": 3,
@@ -393,17 +393,17 @@
       "metro": "milwaukee"
     },
     {
-      "id": "SGW-289144930",
+      "id": "SGW-289005575",
       "mode": "Auction",
       "status": "Watching",
-      "name": "Sony Playstation 4 System + 2 Games Powers On",
+      "name": "Sony PlayStation 1 PS1 Console w/ 2 Controllers & Tony Hawk - Game Tested",
       "platform": "ShopGoodwill WI",
       "location": "Wisconsin Goodwill (Pickup & Ship)",
-      "deadline": "2027-01-05 20:34",
-      "deadlineLabel": "Jan 5 \u00b7 8:34 PM CST",
+      "deadline": "2027-01-04 21:04",
+      "deadlineLabel": "Jan 4 \u00b7 9:04 PM CST",
       "closingToday": false,
-      "bid": 26.0,
-      "maxBid": 32.5,
+      "bid": 19.0,
+      "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
@@ -411,9 +411,9 @@
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'playstation' (5 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/289144930",
-      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-29/d63d66ca-071a-4545-be3f-ecc2c83f339blley_1229t1.jpeg",
+      "note": "ShopGoodwill WI match 'playstation' (6 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "url": "https://shopgoodwill.com/item/289005575",
+      "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-28/b4bcb3a6-9ea9-4971-98d5-830e5e660467rson_1228t1.jpeg",
       "metro": "milwaukee"
     },
     {
@@ -449,7 +449,7 @@
       "location": "Wisconsin Goodwill (Pickup & Ship)",
       "deadline": "2027-01-02 21:02",
       "deadlineLabel": "Jan 2 \u00b7 9:02 PM CST",
-      "closingToday": false,
+      "closingToday": true,
       "bid": 66.0,
       "maxBid": 82.5,
       "bp": 0.0,
