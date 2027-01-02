@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 00:36 UTC",
+  "updated_at": "2027-01-02 04:38 UTC",
   "count": 25,
   "sources_summary": {
     "GovDeals": 3,
@@ -450,16 +450,16 @@
       "deadline": "2027-01-02 21:02",
       "deadlineLabel": "Jan 2 \u00b7 9:02 PM CST",
       "closingToday": false,
-      "bid": 27.0,
-      "maxBid": 33.75,
+      "bid": 66.0,
+      "maxBid": 82.5,
       "bp": 0.0,
       "taxExempt": false,
       "inbound": 2.99,
-      "resale": 68.0,
+      "resale": 145.2,
       "sellFeePct": 13.25,
       "outbound": 15,
       "size": "Car trunk friendly",
-      "note": "ShopGoodwill WI match 'pyrex' (7 bids, ~$3 handling) \u2014 check _sop=15 comps",
+      "note": "ShopGoodwill WI match 'pyrex' (15 bids, ~$3 handling) \u2014 check _sop=15 comps",
       "url": "https://shopgoodwill.com/item/288930608",
       "image": "https://shopgoodwillimages.azureedge.net/production/134/Items/2026-12-09/49f44050-4fda-44cc-864b-e9e76d47e409mack_1209t1.jpeg",
       "metro": "milwaukee"

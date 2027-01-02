@@ -1,6 +1,6 @@
 {
   "tier": "free",
-  "updated_at": "2027-01-02 00:36 UTC",
+  "updated_at": "2027-01-02 04:38 UTC",
   "count": 22,
   "sources_summary": {
     "GovDeals": 2,
@@ -416,16 +416,16 @@
       "metro": "chicago"
     },
     {
-      "id": "SGW-288838063",
+      "id": "SGW-289151397",
       "mode": "Auction",
       "status": "Watching",
-      "name": "2 Vintage Pyrex Glass Mixing Bowls 442 Green & 444 Verde Square Flowers",
+      "name": "VTG Davy Crockett Milk Glass Bowl/Mug Set + Pyrex Amish Butterprint Mixing Bowl",
       "platform": "ShopGoodwill IL",
       "location": "Chicagoland / Northern IL (Pickup & Ship)",
-      "deadline": "2027-01-01 21:21",
-      "deadlineLabel": "Jan 1 \u00b7 9:21 PM CST",
-      "closingToday": true,
-      "bid": 15.0,
+      "deadline": "2027-01-05 21:48",
+      "deadlineLabel": "Jan 5 \u00b7 9:48 PM CST",
+      "closingToday": false,
+      "bid": 13.0,
       "maxBid": 30.6,
       "bp": 0.0,
       "taxExempt": false,
@@ -435,8 +435,8 @@
       "outbound": 15,
       "size": "Car trunk friendly",
       "note": "ShopGoodwill IL match 'pyrex' (3 bids, ~$3 handling) \u2014 check _sop=15 comps",
-      "url": "https://shopgoodwill.com/item/288838063",
-      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-08/c89cd609-0ce7-43e1-a5a7-252b3394ec1eward_1208t1.jpeg",
+      "url": "https://shopgoodwill.com/item/289151397",
+      "image": "https://shopgoodwillimages.azureedge.net/production/135/Items/2026-12-29/56a71a7a-6b63-4b46-84ce-ff34e878decdhadw_1229t1.jpeg",
       "metro": "chicago"
     },
     {
